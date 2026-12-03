@@ -508,3 +508,182 @@ function padRun(){
   });
 })();
 [aesSboxRun, shiftRowsRun, aesRun, aesDecRun, aesAvalancheRun, sigRun, forgeRun, padRun].forEach(f => { try { f(); } catch(e) {} });
+
+/* ====================== chapters 7-8: SHA-256 and its labs ====================== */
+const SHA = (() => {
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const W = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  return function sha256(str){
+    const msg = new TextEncoder().encode(str), l = msg.length;
+    const nb = ((l + 9 + 63) >> 6) << 6, b = new Uint8Array(nb);
+    b.set(msg); b[l] = 0x80;
+    const bits = l * 8; b[nb - 4] = bits >>> 24; b[nb - 3] = bits >>> 16; b[nb - 2] = bits >>> 8; b[nb - 1] = bits;
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    for(let o = 0; o < nb; o += 64){
+      for(let i = 0; i < 16; i++) W[i] = (b[o+4*i] << 24) | (b[o+4*i+1] << 16) | (b[o+4*i+2] << 8) | b[o+4*i+3];
+      for(let i = 16; i < 64; i++){
+        const s0 = rotr(W[i-15], 7) ^ rotr(W[i-15], 18) ^ (W[i-15] >>> 3), s1 = rotr(W[i-2], 17) ^ rotr(W[i-2], 19) ^ (W[i-2] >>> 10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) | 0;
+      }
+      let a=h0,bb=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(let i = 0; i < 64; i++){
+        const t1 = (h + (rotr(e,6) ^ rotr(e,11) ^ rotr(e,25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) | 0;
+        const t2 = ((rotr(a,2) ^ rotr(a,13) ^ rotr(a,22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      h0=(h0+a)|0; h1=(h1+bb)|0; h2=(h2+c)|0; h3=(h3+d)|0; h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
+    }
+    return [h0,h1,h2,h3,h4,h5,h6,h7].map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  };
+})();
+const hx = s => '<span class="ltr">' + s + '</span>';
+function nums(id){ const v = $(id).value.split(/[\s,]+/).filter(Boolean); if(!v.length || v.some(x => !/^\d+$/.test(x))) throw new Error('הכנס מספרים שלמים מופרדים בפסיק'); return v.map(BigInt); }
+
+/* 7.1 block swap */
+function blockSwapRun(){
+  try{
+    const n = big('bs2-n'), e = big('bs2-e'), d = big('bs2-d'), A = nums('bs2-a'), B = nums('bs2-b');
+    if(A.length !== 2 || B.length !== 2) throw new Error('כל הודעה צריכה שני בלוקים, למשל 50, 20');
+    [...A, ...B].forEach(x => { if(x >= n) throw new Error('כל בלוק חייב להיות קטן מ־n = ' + n); });
+    const sA = A.map(m => powmod(m, d, n)), sB = B.map(m => powmod(m, d, n));
+    let h = '<h4>1. אליס חותמת על כל בלוק של הודעה A</h4>';
+    A.forEach((m, i) => { h += '<p class="ltr">s' + (i + 1) + ' = ' + m + '^' + d + ' mod ' + n + '</p>' + samHtml(m, d, n); });
+    h += '<h4>2. אליס חותמת על כל בלוק של הודעה B</h4>';
+    B.forEach((m, i) => { h += '<p class="ltr">s' + (i + 3) + ' = ' + m + '^' + d + ' mod ' + n + '</p>' + samHtml(m, d, n); });
+    h += '<div class="out">A = (' + A.join(', ') + ')  signatures (' + sA.join(', ') + ')\nB = (' + B.join(', ') + ')  signatures (' + sB.join(', ') + ')</div>';
+    const fm = [A[0], B[1]], fs = [sA[0], sB[1]];
+    h += '<h4>3. אוסקר מרכיב הודעה חדשה <span class="ltr">(' + fm.join(', ') + ')</span> עם החתימות <span class="ltr">(' + fs.join(', ') + ')</span>, ובוב מאמת</h4>';
+    let ok = true;
+    fs.forEach((s, i) => { const v = powmod(s, e, n); ok = ok && v === fm[i]; h += '<p class="ltr">' + s + '^' + e + ' mod ' + n + '</p>' + samHtml(s, e, n); });
+    h += '<p class="' + (ok ? 'msg-bad' : 'msg-ok') + '">' + (ok ? '⚠️ שני הבלוקים עברו את האימות — הודעה שאליס מעולם לא חתמה עליה.' : 'האימות נכשל (בדוק שהמפתחות תואמים).') + '</p>';
+    $('bs2-out').innerHTML = h;
+  } catch(e){ fail('bs2-out', e); }
+}
+
+/* 7.2 avalanche */
+function hexDiffBits(a, b){ let c = 0; for(let i = 0; i < a.length; i++){ let x = parseInt(a[i], 16) ^ parseInt(b[i], 16); while(x){ c += x & 1; x >>= 1; } } return c; }
+function markDiff(a, b){ return [...b].map((ch, i) => ch === a[i] ? ch : '<b style="color:#b91c1c">' + ch + '</b>').join(''); }
+function shaRun(){
+  const x = $('sh-a').value, y = $('sh-b').value, a = SHA(x), b = SHA(y), d = hexDiffBits(a, b);
+  $('sh-out').innerHTML = '<div class="out">SHA256("' + esc(x) + '") =\n' + a + '\n\nSHA256("' + esc(y) + '") =\n' + markDiff(a, b) + '</div>' +
+    '<p>ביטים שונים: <b class="ltr">' + d + ' / 256</b> (' + Math.round(d / 2.56) + '%). באדום: ספרות hex שהשתנו. שינוי קטן בקלט משנה בערך חצי מהביטים.</p>';
+}
+
+/* 7.6 birthday */
+function bdayRun(){
+  try{
+    const N = Number(big('bd-n')), t = Number(big('bd-t'));
+    if(N < 1 || t < 1) throw new Error('הכנס מספרים חיוביים');
+    let q = 1; const rows = [];
+    for(let i = 0; i < t; i++){ q *= 1 - i / N; if(i < 4 || i >= t - 2) rows.push(['i = ' + i, '(1 − ' + i + '/' + N + ')', q.toFixed(6)]); else if(i === 4) rows.push(['…', '…', '…']); }
+    let h = '<p>מכפילים את ההסתברויות שכל ניסיון חדש <strong>לא</strong> פוגע באף אחד מהקודמים:</p>';
+    h += '<p class="mathline ltr">P(no collision) = (1 − 0/N)(1 − 1/N)…(1 − (t−1)/N)</p>';
+    h += table(['step', 'factor', 'product so far'], rows, true);
+    h += '<div class="out">P(no collision) = ' + q.toFixed(4) + '\nP(collision)    = 1 − ' + q.toFixed(4) + ' = ' + (1 - q).toFixed(4) + '</div>';
+    h += '<p>להשוואה: כדי למצוא קלט שמתנגש עם ערך <strong>נתון</strong> מראש (second preimage), הסיכוי אחרי t ניסיונות הוא רק <span class="ltr">1 − (1 − 1/N)^t = ' + (1 - Math.pow(1 - 1 / N, t)).toFixed(4) + '</span>.</p>';
+    $('bd-out').innerHTML = h;
+  } catch(e){ fail('bd-out', e); }
+}
+function bdayBitsRun(){
+  try{
+    const n = Number(big('bd-bits'));
+    if(n < 1 || n > 1024) throw new Error('הכנס אורך בין 1 ל־1024 ביט');
+    const c = Math.sqrt(Math.log(2)) * Math.SQRT2, lg = n / 2 + Math.log2(c);
+    $('bd-out').innerHTML = '<p>הנוסחה מהשקף, עבור הסתברות λ = 0.5:</p><p class="mathline ltr">t ≈ 2^((n+1)/2) · sqrt(ln(1/(1−λ)))</p>' +
+      '<div class="out">sqrt(ln 2) = 0.8326\nt ≈ 0.8326 · 2^((' + n + '+1)/2) = 1.177 · 2^(' + n + '/2) ≈ 2^' + lg.toFixed(2) + '\n\npreimage (brute force): 2^' + n + '\ncollision:              ≈ 2^' + (n / 2) + '</div>';
+  } catch(e){ fail('bd-out', e); }
+}
+
+/* 7.9 salt */
+function saltRun(){
+  const p = $('sl-p').value, a = $('sl-a').value, b = $('sl-b').value, plain = SHA(p), ha = SHA(a + p), hb = SHA(b + p);
+  $('sl-out').innerHTML = '<div class="out">no salt  (alice): SHA256("' + esc(p) + '") = ' + plain.slice(0, 16) + '…\nno salt  (bob)  : SHA256("' + esc(p) + '") = ' + plain.slice(0, 16) + '…   ← same row!\n\nwith salt (alice): SHA256("' + esc(a) + '" ‖ "' + esc(p) + '") = ' + ha.slice(0, 16) + '…\nwith salt (bob)  : SHA256("' + esc(b) + '" ‖ "' + esc(p) + '") = ' + hb.slice(0, 16) + '…</div>' +
+    '<p class="' + (ha === hb ? 'msg-bad' : 'msg-ok') + '">' + (ha === hb ? 'אותו Salt ← אותה שורה. כך מזהים משתמשים עם אותה סיסמה.' : 'אותה סיסמה, Salt שונה ← שורות שונות ב־DB.') + '</p>';
+}
+function saltRandom(){
+  const r = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), x => x.toString(16).padStart(2, '0')).join('');
+  $('sl-a').value = r(); $('sl-b').value = r(); saltRun();
+}
+
+/* 8.4 transaction: inputs, outputs, fee */
+function txRun(){
+  try{
+    const parse = id => $(id).value.split(/[\s,]+/).filter(Boolean).map(x => { if(!/^\d+(\.\d+)?$/.test(x)) throw new Error('"' + x + '" אינו סכום'); return Math.round(parseFloat(x) * 1e8); });
+    const ins = parse('tx-in'), outs = parse('tx-outs');
+    if(!ins.length || !outs.length) throw new Error('צריך לפחות קלט אחד ופלט אחד');
+    const f = s => (s / 1e8).toFixed(8).replace(/\.?0+$/, ''), si = ins.reduce((a, b) => a + b, 0), so = outs.reduce((a, b) => a + b, 0);
+    let h = '<div class="out">inputs  = ' + ins.map(f).join(' + ') + ' = ' + f(si) + ' BTC\noutputs = ' + outs.map(f).join(' + ') + ' = ' + f(so) + ' BTC\nfee     = inputs − outputs = ' + f(si) + ' − ' + f(so) + ' = ' + f(si - so) + ' BTC</div>';
+    if(so > si) h += '<p class="msg-bad">✗ סכום הפלטים גדול מסכום הקלטים — כל צומת זורק את הטרנזקציה (בדיקה 3).</p>';
+    else if(so === si) h += '<p class="msg-bad">עמלה 0: הטרנזקציה חוקית, אבל לכורה אין סיבה להכניס אותה לבלוק. ייתכן שלא תיכנס לעולם.</p>';
+    else h += '<p class="msg-ok">✓ חוקית. ' + f(si - so) + ' BTC הולכים לכורה כעמלה. כל הקלט "נצרך" — אין "חצי UTXO".</p>';
+    $('tx-out').innerHTML = h;
+  } catch(e){ fail('tx-out', e); }
+}
+
+/* 8.7 Merkle tree */
+const s8 = x => x.slice(0, 8);
+function merkleLevels(leaves){
+  const lv = [leaves.map(SHA)];
+  while(lv[lv.length - 1].length > 1){
+    const p = lv[lv.length - 1], nx = [];
+    for(let i = 0; i < p.length; i += 2) nx.push(SHA(p[i] + (p[i + 1] !== undefined ? p[i + 1] : p[i])));
+    lv.push(nx);
+  }
+  return lv;
+}
+function merkleRun(){
+  try{
+    const txs = $('mk-tx').value.split('\n').map(x => x.trim()).filter(Boolean), k = Number(big('mk-k'));
+    if(txs.length < 2 || txs.length > 16) throw new Error('הכנס בין 2 ל־16 טרנזקציות, אחת בכל שורה');
+    if(k < 1 || k > txs.length) throw new Error('מספר הטרנזקציה להוכחה חייב להיות בין 1 ל־' + txs.length);
+    const lv = merkleLevels(txs), root = lv[lv.length - 1][0];
+    let h = '<p>העץ המלא (8 ספרות hex ראשונות של כל Hash). צומת פנימי = SHA-256 של שרשור שני הילדים:</p><div class="out">';
+    lv.forEach((row, i) => { h += (i === 0 ? 'leaves ' : i === lv.length - 1 ? 'root   ' : 'level ' + i + ' ') + ': ' + row.map(s8).join('  ') + '\n'; });
+    h += '</div>';
+    let idx = k - 1, cur = lv[0][idx], steps = '', proof = [];
+    for(let i = 0; i < lv.length - 1; i++){
+      const sib = idx % 2 ? idx - 1 : (idx + 1 < lv[i].length ? idx + 1 : idx), sv = lv[i][sib];
+      proof.push(s8(sv));
+      const nxt = idx % 2 ? SHA(sv + cur) : SHA(cur + sv);
+      steps += (idx % 2 ? 'SHA256(' + s8(sv) + ' ‖ ' + s8(cur) + ')' : 'SHA256(' + s8(cur) + ' ‖ ' + s8(sv) + ')') + ' = ' + s8(nxt) + '\n';
+      cur = nxt; idx = idx >> 1;
+    }
+    h += '<h4>הוכחה שטרנזקציה ' + k + ' ("' + esc(txs[k - 1]) + '") בבלוק</h4><p>הצומת הקל מקבל רק <b>' + proof.length + '</b> ערכים: <span class="ltr">' + proof.join(', ') + '</span>, ומחשב בעצמו:</p>';
+    h += '<div class="out">H(tx' + k + ') = ' + s8(lv[0][k - 1]) + '\n' + steps + '</div>';
+    h += '<p class="' + (cur === root ? 'msg-ok' : 'msg-bad') + '">' + (cur === root ? '✓ יצא בדיוק השורש שבכותרת הבלוק (' + s8(root) + ').' : '✗ לא יצא השורש') + ' מספר הערכים: <span class="ltr">⌈log2(' + txs.length + ')⌉ = ' + proof.length + '</span>, במקום כל ' + txs.length + ' הטרנזקציות.</p>';
+    h += '<p style="font-size:14px;color:var(--muted)">נסו לשנות תו אחד באחת הטרנזקציות ולחשב שוב: השורש משתנה לגמרי.</p>';
+    $('mk-out').innerHTML = h;
+  } catch(e){ fail('mk-out', e); }
+}
+
+/* 8.8 proof of work */
+function powRun(){
+  try{
+    const data = $('pw-data').value, k = Number(big('pw-k'));
+    if(k < 1 || k > 5) throw new Error('בחר בין 1 ל־5 אפסים (6 כבר לוקח הרבה זמן בדפדפן)');
+    const pre = '0'.repeat(k), t0 = performance.now(), first = [];
+    let n = 0, hsh;
+    for(;; n++){ hsh = SHA(data + '|' + n); if(n < 5) first.push(['' + n, s8(hsh) + '…', hsh.startsWith(pre) ? '✓' : '✗']); if(hsh.startsWith(pre)) break; if(n > 5e6) throw new Error('יותר מ־5 מיליון ניסיונות — עצרנו'); }
+    const ms = performance.now() - t0, exp = Math.pow(16, k);
+    let h = '<p>מנסים nonce = 0, 1, 2, … עד שה־Hash מתחיל ב־' + k + ' אפסים (hex). חמשת הניסיונות הראשונים:</p>' + table(['nonce', 'SHA256("' + esc(data) + '|nonce")', 'ok?'], first);
+    h += '<div class="out">found: nonce = ' + n + '\nSHA256("' + esc(data) + '|' + n + '") = ' + hsh + '\n\ntries: ' + (n + 1) + '   expected on average: 16^' + k + ' = ' + exp + '   time: ' + Math.round(ms) + ' ms</div>';
+    h += '<p>כל ספרת hex היא 0 בהסתברות 1/16, ולכן בממוצע צריך <span class="ltr">16^' + k + '</span> ניסיונות. בפועל המספר מתפזר מאוד (התפלגות גיאומטרית): אצל המרצה, עם 2 אפסים, זה לקח 946 ניסיונות במקום 256. נסו טקסט אחר וראו.</p>';
+    $('pw-out').innerHTML = h;
+  } catch(e){ fail('pw-out', e); }
+}
+
+/* 8.9 difficulty */
+function diffRun(){
+  try{
+    const days = parseFloat($('df-days').value);
+    if(!(days > 0)) throw new Error('הכנס מספר ימים חיובי');
+    const r = days / 14;
+    let h = '<div class="out">expected time for 2016 blocks = 2016 × 10 min = 20160 min = 14 days\nactual time                    = ' + days + ' days\n\nnew_target = old_target × (' + days + ' / 14) = ' + r.toFixed(3) + ' × old_target</div>';
+    h += r < 1 ? '<p class="msg-ok">הבלוקים נכרו מהר מדי ← target קטן יותר ← <b>קשה יותר</b>: בממוצע פי ' + (1 / r).toFixed(2) + ' יותר ניסיונות לבלוק.</p>'
+      : r > 1 ? '<p class="msg-ok">הבלוקים נכרו לאט מדי ← target גדול יותר ← <b>קל יותר</b>: בממוצע פי ' + r.toFixed(2) + ' פחות ניסיונות לבלוק.</p>'
+      : '<p class="msg-ok">בדיוק בזמן — הקושי לא משתנה.</p>';
+    if(r > 4 || r < 0.25) h += '<p style="font-size:14px;color:var(--muted)">העשרה (לא נאמר בכיתה): בפרוטוקול האמיתי השינוי מוגבל לפי 4 לכל היותר בכל כיוון.</p>';
+    $('df-out').innerHTML = h;
+  } catch(e){ fail('df-out', e); }
+}

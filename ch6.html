@@ -22,7 +22,7 @@ window.MathJax = {
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
 <div class="layout">
 <nav class="side" id="sidebar">
-<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–6 + תרגיל בית 1</small></div>
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–8 + תרגילי בית 1–2</small></div>
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
@@ -47,6 +47,9 @@ window.MathJax = {
 <a class="sub" href="#hash-sign">הבא: Hash לפני חתימה</a>
 <a class="sub" href="#sig-practice">העשרה: חתימות בעולם האמיתי — Stuxnet ו־Flame</a>
 <a class="sub" href="#ch6-sum">סיכום ותרגול — פרק 6</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 6 =============================== -->
@@ -227,14 +230,14 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <div id="pd-out"></div></div>
 
 <h3 id="hash-sign"><span class="sec">6.11</span>הבא: <bdi dir="ltr">Hash</bdi> לפני חתימה</h3>
-<p>בשיעור הבא: במקום לחתום על ההודעה עצמה, מפעילים עליה קודם <strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> וחותמים על התוצאה (<span class="term">hash-then-sign</span>). זה פותר שתי בעיות בבת אחת: הודעה ארוכה מכל גודל הופכת לערך קצר שנכנס ב־<bdi dir="ltr">n</bdi>, והזיוף של 6.8 כבר לא עובד — איב תצטרך למצוא הודעה שה־<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה.</p>
+<p>בשיעור הבא: במקום לחתום על ההודעה עצמה, מפעילים עליה קודם <strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> וחותמים על התוצאה (<span class="term">hash-then-sign</span>). זה פותר שתי בעיות בבת אחת: הודעה ארוכה מכל גודל הופכת לערך קצר שנכנס ב־<bdi dir="ltr">n</bdi>, והזיוף של 6.8 כבר לא עובד — איב תצטרך למצוא הודעה שה־<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא, כולל איזו תכונה של ה־<bdi dir="ltr">Hash</bdi> מגינה מפני איזו התקפה, בפרק 7 (<a href="ch7.html#hash-why">7.1</a>, <a href="ch7.html#hash-props">7.4</a>).</p>
 
 <h3 id="sig-practice"><span class="sec">6.12</span>העשרה: חתימות בעולם האמיתי — <bdi dir="ltr">Stuxnet</bdi> ו־<bdi dir="ltr">Flame</bdi></h3>
 <p>בסדר היום של המצגת מופיעים גם "<bdi dir="ltr">Stuxnet", "Signatures in Practice</bdi>" ו־"<bdi dir="ltr">Flame</bdi>", אבל בקובץ שקיבלתי אין שקפים לנושאים האלה (את <bdi dir="ltr">Stuxnet</bdi> המרצה הציג בחלק האבטחה של השיעור — ראו <a href="ch1.html#security-basics">1.14</a>). מה שהקשר שלהם לחתימות, בקצרה:</p>
 <ul>
 <li><strong>חתימת קוד:</strong> מערכות הפעלה סומכות על תוכנה ועל דרייברים <strong>חתומים</strong> על ידי יצרן מוכר. זה בדיוק אימות מקור ושלמות (6.3).</li>
 <li><strong>Stuxnet:</strong> הדרייברים שלו היו חתומים בחתימה תקפה — במפתחות פרטיים שנגנבו משתי חברות חומרה. החתימה עצמה לא נשברה; המפתח דלף. לכן "אי־הכחשה בהנחה שהמפתח לא נוצל לרעה".</li>
-<li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi>. זה מקשר לשיעור הבא: אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
+<li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi> (סוג מתקדם שנקרא <bdi dir="ltr">chosen-prefix collision</bdi> — ראו <a href="ch7.html#hash-flame">7.10</a>). זה מקשר לשיעור הבא: אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
 </ul>
 
 <h3 id="ch6-sum"><span class="sec">6.13</span>סיכום ותרגול — פרק 6</h3>
@@ -262,7 +265,7 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <details class="reveal"><summary>פתרון</summary><div><p><strong>לא נכון.</strong> ההודעה נשלחת גלויה לצד החתימה, וכל אחד יכול "לפתוח" את החתימה עם המפתח הציבורי. אין שום סודיות.</p></div></details>
 </div></div>
 
-<div class="pager"><a class="prev" href="ch5.html"><small>▶ הקודם</small>פרק 5 — הצפנה סימטרית: <bdi dir="ltr">AES</bdi></a><span style="flex:1"></span></div>
+<div class="pager"><a class="prev" href="ch5.html"><small>▶ הקודם</small>פרק 5 — הצפנה סימטרית: <bdi dir="ltr">AES</bdi></a><a class="next" href="ch7.html"><small>הבא ◀</small>פרק 7 — פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a></div>
 </main>
 </div>
 <script src="app.js"></script>
