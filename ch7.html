@@ -6,14 +6,10 @@
 <title>פרק 7 — פונקציות Hash ושמירת סיסמאות · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,12 +22,17 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap here" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="sub" href="#ch7">פתיחה</a>
@@ -47,7 +48,9 @@ window.MathJax = {
 <a class="sub" href="#hash-flame">Flame: כשה־Hash שבור, גם החתימה שבורה</a>
 <a class="sub" href="#ch7-sum">סיכום ותרגול — פרק 7</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
@@ -135,8 +138,8 @@ window.MathJax = {
 <p>התנגשות קלה הרבה יותר, כי התוקף שולט <strong>בשני</strong> הקלטים. לכן: "ברגע שמצאנו <bdi dir="ltr">collision</bdi>, זהו, שהולך לפח". פונקציה שנמצאה בה התנגשות מוכרזת כ־<span class="term">Deprecated</span> (מיושנת, לא להשתמש), גם אם עדיין אין התקפת <bdi dir="ltr">preimage</bdi> עליה.</p>
 <p>לפי המרצה, זה בדיוק סוג השאלה "למה זה פגיע": מתארים תרחיש, ומזהים איזו תכונה התוקף שובר.</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ הערה לגבי ניסוח בכיתה</div><div class="box-body">
-<p>בשיעור נאמר שבחתימה דיגיטלית עמידות ל־<bdi dir="ltr">preimage</bdi> "פחות משנה", כי ההודעה ממילא נשלחת גלויה. נכון שאין צורך להסתיר את ההודעה. אבל עמידות ל־<bdi dir="ltr">preimage</bdi> היא בדיוק מה שחוסם את הזיוף מ־6.8, כמו שכתוב בשורה הראשונה בטבלה: בלי התכונה הזו, איב בוחרת <bdi dir="ltr">s</bdi> ואז מוצאת הודעה שמתאימה לו. לכן בחתימות צריך את <strong>שלוש</strong> התכונות.</p>
+<div class="box warn"><div class="box-head">⚠️ האם בחתימות צריך עמידות ל־<bdi dir="ltr">preimage</bdi>?</div><div class="box-body">
+<p>בחתימה דיגיטלית ההודעה ממילא נשלחת גלויה, ולכן אין צורך להסתיר אותה. אבל עמידות ל־<bdi dir="ltr">preimage</bdi> היא בדיוק מה שחוסם את הזיוף מ־6.8, כמו שכתוב בשורה הראשונה בטבלה: בלי התכונה הזו, איב בוחרת <bdi dir="ltr">s</bdi> ואז מוצאת הודעה שמתאימה לו. לכן בחתימות צריך את <strong>שלוש</strong> התכונות.</p>
 </div></div>
 
 <h3 id="pigeonhole"><span class="sec">7.5</span>שובך היונים, ודוגמה של פונקציה שבורה</h3>
@@ -166,7 +169,7 @@ window.MathJax = {
 <p class="mathline"><span class="ltr">44^7 mod 187 = 22  ✓</span></p>
 <p>עכשיו איב מחפשת <bdi dir="ltr">second preimage</bdi>. היא מוסיפה 101:</p>
 <p class="mathline"><span class="ltr">1335 = 13·101 + 22   ⇒   h(1335) = 22</span></p>
-<p>לכן הזוג <span class="ltr">(1335, 44)</span> עובר אימות, למרות שאליס חתמה על 1234. החתימה עצמה בסדר; הבעיה היא שה־<bdi dir="ltr">Hash</bdi> לא קריפטוגרפי. (את טבלאות הריבוע והכפל של 22 בחזקת 23 ושל 44 בחזקת 7 אפשר לראות ב<a href="ch2.html#sam">מעבדה של 2.12</a>.)</p>
+<p>לכן הזוג <span class="ltr">(1335, 44)</span> עובר אימות, למרות שאליס חתמה על 1234. החתימה עצמה בסדר; הבעיה היא שה־<bdi dir="ltr">Hash</bdi> לא קריפטוגרפי. (את טבלאות הריבוע והכפל של 22 בחזקת 23 ושל 44 בחזקת 7 אפשר לראות ב<a href="ch2-2.html#sam">מעבדה של 2.12</a>.)</p>
 </div></div>
 
 <h3 id="birthday"><span class="sec">7.6</span>פרדוקס יום ההולדת: למה התנגשות עולה רק <bdi dir="ltr">2^(n/2)</bdi></h3>
@@ -223,7 +226,7 @@ window.MathJax = {
 <defs><marker id="mdA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334"/></marker></defs>
 </svg><figcaption>מבנה <bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd: IV</bdi>, בלוקים, ופונקציית דחיסה <bdi dir="ltr">f</bdi> שמשורשרת.</figcaption></figure>
 <div class="box warn"><div class="box-head">⚠️ שני "מרקל" שונים</div><div class="box-body">
-<p><strong>Merkle–Damgård</strong> (כאן) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> אחת משרשרת של בלוקים. <strong>עץ מרקל</strong> (<a href="ch8.html#merkle-tree">8.7</a>, בביטקוין) הוא דרך לחשב <bdi dir="ltr">Hash</bdi> אחד על הרבה טרנזקציות, בצורת עץ. אותו ממציא (<bdi dir="ltr">Ralph Merkle</bdi>), רעיונות שונים. כשבשיעור נאמר ש־<bdi dir="ltr">SHA-3</bdi> "כבר לא מבוססת על מרקל", הכוונה ל־<bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>.</p>
+<p><strong>Merkle–Damgård</strong> (כאן) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> אחת משרשרת של בלוקים. <strong>עץ מרקל</strong> (<a href="ch8.html#merkle-tree">8.7</a>, בביטקוין) הוא דרך לחשב <bdi dir="ltr">Hash</bdi> אחד על הרבה טרנזקציות, בצורת עץ. אותו ממציא (<bdi dir="ltr">Ralph Merkle</bdi>), רעיונות שונים. כשאומרים ש־<bdi dir="ltr">SHA-3</bdi> "לא מבוססת על מרקל", הכוונה ל־<bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>.</p>
 </div></div>
 
 <h3 id="hash-history"><span class="sec">7.8</span>מה שבור ומה בשימוש: <bdi dir="ltr">MD5, SHA-1, SHA-2, SHA-3</bdi></h3>
@@ -235,7 +238,7 @@ window.MathJax = {
 <tr class="good"><td><strong>SHA-3</strong></td><td>224–512 ביט</td><td>תחרות פתוחה של <bdi dir="ltr">NIST</bdi> (האלגוריתם <bdi dir="ltr">Keccak</bdi>). <strong>לא</strong> מבוסס על <bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>, אלא על מבנה אחר שנקרא <bdi dir="ltr">Sponge</bdi>.</td><td><strong>תקין וטוב</strong>, אבל לא אומץ בהיקף רחב, כי <bdi dir="ltr">SHA-2</bdi> לא נשבר ואין סיבה לעבור.</td></tr>
 </table></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — חדשות על <bdi dir="ltr">SHA-256</bdi></div><div class="box-body">
-<p>המרצה סיפר על מחקר חדש שמצא התנגשות בגרסה <strong>מוחלשת</strong> של <bdi dir="ltr">SHA-256</bdi> — עם פחות סבבים מהמקור (נאמר "38 סבבים", ולפני כן השיא היה נמוך יותר; המספרים בתמליל לא ברורים). "לא שבר עדיין": <bdi dir="ltr">SHA-256</bdi> המלא, עם 64 הסבבים שלו, עדיין עמיד. ככה נראית שבירה הדרגתית — כל פעם מגלים קצת יותר, וזה הסימן להתחיל לתכנן מעבר, כמו שקרה עם <bdi dir="ltr">SHA-1</bdi>.</p>
+<p>בנובמבר 2026 פורסמה ההתנגשות הראשונה <strong>בפועל</strong> בגרסה <strong>מקוצרת</strong> של <bdi dir="ltr">SHA-256</bdi>: <bdi dir="ltr">38</bdi> צעדים (סבבים) מתוך 64, מערכי ההתחלה הסטנדרטיים (<a href="https://eprint.iacr.org/2026/2913">ePrint 2026/2913</a>). במשך יותר מעשור השיא המעשי היה 31 צעדים (2013), ובמהלך 2026 הוא התקדם מהר. "לא שבר עדיין": <bdi dir="ltr">SHA-256</bdi> המלא, עם 64 הצעדים שלו, עדיין עמיד. ככה נראית שבירה הדרגתית — כל פעם מגלים קצת יותר, וזה הסימן להתחיל לתכנן מעבר, כמו שקרה עם <bdi dir="ltr">SHA-1</bdi>.</p>
 </div></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — מה חשוב לזכור מההיסטוריה</div><div class="box-body">
 <p>בהפסקה עלתה השאלה אם ישאלו "באיזו שנה נפרץ ועל ידי מי". מהתשובה הבנתי שהעיקר הוא הקונספט: מה שבור, מה עובד, ולמה. (לא ברור לגמרי מי ענה, אז קחו את זה בזהירות.)</p>
@@ -278,7 +281,7 @@ window.MathJax = {
 <p>את <bdi dir="ltr">Flame</bdi> (2012) פגשנו ב־<a href="ch6.html#sig-practice">6.12</a>. כלי ריגול שנמצא בעיקר במחשבים באיראן. הוא התחזה ל־<bdi dir="ltr">Windows Update</bdi> בעזרת תעודה מזויפת של מיקרוסופט, ומשהותקן צילם מסך, הקליט הקשות מקלדת והשתמש ב־<bdi dir="ltr">Bluetooth</bdi>.</p>
 <p><strong>איך התעודה זויפה:</strong> מיקרוסופט חתמה על תעודות בשיטת <bdi dir="ltr">hash-then-sign</bdi> עם <bdi dir="ltr">MD5</bdi>. התוקפים הכינו שתי תעודות עם <strong>אותו <bdi dir="ltr">MD5</bdi>:</strong> אחת תמימה, שמיקרוסופט חתמה עליה, ואחת שמאפשרת לחתום על קוד. החתימה על התמימה עברה גם על השנייה. זו בדיוק התקפת ההתנגשות מ־7.4, בגרסה מתקדמת שנקראת <span class="term">chosen-prefix collision</span>.</p>
 <div class="box warn"><div class="box-head">⚠️ הערה לגבי ניסוח בכיתה</div><div class="box-body">
-<p>בשיעור <bdi dir="ltr">Flame</bdi> תואר כ"מציאת <bdi dir="ltr">X2</bdi> לקובץ אמיתי", כלומר <bdi dir="ltr">preimage</bdi> או <bdi dir="ltr">second preimage</bdi>. בפועל התוקפים שלטו <strong>בשתי</strong> התעודות, ולכן זו <strong>התנגשות</strong>. <bdi dir="ltr">second preimage</bdi> ב־<bdi dir="ltr">MD5</bdi> לא נמצא עד היום. זו גם הסיבה שהתנגשות מספיקה כדי להכריז על פונקציה כשבורה.</p>
+<p>ב־<bdi dir="ltr">Flame</bdi> התוקפים שלטו <strong>בשתי</strong> התעודות, ולכן זו <strong>התנגשות</strong> (ולא <bdi dir="ltr">preimage</bdi> או <bdi dir="ltr">second preimage</bdi>). <bdi dir="ltr">second preimage</bdi> ב־<bdi dir="ltr">MD5</bdi> לא נמצא עד היום. זו גם הסיבה שהתנגשות מספיקה כדי להכריז על פונקציה כשבורה.</p>
 </div></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — הלקח</div><div class="box-body">
 <p>גם אחרי שפונקציה הוכרזה <bdi dir="ltr">Deprecated</bdi>, "לוקח המון זמן לבטל" אותה. הרבה מערכות ממשיכות לקבל "<bdi dir="ltr">MD5</bdi> או <bdi dir="ltr">SHA</bdi>", ותוקף בוחר את החלשה. <bdi dir="ltr">MD5</bdi> נחשב שבור שנים לפני <bdi dir="ltr">Flame</bdi>.</p>

@@ -6,14 +6,10 @@
 <title>דף הבית · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body" data-hero=".cover .mta-old-hero" data-hero-at=".cover" data-home-hide=".cover"></script><!-- /mta-theme -->
@@ -26,16 +22,23 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap here" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
@@ -43,7 +46,7 @@ window.MathJax = {
 <div class="cover"><div class="mta-old-hero">
   <h1>🔐 מבוא לקריפטוגרפיה שימושית</h1>
   <p>אתר למידה לקורס (ד״ר יותם אשכנזי): מבוא, <bdi dir="ltr">RSA</bdi>, לוג דיסקרטי ו־<bdi dir="ltr">Diffie-Hellman, DES</bdi> ו־<bdi dir="ltr">AES</bdi>, חתימות דיגיטליות, פונקציות <bdi dir="ltr">Hash</bdi> וביטקוין — ועוד פרק 0 עם כל הידע המקדים, כך שאפשר ללמוד מכאן גם בלי השקפים. כל מושג מוסבר במילים, בנוסחה, בדוגמה עם מספרים אמיתיים, ובמעבדה אינטראקטיבית שבה אפשר לשחק עם המספרים בעצמך.</p>
-  </div><div class="toc-grid"><a href="ch0.html"><b>פרק 0</b>ידע מקדים וסימונים</a><a href="ch1.html"><b>פרק 1</b>מבוא לקריפטוגרפיה</a><a href="ch2.html"><b>פרק 2</b>הצפנה אסימטרית ו־<bdi dir="ltr">RSA</bdi></a><a href="ch3.html"><b>פרק 3</b>לוג דיסקרטי ו־<bdi dir="ltr">Diffie-Hellman</bdi></a><a href="hw1.html"><b>תרגיל בית 1</b>שיטת עבודה ובוחן מסכם</a><a href="ch4.html"><b>פרק 4</b>הצפנה סימטרית: <bdi dir="ltr">DES</bdi></a><a href="ch5.html"><b>פרק 5</b>הצפנה סימטרית: <bdi dir="ltr">AES</bdi></a><a href="ch6.html"><b>פרק 6</b>חתימות דיגיטליות</a><a href="ch7.html"><b>פרק 7</b>פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a><a href="hw2.html"><b>תרגיל בית 2</b>הצפנה עם ספריות</a><a href="ch8.html"><b>פרק 8</b>ביטקוין ובלוקצ'יין</a><a href="ch9.html"><b>פרק 9</b>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">PoS</bdi></a></div>
+  </div><div class="toc-grid"><a href="ch0.html"><b>פרק 0</b>ידע מקדים וסימונים</a><a href="ch1.html"><b>פרק 1א</b>מבוא: צפנים קלאסיים, <bdi dir="ltr">XOR</bdi> ופנקס חד־פעמי</a><a href="ch1-2.html"><b>פרק 1ב</b>מודלי התקפה, אקראיות ומצבי הצפנה</a><a href="ch2.html"><b>פרק 2א</b>חשבון מודולרי: אוקלידס, אוילר ופרמה</a><a href="ch2-2.html"><b>פרק 2ב</b><bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה וריבוע וכפל</a><a href="ch3.html"><b>פרק 3א</b>חבורות, סדר והחלפת מפתחות</a><a href="ch3-2.html"><b>פרק 3ב</b>בעיית הלוג הדיסקרטי והתקפות עליה</a><a href="hw1.html"><b>תרגיל בית 1</b>שיטת עבודה ובוחן מסכם</a><a href="ch4.html"><b>פרק 4א</b><bdi dir="ltr">DES</bdi>: המבנה ורשת פייסטל</a><a href="ch4-2.html"><b>פרק 4ב</b><bdi dir="ltr">DES</bdi>: תזמון מפתחות, פענוח והתקפות</a><a href="ch5.html"><b>פרק 5א</b><bdi dir="ltr">AES</bdi>: המבנה וארבעת השלבים של סבב</a><a href="ch5-2.html"><b>פרק 5ב</b><bdi dir="ltr">AES</bdi>: הסבב האחרון, פענוח ושדות גלואה</a><a href="ch6.html"><b>פרק 6</b>חתימות דיגיטליות</a><a href="ch7.html"><b>פרק 7</b>פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a><a href="hw2.html"><b>תרגיל בית 2</b>הצפנה עם ספריות</a><a href="ch8.html"><b>פרק 8א</b>ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a><a href="ch8-2.html"><b>פרק 8ב</b>ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a><a href="ch8-3.html"><b>פרק 8ג</b>ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a><a href="ch9.html"><b>פרק 9</b>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">PoS</bdi></a></div>
 </div>
 <div class="box summary"><div class="box-head">🗺️ איך להשתמש באתר</div><div class="box-body">
 <ul>

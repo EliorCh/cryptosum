@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 8 — ביטקוין ובלוקצ'יין · קריפטוגרפיה שימושית</title>
+<title>פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,16 +22,21 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap here" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap here" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
 <a class="sub" href="#ch8">פתיחה</a>
 <a class="sub" href="#btc-why">המוטיבציה: כסף דיגיטלי בלי בנק</a>
 <a class="sub" href="#btc-keys">מפתחות וכתובות</a>
@@ -44,31 +45,18 @@ window.MathJax = {
 <a class="sub" href="#btc-checks">שלוש הבדיקות של צומת, ו־UTXO</a>
 <a class="sub" href="#btc-gossip">Gossip ו־Mempool</a>
 <a class="sub" href="#merkle-tree">עץ מרקל</a>
-<a class="sub" href="#btc-pow">Proof of Work וכותרת הבלוק</a>
-<a class="sub" href="#btc-difficulty">כוונון הקושי</a>
-<a class="sub" href="#btc-consensus">קונצנזוס: השרשרת הארוכה מנצחת</a>
-<a class="sub" href="#btc-51">התקפת 51% ואישורים</a>
-<a class="sub" href="#btc-reward">תגמול, Halving ו־21 מיליון</a>
-<a class="sub" href="#btc-pools">Mining Pools</a>
-<a class="sub" href="#btc-forks">Forks: Soft, Hard וממשל</a>
-<a class="sub" href="#btc-attacks">התקפות היסטוריות ולקחים</a>
-<a class="sub" href="#btc-privacy">פרטיות בביטקוין</a>
-<a class="sub" href="#btc-lifecycle">מחזור החיים של טרנזקציה — מקצה לקצה</a>
-<a class="sub" href="#btc-limits">Lightning, מגבלות ופשרות</a>
-<a class="sub" href="#btc-exchanges">בורסות ותקריות גדולות</a>
-<a class="sub" href="#crypto-in-btc">הקריפטוגרפיה שבתוך ביטקוין</a>
-<a class="sub" href="#ch8-sum">סיכום ותרגול — פרק 8</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 8 =============================== -->
-<h2 class="chapter" id="ch8"><span class="num">8</span>ביטקוין ובלוקצ'יין</h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3.html#dlp-compare">3.9</a>).</div>
+<h2 class="chapter" id="ch8"><span class="num">8א</span>ביטקוין: מפתחות, טרנזקציות ועץ מרקל</h2>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3-2.html#dlp-compare">3.9</a>).</div>
 <p class="hook">ביטקוין הוא מקום שבו "כל הקורס" נפגש: חתימות דיגיטליות (פרק 6), פונקציות <bdi dir="ltr">Hash</bdi> (פרק 7) ועקומים אליפטיים (3.9). אין כאן מתמטיקה חדשה. השאלה היא איך מחברים את אבני הבניין למערכת כסף שעובדת בלי בנק.</p>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעורים (22.11, 29.11 ו־6.12) — איך ללמוד את הפרק</div><div class="box-body">
 <p>המרצה: ביטקוין הוא "עקרונות קריפטוגרפיים בלבד", ו"אין פה מתמטיקה כמו בשיעורים הקודמים". הנושא הועבר יותר כמצגת ודיון מאשר על הלוח. העיקר הוא ההבנה המושגית: למה כל רכיב נמצא שם, ומה היה קורה בלעדיו.</p>
 <p>הפרק בנוי משלושת השיעורים ומהמצגת של פרק 8 במצגות הקורס ("<bdi dir="ltr">Chapter 8</bdi> — <bdi dir="ltr">Blockchain: Bitcoin</bdi>"). שיעור 6.12 התחיל בחזרה מהירה על כל המצגת (8.2–8.12), והמשיך לנושאים החדשים: <bdi dir="ltr">Mining Pools, Forks</bdi>, התקפות, פרטיות ובורסות (8.13–8.19). את הבלוקצ'יין הכללי — <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">Proof of Stake</bdi> — המרצה עבר "בריצה" בסוף השיעור, והם בפרק 9.</p>
-<p>במספור של המצגות, <bdi dir="ltr">Hash</bdi> הוא פרק 5, חתימות פרק 6 ובלוקצ'יין פרק 8. באתר המספור הוא לפי סדר השיעורים, ולכן <bdi dir="ltr">Hash</bdi> הוא פרק 7 וחתימות פרק 6.</p>
 </div></div>
 
 <h3 id="btc-why"><span class="sec">8.1</span>המוטיבציה: כסף דיגיטלי בלי בנק</h3>
@@ -85,7 +73,7 @@ window.MathJax = {
 <p><strong>היסטוריה בקצרה:</strong> סאטושי נקמוטו פרסם את המאמר ב־2008, ובלוק הראשון, <span class="term">Genesis</span>, נוצר ב־2009 עם תגמול של 50 ביטקוין. עד היום לא ידוע מי סאטושי, והמטבעות שלו מעולם לא זזו.</p>
 
 <h3 id="btc-keys"><span class="sec">8.2</span>מפתחות וכתובות</h3>
-<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). המרצה: "בדיוק אותו דבר" כמו חתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
+<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-2.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). המרצה: "בדיוק אותו דבר" כמו חתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
 <div class="box theory"><div class="box-head">📘 "הביטקוין זה בעצם המפתח הפרטי"</div><div class="box-body">
 <p>להחזיק ביטקוין פירושו לשלוט במפתח פרטי. כדי להוציא כסף צריך לחתום, ורק מי שמחזיק את המפתח הפרטי יכול לחתום. אם המפתח אבד — "הלך הכסף": אין שחזור ואין למי לפנות.</p>
 </div></div>
@@ -108,9 +96,7 @@ window.MathJax = {
 <tr><td><strong>שתי פונקציות <bdi dir="ltr">Hash</bdi></strong></td><td>גיבוי: אם אחת מהן תישבר, השנייה עדיין מגינה.</td></tr>
 <tr><td><strong>כתובת קצרה</strong></td><td>160 ביט במקום מפתח ציבורי ארוך — פחות מקום בבלוקצ'יין, שכל המשתתפים שומרים.</td></tr>
 </table></div>
-<div class="box warn"><div class="box-head">⚠️ שני הבדלים בתמליל</div><div class="box-body">
-<p>בשיעור נאמר ש־<bdi dir="ltr">RIPEMD-160</bdi> "נותנת 160 בייט". הנכון: <strong>160 ביט</strong>. ובסיכום השקף נאמר "נשתמש בפרוטוקול הסימטרי, וספציפית בעקומים אליפטיים". הנכון: <strong>אסימטרי</strong> — <bdi dir="ltr">ECDSA</bdi> היא חתימה במפתח ציבורי. שתי הטעויות הן כנראה טעויות דיבור או שגיאות תמלול.</p>
-</div></div>
+<div class="keypoint">💡 שני דברים לזכור: הפלט של <bdi dir="ltr">RIPEMD-160</bdi> הוא <b>160 ביט</b> (20 בתים), ו־<bdi dir="ltr">ECDSA</bdi> היא חתימה <b>אסימטרית</b> — מפתח פרטי לחתימה, מפתח ציבורי לאימות.</div>
 <p><strong>Base58:</strong> קידוד, <strong>לא</strong> הצפנה (כמו <bdi dir="ltr">Base64</bdi>). הוא מוריד מ־<bdi dir="ltr">Base64</bdi> שישה תווים: <span class="ltr">0, O, I, l</span>, שקל לבלבל ביניהם, ואת <span class="ltr">+</span> ו־<span class="ltr">/</span>, שבעייתיים בכתובות ובסימון בלחיצה כפולה:</p>
 <p class="mathline"><span class="ltr">64 − 6 = 58</span></p>
 <p>למה זה חשוב? טעות בהעתקת כתובת שולחת את הכסף לכתובת שלאף אחד אין מפתח פרטי בשבילה. הכסף אבוד לתמיד.</p>
@@ -139,8 +125,8 @@ window.MathJax = {
 <li>הטרנזקציה החתומה חוזרת לארנק המקוון ומשודרת לרשת.</li>
 </ol>
 <p>רק החתימה יוצאת מהמכשיר — המפתח אף פעם לא. ולפי המצגת, רוב הפריצות בפועל הן לא שבירה של קריפטוגרפיה, אלא פישינג, נוזקות והנדסה חברתית סביב ה־<bdi dir="ltr">Seed</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ הבדל מסיכום השקף בכיתה</div><div class="box-body">
-<p>בכיתה נאמר "<bdi dir="ltr">HD</bdi> זה <bdi dir="ltr">hardware wallet</bdi>". זה לא מדויק: <bdi dir="ltr">HD</bdi> פירושו <bdi dir="ltr">Hierarchical Deterministic</bdi>, כלומר גזירה של כל המפתחות מה־<bdi dir="ltr">Seed</bdi> — וזה בדיוק מה שהמרצה תיאר. <bdi dir="ltr">Hardware wallet</bdi> הוא מושג נפרד (ארנק קר פיזי). ארנק יכול להיות שניהם יחד.</p>
+<div class="box warn"><div class="box-head">⚠️ לא לבלבל: <bdi dir="ltr">HD</bdi> ≠ <bdi dir="ltr">Hardware</bdi></div><div class="box-body">
+<p><strong>HD</strong> פירושו <bdi dir="ltr">Hierarchical Deterministic</bdi>: גזירה של כל המפתחות מה־<bdi dir="ltr">Seed</bdi>. <strong>Hardware wallet</strong> הוא מכשיר פיזי (ארנק קר). אלה שני מושגים שונים, וארנק יכול להיות שניהם יחד.</p>
 </div></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — סיפורי אובדן</div><div class="box-body">
 <p>אדם שזרק דיסק קשיח עם מפתחות של אלפי ביטקוין, והמטבעות קבורים עד היום במזבלה. וסיפור על מפתח שצולם ופורסם בטעות — וכל מי שראה את התמונה יכול היה לקחת את הכסף. מכאן הכלל: את ה־<bdi dir="ltr">Seed</bdi> לא מצלמים ולא משתפים.</p>
@@ -195,7 +181,6 @@ window.MathJax = {
 <p>יחידת הכסף הקטנה ביותר היא <span class="term">Satoshi</span>, על שם סאטושי:</p>
 <p class="mathline"><span class="ltr">1 BTC = 100,000,000 satoshi = 10^8 satoshi</span></p>
 <p>בבלוק יש מקום מוגבל, ולכן העמלה נמדדת לפי גודל הטרנזקציה ולא לפי הסכום: <strong>סאטושי לבייט</strong> (<span class="ltr">sat/vbyte</span>). כשהבלוקים מלאים, הכורים מעדיפים את העמלה לבייט הגבוהה ביותר. העמלה נקבעת בשוק, לא בפרוטוקול.</p>
-<p class="msg-bad" style="font-size:14px">בתמליל נשמע "סאטושי… עשר בחזקת מינוס 18". הנכון, לפי המצגת: <span class="ltr">10^-8</span> ביטקוין. (<span class="ltr">10^-18</span> היא היחידה הקטנה של <bdi dir="ltr">Ethereum</bdi>.)</p>
 </div></div>
 <div class="box example"><div class="box-head">✏️ איחוד קלטים</div><div class="box-body">
 <p>לאליס יש שני <bdi dir="ltr">UTXO</bdi>, של 2 ושל 1.5, והיא רוצה להעביר הכול לבוב. טרנזקציה אחת עם שני קלטים:</p>
@@ -301,393 +286,9 @@ tx7
 tx8</textarea></label><label>להוכיח את טרנזקציה מספר <input id="mk-k" value="3"></label><button onclick="merkleRun()">בנה והוכח</button></div>
 <div id="mk-out"></div></div>
 
-<h3 id="btc-pow"><span class="sec">8.8</span><bdi dir="ltr">Proof of Work</bdi> וכותרת הבלוק</h3>
-<p>כל בלוק מתחיל בכותרת קצרה:</p>
-<div class="tbl-wrap"><table>
-<tr><th>שדה</th><th>תפקיד</th></tr>
-<tr><td><strong>Version</strong></td><td>גרסת הפרוטוקול.</td></tr>
-<tr><td><strong>Previous block hash</strong></td><td>ה־<bdi dir="ltr">Hash</bdi> של הבלוק הקודם — זה מה שהופך את הבלוקים ל<strong>שרשרת</strong>.</td></tr>
-<tr><td><strong>Merkle root</strong></td><td>מייצג את כל הטרנזקציות בבלוק (8.7).</td></tr>
-<tr><td><strong>Timestamp</strong></td><td>זמן יצירת הבלוק.</td></tr>
-<tr><td><strong>Difficulty target</strong></td><td>הסף שה־<bdi dir="ltr">Hash</bdi> צריך להיות מתחתיו (8.9).</td></tr>
-<tr><td><strong>Nonce</strong></td><td>המספר שהכורה משנה עד שמצליח.</td></tr>
-</table></div>
-<p>כל הכותרת היא <strong>80 בתים</strong>, ורק <strong>היא</strong> עוברת <bdi dir="ltr">Hash</bdi> ב־<bdi dir="ltr">Proof of Work</bdi> — לא כל הבלוק, שיכול להגיע למגה־בתים. בכל זאת היא "מחויבת" לכל הטרנזקציות, דרך שורש מרקל. ה־<bdi dir="ltr">Nonce</bdi> הוא רק 32 ביט, ולכן כורים משנים גם שדה נוסף בטרנזקציית ה־<bdi dir="ltr">Coinbase</bdi> (<span class="term">extra-nonce</span>) — וזה משנה את שורש מרקל ונותן עוד ניסיונות.</p>
-<div class="box formula"><div class="box-head">📐 Proof of Work</div><div class="box-body">
-<p>הכורה משנה את ה־<bdi dir="ltr">Nonce</bdi> שוב ושוב, עד שה־<bdi dir="ltr">Hash</bdi> של הכותרת קטן מה־<bdi dir="ltr">target</bdi> — כלומר מתחיל בהרבה אפסים:</p>
-<p class="mathline"><span class="ltr">SHA256(header) &lt; target</span></p>
-<p>אין דרך חכמה למצוא <bdi dir="ltr">Nonce</bdi> כזה, רק לנסות. המרצה: "אין פה חידה", זה פשוט בזבוז אנרגיה מכוון. אבל <strong>לבדוק</strong> פתרון לוקח <bdi dir="ltr">Hash</bdi> אחד.</p>
-</div></div>
-<div class="box example"><div class="box-head">✏️ כמה ניסיונות בממוצע?</div><div class="box-body">
-<p>כל ספרת <bdi dir="ltr">hex</bdi> של ה־<bdi dir="ltr">Hash</bdi> היא 0 בהסתברות 1/16, בלי תלות בספרות האחרות. לכן ההסתברות שה־<bdi dir="ltr">Hash</bdi> מתחיל ב־<bdi dir="ltr">k</bdi> אפסים, ומספר הניסיונות הממוצע:</p>
-<p class="mathline"><span class="ltr">P = (1/16)^k        E[tries] = 16^k</span></p>
-<p>עבור אפס אחד: 16 ניסיונות בממוצע. עבור שני אפסים: 256. באותו אופן, <bdi dir="ltr">d</bdi> אפסים <strong>בביטים</strong> דורשים בממוצע <span class="ltr">2^d</span> ניסיונות.</p>
-<p>ניסוי עם <bdi dir="ltr">SHA-256</bdi> על המחרוזת <span class="ltr">"block|nonce"</span>:</p>
-<div class="tbl-wrap"><table class="ltr-table">
-<tr><th>k</th><th>ה־nonce הראשון שעובד</th><th>תחילת ה־Hash</th></tr>
-<tr><td>1</td><td>12</td><td><span class="ltr">0701b97f…</span></td></tr>
-<tr><td>2</td><td>109</td><td><span class="ltr">0068fdc0…</span></td></tr>
-<tr><td>3</td><td>202</td><td><span class="ltr">0006b123…</span></td></tr>
-</table></div>
-<p>כאן יצא <strong>פחות</strong> מהממוצע. אצל המרצה, עם 2 אפסים, זה לקח 946 ניסיונות במקום 256. זו לא טעות: מספר הניסיונות מתפזר מאוד סביב הממוצע (התפלגות גיאומטרית). 16^<bdi dir="ltr">k</bdi> הוא רק ממוצע.</p>
-</div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — כמה זמן ייקח ללפטופ שלי?</div><div class="box-body">
-<p>המרצה שאל בכיתה: אם אריץ עכשיו כרייה על הלפטופ שלי, תוך כמה זמן אמצא בלוק? לפי המצגת: <strong>בערך 227 מיליון שנה בממוצע</strong> עם כרטיס גרפי (<bdi dir="ltr">GPU</bdi>) רגיל אחד. כולם מסתמכים על מזל — פשוט לחוות השרתים יש הרבה יותר "כרטיסי הגרלה". (בשיעור נאמר גם "27 מיליון"; המספר בשקף הוא 227 מיליון.) זו בדיוק הסיבה ל־<bdi dir="ltr">Mining Pools</bdi> (8.13).</p>
-<p>ומה קורה לכורה שבאמצע החישוב מקבל בלוק של מישהו אחר? הוא מכוון את הבלוק שלו לבלוק החדש (<bdi dir="ltr">Previous hash</bdi> משתנה), מוציא ממנו טרנזקציות שכבר נכנסו, מוסיף אחרות — ומתחיל את החישוב מחדש. כל העבודה שעשה עד עכשיו לא עוזרת.</p>
-</div></div>
-<div class="lab"><h5>מעבדה: כורים בלוק</h5>
-<div class="row"><label>תוכן הבלוק <input id="pw-data" class="wide" value="block"></label><label>מספר אפסים (<bdi dir="ltr">hex</bdi>) <input id="pw-k" value="3"></label><button onclick="powRun()">כרה</button></div>
-<div id="pw-out"></div></div>
-<h4>למה אי אפשר לשנות בלוק ישן</h4>
-<p>נניח שמישהו משנה טרנזקציה בבלוק 100. השרשרת של התוצאות:</p>
-<ol>
-<li>שורש מרקל של בלוק 100 משתנה (8.7).</li>
-<li>ה־<bdi dir="ltr">Hash</bdi> של כותרת בלוק 100 משתנה, ו־<bdi dir="ltr">PoW</bdi> שלו כבר לא תקין — צריך לכרות אותו מחדש.</li>
-<li>בלוק 101 מכיל את ה־<bdi dir="ltr">Hash</bdi> של בלוק 100, ולכן גם הכותרת שלו משתנה, וגם אותו צריך לכרות מחדש.</li>
-<li>וכך הלאה, עד הבלוק האחרון. וכל הזמן הזה שאר הרשת ממשיכה להוסיף בלוקים.</li>
-</ol>
+<div class="keypoint">➡️ הפרק ממשיך בחלק 8ב: <a href="ch8-2.html">ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>.</div>
 
-<h3 id="btc-difficulty"><span class="sec">8.9</span>כוונון הקושי</h3>
-<p>המטרה: בלוק אחד כל <strong>10 דקות</strong> בממוצע, לא משנה כמה כורים יש. כל <strong>2016 בלוקים</strong> כל צומת מחשב מחדש את ה־<bdi dir="ltr">target</bdi>:</p>
-<p class="mathline"><span class="ltr">2016 × 10 min = 20160 min = 14 days</span></p>
-<ul>
-<li>אם 2016 הבלוקים האחרונים נכרו <strong>מהר</strong> מ־14 ימים ← <bdi dir="ltr">target</bdi> קטן יותר ← <strong>קשה</strong> יותר.</li>
-<li>אם הם נכרו <strong>לאט</strong> ← <bdi dir="ltr">target</bdi> גדול יותר ← <strong>קל</strong> יותר.</li>
-</ul>
-<div class="box example"><div class="box-head">✏️ דוגמה: 2016 בלוקים ב־10 ימים</div><div class="box-body">
-<p class="mathline"><span class="ltr">new_target = old_target × (10 / 14) ≈ 0.714 × old_target</span></p>
-<p><bdi dir="ltr">target</bdi> קטן יותר, ולכן בממוצע צריך פי <span class="ltr">14/10 = 1.4</span> יותר ניסיונות לבלוק. אם כוח הכרייה נשאר כמו שהוא, הבלוקים יחזרו לקצב של 10 דקות.</p>
-</div></div>
-<p>אין מי שמחליט: כל צומת מחשב לפי <strong>אותו אלגוריתם</strong> מתוך אותם בלוקים, ולכן כולם מגיעים לאותו <bdi dir="ltr">target</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ שימו לב בהאזנה חוזרת</div><div class="box-body">
-<p>בהתחלה נאמר "אם לקח יותר מעשר דקות אני מגדיל" את הקושי, והמרצה תיקן מיד. הגרסה הנכונה: <strong>לאט ← הקלה, מהר ← הקשחה</strong>.</p>
-</div></div>
-<div class="lab"><h5>מעבדה: חישוב קושי חדש</h5>
-<div class="row"><label>כמה ימים לקחו 2016 הבלוקים האחרונים? <input id="df-days" value="10"></label><button onclick="diffRun()">חשב</button></div>
-<div id="df-out"></div></div>
-<p><strong>מה שקובע הוא כוח החישוב, לא מספר המשתתפים.</strong> אם ההחלטות היו לפי "קול לכל משתמש", תוקף היה פותח 20 זהויות. ב־<bdi dir="ltr">PoW</bdi> אי אפשר לזייף כוח חישוב. המרצה: "מה שמשנה זה כוח העבודה, ולא מספר היוזרים".</p>
-
-<h3 id="btc-consensus"><span class="sec">8.10</span>קונצנזוס: השרשרת הארוכה מנצחת</h3>
-<div class="box formula"><div class="box-head">📐 הכלל היחיד</div><div class="box-body">
-<p>השרשרת התקינה <strong>הארוכה ביותר</strong> (עם הכי הרבה עבודה) היא האמת. ברגע שמתפרסם בלוק תקין, כל הכורים זורקים את מה שעבדו עליו ומתחילים לכרות מעליו.</p>
-</div></div>
-<p><strong><bdi dir="ltr">Fork</bdi> טבעי:</strong> שני כורים מוצאים בלוק כמעט באותו רגע. חלק מהרשת רואה קודם את האחד, וחלק את השני, והשרשרת מתפצלת. ברגע שאחד הענפים מתארך בבלוק נוסף, כולם עוברים אליו. הבלוק בענף שהפסיד נקרא <span class="term">Orphan</span> (בלוק יתום), והטרנזקציות שלו שלא נמצאות בענף המנצח חוזרות ל־<bdi dir="ltr">Mempool</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ הבדל במינוח מהשיעור</div><div class="box-body">
-<p>בשיעור הפיצול הזמני הזה נקרא "<bdi dir="ltr">fork</bdi>, אפילו <bdi dir="ltr">soft fork</bdi>". זה לא המינוח המקובל: <strong>Soft fork</strong> ו־<strong>Hard fork</strong> הם שינויים בכללי הפרוטוקול. פיצול זמני כי שני בלוקים נמצאו במקביל נקרא <span class="term">Temporary fork</span> או <span class="term">Chain split</span>.</p>
-</div></div>
-<p><strong>בלוק לא חוקי:</strong> גם אם ה־<bdi dir="ltr">PoW</bdi> שלו תקין, אם יש בו טרנזקציה לא חוקית (למשל חתימה שגויה, או פלטים גדולים מהקלטים), כל צומת זורק אותו. כוח חישוב לא נותן לכורה לשבור את הכללים — רק לבחור את סדר הטרנזקציות.</p>
-<p><strong>הכורה לא חותם על בלוקים.</strong> הוא רק מוצא <bdi dir="ltr">Nonce</bdi>. אין חתימה על הבלוק, וכל אחד מאמת אותו בעצמו.</p>
-
-<h3 id="btc-51"><span class="sec">8.11</span>התקפת <bdi dir="ltr">51%</bdi> ואישורים</h3>
-<div class="box example"><div class="box-head">✏️ התקפת <bdi dir="ltr">51%</bdi> — התרחיש מהכיתה</div><div class="box-body">
-<ol>
-<li>אליס משלמת לסוחר על אוטו. הטרנזקציה נכנסת לבלוק בשרשרת הציבורית.</li>
-<li>במקביל, בסוד, אליס כורה שרשרת משלה מהבלוק שלפני התשלום. בשרשרת הזו הכסף <strong>לא</strong> עבר לסוחר (או עבר בחזרה אליה).</li>
-<li>הסוחר רואה את התשלום ונותן את האוטו.</li>
-<li>אליס מפרסמת את השרשרת הסודית. אם היא ארוכה יותר, לפי הכלל של 8.10 כולם עוברים אליה, והתשלום לסוחר נעלם.</li>
-</ol>
-<p>כדי שהשרשרת הסודית תעקוף את הציבורית, אליס צריכה יותר כוח חישוב <strong>מכל שאר הרשת ביחד</strong> — מכאן השם.</p>
-</div></div>
-<div class="box theory"><div class="box-head">📘 הנחות הביטחון של ביטקוין</div><div class="box-body">
-<ul>
-<li>לאף תוקף אין רוב של כוח החישוב.</li>
-<li>פונקציית ה־<bdi dir="ltr">Hash</bdi> מאובטחת (פרק 7).</li>
-<li>הכורים רוצים להרוויח, ולכן משתלם להם לשחק לפי הכללים.</li>
-<li>ההפצה ברשת תקינה.</li>
-</ul>
-<p>התקפה שדורשת <strong>פחות</strong> מ־<bdi dir="ltr">51%</bdi> — <bdi dir="ltr">Selfish Mining</bdi> — ב־8.15.</p>
-</div></div>
-<p><strong><bdi dir="ltr">51%</bdi> בפועל:</strong> בביטקוין זה לא קרה, אבל במטבעות <bdi dir="ltr">PoW</bdi> קטנים זה קרה (למשל <bdi dir="ltr">Ethereum Classic</bdi> ו־<bdi dir="ltr">Bitcoin Gold</bdi>). כשכוח החישוב של הרשת קטן, אפשר פשוט <strong>לשכור</strong> מספיק כוח כדי לעקוף אותה, לפרסם שרשרת ארוכה יותר ולבצע <bdi dir="ltr">Double Spend</bdi>. היתרון של ביטקוין: היא רשת ה־<bdi dir="ltr">PoW</bdi> החזקה ביותר.</p>
-<p><strong>אישורים (<bdi dir="ltr">Confirmations</bdi>):</strong> כמה בלוקים יש מעל הבלוק של הטרנזקציה. כל בלוק נוסף מקשה עוד יותר על שרשרת סודית לעקוף.</p>
-<div class="tbl-wrap"><table>
-<tr><th>תרחיש</th><th>אישורים</th><th>זמן משוער</th></tr>
-<tr><td>כוס קפה</td><td>0 — הטרנזקציה רק פורסמה ברשת</td><td>מיידי</td></tr>
-<tr><td>סכום בינוני</td><td>1 עד 3</td><td>10 עד 30 דקות</td></tr>
-<tr><td>אוטו או בית</td><td>6</td><td>בערך שעה</td></tr>
-</table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — סטארבקס</div><div class="box-body">
-<p>"ברגע שיש טרנזקציה הם אומרים: הנה, קח את הקפה". על כוס קפה הסיכון קטן מכדי שמישהו ינסה <bdi dir="ltr">Double Spend</bdi>. בדרך כלל 3 עד 6 אישורים נחשבים בטוחים, וזה תלוי בסכום, במוניטין של הצד השני ובמצב הרשת.</p>
-</div></div>
-
-<h3 id="btc-reward"><span class="sec">8.12</span>תגמול, <bdi dir="ltr">Halving</bdi> ו־21 מיליון</h3>
-<p>הכורה שמצא בלוק מקבל תגמול (בטרנזקציית ה־<bdi dir="ltr">Coinbase</bdi>) ועוד את כל העמלות. התגמול נחתך בחצי כל <strong>210,000 בלוקים</strong> (<span class="term">Halving</span>):</p>
-<p class="mathline"><span class="ltr">210000 × 10 min ≈ 3.99 years</span></p>
-<div class="tbl-wrap"><table>
-<tr><th>תקופה (כ־4 שנים)</th><th>תגמול לבלוק</th><th>שנת התחלה</th></tr>
-<tr><td>0</td><td>50</td><td>2009</td></tr>
-<tr><td>1</td><td>25</td><td>2012</td></tr>
-<tr><td>2</td><td>12.5</td><td>2016</td></tr>
-<tr><td>3</td><td>6.25</td><td>2020</td></tr>
-<tr><td>4 (היום)</td><td>3.125</td><td>2024</td></tr>
-<tr><td>5 (הבאה)</td><td>1.5625</td><td>2028</td></tr>
-</table></div>
-<p>במצגת יש גם את גובה הבלוקים: התקופה הנוכחית היא בלוקים 840,000 עד 1,049,999 — כל תקופה היא בדיוק 210,000 בלוקים.</p>
-<p>כמה ביטקוין ייווצרו בסך הכול? סכום של סדרה הנדסית:</p>
-<p class="mathline"><span class="ltr">210000 × (50 + 25 + 12.5 + …) = 210000 × 50 × 2 = 21,000,000</span></p>
-<p>בערך ב־2140 התגמול יגיע לאפס, ומאז הכורים יחיו רק מעמלות. (בתמליל נשמע "ב־2014" ו"ב־2010" — הכוונה ל־2140.)</p>
-<div class="box theory"><div class="box-head">📘 המטבעות של סאטושי (מהמצגת)</div><div class="box-body">
-<p>סאטושי כרה בתחילת הדרך בערך מיליון ביטקוין — כ־<bdi dir="ltr">5%</bdi> מכל ההיצע — והם מעולם לא הוצאו ולא זזו. הוא תקשר רק במייל ובפורומים, ונעלם בסביבות 2010, כך שביטקוין נשאר מבוזר לגמרי.</p>
-</div></div>
-<div class="box warn"><div class="box-head">⚠️ הבדל מהתמליל</div><div class="box-body">
-<p>בשיעור נאמר "היום כל בלוק מייצר שלושה ביטקוין". מאז אפריל 2024 התגמול הוא בדיוק <strong>3.125</strong>. בתמליל נשמע גם "50, 25, 10 וחצי" — הכוונה ל־12.5.</p>
-</div></div>
-<p><strong>חומרה ואנרגיה:</strong> בהתחלה כרו ב־<bdi dir="ltr">CPU</bdi>, אחר כך ב־<bdi dir="ltr">FPGA</bdi>, והיום ב־<bdi dir="ltr">ASIC</bdi> — חומרה "שכל מה שהיא יודעת לעשות זה <bdi dir="ltr">SHA-256</bdi>". חוות כרייה יושבות במקומות קרים (למשל איסלנד) בגלל הקירור. יש ביקורת חריפה על בזבוז החשמל, ויש מטבעות שעברו לשיטת קונצנזוס אחרת.</p>
-<p><strong>איזון שוק:</strong> אם המחיר צונח, חלק מהכורים מפסיקים כי זה לא משתלם, הבלוקים מתעכבים, והקושי יורד (8.9). כורים קטנים מתאגדים ב־<span class="term">Mining Pools</span> — נושא לשיעור הבא.</p>
-
-<h3 id="btc-pools"><span class="sec">8.13</span>Mining Pools</h3>
-<p>אם כורה בודד עם <bdi dir="ltr">GPU</bdi> צריך בממוצע 227 מיליון שנה כדי למצוא בלוק, הוא כנראה לא יראה תגמול אף פעם. הפתרון: <strong>מאגר כרייה</strong> (<span class="term">Mining Pool</span>). הרבה כורים מחברים את כוח החישוב שלהם, וכשמישהו מהם מוצא בלוק — מחלקים את התגמול.</p>
-<div class="keypoint">💡 Pool <strong>לא</strong> מגדיל את הרווח הממוצע. הוא מחליק אותו: במקום ביטקוין שלם אחת לכמה מיליוני שנים, "אלף דולר כל חודש" (הדוגמה מהשיעור).</div>
-<h4>איך זה עובד</h4>
-<ol>
-<li><strong>מנהל ה־<bdi dir="ltr">Pool</bdi></strong> בונה את הבלוק המועמד: בוחר טרנזקציות, ושם טרנזקציית <bdi dir="ltr">Coinbase</bdi> שמשלמת <strong>אליו</strong>. "זו טרנזקציה רגילה, רק שאין לה קלט".</li>
-<li>הוא שולח לכל כורה "עבודה": טווח של <bdi dir="ltr">Nonce</bdi> או <bdi dir="ltr">extra-nonce</bdi> לנסות (בפרוטוקול כמו <bdi dir="ltr">Stratum</bdi>).</li>
-<li>הכורים מחשבים, וכשמישהו מוצא <bdi dir="ltr">Nonce</bdi> מנצח — הוא שולח אותו למנהל.</li>
-<li>המנהל מפרסם את הבלוק ומקבל את התגמול. עכשיו הוא צריך לחלק אותו.</li>
-</ol>
-<h4>איך מחלקים? הדיון בכיתה</h4>
-<div class="tbl-wrap"><table>
-<tr><th>הצעה</th><th>למה היא לא עובדת</th></tr>
-<tr><td>חלוקה שווה בין כולם</td><td>לא כולם השקיעו אותו כוח חישוב. ובנוסף, אפשר להירשם 200 פעם עם אותו מחשב — אין רישום ואין זהויות.</td></tr>
-<tr><td>הכול למי שמצא את ה־<bdi dir="ltr">Nonce</bdi></td><td>אז אין טעם ב־<bdi dir="ltr">Pool</bdi> — זה בדיוק כרייה לבד.</td></tr>
-<tr><td>לפי כמה כוח כל אחד <strong>מדווח</strong></td><td>"איך אתה יודע? אני אומר לך שעבדתי ממש קשה". אי אפשר לסמוך על דיווח עצמי.</td></tr>
-</table></div>
-<div class="box formula"><div class="box-head">📐 הפתרון: <bdi dir="ltr">Shares</bdi> — הוכחת עבודה מקומית</div><div class="box-body">
-<p>המנהל מגדיר <strong>יעד קל יותר</strong> מזה של הרשת. כל כורה שולח כל <bdi dir="ltr">Hash</bdi> שעומד ביעד הקל — זה נקרא <span class="term">Share</span>. <bdi dir="ltr">Share</bdi> הוא לא בלוק תקין ברשת, אבל הוא <strong>מוכיח</strong> שהכורה עשה עבודה, בדיוק באותו מנגנון של <bdi dir="ltr">PoW</bdi>. התגמול מתחלק לפי מספר ה־<bdi dir="ltr">Shares</bdi> של כל אחד.</p>
-<p>כמו שהמרצה אמר: "אותו מנגנון — רק להקטין אותו קצת", ו־<bdi dir="ltr">Proof of Work</bdi> מקומי במקום הגלובלי.</p>
-</div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מהשיעור: 20 אפסים לבלוק, 15 ל־<bdi dir="ltr">Share</bdi></div><div class="box-body">
-<p>נניח שהרשת דורשת <bdi dir="ltr">Hash</bdi> שמתחיל ב־20 אפסים (בביטים), והמנהל אומר: "כל מי שמוצא 15 אפסים או יותר — תשלחו לי". כמה ניסיונות בממוצע לכל אחד?</p>
-<p class="mathline"><span class="ltr">E[tries per block] = 2^20 = 1,048,576</span></p>
-<p class="mathline"><span class="ltr">E[tries per share] = 2^15 = 32,768</span></p>
-<p class="mathline"><span class="ltr">2^20 / 2^15 = 2^5 = 32</span></p>
-<p>כלומר, על כל בלוק שה־<bdi dir="ltr">Pool</bdi> מוצא, מגיעים בממוצע <bdi dir="ltr">32 Shares</bdi>. מספיק כדי למדוד את התרומה של כל אחד, ולא כל כך הרבה שהמנהל "יקרוס" מהודעות. כל <bdi dir="ltr">Share</bdi> בדיקה של <bdi dir="ltr">Hash</bdi> אחד — זול מאוד לבדוק.</p>
-</div></div>
-<div class="lab"><h5>מעבדה: חלוקת התגמול לפי <bdi dir="ltr">Shares</bdi></h5>
-<div class="row"><label><bdi dir="ltr">Shares</bdi> של כל כורה <input id="pl-sh" class="wide" value="12, 4, 30, 2"></label><label>תגמול הבלוק (<bdi dir="ltr">BTC</bdi>) <input id="pl-r" value="3.125"></label><label>עמלת המנהל (%) <input id="pl-f" value="2"></label><button onclick="poolRun()">חלק</button></div>
-<div id="pl-out"></div></div>
-<h4>הסכנה: ריכוזיות</h4>
-<p>לפי המצגת, בשלב מסוים שני <bdi dir="ltr">Pools</bdi> (<bdi dir="ltr">Foundry USA</bdi> ו־<bdi dir="ltr">AntPool</bdi>) כרו יחד <strong>כ־<bdi dir="ltr">51%</bdi> מכל הבלוקים</strong>. <bdi dir="ltr">Pool</bdi> שמתקרב ל־<bdi dir="ltr">50%</bdi> מעורר חשש מהתקפת <bdi dir="ltr">51%</bdi>, ויכול גם לצנזר טרנזקציות — פשוט לא להכניס אותן לבלוקים שלו.</p>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה <bdi dir="ltr">Pools</bdi> לא רוצים להיות גדולים מדי</div><div class="box-body">
-<p>המרצה שאל: מה יקרה אם תשמעו ש־<bdi dir="ltr">Pool</bdi> אחד מחזיק <bdi dir="ltr">51%</bdi>? "הביטקוין יפסיק להתקיים" — אנשים יברחו, והמחיר יקרוס. ולכן גם ל־<bdi dir="ltr">Pool</bdi> עצמו, שהשקיע המון כסף בחומרה ומרוויח בביטקוין, אין אינטרס להיות חזק מדי. כשזה קרה, הכורים עצמם עברו בין <bdi dir="ltr">Pools</bdi> והמצב התאזן. בנוסף, הכורים צריכים לסמוך על המנהל שישלם בהגינות ויבחר טרנזקציות בהגינות.</p>
-</div></div>
-
-<h3 id="btc-forks"><span class="sec">8.14</span><bdi dir="ltr">Forks: Soft, Hard</bdi> וממשל</h3>
-<p><strong>Fork</strong> = השרשרת מתפצלת לשני ענפים, זמנית או לתמיד. יש שלושה סוגים:</p>
-<div class="tbl-wrap"><table>
-<tr><th>סוג</th><th>מה קורה</th><th>דוגמה</th></tr>
-<tr><td><strong><bdi dir="ltr">Fork</bdi> טבעי</strong> (Natural / Temporary)</td><td>שני כורים מוצאים בלוק כמעט יחד. נפתר מעצמו לפי השרשרת עם הכי הרבה עבודה (8.10).</td><td>קורה כל הזמן</td></tr>
-<tr><td><strong>Soft fork</strong></td><td>הכללים נעשים <strong>מחמירים</strong> יותר. בלוקים חדשים עדיין חוקיים בעיני צמתים ישנים — <strong>תאימות לאחור</strong>.</td><td>SegWit (2017)</td></tr>
-<tr><td><strong>Hard fork</strong></td><td>הכללים <strong>מקלים</strong> או שונים. צמתים ישנים <strong>דוחים</strong> את הבלוקים החדשים, והשרשרת יכולה להתפצל לתמיד.</td><td>Bitcoin Cash (2017)</td></tr>
-</table></div>
-<div class="keypoint">💡 המבחן בשאלה אחת: האם הקוד הישן מקבל את הבלוקים החדשים? כן ← <bdi dir="ltr">Soft fork</bdi>. לא ← <bdi dir="ltr">Hard fork</bdi>.</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — התרחיש: החתימה של ביטקוין נשברה</div><div class="box-body">
-<p>נניח שמגלים שהעקום האליפטי של ביטקוין פגיע. "ועדת הביטקוין" (בפועל — המפתחים והקהילה) מחליטה: מבלוק מסוים עוברים לחתימה דיגיטלית מבוססת <strong>סריגים</strong> (<bdi dir="ltr">Lattices</bdi>) — מבנה מתמטי שאמור לעמוד גם במחשבים קוונטיים.</p>
-<p>אבל אני אומר: "אני לא סומך עליכם", וממשיך לכרות לפי הכללים הישנים. עכשיו יש שתי שרשראות — <bdi dir="ltr">Fork</bdi> אמיתי. מה יקרה? "הפיצול נקבע ותלוי בשוק": אם אצליח לגרור מספיק אנשים ובורסות, יהיו שני מטבעות. אם לא — הענף שלי ימות.</p>
-</div></div>
-<div class="box example"><div class="box-head">✏️ <bdi dir="ltr">BTC</bdi> מול <bdi dir="ltr">BCH</bdi> (2017)</div><div class="box-body">
-<p><strong>המחלוקת:</strong> איך להגדיל את מספר הטרנזקציות. <bdi dir="ltr">BTC</bdi>: להשאיר בלוקים קטנים ולהגדיל בעזרת שכבה שנייה (8.18). <bdi dir="ltr">BCH</bdi>: בלוקים גדולים יותר. אחרי ויכוח של שנים (2015–2017) היה <bdi dir="ltr">Hard fork</bdi> באוגוסט 2017.</p>
-<p><strong>מה קרה לבעלי המטבעות:</strong> מי שהיו לו 20 ביטקוין לפני הפיצול — אחריו היו לו <bdi dir="ltr">20 BTC</bdi> <strong>וגם</strong> <bdi dir="ltr">20 BCH</bdi>, כי שתי השרשראות מתחילות מאותה היסטוריה. הוא יכול למכור את שניהם. אבל המחיר של כל אחד נקבע בשוק: אם ביטקוין היה שווה 100 דולר והשוק התפצל חצי־חצי, אולי כל אחד יהיה שווה 50 — או כל מספר אחר.</p>
-<p><strong>התוצאה:</strong> <bdi dir="ltr">BTC</bdi> נשאר "הביטקוין" (רוב הכורים, הצמתים והמפתחים), ו־<bdi dir="ltr">BCH</bdi> הוא שרשרת נפרדת שקיימת עד היום.</p>
-</div></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">SegWit</bdi> (2017) — דוגמה ל־<bdi dir="ltr">Soft fork</bdi> (מהמצגת)</div><div class="box-body">
-<ul>
-<li>החתימות ("<bdi dir="ltr">witness</bdi>") עוברות לחלק נפרד בטרנזקציה, וה־<bdi dir="ltr">txid</bdi> מחושב <strong>בלי</strong> החתימות. זה פותר בעיה שנקראת <span class="term">Transaction malleability</span> — שינוי ה־<bdi dir="ltr">txid</bdi> בלי לשנות את המשמעות.</li>
-<li>במקום גודל, בלוק נמדד ב"משקל", ובתי החתימה נספרים רק ברבע. לכן נכנסות יותר טרנזקציות לבלוק, והעמלות זולות יותר.</li>
-<li>צמתים ישנים עדיין מקבלים את הבלוקים — הם פשוט לא רואים את החתימות. לכן זה <bdi dir="ltr">Soft fork</bdi>.</li>
-</ul>
-</div></div>
-<p><strong>מי מחליט?</strong> אף אחד. שינויים מוצעים כ־<span class="term">BIP</span> (<bdi dir="ltr">Bitcoin Improvement Proposal</bdi>), מתפרסמים, ומפתחים, כורים, עסקים ומשתמשים דנים בהם. האימוץ הוא וולונטרי, ו"הרוב הכלכלי" (משתמשים, בורסות, שירותים) קובע אילו כללים ישרדו. המסקנה מהמצגת: במערכת מבוזרת אי אפשר לכפות שדרוג. אם הקהילה מתפצלת — השרשרת מתפצלת.</p>
-
-<h3 id="btc-attacks"><span class="sec">8.15</span>התקפות היסטוריות ולקחים</h3>
-<div class="box example"><div class="box-head">✏️ באג ה־<bdi dir="ltr">Overflow</bdi> של 2010</div><div class="box-body">
-<p>באוגוסט 2010 באג אפשר טרנזקציה אחת שיצרה <strong>184,467,440,737 ביטקוין</strong> (בערך 184 מיליארד) — הרבה יותר מכל 21 המיליון. הבאג נמצא מהר, ותוקן בעזרת <strong>חזרה לאחור מתואמת</strong> (<bdi dir="ltr">rollback</bdi>): כולם המשיכו לכרות מבלוק שלפני הבאג, והענף עם הטרנזקציה נזנח.</p>
-<p>המרצה: "בתיאוריה, מי ששילם שם ביטקוין וקנה אוטו — קיבל את האוטו בחינם". אבל ב־2010 כמעט לא היה מסחר, וביטקוין היה שווה מעט מאוד. הלקח: כל צומת חייב לבדוק כל טרנזקציה בעצמו.</p>
-</div></div>
-<div class="tbl-wrap"><table>
-<tr><th>התקפה</th><th>מה עושים</th><th>הגנה / לקח</th></tr>
-<tr><td><strong>רמת הרשת</strong></td><td><bdi dir="ltr">DDoS</bdi> על צמתים ו־<bdi dir="ltr">Pools</bdi>, או הצפת ה־<bdi dir="ltr">Mempool</bdi> בהמון טרנזקציות קטנות בלי עמלה ("סתם טרור").</td><td>מדיניות <bdi dir="ltr">Mempool</bdi>, הערכת עמלות טובה יותר. ובסוף — זה עולה לתוקף כסף.</td></tr>
-<tr><td><strong>Selfish Mining</strong></td><td>להחביא בלוקים שנמצאו (בהמשך).</td><td>תיאורטית — לא ידוע שבוצעה. דורשת כוח חישוב גדול מאוד.</td></tr>
-<tr><td><strong>Eclipse</strong></td><td>להשתלט על <strong>כל</strong> החיבורים של צומת אחד (בהמשך).</td><td>הרבה חיבורים מגוונים.</td></tr>
-<tr><td><strong><bdi dir="ltr">51%</bdi> במטבעות קטנים</strong></td><td>לשכור כוח חישוב ולעקוף את השרשרת (8.11).</td><td>רשת עם הרבה כוח חישוב.</td></tr>
-</table></div>
-<h4><bdi dir="ltr">Selfish Mining</bdi> — התקפה עם פחות מ־<bdi dir="ltr">51%</bdi></h4>
-<p>המרצה: "התקפה מאוד מאוד יפה. היא תיאורטית, לא מימשו אותה, לפחות לא שאנחנו יודעים". הרעיון:</p>
-<ol>
-<li>הכורה הרע מוצא בלוק — ו<strong>לא מפרסם</strong> אותו. הוא מתחיל מיד לכרות את הבלוק הבא, מעל הבלוק הסודי שלו.</li>
-<li>כל שאר הרשת עדיין עובדת על הבלוק הקודם, בלי לדעת שהיא כבר מאחור.</li>
-<li>ברגע שמישהו אחר מפרסם בלוק — הכורה הרע מפרסם מיד את שלו. עכשיו יש <bdi dir="ltr">Fork</bdi> טבעי, אבל הוא כבר עובד דקות על הבלוק הבא, ויש לו יתרון.</li>
-<li>אם בינתיים הוא מצא <strong>שני</strong> בלוקים סודיים, הוא מפרסם את שניהם, השרשרת שלו ארוכה יותר, ולפי הכלל של 8.10 כולם עוברים אליה. הבלוק של הכורה הישר נזרק — והוא לא מקבל עליו כלום.</li>
-</ol>
-<p>לפי הניתוח שהמרצה הציג, עם כ־<bdi dir="ltr">30%</bdi> מכוח החישוב אפשר להרוויח יותר מהחלק ההוגן, ולכן גם <bdi dir="ltr">Pools</bdi> נזהרים לא להגיע אפילו ל־<bdi dir="ltr">30%</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ דיוק לגבי מה ש־<bdi dir="ltr">Selfish Mining</bdi> נותנת</div><div class="box-body">
-<p>בשיעור נאמר שעם <bdi dir="ltr">30%</bdi> "אתה מגיע לכוח של <bdi dir="ltr">50%</bdi>" ואפשר לעשות <bdi dir="ltr">Double Spend</bdi>. לפי המחקר המקורי (<bdi dir="ltr">Eyal</bdi> ו־<bdi dir="ltr">Sirer, 2013</bdi>), <bdi dir="ltr">Selfish Mining</bdi> נותנת <strong>חלק גדול יותר מהתגמולים</strong> מהחלק ההוגן — בערך מ־שליש מכוח החישוב, ולפעמים גם פחות, תלוי בתנאי הרשת. היא לא שקולה ל־<bdi dir="ltr">51%</bdi>, ולא נותנת שליטה מלאה בשרשרת. היא כן הופכת <bdi dir="ltr">Double Spend</bdi> לקל יותר מאשר לכורה ישר באותו גודל. המצגת עצמה מציינת שההשפעה בפועל עד היום מוגבלת, כי קשה לתאם התקפה כזו.</p>
-</div></div>
-<h4><bdi dir="ltr">Eclipse</bdi> — לבודד צומת</h4>
-<p>ב־<bdi dir="ltr">Gossip</bdi> כל צומת מדבר רק עם השכנים שלו. אם התוקף מצליח שכל השכנים של צומת מסוים יהיו שלו, כל מה שהקורבן שולח ומקבל עובר דרכו. הוא יכול להראות לקורבן בלוקים מזויפים או ישנים, ולהעלים טרנזקציות — והקורבן לא יידע שקיימת שרשרת ארוכה יותר. ההגנה: צומת שמצטרף לרשת מקבל משירות התחלתי רשימה של <strong>הרבה</strong> צמתים, ומתחבר להרבה צמתים מבוזרים.</p>
-<div class="box theory"><div class="box-head">📘 מה ארנק קל (<bdi dir="ltr">SPV</bdi>) בודק — ומה לא (מהמצגת)</div><div class="box-body">
-<p><strong>בודק:</strong> ה־<bdi dir="ltr">PoW</bdi> של כותרות הבלוקים, והוכחת מרקל שהטרנזקציה בבלוק (8.7).</p>
-<p><strong>לא בודק:</strong> שכל הטרנזקציות עומדות בכללים. הוא סומך על רוב כוח החישוב. לכן הוא חשוף ל־<bdi dir="ltr">Eclipse</bdi>, לאישורים מזויפים (התוקף כורה כמה בלוקים אמיתיים רק בשבילו — יקר, אבל אפשרי בתשלום גדול), להסתרת טרנזקציות, ולפגיעה בפרטיות — השרתים לומדים אילו כתובות שלך.</p>
-</div></div>
-<h4>הונאות: כתובות דומות</h4>
-<p>הרבה פעמים מסתכלים רק על ההתחלה והסוף של כתובת. תוקפים מייצרים המון ארנקים, עד שמוצאים כתובת עם אותה התחלה ואותו סוף כמו כתובת אמיתית ומוכרת — ומנסים להחליף אותה. הדוגמה מהמצגת ("רוצה טסלה? העבר ביטקוין לכתובת הזו"):</p>
-<p class="mathline"><span class="ltr">real: bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080</span></p>
-<p class="mathline"><span class="ltr">fake: bc1qw9x3k8m2a7p4r5c6d8e9f0s2u3v4w5gt080</span></p>
-<p>וריאציה מהשיעור: נוזקה שיושבת על המחשב ומחליפה את הכתובת ב־"לוח ההעתקה" בין <bdi dir="ltr">Ctrl+C</bdi> ל־<bdi dir="ltr">Ctrl+V</bdi>. בגלל שטרנזקציה בלתי הפיכה, הכלל הוא לבדוק את <strong>כל</strong> הכתובת לפני שליחה.</p>
-
-<h3 id="btc-privacy"><span class="sec">8.16</span>פרטיות בביטקוין</h3>
-<p>האם ביטקוין אנונימי? המרצה: לא בדיוק — הוא <strong>פסאודו־אנונימי</strong> (<span class="term">Pseudonymous</span>). הכתובות הן כינויים ולא שמות, אבל כל הבלוקצ'יין פומבי. ברגע שכתובת אחת מקושרת לאדם, אפשר לעקוב אחרי הכסף שלו.</p>
-<div class="tbl-wrap"><table>
-<tr><th>איך הפרטיות נשברת</th><th>למה</th></tr>
-<tr><td>שימוש חוזר בכתובת</td><td>כל התשלומים לאותה כתובת מקושרים זה לזה.</td></tr>
-<tr><td>טרנזקציה עם כמה קלטים (8.4, איחוד קלטים)</td><td>כולם מבינים שכל הכתובות בקלטים שייכות לאותו אדם — הוא חתם על כולן.</td></tr>
-<tr><td>פלט עודף</td><td>אם אליס מעבירה 39 לבוב ו־11 לעצמה, רואים לאן הכסף "חזר". לכן — עודף לכתובת חדשה.</td></tr>
-<tr><td>בורסות (<bdi dir="ltr">KYC</bdi>)</td><td>כדי למשוך כסף אמיתי, צריך לתת תעודה מזהה.</td></tr>
-</table></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">KYC, AML</bdi> וחברות מעקב</div><div class="box-body">
-<ul>
-<li><strong>KYC</strong> (<bdi dir="ltr">Know Your Customer</bdi>): בורסה מפוקחת חייבת לזהות כל לקוח — תעודת זהות, דרכון.</li>
-<li><strong>AML</strong> (<bdi dir="ltr">Anti-Money Laundering</bdi>): הבורסות הגדולות מחויבות לכללים נגד הלבנת הון.</li>
-<li><strong>חברות ניתוח</strong> (<bdi dir="ltr">Chainalysis, TRM Labs, Elliptic</bdi>): מקבצות כתובות לפי קלטים משותפים, מזהות פלטי עודף, ומסמנות כתובות של בורסות, שווקים אפלים, כופרה וגורמים מוחרמים. הבורסות משתמשות בהן כדי לבדוק כל הפקדה.</li>
-</ul>
-<p><strong>"כסף צבוע":</strong> אם ביקשתי כופר של 2 ביטקוין, הכתובת שאליה הוא הועבר מסומנת. גם אם הכסף יעבור דרך הרבה ארנקים, כשהוא יגיע לבורסה מפוקחת — היא לא תקבל אותו. הפרטיות נשברת "בקצוות": ברגע שהמטבעות נוגעים בבורסה עם <bdi dir="ltr">KYC</bdi>.</p>
-</div></div>
-<p><strong>איך משפרים פרטיות:</strong> כתובת חדשה לכל תשלום, לא לאחד <bdi dir="ltr">UTXO</bdi> לא קשורים, להסתיר את כתובת ה־<bdi dir="ltr">IP</bdi> (<bdi dir="ltr">Tor</bdi> או <bdi dir="ltr">VPN</bdi>), ו־<span class="term">CoinJoin</span>: כמה משתמשים מאחדים קלטים ופלטים בטרנזקציה אחת, כך שלא ברור איזה פלט שייך למי. "מיקסרים" עושים דבר דומה דרך צד שלישי — אבל בפועל בורסות פוסלות כסף שעבר במיקסר.</p>
-<div class="keypoint">💡 <bdi dir="ltr">Pseudonymous</bdi> ≠ <bdi dir="ltr">Anonymous</bdi>. ביטקוין לא פרטי כברירת מחדל, וניתוח השרשרת רק משתפר.</div>
-
-<h3 id="btc-lifecycle"><span class="sec">8.17</span>מחזור החיים של טרנזקציה — מקצה לקצה</h3>
-<p>מהמצגת, שמונה שלבים — חזרה על כל הפרק:</p>
-<div class="tbl-wrap"><table>
-<tr><th>שלב</th><th>מי</th><th>מה קורה</th><th>סעיף</th></tr>
-<tr><td>1. יצירה</td><td>הארנק</td><td>בוחר <bdi dir="ltr">UTXO</bdi>, בונה פלטים ועודף, קובע עמלה וחותם.</td><td>8.4</td></tr>
-<tr><td>2. בדיקה מקומית</td><td>הארנק</td><td>מבנה תקין, פלטים ≤ קלטים, חתימות, חישוב <bdi dir="ltr">txid</bdi>.</td><td>8.5</td></tr>
-<tr><td>3. שידור</td><td>הרשת</td><td>נשלחת לצמתים, כל צומת בודק ומעביר הלאה (<bdi dir="ltr">Gossip</bdi>).</td><td>8.6</td></tr>
-<tr><td>4. Mempool</td><td>כל צומת</td><td>מחכה; מתחרה בעמלה לבייט; אפשר להאיץ עם <bdi dir="ltr">RBF</bdi>.</td><td>8.6</td></tr>
-<tr><td>5. בבלוק</td><td>כורה</td><td>נבחרת, נכנסת לעץ מרקל, ומתחיל <bdi dir="ltr">PoW</bdi>.</td><td>8.7–8.8</td></tr>
-<tr><td>6. בדיקת הבלוק</td><td>כל הצמתים</td><td><bdi dir="ltr">PoW</bdi>, הבלוק הקודם, כל הטרנזקציות, ה־<bdi dir="ltr">Coinbase</bdi> והגודל.</td><td>8.10</td></tr>
-<tr><td>7. אישורים</td><td>הרשת</td><td>כל בלוק מעל = עוד אישור. אם הייתה בבלוק יתום — חוזרת ל־<bdi dir="ltr">Mempool</bdi>.</td><td>8.11</td></tr>
-<tr><td>8. סופיות</td><td>כולם</td><td>אחרי מספיק אישורים: הקלטים יוצאים מה־<bdi dir="ltr">UTXO</bdi>, הפלטים החדשים נכנסים.</td><td>8.5</td></tr>
-</table></div>
-
-<h3 id="btc-limits"><span class="sec">8.18</span><bdi dir="ltr">Lightning</bdi>, מגבלות ופשרות</h3>
-<p>המצגת מסכמת שש פשרות. כל מגבלה "קונה" משהו:</p>
-<div class="tbl-wrap"><table>
-<tr><th>מגבלה</th><th>מה מקבלים בתמורה</th></tr>
-<tr><td>מעט טרנזקציות לשנייה (בערך 7)</td><td>יותר ביזור — כל אחד יכול להריץ צומת ולבדוק הכול.</td></tr>
-<tr><td>אישור איטי (10 דקות לבלוק)</td><td>רשת פשוטה, פחות בלוקים יתומים.</td></tr>
-<tr><td>צריכת חשמל</td><td>ביטחון <bdi dir="ltr">PoW</bdi> חזק — התקפה עולה לפחות אותו חשמל.</td></tr>
-<tr><td>פרטיות חלשה</td><td>שקיפות ויכולת ביקורת.</td></tr>
-<tr><td>ממשל איטי</td><td>אף גוף לא יכול להשתלט על הכללים.</td></tr>
-<tr><td>לחץ לריכוז הכרייה</td><td>כוח חישוב עצום שמגן על הרשת.</td></tr>
-</table></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">Lightning</bdi> — שכבה שנייה (מהמצגת; לא נלמד בכיתה)</div><div class="box-body">
-<p>רעיון: לא כל תשלום צריך להיכנס לבלוקצ'יין. <strong>ערוץ תשלומים</strong> בין אליס לבוב:</p>
-<ol>
-<li><strong>פתיחה (טרנזקציה אחת בשרשרת):</strong> אליס נועלת <bdi dir="ltr">0.05 BTC</bdi> בכתובת <bdi dir="ltr">Multisig</bdi> של "2 מתוך 2" — צריך את החתימות של שניהם כדי להוציא.</li>
-<li><strong>תשלומים (מחוץ לשרשרת):</strong> שניהם חותמים על יתרה חדשה בכל תשלום: אליס 0.04 ובוב 0.01, אחר כך 0.03 ו־0.02, וכן הלאה — אלפי עדכונים, בשניות ובלי עמלה.</li>
-<li><strong>סגירה (טרנזקציה אחת בשרשרת):</strong> מפרסמים את היתרה החתומה האחרונה.</li>
-</ol>
-<p>מי שמנסה לרמות ולפרסם יתרה <strong>ישנה</strong> — הצד השני יכול לקחת את כל הכסף בערוץ כעונש. ותשלום דרך מתווך (אליס ← בוב ← קרול) משתחרר רק עם ה־<bdi dir="ltr">preimage</bdi> של <bdi dir="ltr">Hash</bdi> (פרק 7).</p>
-</div></div>
-
-<h3 id="btc-exchanges"><span class="sec">8.19</span>בורסות ותקריות גדולות</h3>
-<p>בבורסה ריכוזית, ההפקדות הולכות לכתובות שבשליטת <strong>הבורסה</strong> — היא מחזיקה את המפתחות. מסחר בין משתמשים הוא רק עדכון במסד הנתונים שלה: מיידי, בלי עמלה ובלי טרנזקציה בבלוקצ'יין. רק הפקדה ומשיכה נוגעות בשרשרת. המרצה: כמו יתרה בבנק — "אם מחר הבנק יגיד יש לך אפס, אז יש לך אפס".</p>
-<div class="tbl-wrap"><table>
-<tr><th>מקרה</th><th>מה קרה</th><th>הלקח</th></tr>
-<tr><td><strong>Mt. Gox</strong> (2014)</td><td>מפתחות של ה־<bdi dir="ltr">Hot wallet</bdi> נגנבו לאורך זמן, בלי מעקב מסודר ועם ארנקים בחתימה אחת. כ־850,000 ביטקוין אבדו.</td><td>הבלוקצ'יין היה תקין — המשמורת נכשלה.</td></tr>
-<tr><td><strong>QuadrigaCX</strong> (2019)</td><td>כל הארנקים נשלטו על ידי אדם אחד, בלי גיבוי. הגישה למפתחות אבדה, וכ־26,000 ביטקוין לא נגישים (הערכה, שנויה במחלוקת). המטבעות לא זזו מאז.</td><td>ניהול מפתחות הוא חלק מהאבטחה: <bdi dir="ltr">Multisig</bdi> ו־<bdi dir="ltr">Secret Sharing</bdi>.</td></tr>
-<tr><td><strong>FTX</strong> (2022)</td><td>הונאה: כספי לקוחות הועברו בלי הגבלה, בלי הפרדה בין כספי לקוחות לכספי החברה. מיליארדי דולרים אבדו. המייסד, סם בנקמן־פריד, הורשע ונגזרו עליו 25 שנות מאסר.</td><td>קריפטוגרפיה לא מגינה מהונאה של מי שמחזיק את הכסף. רק שקיפות (<bdi dir="ltr">Proof of Reserves</bdi>) עוזרת.</td></tr>
-<tr><td><strong>Binance</strong> (אוקטובר 2026)</td><td>לפי המצגת, וה־<bdi dir="ltr">FBI</bdi> שמצוטט בה, האקרים מצפון קוריאה גנבו כ־6.34 מיליארד דולר מה־<bdi dir="ltr">Hot wallets</bdi> — הגניבה הגדולה בהיסטוריה. הדרך פנימה: מהנדס שהוזמן ל"ראיון עבודה" מזויף והריץ "מטלה" זדונית על מחשב העבודה, ומשם התפשטו עד שירות החתימה.</td><td>הנדסה חברתית. <bdi dir="ltr">Binance</bdi> החזירה למשתמשים, וחלק גדול נעצר — בעיקר <bdi dir="ltr">Stablecoins</bdi>.</td></tr>
-<tr><td><strong>Slope</strong> (2022, Solana)</td><td>תוכנת הארנק חשפה מפתחות. אלפי ארנקים רוקנו בטרנזקציות <strong>חתומות כחוק</strong>.</td><td>חתימה תקינה ≠ אישור של הבעלים. אם המפתח דלף, השרשרת לא יכולה לעזור.</td></tr>
-</table></div>
-<div class="box theory"><div class="box-head">📘 למה ב־<bdi dir="ltr">Binance</bdi> הצליחו להקפיא רק חלק</div><div class="box-body">
-<p><strong>Stablecoins</strong> (כמו <bdi dir="ltr">USDT</bdi> ו־<bdi dir="ltr">USDC</bdi>) הם מטבעות שצמודים לדולר, ומאחוריהם יש חברה מנפיקה. החברה יכולה <strong>לחסום</strong> את המטבעות בכתובת מסוימת. בביטקוין וב־<bdi dir="ltr">Ethereum</bdi> אין מנפיק מרכזי, ולכן אי אפשר להקפיא — וזה מה שהתוקפים עשו: המירו את השאר ל־<bdi dir="ltr">ETH</bdi>. מה שכן נעצר הגיע לבורסות מפוקחות. "זה כל העניין של לעקוב אחרי הכסף — זה לא באמת אנונימי".</p>
-</div></div>
-
-<h3 id="crypto-in-btc"><span class="sec">8.20</span>הקריפטוגרפיה שבתוך ביטקוין</h3>
-<p>הטבלה מהמצגת, במספור של האתר:</p>
-<div class="tbl-wrap"><table>
-<tr><th>אבן בניין</th><th>שימוש</th><th>פרק באתר</th></tr>
-<tr><td><bdi dir="ltr">SHA-256</bdi> (פעמיים)</td><td><bdi dir="ltr">Hash</bdi> של בלוק, <bdi dir="ltr">PoW</bdi>, מזהי טרנזקציות</td><td>7</td></tr>
-<tr><td><span class="ltr">RIPEMD-160(SHA-256(pk))</span></td><td>כתובות קצרות</td><td>7</td></tr>
-<tr><td>עץ מרקל</td><td><bdi dir="ltr">Hash</bdi> אחד לכל הטרנזקציות</td><td>8.7</td></tr>
-<tr><td><bdi dir="ltr">ECDSA</bdi> על <span class="ltr">secp256k1</span></td><td>חתימה על טרנזקציות</td><td>6, 3.9</td></tr>
-<tr><td>Schnorr (Taproot, 2021)</td><td>חתימות קטנות שאפשר לאחד</td><td>6</td></tr>
-<tr><td>שרשרת <bdi dir="ltr">Hash</bdi> של בלוקים</td><td>גילוי שינויים (<bdi dir="ltr">Tamper evidence</bdi>)</td><td>7</td></tr>
-</table></div>
-<div class="keypoint">💡 <b>אין הצפנה בשום מקום!</b> ביטקוין = פונקציות <bdi dir="ltr">Hash</bdi> + חתימות דיגיטליות + תמריצים כלכליים.</div>
-
-<h3 id="ch8-sum"><span class="sec">8.21</span>סיכום ותרגול — פרק 8</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
-<ul>
-<li>הבעיה: <bdi dir="ltr">Double Spending</bdi> בלי בנק מרכזי. הפתרון: ספר פומבי שכולם בודקים, וקונצנזוס לפי כוח חישוב.</li>
-<li>ביטקוין = שליטה במפתח פרטי (<bdi dir="ltr">ECDSA</bdi> על <bdi dir="ltr">secp256k1</bdi>). כתובת = <span class="ltr">RIPEMD-160(SHA-256(pk))</span>, ושלוש הסיבות לכך.</li>
-<li>טרנזקציה: קלט (<bdi dir="ltr">prev TxID</bdi>, אינדקס, מפתח ציבורי, חתימה) ופלט (סכום, כתובת). כל הקלט יוצא; העודף לכתובת חדשה; ההפרש הוא העמלה. <span class="ltr">txid = SHA-256(SHA-256(tx))</span>.</li>
-<li>שלוש בדיקות: <bdi dir="ltr">Hash</bdi> של המפתח = הכתובת, חתימה תקינה, פלטים ≤ קלטים. ו־<bdi dir="ltr">UTXO</bdi> מקומי.</li>
-<li><bdi dir="ltr">Mempool</bdi> מקומי ולא זהה בין צמתים. רק כניסה לבלוק מעבירה כסף.</li>
-<li>עץ מרקל: שורש אחד לכל הטרנזקציות; הוכחה עם <span class="ltr">log2(n)</span> ערכים; שינוי ביט אחד משנה את השורש.</li>
-<li><bdi dir="ltr">PoW</bdi> על כותרת של 80 בתים: לשנות <bdi dir="ltr">Nonce</bdi> עד ש־<span class="ltr">SHA256(header) &lt; target</span>. ממוצע <span class="ltr">16^k</span> ניסיונות ל־<bdi dir="ltr">k</bdi> אפסים <bdi dir="ltr">hex</bdi>.</li>
-<li>קושי: כל 2016 בלוקים, יעד של 10 דקות לבלוק. מהר ← קשה יותר, לאט ← קל יותר.</li>
-<li>השרשרת עם הכי הרבה עבודה מנצחת. <bdi dir="ltr">Fork</bdi> זמני ← בלוק יתום. בלוק לא חוקי נזרק גם עם <bdi dir="ltr">PoW</bdi> תקין.</li>
-<li>התקפת <bdi dir="ltr">51%</bdi>, ואישורים: 0 לקפה, 3–6 לסכומים גדולים.</li>
-<li><bdi dir="ltr">Halving</bdi> כל 210,000 בלוקים; היום 3.125; סך הכול 21 מיליון.</li>
-<li><bdi dir="ltr">Pools</bdi>: יעד קל יותר ← <bdi dir="ltr">Shares</bdi> ← חלוקה לפי תרומה. סכנת ריכוזיות.</li>
-<li><bdi dir="ltr">Soft fork</bdi> = כללים מחמירים, תאימות לאחור (<bdi dir="ltr">SegWit</bdi>). <bdi dir="ltr">Hard fork</bdi> = הקוד הישן דוחה, פיצול אפשרי (<bdi dir="ltr">BCH</bdi>). השוק מחליט.</li>
-<li><bdi dir="ltr">Selfish Mining, Eclipse</bdi>, כתובות דומות. פרטיות: פסאודו־אנונימי, <bdi dir="ltr">KYC</bdi>, ניתוח שרשרת.</li>
-<li>בורסה מחזיקה את המפתחות — "<bdi dir="ltr">Not your keys, not your coins</bdi>".</li>
-</ul>
-</div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
-<p><strong>1.</strong> לאליס יש <bdi dir="ltr">UTXO</bdi> אחד של 5 ביטקוין. היא שולחת 2 לבוב ו־2.95 לכתובת עודף חדשה שלה. מה העמלה? ומה היה קורה אילו שכחה את פלט העודף?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">outputs = 2 + 2.95 = 4.95</span></p>
-<p class="mathline"><span class="ltr">fee = 5 − 4.95 = 0.05</span></p>
-<p>בלי פלט העודף, הפלטים היו רק 2:</p>
-<p class="mathline"><span class="ltr">fee = 5 − 2 = 3</span></p>
-<p>הטרנזקציה עדיין חוקית — ו־3 ביטקוין היו הולכים לכורה. קלט תמיד נצרך במלואו.</p>
-</div></details>
-<p><strong>2.</strong> למה הארנק שולח את העודף לכתובת <strong>חדשה</strong> ולא לכתובת שממנה הכסף יצא? תן שתי סיבות.</p>
-<details class="reveal"><summary>פתרון</summary><div><p><strong>ביטחון:</strong> כדי להוציא מהכתובת הישנה, אליס פרסמה בקלט את המפתח הציבורי שלה. מעכשיו הוא גלוי לכולם, ואבדה ההגנה של "רק <bdi dir="ltr">Hash</bdi> של המפתח ידוע" (למשל אם <bdi dir="ltr">ECDSA</bdi> תישבר). <strong>פרטיות:</strong> עודף לאותה כתובת מראה לכולם איזה פלט חזר לשולח, ומקשר את כל הפעולות שלה (8.16).</p></div></details>
-<p><strong>3.</strong> בבלוק יש 1,024 טרנזקציות. כמה ערכי <bdi dir="ltr">Hash</bdi> צריך ארנק קל כדי לוודא שטרנזקציה אחת בבלוק? וכמה בלי עץ מרקל?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">log2(1024) = 10</span></p>
-<p>עם עץ מרקל מספיקים 10 ערכים (ועוד הכותרת, שבה השורש). בלי עץ צריך את כל 1,024 הטרנזקציות.</p>
-</div></details>
-<p><strong>4.</strong> כמה ניסיונות צריך בממוצע כדי למצוא <bdi dir="ltr">Hash</bdi> שמתחיל ב־4 אפסים <bdi dir="ltr">hex</bdi>? וב־16 אפסים בביטים?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">16^4 = 65536</span></p>
-<p class="mathline"><span class="ltr">2^16 = 65536</span></p>
-<p>אותו מספר — 4 ספרות <bdi dir="ltr">hex</bdi> הן בדיוק 16 ביטים. וזה רק ממוצע; בפועל יכול לצאת הרבה פחות או הרבה יותר.</p>
-</div></details>
-<p><strong>5.</strong> 2016 הבלוקים האחרונים נכרו ב־21 ימים. מה קורה ל־<bdi dir="ltr">target</bdi> ולקושי?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">new_target = old_target × (21 / 14) = 1.5 × old_target</span></p>
-<p><bdi dir="ltr">target</bdi> גדול יותר ← קל יותר: בממוצע פי 1.5 פחות ניסיונות לבלוק, כדי לחזור לקצב של 10 דקות.</p>
-</div></details>
-<p><strong>6.</strong> כורה עם <bdi dir="ltr">30%</bdi> מכוח החישוב מצא בלוק שבו טרנזקציה עם חתימה לא תקינה, וה־<bdi dir="ltr">PoW</bdi> שלו תקין. מה יקרה?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כל צומת יבדוק את הטרנזקציות (8.5), ימצא את החתימה הלא תקינה ויזרוק את הבלוק. <bdi dir="ltr">PoW</bdi> לא מכשיר טרנזקציות לא חוקיות. הכורה רק בזבז חשמל ולא יקבל תגמול.</p></div></details>
-<p><strong>7.</strong> כמה תגמול יקבל כורה על בלוק בתקופה שמתחילה ב־2028?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">3.125 / 2 = 1.5625</span></p>
-<p>1.5625 ביטקוין לבלוק, ועוד העמלות של הטרנזקציות בבלוק.</p>
-</div></details>
-<p><strong>8.</strong> למה בביטקוין ההחלטה היא לפי כוח חישוב, ולא "קול אחד לכל משתתף"?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>אין מי שמאמת זהויות, ולכן תוקף יכול לפתוח כמה זהויות שירצה ולהשיג רוב בהצבעה (התקפת <bdi dir="ltr">Sybil</bdi>). כוח חישוב אי אפשר לזייף: כדי לשלוט בהחלטות צריך באמת יותר חומרה וחשמל מכל השאר (התקפת <bdi dir="ltr">51%</bdi>).</p></div></details>
-<p><strong>9.</strong> ב־<bdi dir="ltr">Pool</bdi>, הרשת דורשת <bdi dir="ltr">Hash</bdi> שמתחיל ב־24 אפסים (ביטים), וה־<bdi dir="ltr">Share</bdi> מוגדר כ־18 אפסים. כמה <bdi dir="ltr">Shares</bdi> מגיעים בממוצע על כל בלוק? ולמה המנהל לא מגדיר <bdi dir="ltr">Share</bdi> של 5 אפסים?</p>
-<details class="reveal"><summary>פתרון</summary><div>
-<p class="mathline"><span class="ltr">2^24 / 2^18 = 2^6 = 64</span></p>
-<p><bdi dir="ltr">64 Shares</bdi> בממוצע לבלוק. עם <bdi dir="ltr">Share</bdi> של 5 אפסים היו מגיעים בממוצע:</p>
-<p class="mathline"><span class="ltr">2^24 / 2^5 = 2^19 = 524,288</span></p>
-<p>חצי מיליון הודעות לכל בלוק — המנהל היה "קורס" מספירה ובדיקה, בלי שזה משפר את מדידת התרומה.</p>
-</div></details>
-<p><strong>10.</strong> עדכון תוכנה גורם לצמתים לדחות טרנזקציות מסוג מסוים שהיו חוקיות עד היום, ולא מוסיף שום דבר שהיה אסור. זה <bdi dir="ltr">Soft fork</bdi> או <bdi dir="ltr">Hard fork</bdi>? מה יקרה לצמתים שלא עדכנו?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><strong>Soft fork</strong> — הכללים רק החמירו. כל בלוק חדש עומד גם בכללים הישנים, ולכן צמתים שלא עדכנו ממשיכים לקבל אותו ונשארים על אותה שרשרת. הם רק לא אוכפים את הכלל החדש בעצמם.</p></div></details>
-<p><strong>11.</strong> כורה <bdi dir="ltr">Selfish</bdi> מצא בלוק ולא פרסם אותו. כמה דקות אחר כך כורה ישר מפרסם בלוק. מה עושה הכורה ה־<bdi dir="ltr">Selfish</bdi>, ולמה יש לו יתרון?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>הוא מפרסם מיד את הבלוק הסודי שלו, ונוצר <bdi dir="ltr">Fork</bdi> טבעי של שני ענפים באורך שווה. היתרון: הוא כבר עבד כמה דקות על הבלוק הבא מעל הבלוק שלו, בזמן ששאר הרשת עבדה על בלוק שכבר "התיישן". אם הוא ימצא את הבלוק הבא ראשון, הענף שלו ינצח והבלוק של הכורה הישר ייזרק.</p></div></details>
-<p><strong>12.</strong> לאליס יש ביטקוין בבורסה ריכוזית, והיא "מעבירה" חצי ביטקוין לבוב, שגם לו יש חשבון באותה בורסה. כמה טרנזקציות נכנסות לבלוקצ'יין? ומה קורה אם הבורסה נפרצת?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>אפס. הבורסה מחזיקה את המפתחות ורק מעדכנת את מסד הנתונים שלה. טרנזקציה בבלוקצ'יין תהיה רק כשמישהו מושך לארנק משלו או לבורסה אחרת. אם הבורסה נפרצת או קורסת, לאליס אין מפתח פרטי — הכסף שלה הוא רק הבטחה של הבורסה ("<bdi dir="ltr">Not your keys, not your coins</bdi>", כמו ב־<bdi dir="ltr">Mt. Gox</bdi> וב־<bdi dir="ltr">FTX</bdi>).</p></div></details>
-</div></div>
-
-<div class="pager"><a class="prev" href="hw2.html"><small>▶ הקודם</small>תרגיל בית 2 — הצפנה עם ספריות</a><a class="next" href="ch9.html"><small>הבא ◀</small>פרק 9 — בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">PoS</bdi></a></div>
+<div class="pager"><a class="prev" href="hw2.html"><small>▶ הקודם</small>תרגיל בית 2 — הצפנה עם ספריות</a><a class="next" href="ch8-2.html"><small>הבא ◀</small>פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a></div>
 </main>
 </div>
 <script src="app.js"></script>

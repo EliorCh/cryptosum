@@ -716,3 +716,54 @@ function gasRun(){
     $('gs-out').innerHTML = h;
   } catch(e){ fail('gs-out', e); }
 }
+
+/* 1.4 affine cipher */
+function affineRun(){
+  try{
+    const txt = $('af-in').value.toUpperCase().replace(/[^A-Z]/g, ''), a = parseInt($('af-a').value, 10), b = parseInt($('af-b').value, 10);
+    if(!txt) throw new Error('הכנס טקסט באותיות לועזיות');
+    if(!(a > 0 && a < 26) || !(b >= 0 && b < 26)) throw new Error('a בין 1 ל־25, b בין 0 ל־25');
+    const g = (x, y) => y ? g(y, x % y) : x;
+    if(g(a, 26) !== 1) throw new Error('gcd(' + a + ', 26) = ' + g(a, 26) + ' ≠ 1 — אין ל־a הופכי מודולו 26, ואי אפשר לפענח. נסה a אי־זוגי שאינו 13.');
+    let ai = 1; while((a * ai) % 26 !== 1) ai++;
+    const L = c => c.charCodeAt(0) - 65, C = n => String.fromCharCode(65 + n);
+    const rows = [...txt].map(ch => { const x = L(ch), y = (a * x + b) % 26; return [ch + ' = ' + x, '(' + a + '·' + x + ' + ' + b + ') mod 26 = ' + (a * x + b) + ' mod 26 = ' + y, C(y)]; });
+    const enc = [...txt].map(ch => C((a * L(ch) + b) % 26)).join('');
+    let h = '<p>הצפנה: <span class="ltr">E(x) = (a·x + b) mod 26</span></p>' + table(['אות', 'חישוב', 'מוצפן'], rows, true);
+    h += '<p>פענוח: צריך את ההופכי של a מודולו 26:</p><div class="out">' + a + ' · ' + ai + ' = ' + (a * ai) + ' = ' + Math.floor(a * ai / 26) + '·26 + 1   →   a⁻¹ = ' + ai + '\nD(y) = a⁻¹ · (y − b) mod 26 = ' + ai + ' · (y − ' + b + ') mod 26</div>';
+    const drows = [...enc].map(ch => { const y = L(ch), d = (((y - b) % 26 + 26) * ai) % 26; return [ch + ' = ' + y, ai + '·(' + y + ' − ' + b + ') mod 26 = ' + d, C(d)]; });
+    h += table(['מוצפן', 'חישוב', 'מקור'], drows, true);
+    h += '<div class="out">' + txt + '  →  ' + enc + '  →  ' + drows.map(r => r[2]).join('') + '</div>';
+    $('af-out').innerHTML = h;
+  } catch(e){ fail('af-out', e); }
+}
+
+/* 1.8 timing attack (simulation) */
+let TM_SECRET = null, TM_LEN = 6;
+function timingNew(){ TM_SECRET = Array.from({length: TM_LEN}, () => String.fromCharCode(65 + Math.floor(Math.random() * 26))).join(''); $('tm-out').innerHTML = '<p>נבחרה סיסמה חדשה בת ' + TM_LEN + ' אותיות גדולות (A–Z). היא סודית.</p>'; }
+function tmCheck(g){ let t = 0; for(let i = 0; i < TM_LEN; i++){ t++; if(g[i] !== TM_SECRET[i]) return {ok: false, t}; } return {ok: g.length === TM_LEN, t}; }
+function timingGuess(){
+  if(!TM_SECRET) timingNew();
+  const g = $('tm-g').value.toUpperCase().replace(/[^A-Z]/g, '').padEnd(TM_LEN, 'A').slice(0, TM_LEN), r = tmCheck(g);
+  $('tm-out').innerHTML = '<div class="out">guess  = ' + g + '\nresult = ' + (r.ok ? 'correct ✓' : 'wrong') + '\n"time" = ' + r.t + ' characters checked</div>' +
+    (r.ok ? '<p class="msg-ok">ניחשת!</p>' : '<p>הזמן מסגיר: ההשוואה עצרה בתו ' + r.t + ', ולכן <strong>' + (r.t - 1) + '</strong> התווים הראשונים בניחוש נכונים.</p>');
+}
+function timingAttack(){
+  if(!TM_SECRET) timingNew();
+  let known = '', tries = 0; const rows = [];
+  for(let i = 0; i < TM_LEN; i++){
+    let found = null, n = 0;
+    for(let c = 0; c < 26; c++){
+      const ch = String.fromCharCode(65 + c), g = (known + ch).padEnd(TM_LEN, 'A'), r = tmCheck(g); n++; tries++;
+      if(r.ok || r.t > i + 1){ found = ch; break; }
+    }
+    if(!found) found = 'Z';
+    known += found; rows.push(['' + (i + 1), n + ' ניסיונות', found, known]);
+  }
+  const brute = Math.pow(26, TM_LEN);
+  $('tm-out').innerHTML = '<p>לכל מיקום מנסים A, B, C… עד שה"זמן" גדל — סימן שהתו נכון והבדיקה המשיכה לתו הבא:</p>' + table(['מיקום', 'כמה ניסו', 'התו', 'ידוע עד עכשיו'], rows) +
+    '<div class="out">secret found: ' + known + (known === TM_SECRET ? ' ✓' : '') + '\ntiming attack: ' + tries + ' guesses   (at most 26 · ' + TM_LEN + ' = ' + (26 * TM_LEN) + ')\nbrute force:   up to 26^' + TM_LEN + ' = ' + brute.toLocaleString('en-US') + ' guesses</div>';
+}
+
+/* old links: an anchor that moved to another page (after chapters were split) */
+(function(){var M={"home": "index.html", "ch0": "ch0.html", "bits": "ch0.html", "primes": "ch0.html", "notation": "ch0.html", "security-bits": "ch0.html", "ch1": "ch1.html", "ar": "ch1.html", "kerckhoffs": "ch1.html", "atbash": "ch1.html", "caesar": "ch1.html", "cz-in": "ch1.html", "cz-k": "ch1.html", "cz-out": "ch1.html", "affine": "ch1.html", "af-in": "ch1.html", "af-a": "ch1.html", "af-b": "ch1.html", "af-out": "ch1.html", "substitution": "ch1.html", "xor": "ch1.html", "xr-p": "ch1.html", "xr-k": "ch1.html", "xr-out": "ch1.html", "otp": "ch1.html", "ch1-2": "ch1-2.html", "attacks": "ch1-2.html", "tm-g": "ch1-2.html", "tm-out": "ch1-2.html", "rng": "ch1-2.html", "stream-block": "ch1-2.html", "ecb": "ch1-2.html", "ar2": "ch1-2.html", "modes": "ch1-2.html", "ar3": "ch1-2.html", "ch1-sum": "ch1-2.html", "security-basics": "ch1-2.html", "ch2": "ch2.html", "modulo": "ch2.html", "clk": "ch2.html", "groups-zm": "ch2.html", "euclid": "ch2.html", "eea": "ch2.html", "ee-a": "ch2.html", "ee-b": "ch2.html", "ee-out": "ch2.html", "phi": "ch2.html", "fermat": "ch2.html", "ch2-2": "ch2-2.html", "rsa": "ch2-2.html", "rsa-enc": "ch2-2.html", "rsa-example": "ch2-2.html", "rsa-p": "ch2-2.html", "rsa-q": "ch2-2.html", "rsa-e": "ch2-2.html", "rsa-m": "ch2-2.html", "rsa-out": "ch2-2.html", "sam": "ch2-2.html", "sm-x": "ch2-2.html", "sm-e": "ch2-2.html", "sm-n": "ch2-2.html", "sm-out": "ch2-2.html", "side-channel": "ch2-2.html", "ch2-sum": "ch2-2.html", "ch3": "ch3.html", "ar4": "ch3.html", "groups": "ch3.html", "order": "ch3.html", "cyclic": "ch3.html", "cyc-svg": "ch3.html", "gr-p": "ch3.html", "gr-out": "ch3.html", "dh": "ch3.html", "dh-p": "ch3.html", "dh-g": "ch3.html", "dh-a": "ch3.html", "dh-b": "ch3.html", "dh-out": "ch3.html", "ch3-2": "ch3-2.html", "dlp": "ch3-2.html", "bsgs": "ch3-2.html", "bs-p": "ch3-2.html", "bs-g": "ch3-2.html", "bs-y": "ch3-2.html", "bs-out": "ch3-2.html", "dlp-compare": "ch3-2.html", "mitm": "ch3-2.html", "ar5": "ch3-2.html", "ar6": "ch3-2.html", "ch3-sum": "ch3-2.html", "hw1": "hw1.html", "quiz": "hw1.html", "quiz-box": "hw1.html", "quiz-score": "hw1.html", "ch4": "ch4.html", "why-symmetric": "ch4.html", "des-intro": "ch4.html", "confusion-diffusion": "ch4.html", "av-x": "ch4.html", "av-k": "ch4.html", "av-b": "ch4.html", "av-out": "ch4.html", "des-overview": "ch4.html", "d1": "ch4.html", "ip": "ch4.html", "feistel": "ch4.html", "d2": "ch4.html", "f-function": "ch4.html", "d3": "ch4.html", "sbox": "ch4.html", "sb-i": "ch4.html", "sb-x": "ch4.html", "sb-out": "ch4.html", "ch4-2": "ch4-2.html", "key-schedule": "ch4-2.html", "des-decrypt": "ch4-2.html", "des-x": "ch4-2.html", "des-k": "ch4-2.html", "des-out": "ch4-2.html", "des-attacks": "ch4-2.html", "double-des": "ch4-2.html", "d4": "ch4-2.html", "d5": "ch4-2.html", "triple-des": "ch4-2.html", "ch4-sum": "ch4-2.html", "ch5": "ch5.html", "aes-history": "ch5.html", "aes-params": "ch5.html", "aes-state": "ch5.html", "aes-round": "ch5.html", "a1": "ch5.html", "subbytes": "ch5.html", "asb-x": "ch5.html", "asb-out": "ch5.html", "shiftrows": "ch5.html", "sr-x": "ch5.html", "sr-out": "ch5.html", "mixcolumns": "ch5.html", "addroundkey": "ch5.html", "ch5-2": "ch5-2.html", "aes-last-round": "ch5-2.html", "aes-x": "ch5-2.html", "aes-k": "ch5-2.html", "aes-out": "ch5-2.html", "aav-x": "ch5-2.html", "aav-k": "ch5-2.html", "aav-b": "ch5-2.html", "aav-out": "ch5-2.html", "aes-decrypt": "ch5-2.html", "aesd-x": "ch5-2.html", "aesd-k": "ch5-2.html", "aesd-out": "ch5-2.html", "galois": "ch5-2.html", "ch5-sum": "ch5-2.html", "ch6": "ch6.html", "sig-why": "ch6.html", "sig-interface": "ch6.html", "sig-props": "ch6.html", "sig-symmetric": "ch6.html", "sig-keys": "ch6.html", "keyquiz": "ch6.html", "rsa-sig": "ch6.html", "sg-p": "ch6.html", "sg-q": "ch6.html", "sg-e": "ch6.html", "sg-m": "ch6.html", "sg-m2": "ch6.html", "sg-s2": "ch6.html", "sg-out": "ch6.html", "small-e": "ch6.html", "forgery": "ch6.html", "fg-n": "ch6.html", "fg-e": "ch6.html", "fg-s": "ch6.html", "fg-out": "ch6.html", "forgery-dos": "ch6.html", "padding": "ch6.html", "pd-n": "ch6.html", "pd-e": "ch6.html", "pd-k": "ch6.html", "pd-out": "ch6.html", "hash-sign": "ch6.html", "sig-practice": "ch6.html", "ch6-sum": "ch6.html", "ch7": "ch7.html", "hash-why": "ch7.html", "bs2-n": "ch7.html", "bs2-e": "ch7.html", "bs2-d": "ch7.html", "bs2-a": "ch7.html", "bs2-b": "ch7.html", "bs2-out": "ch7.html", "hash-reqs": "ch7.html", "sh-a": "ch7.html", "sh-b": "ch7.html", "sh-out": "ch7.html", "checksum": "ch7.html", "hash-props": "ch7.html", "pigeonhole": "ch7.html", "birthday": "ch7.html", "bd-n": "ch7.html", "bd-t": "ch7.html", "bd-bits": "ch7.html", "bd-out": "ch7.html", "merkle-damgard": "ch7.html", "mdA": "ch7.html", "hash-history": "ch7.html", "passwords": "ch7.html", "sl-p": "ch7.html", "sl-a": "ch7.html", "sl-b": "ch7.html", "sl-out": "ch7.html", "hash-flame": "ch7.html", "ch7-sum": "ch7.html", "hw2": "hw2.html", "hw2-said": "hw2.html", "hw2-theory": "hw2.html", "hw2-check": "hw2.html", "hw2-traps": "hw2.html", "ch8": "ch8.html", "btc-why": "ch8.html", "btc-keys": "ch8.html", "btc-wallets": "ch8.html", "btc-tx": "ch8.html", "tx-in": "ch8.html", "tx-outs": "ch8.html", "tx-out": "ch8.html", "btc-checks": "ch8.html", "btc-gossip": "ch8.html", "merkle-tree": "ch8.html", "mk-tx": "ch8.html", "mk-k": "ch8.html", "mk-out": "ch8.html", "ch8-2": "ch8-2.html", "btc-pow": "ch8-2.html", "pw-data": "ch8-2.html", "pw-k": "ch8-2.html", "pw-out": "ch8-2.html", "btc-difficulty": "ch8-2.html", "df-days": "ch8-2.html", "df-out": "ch8-2.html", "btc-consensus": "ch8-2.html", "btc-51": "ch8-2.html", "btc-reward": "ch8-2.html", "btc-pools": "ch8-2.html", "pl-sh": "ch8-2.html", "pl-r": "ch8-2.html", "pl-f": "ch8-2.html", "pl-out": "ch8-2.html", "ch8-3": "ch8-3.html", "btc-forks": "ch8-3.html", "btc-attacks": "ch8-3.html", "btc-privacy": "ch8-3.html", "btc-lifecycle": "ch8-3.html", "btc-limits": "ch8-3.html", "btc-exchanges": "ch8-3.html", "crypto-in-btc": "ch8-3.html", "ch8-sum": "ch8-3.html", "ch9": "ch9.html", "bc-model": "ch9.html", "bc-state": "ch9.html", "smart-contracts": "ch9.html", "gas": "ch9.html", "gs-g": "ch9.html", "gs-c": "ch9.html", "gs-p": "ch9.html", "gs-out": "ch9.html", "pos": "ch9.html", "bc-offchain": "ch9.html", "ch9-sum": "ch9.html"};var h=decodeURIComponent(location.hash.slice(1));if(h&&!document.getElementById(h)&&M[h])location.replace(M[h]+"#"+h);})();

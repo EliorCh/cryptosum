@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה · קריפטוגרפיה שימושית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap here" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="sub" href="#ch3-2">פתיחה</a>
+<a class="sub" href="#dlp">בעיית הלוג הדיסקרטי (DLP)</a>
+<a class="sub" href="#bsgs">התקפות על DLP: Baby-Step Giant-Step</a>
+<a class="sub" href="#dlp-compare">השוואת ההתקפות ולמה עקומים אליפטיים</a>
+<a class="sub" href="#mitm">התקפה על DH: אדם בתווך (Man-in-the-Middle)</a>
+<a class="sub" href="#ch3-sum">סיכום ותרגול — פרק 3</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<h2 class="chapter" id="ch3-2"><span class="num">3ב</span>בעיית הלוג הדיסקרטי והתקפות עליה</h2>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch3.html">3א</a>).</div>
+<h3 id="dlp"><span class="sec">3.7</span>בעיית הלוג הדיסקרטי (<bdi dir="ltr">DLP</bdi>)</h3>
+<div class="box formula"><div class="box-head">📐 הבעיה</div><div class="box-body">
+<p>בהינתן <span class="ltr">g, y, p</span>, מצא <bdi dir="ltr">x</bdi> כך ש:</p>
+$$g^x \equiv y \pmod p$$
+<p>ובחבורה ציקלית כללית <span class="ltr">G = ⟨α⟩</span> (הבעיה המוכללת, <span class="term">GDLP</span>): בהינתן <span class="ltr">β ∈ G</span>, מצא <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">α^x = β</span>.</p>
+</div></div>
+<div class="tbl-wrap"><table>
+<tr><th>⚡ הכיוון הקל</th><th>🛑 הכיוון הקשה</th></tr>
+<tr><td>נתונים <span class="ltr">g, x, p</span> ← מחשבים <span class="ltr">y = g^x mod p</span> בריבוע וכפל: <span class="ltr">O(log x)</span> כפלים. מהיר גם ל־<span class="ltr">x ≈ 10^300</span>.</td><td>נתונים <span class="ltr">g, y, p</span> ← מוצאים <bdi dir="ltr">x</bdi>. אין אלגוריתם יעיל כללי. הטוב ביותר ל־<span class="ltr">Zp*</span> הוא תת־אקספוננציאלי.</td></tr>
+</table></div>
+<div class="box example"><div class="box-head">✏️ <span class="ltr">5^x ≡ 56 (mod 97)</span> בכוח גס</div><div class="box-body">
+<p class="mathline"><span class="ltr">5¹=5, 5²=25, 5³=125≡28, 5⁴=140≡43, … , 5³⁷≡56 ✓</span></p>
+<p>התשובה <span class="ltr">x = 37</span>. עבור <bdi dir="ltr">p=97</bdi> זה 37 ניסיונות; עבור <bdi dir="ltr">p</bdi> של 2,048 ביט — בלתי אפשרי.</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 הקשר בין <bdi dir="ltr">DLP</bdi> לבין <bdi dir="ltr">Diffie-Hellman</bdi></div><div class="box-body">
+<p>בפרוטוקול <bdi dir="ltr">DH</bdi> (3.6) הערך הציבורי של אליס הוא:</p>
+<p class="mathline"><span class="ltr">A = gᵃ mod p</span></p>
+<p>איב רואה את <bdi dir="ltr">A</bdi>, את <bdi dir="ltr">g</bdi> ואת <bdi dir="ltr">p</bdi> על הערוץ. למצוא את הסוד <bdi dir="ltr">a</bdi> מתוך הנתונים האלה זו <strong>בדיוק</strong> בעיית הלוג הדיסקרטי — עם <span class="ltr">y = A</span> ו־<span class="ltr">x = a</span>.</p>
+<p>אם איב הייתה יודעת לפתור <bdi dir="ltr">DLP</bdi>, היא הייתה מוצאת את <bdi dir="ltr">a</bdi>, ואז מחשבת בעצמה את המפתח בדיוק כמו אליס:</p>
+<p class="mathline"><span class="ltr">K = Bᵃ mod p</span></p>
+<p><strong>המסקנה:</strong> <bdi dir="ltr">Diffie-Hellman</bdi> בטוח לכל היותר כמו שה־<bdi dir="ltr">DLP</bdi> קשה. אם יימצא אלגוריתם יעיל ל־<bdi dir="ltr">DLP</bdi> — <bdi dir="ltr">DH</bdi> נשבר. לכן ההתקפות על <bdi dir="ltr">DLP</bdi> בסעיף הבא הן בעצם התקפות על <bdi dir="ltr">DH</bdi>, והן אלה שקובעות כמה גדול <bdi dir="ltr">p</bdi> צריך להיות.</p>
+</div></div>
+
+<h3 id="bsgs"><span class="sec">3.8</span>התקפות על <bdi dir="ltr">DLP</bdi>: <bdi dir="ltr">Baby-Step Giant-Step</bdi></h3>
+<div class="tbl-wrap"><table>
+<tr><th>שיטה</th><th>הרעיון</th><th>זמן</th></tr>
+<tr><td>1. 🔍 כוח גס</td><td>מנסים <span class="ltr">α¹, α², …</span> עד שמגיעים ל־β.</td><td class="num">O(n)</td></tr>
+<tr><td>2. 👣 שורש ריבועי</td><td><span class="term">Baby-Step Giant-Step</span> (שנקס) ו־<span class="term">Pollard's ρ</span>.</td><td class="num">O(√n)</td></tr>
+<tr><td>3. 📈 <span class="term">Index Calculus</span></td><td>תת־אקספוננציאלי, עובד רק בחבורות מסוימות (<span class="ltr">Zp*</span> ו־<span class="ltr">GF(2^m)*</span>).</td><td class="num">L_p[1/3, c]</td></tr>
+</table></div>
+<div class="box theory"><div class="box-head">📘 הרעיון של <bdi dir="ltr">BSGS</bdi> — לפרק את <bdi dir="ltr">x</bdi> לשני חלקים</div><div class="box-body">
+<p>נבחר <span class="ltr">m = ⌈√n⌉</span>. כל <bdi dir="ltr">x</bdi> בין 0 ל־<span class="ltr">n−1</span> אפשר לכתוב כ־<span class="ltr">x = i·m + j</span> עם <span class="ltr">0 ≤ i, j &lt; m</span> (כמו מנה ושארית בחלוקה ב־<bdi dir="ltr">m</bdi>). אז:</p>
+$$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
+<p>הצד השמאלי תלוי רק ב־<bdi dir="ltr">j</bdi> ("צעדי תינוק" — שומרים בטבלה), הצד הימני רק ב־<bdi dir="ltr">i</bdi> ("צעדי ענק"). במקום <bdi dir="ltr">n</bdi> ניסיונות — <bdi dir="ltr">m</bdi> חישובים לכל צד, ובדיקה בטבלה. <strong>זמן וזיכרון <span class="ltr">O(√n)</span>.</strong></p>
+</div></div>
+<div class="box formula"><div class="box-head">📐 האלגוריתם</div><div class="box-body">
+<ol>
+<li><span class="ltr">m ← ⌈√n⌉</span>.</li>
+<li>לכל <span class="ltr">j = 0 … m−1</span>: מחשבים <span class="ltr">g^j</span> ושומרים <span class="ltr">(g^j, j)</span> בטבלה <bdi dir="ltr">T</bdi>.</li>
+<li>מחשבים <span class="ltr">γ = g^m</span>, ואת ההופכי <span class="ltr">γ⁻¹</span>.</li>
+<li>לכל <span class="ltr">i = 0 … m−1</span>: מחשבים <span class="ltr">β · γ^(−i)</span> (כל פעם כופלים ב־<span class="ltr">γ⁻¹</span>).</li>
+<li>אם הערך נמצא ב־<bdi dir="ltr">T</bdi> כ־<span class="ltr">(g^j, j)</span>: מחזירים <span class="ltr">x = i·m + j</span>.</li>
+<li>אם אין התאמה: אין פתרון (או ש־<bdi dir="ltr">n</bdi> שגוי).</li>
+</ol>
+</div></div>
+<div class="box example"><div class="box-head">✏️ <bdi dir="ltr">BSGS</bdi> על <span class="ltr">5^x ≡ 56 (mod 97)</span></div><div class="box-body">
+<p>גודל החבורה <span class="ltr">n = 96</span>, ולכן <span class="ltr">m = ⌈√96⌉ = 10</span>.</p>
+<p><strong>צעדי תינוק</strong> — <span class="ltr">5^j mod 97</span>:</p>
+<div class="tbl-wrap"><table>
+<tr><th class="num">j</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td></tr>
+<tr><th class="num">5ʲ</th><td class="num">1</td><td class="num">5</td><td class="num">25</td><td class="num">28</td><td class="num">43</td><td class="num">21</td><td class="num">8</td><td class="num" style="background:#fff3cf;font-weight:700">40</td><td class="num">6</td><td class="num">30</td></tr>
+</table></div>
+<p><strong>צעד הענק:</strong> <span class="ltr">γ = 5^10 ≡ 53</span>, וההופכי <span class="ltr">γ⁻¹ = 11</span> (כי <span class="ltr">53·11 = 583 = 6·97 + 1</span>). את ההופכי אפשר למצוא באוקלידס המורחב (2.5), או לפי פרמה: מודולו ראשוני מתקיים <span class="ltr">γ⁻¹ = γ^(p−2) mod p</span>, כי <span class="ltr">γ · γ^(p−2) = γ^(p−1) ≡ 1</span>.</p>
+<p>בכל צעד ענק כופלים ב־<span class="ltr">γ⁻¹</span>, כלומר "מורידים <bdi dir="ltr">m</bdi> מהמעריך". מחפשים מתי נוחתים על ערך שכבר נמצא בטבלת התינוק.</p>
+<div class="tbl-wrap"><table>
+<tr><th class="num">i</th><th>β · γ⁻ⁱ</th><th>בטבלה?</th></tr>
+<tr><td class="num">0</td><td class="num">56</td><td>לא</td></tr>
+<tr><td class="num">1</td><td class="num">56·11 = 616 ≡ 34</td><td>לא</td></tr>
+<tr><td class="num">2</td><td class="num">34·11 = 374 ≡ 83</td><td>לא</td></tr>
+<tr class="hl"><td class="num">3</td><td class="num">83·11 = 913 ≡ 40</td><td>כן! <span class="ltr">j = 7</span></td></tr>
+</table></div>
+<p><span class="ltr">x = i·m + j = 3·10 + 7 = 37</span> ✓ — 10 צעדי תינוק ו־4 צעדי ענק, במקום 37 ניסיונות.</p>
+</div></div>
+<div class="lab"><h5>מעבדה: <bdi dir="ltr">BSGS</bdi></h5>
+<div class="row"><label>p <input id="bs-p" value="97"></label><label>g <input id="bs-g" value="5"></label><label>β (y) <input id="bs-y" value="56"></label><button onclick="bsgsRun()">פתור</button></div>
+<div id="bs-out"></div></div>
+
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">BSGS</bdi> על הלוח: <span class="ltr">2^x ≡ 9 (mod 23)</span> — והתעלומה של שתי התשובות</div><div class="box-body">
+<p>בכיתה בחרו <span class="ltr">m = ⌈√23⌉ = 5</span>.</p>
+<p><strong>צעדי תינוק</strong> — <span class="ltr">2^j mod 23</span>:</p>
+<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:420px">
+<tr><th class="num">j</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><th class="num">2ʲ</th><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">16</td></tr>
+</table></div>
+<p><strong>צעד הענק:</strong> <span class="ltr">2⁵ = 32 ≡ 9</span>, וההופכי שלו <span class="ltr">2^(−5) ≡ 18</span>, כי <span class="ltr">9 · 18 = 162 = 7 · 23 + 1</span>.</p>
+<div class="tbl-wrap"><table>
+<tr><th class="num">i</th><th>β · 18ⁱ</th><th>בטבלה?</th><th>x = i·m + j</th></tr>
+<tr><td class="num">0</td><td class="num">9</td><td>לא</td><td>—</td></tr>
+<tr class="hl"><td class="num">1</td><td class="num">9·18 = 162 ≡ 1</td><td>כן, <span class="ltr">j = 0</span></td><td class="num">1·5 + 0 = 5</td></tr>
+<tr><td class="num">2</td><td class="num">1·18 = 18</td><td>לא</td><td>—</td></tr>
+<tr class="hl"><td class="num">3</td><td class="num">18·18 = 324 ≡ 2</td><td>כן, <span class="ltr">j = 1</span></td><td class="num">3·5 + 1 = 16</td></tr>
+</table></div>
+<p>בדיקה: <span class="ltr">2⁵ ≡ 9</span> ✓ וגם <span class="ltr">2^16 ≡ 9</span> ✓. בכיתה זה נשאר כשאלה פתוחה — <strong>למה יש שתי תשובות?</strong></p>
+<details class="reveal"><summary>ההסבר</summary><div>
+<p><strong>2 אינו יוצר של <span class="ltr">Z23*</span>.</strong> הסדר שלו הוא 11 ולא 22:</p>
+<p class="mathline"><span class="ltr">2^11 = 2048 = 89 · 23 + 1 ≡ 1</span></p>
+<p>לכן החזקות של 2 חוזרות כל 11 צעדים, ו־<span class="ltr">2^x ≡ 9</span> נכון לכל <span class="ltr">x = 5, 16, 27, …</span> — כלומר <span class="ltr">x ≡ 5 (mod 11)</span>. שתי התשובות נכונות, ו־5 היא הקטנה ביותר.</p>
+<p>זו בדיוק הסיבה שב־<bdi dir="ltr">Diffie-Hellman</bdi> דורשים ש־<bdi dir="ltr">g</bdi> יהיה <strong>יוצר</strong> (3.5): עם יוצר, לכל <bdi dir="ltr">y</bdi> יש <bdi dir="ltr">x</bdi> אחד בלבד בטווח <span class="ltr">0 … p−2</span>.</p>
+<p><strong>הערה טכנית:</strong> ב־<bdi dir="ltr">BSGS</bdi> בוחרים <span class="ltr">m = ⌈√n⌉</span> כאשר <bdi dir="ltr">n</bdi> הוא <strong>גודל החבורה</strong> (או הסדר של <bdi dir="ltr">g</bdi>) — כאן 22 או 11, לא 23. מכיוון ש־<span class="ltr">m² = 25 ≥ 22</span>, הבחירה <span class="ltr">m = 5</span> עדיין מכסה את כל האפשרויות, כך שהחישוב תקין.</p>
+</div></details>
+<p><strong>מה המרצה אמר שצריך לזכור:</strong> לא את החישוב, אלא את הרעיון — מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה (בטבלת גיבוב, כך שכל חיפוש הוא צעד אחד), ומשווים אליה את הצד השני. אותו רעיון בדיוק חוזר ב־<bdi dir="ltr">Meet-in-the-Middle</bdi> על <bdi dir="ltr">2-DES</bdi> (<a href="ch4-2.html#double-des">פרק 4</a>).</p>
+</div></div>
+
+<h3 id="dlp-compare"><span class="sec">3.9</span>השוואת ההתקפות ולמה עקומים אליפטיים</h3>
+<div class="tbl-wrap"><table>
+<tr><th>אלגוריתם</th><th>זמן</th><th>זיכרון</th><th>דטרמיניסטי?</th></tr>
+<tr><td>כוח גס</td><td class="num">O(n)</td><td class="num">O(1)</td><td>כן</td></tr>
+<tr><td>BSGS</td><td class="num">O(√n)</td><td class="num">O(√n)</td><td>כן</td></tr>
+<tr><td>Pollard ρ</td><td class="num">O(√n)</td><td class="num">O(1)</td><td>לא (הסתברותי)</td></tr>
+<tr><td>Index Calculus</td><td class="num">L_p[1/3, c]</td><td>פולינומי</td><td>לא (הסתברותי)</td></tr>
+</table></div>
+<div class="box warn"><div class="box-head">⚠️ <bdi dir="ltr">BSGS</bdi> מול <bdi dir="ltr">Pollard</bdi> ρ</div><div class="box-body"><p><bdi dir="ltr">BSGS</bdi> דורש זיכרון <span class="ltr">O(√n)</span> והוא דטרמיניסטי. <span class="term">Pollard ρ</span> מגיע לאותו זמן עם זיכרון קבוע, אבל הוא אלגוריתם <strong>הסתברותי</strong> (מבוסס הליכה אקראית והתנגשויות).</p></div></div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — איך בוחרים את גודל <bdi dir="ltr">p</bdi> — החשבון מהכיתה</div><div class="box-body">
+<ol>
+<li><strong>כמה פעולות זה "בלתי אפשרי"?</strong> בערך <span class="ltr">2^128</span> — גם כל המחשבים בעולם יחד לא יגיעו לזה.</li>
+<li><strong>אילו רק כוח גס היה קיים</strong> (<span class="ltr">O(p)</span>), היה מספיק <bdi dir="ltr">p</bdi> של כ־128 ביט.</li>
+<li><strong>אבל <bdi dir="ltr">BSGS</bdi> עובד בשורש</strong> (<span class="ltr">O(√p)</span>), כלומר "חוצה" את מספר הביטים. כדי להישאר עם <span class="ltr">2^128</span> צריך <span class="ltr">p ≈ 2^256</span>.</li>
+<li><strong>ו־<bdi dir="ltr">Index Calculus</bdi> מהיר עוד יותר</strong> ב־<span class="ltr">Zp*</span>. היא הסיבה שבפועל משתמשים ב־<bdi dir="ltr">p</bdi> של 2,048 עד 4,096 ביט. המרצה סיפר שבעבר, לפני שההתקפה הזו הייתה ידועה, השתמשו במפתחות קטנים יותר — והם נשברו.</li>
+<li>על עקומים אליפטיים <bdi dir="ltr">Index Calculus</bdi> לא עובד ← שם נשארים כ־256 ביט.</li>
+</ol>
+<p>את הסימון <span class="ltr">L_p[1/3, c]</span> לא צריך לזכור.</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 שני מונחים מהטבלה</div><div class="box-body">
+<p><strong>תת־אקספוננציאלי:</strong> מהיר יותר מכל <span class="ltr">2^(c·k)</span> (כש־<bdi dir="ltr">k</bdi> הוא מספר הביטים של <bdi dir="ltr">p</bdi>), אבל איטי יותר מכל פולינום ב־<bdi dir="ltr">k</bdi>. הסימון <span class="ltr">L_p[1/3, c]</span> מתאר זמן כזה. בפועל: לא מספיק להכפיל את גודל <bdi dir="ltr">p</bdi> כדי להכפיל את הביטחון, ולכן ב־<span class="ltr">Zp*</span> צריך <bdi dir="ltr">p</bdi> של אלפי ביטים.</p>
+<p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> חבורה שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr">DLP</bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8.html#btc-keys">8.2</a>).</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 המסקנות המעשיות</div><div class="box-body">
+<ul>
+<li>התקפות השורש הריבועי עובדות <strong>בכל</strong> חבורה ← חבורה בגודל <span class="ltr">2^256</span> נותנת לכל היותר <span class="ltr">2^128</span> ביטחון.</li>
+<li><span class="term">Index Calculus</span> תת־אקספוננציאלי ב־<span class="ltr">Zp*</span> ← צריך <bdi dir="ltr">p</bdi> גדול מאוד (2,048–4,096 ביט), בדיוק כמו <bdi dir="ltr">n</bdi> ב־<bdi dir="ltr">RSA</bdi>.</li>
+<li>Index Calculus <strong>לא עובד</strong> על עקומים אליפטיים ← <bdi dir="ltr">ECC</bdi> מסתפק בכ־256 ביט לביטחון של 128 ביט.</li>
+</ul>
+<p>חבורות ציקליות בשימוש: <span class="ltr">Zp*</span>, <span class="ltr">GF(2^m)*</span>, ונקודות על עקום אליפטי (החזקה ביותר לגודל נתון).</p>
+</div></div>
+
+
+<h3 id="mitm"><span class="sec">3.10</span>התקפה על <bdi dir="ltr">DH</bdi>: אדם בתווך (<bdi dir="ltr">Man-in-the-Middle</bdi>)</h3>
+<p><bdi dir="ltr">DH</bdi> פותר הפצת מפתחות, אבל <strong>לא מספק אימות:</strong> אליס לא יודעת שה־<bdi dir="ltr">B</bdi> שקיבלה באמת הגיע מבוב.</p>
+<figure>
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="14">
+  <defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker>
+  <marker id="ar6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+  <rect x="20" y="70" width="140" height="80" rx="12" fill="#eef4ff" stroke="#2563eb"/><text x="90" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17">Alice</text><text x="90" y="130" text-anchor="middle">secret a</text>
+  <rect x="310" y="70" width="140" height="80" rx="12" fill="#fde8e8" stroke="#b91c1c"/><text x="380" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17" fill="#b91c1c">Eve</text><text x="380" y="130" text-anchor="middle">secret e</text>
+  <rect x="600" y="70" width="140" height="80" rx="12" fill="#edf8f0" stroke="#15803d"/><text x="670" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17">Bob</text><text x="670" y="130" text-anchor="middle">secret b</text>
+  <path d="M160 88 H306" stroke="#14213d" stroke-width="2" marker-end="url(#ar5)"/><text x="233" y="80" text-anchor="middle">A = gᵃ</text>
+  <path d="M310 132 H164" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar6)"/><text x="237" y="150" text-anchor="middle" fill="#b91c1c">E = gᵉ</text>
+  <path d="M600 88 H454" stroke="#14213d" stroke-width="2" marker-end="url(#ar5)"/><text x="527" y="80" text-anchor="middle">B = gᵇ</text>
+  <path d="M450 132 H596" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar6)"/><text x="523" y="150" text-anchor="middle" fill="#b91c1c">E = gᵉ</text>
+  <text x="200" y="200" text-anchor="middle" fill="#b91c1c">K₁ = gᵃᵉ</text>
+  <text x="560" y="200" text-anchor="middle" fill="#b91c1c">K₂ = gᵇᵉ</text>
+  <text x="380" y="235" text-anchor="middle" font-family="Heebo" font-size="15" direction="rtl">איב מפענחת עם K₁, קוראת, מצפינה מחדש עם K₂ ומעבירה הלאה</text>
+</svg>
+</figure>
+<div class="tbl-wrap"><table>
+<tr><th>שלב</th><th>מה קורה</th></tr>
+<tr><td class="num">1</td><td>אליס שולחת <span class="ltr">A</span>; איב עוצרת ושולחת לבוב <span class="ltr">E = gᵉ</span> משלה.</td></tr>
+<tr><td class="num">2</td><td>בוב שולח <span class="ltr">B</span>; איב עוצרת ושולחת לאליס <span class="ltr">E</span>.</td></tr>
+<tr><td class="num">3</td><td>אליס מחשבת <span class="ltr">K₁ = Eᵃ = gᵃᵉ</span> — משותף עם איב. בוב מחשב <span class="ltr">K₂ = Eᵇ = gᵇᵉ</span> — גם הוא משותף עם איב.</td></tr>
+<tr><td class="num">4</td><td>איב מפענחת כל הודעה, קוראת (ואולי משנה), מצפינה מחדש ומעבירה. אליס ובוב בטוחים שהם מדברים ישירות.</td></tr>
+</table></div>
+<div class="keypoint">💡 <b>שורש הבעיה: אין אימות.</b> שימו לב — איב <strong>לא פתרה</strong> <bdi dir="ltr">DLP</bdi>. היא לא שברה את המתמטיקה, היא פשוט התחזתה.</div>
+<div class="box theory"><div class="box-head">📘 איך מתקנים: לחתום על הערכים הציבוריים</div><div class="box-body">
+<p>צריך דרך שבה אליס תוכל לבדוק ש־<bdi dir="ltr">B</bdi> באמת נשלח על ידי בוב. הפתרון: בוב <strong>חותם דיגיטלית</strong> על <bdi dir="ltr">B</bdi> עם מפתח פרטי שלו (חתימות דיגיטליות — <a href="ch6.html">פרק 6</a>), ואליס בודקת את החתימה עם המפתח הציבורי של בוב. איב יכולה להחליף את <bdi dir="ltr">B</bdi>, אבל לא יכולה לייצר חתימה תקפה של בוב על הערך שלה.</p>
+<p>ומאיפה אליס יודעת שהמפתח הציבורי הוא באמת של בוב? מ<strong>תעודה</strong> (<span class="term">certificate</span>) שגוף מוסמך חתם עליה — זו תשתית ה־<span class="term">PKI</span>. כך עובד <bdi dir="ltr">TLS</bdi>: השרת שולח ערך <bdi dir="ltr">DH</bdi> חתום ותעודה, והדפדפן בודק את שניהם.</p>
+</div></div>
+
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — איב לא רק קוראת — היא גם משנה</div><div class="box-body">
+<p>בהתקפת אדם בתווך איב מפענחת כל הודעה עם <span class="ltr">K₁</span> ויכולה גם <strong>לשנות</strong> אותה לפני שהיא מצפינה מחדש עם <span class="ltr">K₂</span>: "תעביר לי 100 שקל" הופך ל"תעביר לי מיליון שקל". אליס ובוב לא יכולים לגלות.</p>
+<p><strong>ואחרי שיש מפתח משותף — מה עושים איתו?</strong> מצפינים איתו בצופן <strong>סימטרי</strong> (פרק 4). המרצה הדגיש שגם ב־<bdi dir="ltr">RSA</bdi>, כשצריך להעביר הרבה מידע, לא מצפינים את כולו ב־<bdi dir="ltr">RSA</bdi> כי הוא איטי: משתמשים ב־<bdi dir="ltr">RSA</bdi> או ב־<bdi dir="ltr">DH</bdi> רק כדי להעביר מפתח, ואת שאר המידע מצפינים סימטרית.</p>
+</div></div>
+<h3 id="ch3-sum"><span class="sec">3.11</span>סיכום ותרגול — פרק 3</h3>
+<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<ul>
+<li><strong>חבורה:</strong> סגירות, אסוציאטיביות, נייטרלי, הופכי (+ קומוטטיביות ← אבלית). <span class="ltr">(Z9, ×)</span> אינה חבורה, <span class="ltr">Z9*</span> כן.</li>
+<li><strong>סדר:</strong> החזקה הקטנה שנותנת 1; מחלק את גודל החבורה (לגראנז׳).</li>
+<li><strong>יוצר:</strong> איבר מסדר <span class="ltr">p−1</span>; יש <span class="ltr">φ(p−1)</span> כאלה; בודקים עם <span class="ltr">g^((p−1)/q) ≠ 1</span>.</li>
+<li><strong>DH:</strong> <span class="ltr">A = gᵃ, B = gᵇ, K = Bᵃ = Aᵇ = gᵃᵇ</span> (הכול מודולו <bdi dir="ltr">p</bdi>).</li>
+<li><strong>DLP:</strong> חזקה קלה, לוג קשה. <bdi dir="ltr">BSGS</bdi> ב־<span class="ltr">O(√n)</span>.</li>
+<li><strong>MITM:</strong> <bdi dir="ltr">DH</bdi> בלי אימות פגיע; פתרון — חתימות / תעודות.</li>
+</ul>
+</div></div>
+<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<p><strong>1.</strong> מצא את <span class="ltr">ord(2)</span> ב־<span class="ltr">Z7*</span>. האם 2 יוצר? מצא יוצר של <span class="ltr">Z7*</span>.</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">2¹=2, 2²=4, 2³=8≡1</span> ← <span class="ltr">ord(2)=3 &lt; 6</span>, לא יוצר. נבדוק 3: <span class="ltr">p−1 = 6 = 2·3</span>; <span class="ltr">3³ = 27 ≡ 6 ≠ 1</span>, <span class="ltr">3² = 9 ≡ 2 ≠ 1</span> ← 3 יוצר. (היוצרים: <span class="ltr">{3, 5}</span>, בדיוק <span class="ltr">φ(6) = 2</span>.)</p></div></details>
+<p><strong>2.</strong> <bdi dir="ltr">DH</bdi> עם <span class="ltr">p = 11, g = 2, a = 4, b = 8</span>. מה <bdi dir="ltr">A, B, K</bdi>?</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div></details>
+<p><strong>3.</strong> למה איב בהתקפת <bdi dir="ltr">MITM</bdi> לא צריכה לפתור <bdi dir="ltr">DLP</bdi>?</p>
+<details class="reveal"><summary>פתרון</summary><div><p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></details>
+<p><strong>4.</strong> כמה צעדים בערך דורש <bdi dir="ltr">BSGS</bdi> בחבורה בגודל <span class="ltr">2^64</span>?</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">m = √(2^64) = 2^32</span> — בערך <span class="ltr">2^32</span> צעדי תינוק ועוד עד <span class="ltr">2^32</span> צעדי ענק, וגם <span class="ltr">2^32</span> כניסות בטבלה. אפשרי על מחשב רגיל, ולכן חבורה כזו קטנה מדי.</p></div></details>
+</div></div>
+
+<div class="pager"><a class="prev" href="ch3.html"><small>▶ הקודם</small>פרק 3א — חבורות, סדר והחלפת מפתחות</a><a class="next" href="hw1.html"><small>הבא ◀</small>תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -3,17 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 4 — הצפנה סימטרית: DES · קריפטוגרפיה שימושית</title>
+<title>פרק 4א — DES: המבנה ורשת פייסטל · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,11 +22,14 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap here" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
+<a class="chap here" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
 <a class="sub" href="#ch4">פתיחה</a>
 <a class="sub" href="#why-symmetric">למה חוזרים להצפנה סימטרית?</a>
 <a class="sub" href="#des-intro">DES — היסטוריה ופרמטרים</a>
@@ -40,23 +39,21 @@ window.MathJax = {
 <a class="sub" href="#feistel">שלב 2: סבב פייסטל (Feistel)</a>
 <a class="sub" href="#f-function">שלב 3: הפונקציה f — מבפנים</a>
 <a class="sub" href="#sbox">שלב 4: תיבות ההחלפה (S-boxes)</a>
-<a class="sub" href="#key-schedule">שלב 5: תזמון המפתחות (Key Schedule)</a>
-<a class="sub" href="#des-decrypt">שלב 6: פענוח — ולמה הוא עובד</a>
-<a class="sub" href="#des-attacks">התקפות על DES</a>
-<a class="sub" href="#double-des">2-DES והתקפת Meet-in-the-Middle</a>
-<a class="sub" href="#triple-des">3-DES — הצפנה משולשת</a>
-<a class="sub" href="#ch4-sum">סיכום ותרגול — פרק 4</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
-<h2 class="chapter" id="ch4"><span class="num">4</span>הצפנה סימטרית: <bdi dir="ltr">DES</bdi></h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> XOR (<a href="ch1.html#xor">1.6</a>), צופן זרם מול בלוקים (<a href="ch1.html#stream-block">1.10</a>), מודלי התקפה (<a href="ch1.html#attacks">1.8</a>), בינארי (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
+<h2 class="chapter" id="ch4"><span class="num">4א</span><bdi dir="ltr">DES</bdi>: המבנה ורשת פייסטל</h2>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> XOR (<a href="ch1.html#xor">1.6</a>), צופן זרם מול בלוקים (<a href="ch1-2.html#stream-block">1.10</a>), מודלי התקפה (<a href="ch1-2.html#attacks">1.8</a>), בינארי (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <p class="hook">עד עכשיו עסקנו בהצפנה אסימטרית — מתמטיקה של מספרים גדולים. כאן חוזרים לעולם הסימטרי, ופותחים את "הקופסה השחורה" של צופן בלוקים אמיתי: <bdi dir="ltr">DES</bdi>. במבחן שואלים בעיקר על המבנה (רשת פייסטל, תפקיד כל רכיב), קריאת <bdi dir="ltr">S-box</bdi>, למה הפענוח עובד, ולמה <bdi dir="ltr">2-DES</bdi> לא נותן 112 ביט ביטחון.</p>
 
 <h3 id="why-symmetric"><span class="sec">4.1</span>למה חוזרים להצפנה סימטרית?</h3>
@@ -341,216 +338,9 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <p>זה לא מפריע לפענוח, כי במבנה פייסטל <bdi dir="ltr">f</bdi> אף פעם לא צריכה להתהפך (4.6).</p>
 <p>המרצה הוסיף: לחשדות סביב ה־<bdi dir="ltr">NSA</bdi> היה גם צד כזה — "למה דווקא הטבלאות האלה?", ואין הסבר רשמי לסדר של <bdi dir="ltr">E</bdi> ושל <bdi dir="ltr">IP</bdi>. ההמשך ב־4.11.</p>
 </div></div>
-<h3 id="key-schedule"><span class="sec">4.9</span>שלב 5: תזמון המפתחות (<bdi dir="ltr">Key Schedule</bdi>)</h3>
-<p>מהמפתח של 64 ביט צריך לייצר 16 מפתחות־סבב של 48 ביט כל אחד. התהליך:</p>
-<div class="tbl-wrap"><table>
-<tr><th>#</th><th>שלב</th><th>ביטים</th><th>מה קורה</th></tr>
-<tr><td class="num">1</td><td><strong>PC-1</strong></td><td class="num">64 → 56</td><td>זורקים את ביטי הזוגיות (8, 16, 24, …, 64) ומסדרים מחדש את השאר. מכאן אורך המפתח האפקטיבי: <span class="ltr">64 − 8 = 56</span>.</td></tr>
-<tr><td class="num">2</td><td><strong>פיצול</strong></td><td class="num">56 → 28 + 28</td><td>שני חצאים <span class="ltr">C0</span> ו־<span class="ltr">D0</span>.</td></tr>
-<tr><td class="num">3</td><td><strong>סיבוב <span class="ltr">LSi</span></strong></td><td class="num">28, 28</td><td>בכל סבב מסובבים את שני החצאים שמאלה ב־1 או 2 מקומות. זו <strong>רוטציה</strong> — הביטים שיוצאים משמאל חוזרים מימין, שום ביט לא הולך לאיבוד.</td></tr>
-<tr><td class="num">4</td><td><strong>PC-2</strong></td><td class="num">56 → 48</td><td>מתוך <span class="ltr">Ci‖Di</span> בוחרים 48 ביט ומסדרים אותם ← <span class="ltr">Ki</span>. 8 ביטים לא נבחרים: 9, 18, 22, 25, 35, 38, 43, 54.</td></tr>
-</table></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table">
-<tr><th>round i</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td><td class="num">10</td><td class="num">11</td><td class="num">12</td><td class="num">13</td><td class="num">14</td><td class="num">15</td><td class="num">16</td></tr>
-<tr><th>left shifts</th><td class="num" style="background:#fff3cf">1</td><td class="num" style="background:#fff3cf">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num" style="background:#fff3cf">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num" style="background:#fff3cf">1</td></tr>
-</table></div>
-<div class="box formula"><div class="box-head">📐 הסיבובים מסתכמים בסיבוב שלם</div><div class="box-body">
-<p>סבבים 1, 2, 9, 16 מסובבים ב־1; כל השאר ב־2:</p>
-$$\sum S_i = 4 \cdot 1 + 12 \cdot 2 = 28$$
-<p>וזה בדיוק אורך כל חצי. כלומר אחרי 16 סבבים כל חצי חזר למקומו המקורי: <span class="ltr">C16 = C0</span> ו־<span class="ltr">D16 = D0</span>. זה מה שהופך את תזמון המפתחות של הפענוח לפשוט (4.10).</p>
-</div></div>
-<div class="keypoint">💡 <b>תצפית:</b> כל מפתח־סבב <span class="ltr">Ki</span> הוא פשוט <strong>בחירה של 48 ביטים</strong> מתוך 56 ביטי המפתח, בסדר אחר. אין שם שום חישוב "מסובך" — רק סידור מחדש.</div>
-<div class="box example"><div class="box-head">✏️ דוגמה: המפתח <span class="ltr">133457799BBCDFF1</span></div><div class="box-body">
-<pre>C0 = 1111000011001100101010101111      D0 = 0101010101100110011110001111
-LS1 (rotate left by 1):
-C1 = 1110000110011001010101011111      D1 = 1010101011001100111100011110
-K1 = PC-2(C1‖D1) = 000110 110000 001011 101111 111111 000111 000001 110010
-   = 1B02EFFC7072 (hex)</pre>
-<p>שימו לב שב־<span class="ltr">C1</span> הביט 1 הראשון של <span class="ltr">C0</span> "עבר" לסוף.</p>
-</div></div>
+<div class="keypoint">➡️ הפרק ממשיך בחלק 4ב: <a href="ch4-2.html"><bdi dir="ltr">DES</bdi>: תזמון מפתחות, פענוח והתקפות</a>.</div>
 
-<h3 id="des-decrypt"><span class="sec">4.10</span>שלב 6: פענוח — ולמה הוא עובד</h3>
-<div class="box theory"><div class="box-head">📘 הכלל</div><div class="box-body">
-<p><strong>פענוח <bdi dir="ltr">DES</bdi> = אותו אלגוריתם בדיוק, עם מפתחות הסבבים בסדר הפוך:</strong> <span class="ltr">K16, K15, …, K1</span>. סבב <bdi dir="ltr">i</bdi> של הפענוח מבטל את סבב <span class="ltr">17 − i</span> של ההצפנה. <bdi dir="ltr">f</bdi> אף פעם לא מתהפכת.</p>
-<p>זו תכונה מצוינת לחומרה: אותו שבב מצפין ומפענח, רק מזינים את המפתחות בסדר הפוך.</p>
-</div></div>
-<div class="box formula"><div class="box-head">📐 ההוכחה לסבב 1 של הפענוח</div><div class="box-body">
-<p>נסמן ב־<bdi dir="ltr">e</bdi> ערכים מההצפנה וב־<bdi dir="ltr">d</bdi> ערכים מהפענוח. סוף ההצפנה (סבב 16 עם <span class="ltr">K16</span>):</p>
-$$L_{16}^e = R_{15}^e \qquad R_{16}^e = L_{15}^e \oplus f(R_{15}^e, K_{16}) \qquad y = IP^{-1}(R_{16}^e, L_{16}^e)$$
-<p>תחילת הפענוח: <bdi dir="ltr">IP</bdi> מבטלת את <span class="ltr">IP⁻¹</span>, ובגלל ההחלפה שלפני <span class="ltr">IP⁻¹</span> מקבלים:</p>
-$$(L_0^d, R_0^d) = IP(y) = (R_{16}^e, L_{16}^e)$$
-<p>סבב 1 של הפענוח, עם <span class="ltr">K16</span>. רוצים להראות שהוא מחזיר <span class="ltr">(R15, L15)</span> — כלומר את המצב שלפני הסבב האחרון של ההצפנה:</p>
-$$L_1^d = R_0^d = L_{16}^e = R_{15}^e \;\checkmark$$
-$$R_1^d = L_0^d \oplus f(R_0^d, K_{16}) = R_{16}^e \oplus f(R_{15}^e, K_{16}) = L_{15}^e \oplus f \oplus f = L_{15}^e \;\checkmark$$
-<p>אותו טיעון בדיוק לכל סבב, ובסוף ההחלפה ו־<span class="ltr">IP⁻¹</span> מחזירות את <bdi dir="ltr">x</bdi>.</p>
-</div></div>
-<div class="box theory"><div class="box-head">📘 תזמון המפתחות לפענוח</div><div class="box-body">
-<p>סבב 1 של הפענוח צריך את <span class="ltr">K16 = PC-2(C16, D16) = PC-2(C0, D0)</span> — כי <span class="ltr">C16 = C0</span> (4.9). לכן בסבב הראשון <strong>לא מסובבים בכלל</strong>, ואחר כך מסובבים <strong>ימינה</strong> לפי:</p>
-<p class="mathline"><span class="ltr">0, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1</span></p>
-</div></div>
-<div class="lab"><h5>מעבדה: <bdi dir="ltr">DES</bdi> מלא, סבב אחרי סבב</h5>
-<div class="row"><label>בלוק (<bdi dir="ltr">hex</bdi>) <input id="des-x" class="wide" value="0123456789ABCDEF"></label><label>מפתח (<bdi dir="ltr">hex</bdi>) <input id="des-k" class="wide" value="133457799BBCDFF1"></label><button onclick="desRun(false)">הצפן</button><button class="ghost" onclick="desRun(true)">פענח</button></div>
-<div id="des-out"></div>
-<p style="font-size:14px;color:var(--muted);margin:8px 0 0">ערכי ברירת המחדל הם וקטור הבדיקה הקלאסי של <bdi dir="ltr">DES</bdi>. אחרי הצפנה, העתק את הפלט לשדה הבלוק ולחץ "פענח" — תקבל בחזרה את המקור.</p>
-</div>
-<div class="box example"><div class="box-head">✏️ סבב 1 על וקטור הבדיקה, צעד אחר צעד</div><div class="box-body">
-<pre>x        = 0123456789ABCDEF
-IP(x)    = CC00CCFF F0AAF0AA        → L0 = CC00CCFF , R0 = F0AAF0AA
-E(R0)    = 011110 100001 010101 010101 011110 100001 010101 010101
-K1       = 000110 110000 001011 101111 111111 000111 000001 110010
-E ⊕ K1   = 011000 010001 011110 111010 100001 100110 010100 100111
-S-boxes  : S1(011000)=5  S2(010001)=12 S3(011110)=8  S4(111010)=2
-           S5(100001)=11 S6(100110)=5  S7(010100)=9  S8(100111)=7
-         = 0101 1100 1000 0010 1011 0101 1001 0111
-P(...)   = 234AA9BB                 = f(R0, K1)
-R1 = L0 ⊕ f = CC00CCFF ⊕ 234AA9BB = EF4A6544
-L1 = R0     = F0AAF0AA</pre>
-<p>אחרי 16 סבבים: <span class="ltr">y = 85E813540F0AB405</span>.</p>
-</div></div>
-
-<h3 id="des-attacks"><span class="sec">4.11</span>התקפות על <bdi dir="ltr">DES</bdi></h3>
-<h4>הסיפור של ה־<bdi dir="ltr">NSA</bdi></h4>
-<div class="tbl-wrap"><table>
-<tr><th>🔧 ה־<bdi dir="ltr">NSA</bdi> שינתה את ה־<bdi dir="ltr">S-boxes</bdi></th><th>✂️ ה־<bdi dir="ltr">NSA</bdi> קיצרה את המפתח</th></tr>
-<tr><td>בשנות ה־70 חשדו שהוסתרה "דלת אחורית". ב־1990 פורסמה הקריפטואנליזה הדיפרנציאלית — ומתברר שה־<bdi dir="ltr">S-boxes</bdi> של <bdi dir="ltr">DES</bdi> עמידות לה במיוחד. ב־1994 חשף קופרסמית (<bdi dir="ltr">IBM</bdi>) שההתקפה הייתה ידועה להם כבר ב־1974. <strong>השינויים חיזקו את <bdi dir="ltr">DES</bdi>.</strong></td><td>ל־<bdi dir="ltr">Lucifer</bdi> של <bdi dir="ltr">IBM</bdi> היה מפתח של 128 ביט. <bdi dir="ltr">DES</bdi> תוקנן עם 56 ביט (+8 ביטי זוגיות). דיפי והלמן העריכו ב־1977 שמכונה של כ־20 מיליון דולר תמצא מפתח ביום. <strong>המפתח הקצר הוא מה שהרג את <bdi dir="ltr">DES</bdi>.</strong></td></tr>
-</table></div>
-<h4>התקפות אנליטיות</h4>
-<div class="tbl-wrap"><table>
-<tr><th>התקפה</th><th>ממציאים</th><th>שנה</th><th>מה צריך</th><th>מודל</th></tr>
-<tr><td>קריפטואנליזה דיפרנציאלית</td><td>אלי ביהם ועדי שמיר</td><td class="num">1990</td><td class="num">2^47</td><td><span class="term">Chosen plaintext</span> — התוקף בוחר טקסטים גלויים ומקבל את ההצפנה שלהם.</td></tr>
-<tr><td>קריפטואנליזה ליניארית</td><td>מיצורו מאטסוי</td><td class="num">1993</td><td class="num">2^43</td><td><span class="term">Known plaintext</span> — התוקף רק רואה זוגות.</td></tr>
-</table></div>
-<p>שתיהן "שוברות" את <bdi dir="ltr">DES</bdi> תיאורטית (פחות מ־<span class="ltr">2^56</span>), אבל להשיג <span class="ltr">2^43</span> זוגות של טקסט גלוי ומוצפן עם אותו מפתח לא מעשי (ראו את מודלי ההתקפה ב־1.8). <strong>בפועל, האיום האמיתי על <bdi dir="ltr">DES</bdi> הוא כוח גס.</strong></p>
-<h4>כוח גס</h4>
-<div class="box formula"><div class="box-head">📐 חיפוש ממצה</div><div class="box-body">
-<p>בהינתן זוג אחד <span class="ltr">(x0, y0)</span>, מנסים כל מפתח:</p>
-$$DES_{k_i}(x_0) \overset{?}{=} y_0 \qquad i = 0, 1, \dots, 2^{56}-1$$
-<p>יש <span class="ltr">2^56 ≈ 7.2 × 10^16</span> מפתחות. בממוצע מוצאים את הנכון אחרי חצי מהם — <span class="ltr">2^55</span> ניסיונות.</p>
-<p><strong>הערה:</strong> מכיוון שיש <span class="ltr">2^56</span> מפתחות ו־<span class="ltr">2^64</span> בלוקים אפשריים, מפתח שגוי יתאים במקרה לזוג אחד בהסתברות קטנה (בערך <span class="ltr">2^56 / 2^64 = 2^−8</span> מפתחות שגויים צפויים). לכן מאמתים עם זוג שני.</p>
-</div></div>
-<div class="tbl-wrap"><table>
-<tr><th>שנה</th><th>פרויקט</th><th>עלות</th><th>זמן</th></tr>
-<tr><td class="num">1997</td><td><bdi dir="ltr">DESCHALL</bdi> (מחשבים מבוזרים)</td><td>—</td><td>96 ימים</td></tr>
-<tr><td class="num">1998</td><td>distributed.net</td><td>—</td><td>39 ימים</td></tr>
-<tr><td class="num">1998</td><td><bdi dir="ltr">EFF "Deep Crack</bdi>" (חומרה ייעודית)</td><td class="num">~$250,000</td><td>56 שעות</td></tr>
-<tr><td class="num">1999</td><td>Deep Crack + distributed.net</td><td>—</td><td>22 שעות ו־15 דקות</td></tr>
-<tr><td class="num">2006</td><td>COPACOBANA (120 FPGA)</td><td class="num">~$10,000</td><td>כ־6.4 ימים</td></tr>
-<tr><td class="num">2012</td><td>crack.sh (48 FPGA)</td><td>שירות</td><td>כ־26 שעות</td></tr>
-</table></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — "אני אחליף מפתח כל חמש דקות — אז אני מוגן?"</div><div class="box-body">
-<p>סטודנט שאל: אם פריצת <bdi dir="ltr">DES</bdi> לוקחת 26 שעות, אפשר להשתמש בו לשיחות קצרות ולהחליף מפתח כל פעם? התשובה: <strong>לא.</strong> התוקף יכול להקליט את התעבורה עכשיו ולפרוץ אותה <strong>בדיעבד</strong>. אם המידע עדיין רגיש אחרי יום, שבוע או שנה — הוא נחשף. הביטחון צריך להחזיק כל עוד המידע צריך להישאר סודי, לא רק כל עוד השיחה נמשכת.</p>
-</div></div>
-<h3 id="double-des"><span class="sec">4.12</span><bdi dir="ltr">2-DES</bdi> והתקפת <bdi dir="ltr">Meet-in-the-Middle</bdi></h3>
-<p>אם 56 ביט קצר מדי, הרעיון הטבעי: להצפין <strong>פעמיים</strong> עם שני מפתחות בלתי תלויים. נראה שזה נותן מפתח של <span class="ltr">56 + 56 = 112</span> ביט:</p>
-$$C = E_{K_2}(E_{K_1}(P)) \qquad\qquad P = D_{K_1}(D_{K_2}(C))$$
-<p>כוח גס על שני המפתחות יחד יעלה <span class="ltr">2^112</span>. אבל יש קיצור דרך.</p>
-<figure>
-<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="15">
-  <defs><marker id="d4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker>
-  <marker id="d5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="20" y="70" width="70" height="40" rx="6" fill="#fff" stroke="#555"/><text x="55" y="95">P</text>
-  <rect x="150" y="70" width="100" height="40" rx="6" fill="#7c3aed"/><text x="200" y="95" fill="#fff">E_K1</text>
-  <rect x="320" y="66" width="80" height="48" rx="24" fill="#fde8e8" stroke="#b91c1c" stroke-width="2"/><text x="360" y="95" fill="#b91c1c" font-weight="700">X</text>
-  <rect x="470" y="70" width="100" height="40" rx="6" fill="#7c3aed"/><text x="520" y="95" fill="#fff">D_K2</text>
-  <rect x="630" y="70" width="70" height="40" rx="6" fill="#14213d"/><text x="665" y="95" fill="#fff">C</text>
-  <text x="200" y="40" fill="#2563eb">→ forward from P</text>
-  <text x="520" y="40" fill="#15803d">backward from C ←</text>
-  <text x="360" y="150" fill="#b91c1c" font-family="Heebo" direction="rtl">נפגשים באמצע</text>
-  <text x="200" y="150" font-size="13">table: E_K1(P) for all K1</text>
-  <text x="520" y="150" font-size="13">lookup: D_K2(C) for all K2</text>
-  <text x="360" y="190" font-size="13">cost ≈ 2^56 + 2^56 = 2^57</text>
-  </g>
-  <g stroke-width="2" fill="none">
-  <path d="M90 90 H148" stroke="#2563eb" marker-end="url(#d4)"/><path d="M250 90 H318" stroke="#2563eb" marker-end="url(#d4)"/>
-  <path d="M630 90 H572" stroke="#15803d" marker-end="url(#d4)"/><path d="M470 90 H402" stroke="#15803d" marker-end="url(#d4)"/>
-  </g>
-</svg>
-<figcaption><bdi dir="ltr">2-DES</bdi>: הערך האמצעי <bdi dir="ltr">X</bdi> הוא גם <span class="ltr">E_K1(P)</span> וגם <span class="ltr">D_K2(C)</span> — אפשר לחפש כל מפתח בנפרד.</figcaption>
-</figure>
-<div class="box formula"><div class="box-head">📐 ההתקפה</div><div class="box-body">
-<p>התובנה: הערך האמצעי <bdi dir="ltr">X</bdi> מקיים <span class="ltr">X = E_K1(P)</span> וגם <span class="ltr">X = D_K2(C)</span>. הראשון תלוי רק ב־<bdi dir="ltr">K1</bdi>, השני רק ב־<bdi dir="ltr">K2</bdi> — אז אפשר לחפש אותם <strong>בנפרד</strong>, כמו ב־<bdi dir="ltr">BSGS</bdi> (פרק 3).</p>
-<ol>
-<li>לכל <span class="ltr">2^56</span> המפתחות <bdi dir="ltr">K1</bdi>: מחשבים <span class="ltr">E_K1(P)</span> ושומרים <span class="ltr">(ערך, K1)</span> בטבלה ממוינת.</li>
-<li>לכל <span class="ltr">2^56</span> המפתחות <bdi dir="ltr">K2</bdi>: מחשבים <span class="ltr">D_K2(C)</span> ומחפשים בטבלה.</li>
-<li>כל התאמה נותנת זוג מועמד <span class="ltr">(K1, K2)</span>. מאמתים עם זוג <span class="ltr">(P, C)</span> שני.</li>
-</ol>
-$$\text{cost} = 2^{56} + 2^{56} = 2^{57} \text{ encryptions} \;+\; 2^{56} \text{ memory}$$
-<p><strong><bdi dir="ltr">2-DES</bdi> נותן בערך 57 ביט ביטחון, לא 112.</strong> כמעט כלום מעבר ל־<bdi dir="ltr">DES</bdi> רגיל.</p>
-</div></div>
-<div class="box warn"><div class="box-head">⚠️ למה צריך זוג שני (פירוט שלא בשקף)</div><div class="box-body">
-<p>יש <span class="ltr">2^112</span> זוגות מפתחות, אבל רק <span class="ltr">2^64</span> ערכים אפשריים של בלוק. לכן עם זוג <span class="ltr">(P, C)</span> אחד צפויות בערך <span class="ltr">2^112 / 2^64 = 2^48</span> התאמות מקריות. בודקים כל מועמד מול זוג שני: הסיכוי שמועמד שגוי יעבור גם אותו הוא <span class="ltr">2^−64</span>, כך שנשארים בערך <span class="ltr">2^48 · 2^−64 = 2^−16</span> מועמדים שגויים — כלומר בפועל רק הנכון.</p>
-</div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">Meet-in-the-Middle</bdi> ≠ <bdi dir="ltr">Man-in-the-Middle</bdi></div><div class="box-body">
-<p>המרצה הזהיר שהשמות מבלבלים מאוד, ושאלו שתי התקפות שונות לגמרי:</p>
-<div class="tbl-wrap"><table>
-<tr><th></th><th><bdi dir="ltr">Man-in-the-Middle</bdi> (אדם בתווך)</th><th><bdi dir="ltr">Meet-in-the-Middle</bdi> (פגישה באמצע)</th></tr>
-<tr><td><strong>מה זה</strong></td><td>תוקף שיושב <strong>על הערוץ</strong>, מיירט, משנה ומעביר הודעות.</td><td>טכניקה <strong>חישובית:</strong> מחשבים קדימה מצד אחד ואחורה מהצד השני ומחפשים התאמה.</td></tr>
-<tr><td><strong>איפה ראינו</strong></td><td>החלפת בלוקים ב־<bdi dir="ltr">ECB</bdi> (פרק 1), <bdi dir="ltr">DH</bdi> בלי אימות (3.10).</td><td><bdi dir="ltr">BSGS</bdi> (3.8), <bdi dir="ltr">2-DES</bdi> ו־<bdi dir="ltr">3-DES</bdi> (כאן).</td></tr>
-<tr><td><strong>מה צריך התוקף</strong></td><td>שליטה בערוץ.</td><td>זוגות (<bdi dir="ltr">P, C</bdi>) והרבה זיכרון.</td></tr>
-<tr><td><strong>הפתרון</strong></td><td>אימות: חתימות, תעודות, <bdi dir="ltr">MAC</bdi>.</td><td>מפתח ארוך יותר / שלוש שכבות.</td></tr>
-</table></div>
-</div></div>
-<h3 id="triple-des"><span class="sec">4.13</span><bdi dir="ltr">3-DES</bdi> — הצפנה משולשת</h3>
-<div class="box formula"><div class="box-head">📐 מצב <bdi dir="ltr">EDE</bdi>: הצפנה ← פענוח ← הצפנה</div><div class="box-body">
-$$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(D_{K_3}(C))\big)$$
-</div></div>
-<div class="box theory"><div class="box-head">📘 למה דווקא "פענוח" באמצע?</div><div class="box-body">
-<p><strong>תאימות לאחור.</strong> אם בוחרים <span class="ltr">K1 = K2 = K3 = K</span>, הפענוח האמצעי מבטל את ההצפנה הראשונה, ונשאר <span class="ltr">C = E_K(P)</span> — <bdi dir="ltr">DES</bdi> רגיל. כך מערכת <bdi dir="ltr">3-DES</bdi> יכולה לתקשר עם מערכות <bdi dir="ltr">DES</bdi> ישנות בלי חומרה נוספת. מבחינת ביטחון, <bdi dir="ltr">D</bdi> עם מפתח אחר הוא "צופן אחר" כמו <bdi dir="ltr">E</bdi> — זה לא מחליש כלום.</p>
-</div></div>
-<div class="tbl-wrap"><table>
-<tr><th>אפשרות מפתחות</th><th>אורך מפתח</th><th>ביטחון בפועל</th></tr>
-<tr><td><span class="ltr">K1 = K2 = K3</span></td><td class="num">56</td><td><bdi dir="ltr">DES</bdi> רגיל — רק לתאימות לאחור.</td></tr>
-<tr><td>שני מפתחות (<span class="ltr">K1 = K3</span>)</td><td class="num">112</td><td>פחות מ־112 (<bdi dir="ltr">NIST</bdi> מעריך כ־80 ביט).</td></tr>
-<tr><td>שלושה מפתחות</td><td class="num">168</td><td>בערך 112 — <bdi dir="ltr">MITM</bdi> "חותך" שכבה אחת: מצפינים קדימה עם <bdi dir="ltr">K1</bdi> ומפענחים אחורה עם <bdi dir="ltr">K2</bdi> ו־<bdi dir="ltr">K3</bdi> יחד (<span class="ltr">2^112</span>).</td></tr>
-</table></div>
-<div class="box warn"><div class="box-head">⚠️ מצב היום</div><div class="box-body"><p><bdi dir="ltr">NIST</bdi> הוציאה את <bdi dir="ltr">3-DES</bdi> משימוש; מאז 2023 אסור להשתמש בו להצפנה. מעבר לאיטיות (פי 3 מ־<bdi dir="ltr">DES</bdi>), יש לו בעיה נוספת: בלוק של 64 ביט בלבד, שהופך התנגשויות לסבירות כשמצפינים כמויות גדולות של מידע. היורש: <strong>AES</strong> — בלוק 128 ביט, מפתח 128/192/256 ביט.</p></div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה <bdi dir="ltr">3-DES</bdi> שרד כל כך הרבה שנים</div><div class="box-body">
-<p>ב־<bdi dir="ltr">DES</bdi> אין שום חישוב מתמטי "כבד" — רק <bdi dir="ltr">XOR</bdi>, טבלאות ותמורות. זה רץ <strong>מהר מאוד בחומרה</strong>. כשהתברר ש־<bdi dir="ltr">DES</bdi> חלש, כבר היו בעולם המון שבבים שמריצים אותו. <bdi dir="ltr">3-DES</bdi> פשוט הריץ את אותו שבב שלוש פעמים — בלי להחליף חומרה. לכן הוא נשאר בשימוש שנים רבות (גם לצד <bdi dir="ltr">AES</bdi>), עד שירד בהדרגה.</p>
-<p>לגבי הביטחון של <bdi dir="ltr">3-DES</bdi>, החישוב מהכיתה: ב־<bdi dir="ltr">MITM</bdi> אפשר "לחתוך" רק בין שכבה לשכבה, אז צד אחד משלם <span class="ltr">2^56</span> והצד השני <span class="ltr">2^112</span> (שני מפתחות יחד) — סה״כ בערך <span class="ltr">2^112</span>.</p>
-<p>ההמשך: היורש של <bdi dir="ltr">DES</bdi> — <a href="ch5.html">פרק <bdi dir="ltr">5</bdi>: <bdi dir="ltr">AES</bdi></a>.</p>
-</div></div>
-<h3 id="ch4-sum"><span class="sec">4.14</span>סיכום ותרגול — פרק 4</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
-<div class="tbl-wrap"><table>
-<tr><th>רכיב</th><th>ביטים</th><th>תפקיד</th></tr>
-<tr><td>IP / IP⁻¹</td><td class="num">64 → 64</td><td>תמורה קבועה, ללא ערך ביטחוני.</td></tr>
-<tr><td>סבב פייסטל</td><td class="num">(32, 32)</td><td><span class="ltr">L' = R , R' = L ⊕ f(R, K)</span>. מצפין חצי בכל סבב, <bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה.</td></tr>
-<tr><td>E</td><td class="num">32 → 48</td><td>הרחבה, פיזור.</td></tr>
-<tr><td>⊕ Ki</td><td class="num">48</td><td>המקום היחיד שהמפתח נכנס ל־<bdi dir="ltr">f</bdi>.</td></tr>
-<tr><td>S-boxes</td><td class="num">8 × (6 → 4)</td><td>בלבול; הרכיב הלא־ליניארי היחיד. שורה = ביט ראשון ואחרון.</td></tr>
-<tr><td>P</td><td class="num">32 → 32</td><td>פיזור בין <bdi dir="ltr">S-boxes</bdi>.</td></tr>
-<tr><td>Key schedule</td><td class="num">64 → 56 → 16 × 48</td><td><bdi dir="ltr">PC-1</bdi>, רוטציות (סה״כ 28), <bdi dir="ltr">PC-2</bdi>.</td></tr>
-<tr><td>פענוח</td><td>—</td><td>אותו אלגוריתם, מפתחות בסדר הפוך.</td></tr>
-<tr><td>ביטחון</td><td>—</td><td>כוח גס <span class="ltr">2^56</span>; 2-DES ≈ <span class="ltr">2^57</span> (MITM); 3-DES ≈ <span class="ltr">2^112</span>.</td></tr>
-</table></div>
-</div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
-<p><strong>1.</strong> סבב פייסטל עם <span class="ltr">L0 = 1100, R0 = 1010, K = 0111</span> ו־<span class="ltr">f(R, K) = R ⊕ K</span>. חשב <span class="ltr">(L1, R1)</span>, ואז פענח בחזרה.</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">f(1010, 0111) = 1101</span>. <span class="ltr">L1 = R0 = 1010</span>, <span class="ltr">R1 = 1100 ⊕ 1101 = 0001</span>. פענוח: <span class="ltr">R0 = L1 = 1010</span>, ו־<span class="ltr">L0 = R1 ⊕ f(L1, K) = 0001 ⊕ 1101 = 1100</span> ✓.</p></div></details>
-<p><strong>2.</strong> חשב <span class="ltr">S1(000101)</span> ו־<span class="ltr">S1(111000)</span>. טבלת <bdi dir="ltr">S1</bdi>:</p>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table">
-<tr><th>S1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th><th class="num">11</th><th class="num">12</th><th class="num">13</th><th class="num">14</th><th class="num">15</th></tr>
-<tr><th class="num">0</th><td class="num">14</td><td class="num">4</td><td class="num">13</td><td class="num">1</td><td class="num">2</td><td class="num">15</td><td class="num">11</td><td class="num">8</td><td class="num">3</td><td class="num">10</td><td class="num">6</td><td class="num">12</td><td class="num">5</td><td class="num">9</td><td class="num">0</td><td class="num">7</td></tr>
-<tr><th class="num">1</th><td class="num">0</td><td class="num">15</td><td class="num">7</td><td class="num">4</td><td class="num">14</td><td class="num">2</td><td class="num">13</td><td class="num">1</td><td class="num">10</td><td class="num">6</td><td class="num">12</td><td class="num">11</td><td class="num">9</td><td class="num">5</td><td class="num">3</td><td class="num">8</td></tr>
-<tr><th class="num">2</th><td class="num">4</td><td class="num">1</td><td class="num">14</td><td class="num">8</td><td class="num">13</td><td class="num">6</td><td class="num">2</td><td class="num">11</td><td class="num">15</td><td class="num">12</td><td class="num">9</td><td class="num">7</td><td class="num">3</td><td class="num">10</td><td class="num">5</td><td class="num">0</td></tr>
-<tr><th class="num">3</th><td class="num">15</td><td class="num">12</td><td class="num">8</td><td class="num">2</td><td class="num">4</td><td class="num">9</td><td class="num">1</td><td class="num">7</td><td class="num">5</td><td class="num">11</td><td class="num">3</td><td class="num">14</td><td class="num">10</td><td class="num">0</td><td class="num">6</td><td class="num">13</td></tr>
-</table></div>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">000101</span>: שורה <span class="ltr">01 = 1</span>, עמודה <span class="ltr">0010 = 2</span> ← <strong>7</strong> = <span class="ltr">0111</span>. <span class="ltr">111000</span>: שורה <span class="ltr">10 = 2</span>, עמודה <span class="ltr">1100 = 12</span> ← <strong>3</strong> = <span class="ltr">0011</span>.</p></div></details>
-<p><strong>3.</strong> למה פענוח <bdi dir="ltr">DES</bdi> לא דורש פונקציה <span class="ltr">f⁻¹</span>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כי <bdi dir="ltr">f</bdi> משמשת רק כדי לייצר ערך שעושים איתו <bdi dir="ltr">XOR</bdi>. הקלט שלה (<span class="ltr">R(i−1)</span>) עובר גלוי בתור <span class="ltr">L(i)</span>, כך שבפענוח מחשבים את אותו <bdi dir="ltr">f</bdi> שוב ועושים <bdi dir="ltr">XOR</bdi> — וה־<bdi dir="ltr">XOR</bdi> מבטל את עצמו.</p></div></details>
-<p><strong>4.</strong> מה סכום הסיבובים בתזמון המפתחות, ולמה זה חשוב?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">4·1 + 12·2 = 28</span> = אורך כל חצי, ולכן <span class="ltr">C16 = C0</span> ו־<span class="ltr">D16 = D0</span>. כך מפתח הסבב הראשון של הפענוח, <span class="ltr">K16</span>, מתקבל ישירות מ־<span class="ltr">(C0, D0)</span> בלי סיבוב, ומשם מסובבים ימינה.</p></div></details>
-<p><strong>5.</strong> כמה פעולות דורשת התקפת <bdi dir="ltr">MITM</bdi> על <bdi dir="ltr">2-DES</bdi>, וכמה זיכרון? למה זה לא 112 ביט?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כ־<span class="ltr">2^57</span> הצפנות (<span class="ltr">2^56</span> קדימה + <span class="ltr">2^56</span> אחורה) ו־<span class="ltr">2^56</span> רשומות זיכרון. כי הערך האמצעי מאפשר לחפש כל מפתח בנפרד, אז העלויות <strong>מתחברות</strong> (<span class="ltr">2^56 + 2^56</span>) במקום <strong>להיכפל</strong> (<span class="ltr">2^56 · 2^56</span>).</p></div></details>
-<p><strong>6.</strong> בחר <span class="ltr">K1 = K2 = K3</span> ב־<bdi dir="ltr">3-DES</bdi> במצב <bdi dir="ltr">EDE</bdi>. מה מקבלים, ולמה זה שימושי?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">E_K(D_K(E_K(P))) = E_K(P)</span> — <bdi dir="ltr">DES</bdi> רגיל. זה מאפשר תאימות לאחור עם מערכות <bdi dir="ltr">DES</bdi> ישנות.</p></div></details>
-</div></div>
-
-<div class="pager"><a class="prev" href="hw1.html"><small>▶ הקודם</small>תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a><a class="next" href="ch5.html"><small>הבא ◀</small>פרק 5 — הצפנה סימטרית: <bdi dir="ltr">AES</bdi></a></div>
+<div class="pager"><a class="prev" href="hw1.html"><small>▶ הקודם</small>תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a><a class="next" href="ch4-2.html"><small>הבא ◀</small>פרק 4ב — <bdi dir="ltr">DES</bdi>: תזמון מפתחות, פענוח והתקפות</a></div>
 </main>
 </div>
 <script src="app.js"></script>

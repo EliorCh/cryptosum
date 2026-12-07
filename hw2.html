@@ -6,14 +6,10 @@
 <title>תרגיל בית 2 — הצפנה עם ספריות · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,12 +22,17 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap here" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
@@ -40,13 +41,15 @@ window.MathJax = {
 <a class="sub" href="#hw2-theory">למה הספרייה מבקשת IV וריפוד — החומר שמאחורי התרגיל</a>
 <a class="sub" href="#hw2-check">רשימת בדיקה לפני הגשה</a>
 <a class="sub" href="#hw2-traps">מלכודות נפוצות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
 <!-- =============================== HOMEWORK 2 =============================== -->
 <h2 class="chapter" id="hw2"><span class="num">📝</span>תרגיל בית 2 — הצפנה עם ספריות</h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr">ECB</bdi> ו־<bdi dir="ltr">IV</bdi> (<a href="ch1.html#ecb">1.11–1.12</a>), הצפנת <bdi dir="ltr">RSA</bdi> (<a href="ch2.html#rsa-enc">2.9</a>), <bdi dir="ltr">AES</bdi> (פרק 5).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr">ECB</bdi> ו־<bdi dir="ltr">IV</bdi> (<a href="ch1-2.html#ecb">1.11–1.12</a>), הצפנת <bdi dir="ltr">RSA</bdi> (<a href="ch2-2.html#rsa-enc">2.9</a>), <bdi dir="ltr">AES</bdi> (פרק 5).</div>
 <p class="hook">תרגיל 2 הועלה ב־23.11. בשיעור של 29.11 נאמר שההגשה "לעוד שבוע", כלומר בערך ב־6.12 (תבדקו את המועד המדויק במודל). בעמוד הזה אין פתרון מוכן. יש מה שנאמר עליו בכיתה, הקשר לחומר, רשימת בדיקה ומלכודות.</p>
 <div class="box warn"><div class="box-head">⚠️ נוסח התרגיל</div><div class="box-body">
 <p>את קובץ התרגיל עצמו עוד לא קיבלתי, ולכן העמוד בנוי רק ממה שהמרצה אמר עליו בשיעורים. כשהקובץ יגיע, אוסיף את נוסח השאלות ואתאים את רשימת הבדיקה לכל שאלה.</p>
@@ -66,8 +69,8 @@ window.MathJax = {
 <p>שני הרעיונות שהתרגיל בודק כבר הופיעו באתר:</p>
 <div class="tbl-wrap"><table>
 <tr><th>מה תראו בספרייה</th><th>למה זה שם</th><th>איפה באתר</th></tr>
-<tr><td><strong><bdi dir="ltr">AES</bdi> עם מצב הפעלה ו־<bdi dir="ltr">IV</bdi></strong> (למשל <bdi dir="ltr">CBC, CTR</bdi> או <bdi dir="ltr">GCM</bdi>)</td><td>במצב <bdi dir="ltr">ECB</bdi> אותו בלוק גלוי נותן תמיד אותו בלוק מוצפן, ולכן רואים דפוסים (תמונת הפינגווין). <bdi dir="ltr">IV</bdi> אקראי בכל הצפנה גורם לכך ששתי הצפנות של אותה הודעה ייראו שונות.</td><td><a href="ch1.html#ecb">1.11–1.12</a></td></tr>
-<tr><td><strong><bdi dir="ltr">RSA</bdi> עם ריפוד</strong> (OAEP)</td><td><bdi dir="ltr">RSA</bdi> "של ספר לימוד" הוא דטרמיניסטי: אותה הודעה תמיד נותנת אותו <bdi dir="ltr">C</bdi>, ולכן תוקף יכול לנחש הודעה ולבדוק. הריפוד מכניס אקראיות.</td><td><a href="ch2.html#rsa-enc">2.9</a></td></tr>
+<tr><td><strong><bdi dir="ltr">AES</bdi> עם מצב הפעלה ו־<bdi dir="ltr">IV</bdi></strong> (למשל <bdi dir="ltr">CBC, CTR</bdi> או <bdi dir="ltr">GCM</bdi>)</td><td>במצב <bdi dir="ltr">ECB</bdi> אותו בלוק גלוי נותן תמיד אותו בלוק מוצפן, ולכן רואים דפוסים (תמונת הפינגווין). <bdi dir="ltr">IV</bdi> אקראי בכל הצפנה גורם לכך ששתי הצפנות של אותה הודעה ייראו שונות.</td><td><a href="ch1-2.html#ecb">1.11–1.12</a></td></tr>
+<tr><td><strong><bdi dir="ltr">RSA</bdi> עם ריפוד</strong> (OAEP)</td><td><bdi dir="ltr">RSA</bdi> "של ספר לימוד" הוא דטרמיניסטי: אותה הודעה תמיד נותנת אותו <bdi dir="ltr">C</bdi>, ולכן תוקף יכול לנחש הודעה ולבדוק. הריפוד מכניס אקראיות.</td><td><a href="ch2-2.html#rsa-enc">2.9</a></td></tr>
 <tr><td><strong>גודל המפתח</strong></td><td><bdi dir="ltr">AES</bdi> עם 128 או 256 ביט. <bdi dir="ltr">RSA</bdi> עם לפחות 2048 ביט.</td><td><a href="ch0.html#security-bits">0.4</a>, <a href="ch5.html#ch5">פרק 5</a></td></tr>
 </table></div>
 <div class="keypoint">💡 הבדיקה הכי פשוטה שעשיתם נכון: מצפינים <strong>אותה הודעה פעמיים</strong> ומקבלים שני פלטים <strong>שונים</strong>, ושניהם מתפענחים חזרה להודעה המקורית.</div>
@@ -97,7 +100,7 @@ window.MathJax = {
 </div></div>
 <p>בפייתון הספרייה המקובלת לזה היא <span class="term">cryptography</span>. בכל שפה אחרת יש מקבילה. העיקר הוא העקרונות שבטבלה למעלה, לא שם הספרייה.</p>
 
-<div class="pager"><a class="prev" href="ch7.html"><small>▶ הקודם</small>פרק 7 — פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a><a class="next" href="ch8.html"><small>הבא ◀</small>פרק 8 — ביטקוין ובלוקצ'יין</a></div>
+<div class="pager"><a class="prev" href="ch7.html"><small>▶ הקודם</small>פרק 7 — פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a><a class="next" href="ch8.html"><small>הבא ◀</small>פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a></div>
 </main>
 </div>
 <script src="app.js"></script>

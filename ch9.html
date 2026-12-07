@@ -6,14 +6,10 @@
 <title>פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,16 +22,23 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap here" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 <a class="sub" href="#ch9">פתיחה</a>
 <a class="sub" href="#bc-model">המודל הכללי של בלוקצ'יין</a>
@@ -49,7 +52,7 @@ window.MathJax = {
 <main id="top">
 <!-- =============================== CHAPTER 9 =============================== -->
 <h2 class="chapter" id="ch9"><span class="num">9</span>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">Proof of Stake</bdi></h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8.html#btc-tx">8.4</a>, <a href="ch8.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8.html#btc-pow">8.8</a>).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8.html#btc-tx">8.4</a>, <a href="ch8-2.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-2.html#btc-pow">8.8</a>).</div>
 <p class="hook">ביטקוין הוא בלוקצ'יין אחד. כאן מפרקים אותו לרכיבים, ובודקים מה קורה כשבוחרים אחרת בכל רכיב: חשבונות במקום <bdi dir="ltr">UTXO</bdi>, תוכנה במקום <bdi dir="ltr">Script</bdi> פשוט, ו־<bdi dir="ltr">Stake</bdi> במקום חשמל.</p>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — איך ללמוד את הפרק</div><div class="box-body">
 <p>המרצה עבר על החלק הזה בסוף שיעור 6.12 "בריצה" — "היה עמוס בסוף ורצתי" — ודילג על חלק מהשקפים. לכן הפרק בנוי בעיקר מהמצגת. מה שהמרצה כן התעכב עליו: חוזים חכמים, <bdi dir="ltr">Gas</bdi>, דטרמיניזם, ו־<bdi dir="ltr">Proof of Stake</bdi> בקצרה. על השקפים של מנגנוני קונצנזוס נוספים הוא אמר שהם "פחות קריטיים".</p>
@@ -197,7 +200,7 @@ window.MathJax = {
 <details class="reveal"><summary>פתרון</summary><div><p>אם כולן סומכות על מפעיל אחד — מסד נתונים רגיל אצלו פשוט ומהיר יותר, ואין צורך בבלוקצ'יין. אם הן לא סומכות על אף גורם אחד, אבל מכירות זו את זו ורק הן משתתפות — בלוקצ'יין <strong>Permissioned</strong> (למשל <bdi dir="ltr">Hyperledger Fabric</bdi>), עם קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi> בין מאמתים ידועים.</p></div></details>
 </div></div>
 
-<div class="pager"><a class="prev" href="ch8.html"><small>▶ הקודם</small>פרק 8 — ביטקוין ובלוקצ'יין</a><span style="flex:1"></span></div>
+<div class="pager"><a class="prev" href="ch8-3.html"><small>▶ הקודם</small>פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a><span style="flex:1"></span></div>
 </main>
 </div>
 <script src="app.js"></script>

@@ -6,14 +6,10 @@
 <title>תרגיל בית 1 — שיטת עבודה ובוחן מסכם · קריפטוגרפיה שימושית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
-  svg: { fontCache: 'global' },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','svg'] }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
@@ -26,18 +22,25 @@ window.MathJax = {
 <div class="progress"><span id="prog"></span></div>
 <a class="chap" href="index.html">דף הבית</a>
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
-<a class="chap" href="ch1.html">פרק 1 — מבוא לקריפטוגרפיה</a>
-<a class="chap" href="ch2.html">פרק 2 — הצפנה אסימטרית ו־RSA</a>
-<a class="chap" href="ch3.html">פרק 3 — לוג דיסקרטי ו־Diffie-Hellman</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap here" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
 <a class="sub" href="#hw1">פתיחה</a>
 <a class="sub" href="#quiz">בוחן עצמי מסכם</a>
-<a class="chap" href="ch4.html">פרק 4 — הצפנה סימטרית: DES</a>
-<a class="chap" href="ch5.html">פרק 5 — הצפנה סימטרית: AES</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
-<a class="chap" href="ch8.html">פרק 8 — ביטקוין ובלוקצ'יין</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
@@ -53,13 +56,13 @@ window.MathJax = {
 <div class="box formula"><div class="box-head">📐 רשימת שלבים שצריכים להופיע בהגשה</div><div class="box-body">
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>מה להראות</th><th>איפה באתר</th></tr>
-<tr><td class="num">1</td><td>בחירת <bdi dir="ltr">p, q</bdi> והצדקה קצרה שהם ראשוניים ושונים (לא 13 ו־17).</td><td><a href="ch2.html#rsa">2.8</a></td></tr>
-<tr><td class="num">2</td><td>חישוב <span class="ltr">n = p·q</span>.</td><td><a href="ch2.html#rsa">2.8</a></td></tr>
+<tr><td class="num">1</td><td>בחירת <bdi dir="ltr">p, q</bdi> והצדקה קצרה שהם ראשוניים ושונים (לא 13 ו־17).</td><td><a href="ch2-2.html#rsa">2.8</a></td></tr>
+<tr><td class="num">2</td><td>חישוב <span class="ltr">n = p·q</span>.</td><td><a href="ch2-2.html#rsa">2.8</a></td></tr>
 <tr><td class="num">3</td><td>חישוב <span class="ltr">φ(n) = (p−1)(q−1)</span> ופירוקו לראשוניים (עוזר לבחור <bdi dir="ltr">e</bdi>).</td><td><a href="ch2.html#phi">2.6</a></td></tr>
 <tr><td class="num">4</td><td>בחירת <bdi dir="ltr">e</bdi> והוכחה ש־<span class="ltr">gcd(e, φ(n)) = 1</span> — עם שלבי אוקלידס.</td><td><a href="ch2.html#euclid">2.4</a></td></tr>
 <tr><td class="num">5</td><td>חישוב <bdi dir="ltr">d</bdi> בטבלת אוקלידס המורחב, תיקון ל־<bdi dir="ltr">d</bdi> חיובי, ובדיקה <span class="ltr">e·d mod φ(n) = 1</span>.</td><td><a href="ch2.html#eea">2.5</a></td></tr>
-<tr><td class="num">6</td><td>בחירת הודעה <bdi dir="ltr">M</bdi> עם <span class="ltr">M &lt; n</span>, והצפנה <span class="ltr">C = M^e mod n</span> בטבלת ריבוע וכפל.</td><td><a href="ch2.html#sam">2.12</a></td></tr>
-<tr><td class="num">7</td><td>פענוח <span class="ltr">C^d mod n</span> בטבלת ריבוע וכפל, והראיה שחזרת ל־<bdi dir="ltr">M</bdi>.</td><td><a href="ch2.html#sam">2.12</a></td></tr>
+<tr><td class="num">6</td><td>בחירת הודעה <bdi dir="ltr">M</bdi> עם <span class="ltr">M &lt; n</span>, והצפנה <span class="ltr">C = M^e mod n</span> בטבלת ריבוע וכפל.</td><td><a href="ch2-2.html#sam">2.12</a></td></tr>
+<tr><td class="num">7</td><td>פענוח <span class="ltr">C^d mod n</span> בטבלת ריבוע וכפל, והראיה שחזרת ל־<bdi dir="ltr">M</bdi>.</td><td><a href="ch2-2.html#sam">2.12</a></td></tr>
 </table></div>
 </div></div>
 <div class="box warn"><div class="box-head">⚠️ מלכודות ועצות לשאלה 1</div><div class="box-body">
@@ -72,7 +75,7 @@ window.MathJax = {
 <li>אל תבחר <bdi dir="ltr">M</bdi> שמתחלק ב־<bdi dir="ltr">p</bdi> או ב־<bdi dir="ltr">q</bdi>, ואל תבחר <span class="ltr">M = 0, 1</span> או <span class="ltr">n−1</span> — עובד מתמטית אבל נראה רע בהגשה.</li>
 </ul>
 </div></div>
-<p>לבדיקת החישוב: <a href="ch2.html#rsa-example">המעבדה של <bdi dir="ltr">RSA</bdi></a> מראה את כל טבלאות <bdi dir="ltr">EEA</bdi> וריבוע וכפל עבור המספרים שתבחר.</p>
+<p>לבדיקת החישוב: <a href="ch2-2.html#rsa-example">המעבדה של <bdi dir="ltr">RSA</bdi></a> מראה את כל טבלאות <bdi dir="ltr">EEA</bdi> וריבוע וכפל עבור המספרים שתבחר.</p>
 
 <h3><span class="sec">ש2</span>למה הפענוח מחזיר תשובה שגויה?</h3>
 <div class="box theory"><div class="box-head">📘 הנתונים בשאלה</div><div class="box-body">
@@ -90,7 +93,7 @@ Decryption attempt: m' = 27^77 mod 221 = 79</pre>
 <ol>
 <li>בדוק את המפתחות: האם <span class="ltr">e·d ≡ 1 (mod 192)</span>? האם <span class="ltr">gcd(5, 192) = 1</span>?</li>
 <li>בדוק את החשבון: האם 27 ו־79 באמת התוצאות הנכונות של החזקות? (אפשר במעבדת ריבוע וכפל.)</li>
-<li>אם הכול נכון — חזור ל<a href="ch2.html#rsa-enc">תנאי שכולם שוכחים</a> ב־2.9. מה הקשר בין 300, 221 ו־79?</li>
+<li>אם הכול נכון — חזור ל<a href="ch2-2.html#rsa-enc">תנאי שכולם שוכחים</a> ב־2.9. מה הקשר בין 300, 221 ו־79?</li>
 </ol>
 </div></div>
 <details class="reveal"><summary>הסבר מלא</summary><div>
@@ -109,10 +112,10 @@ $$27^{77} \equiv 79 = 300 - 221 \pmod{221}$$
 <tr><th>#</th><th>מה להראות</th><th>איפה באתר</th></tr>
 <tr><td class="num">0</td><td>(מומלץ) הראה ש־5 יוצר של <span class="ltr">Z23*</span>: פרק את <span class="ltr">22 = 2 · 11</span> ובדוק ש־<span class="ltr">5^11</span> ו־<span class="ltr">5^2</span> אינם 1 מודולו 23.</td><td><a href="ch3.html#cyclic">3.5</a></td></tr>
 <tr><td class="num">1</td><td>אליס בוחרת סוד <bdi dir="ltr">a</bdi>, בוב בוחר סוד <bdi dir="ltr">b</bdi> (בטווח <span class="ltr">2 … 21</span>, שונים זה מזה).</td><td><a href="ch3.html#dh">3.6</a></td></tr>
-<tr><td class="num">2</td><td><span class="ltr">A = 5^a mod 23</span> — בטבלת ריבוע וכפל.</td><td><a href="ch2.html#sam">2.12</a></td></tr>
-<tr><td class="num">3</td><td><span class="ltr">B = 5^b mod 23</span> — בטבלת ריבוע וכפל.</td><td><a href="ch2.html#sam">2.12</a></td></tr>
+<tr><td class="num">2</td><td><span class="ltr">A = 5^a mod 23</span> — בטבלת ריבוע וכפל.</td><td><a href="ch2-2.html#sam">2.12</a></td></tr>
+<tr><td class="num">3</td><td><span class="ltr">B = 5^b mod 23</span> — בטבלת ריבוע וכפל.</td><td><a href="ch2-2.html#sam">2.12</a></td></tr>
 <tr><td class="num">4</td><td>אליס: <span class="ltr">K = B^a mod 23</span>; בוב: <span class="ltr">K = A^b mod 23</span>. שני החישובים במלואם.</td><td><a href="ch3.html#dh">3.6</a></td></tr>
-<tr><td class="num">5</td><td>הראה ששני ה־<bdi dir="ltr">K</bdi> שווים, ואמור מה איב רואה ומה לא.</td><td><a href="ch3.html#dlp">3.7</a></td></tr>
+<tr><td class="num">5</td><td>הראה ששני ה־<bdi dir="ltr">K</bdi> שווים, ואמור מה איב רואה ומה לא.</td><td><a href="ch3-2.html#dlp">3.7</a></td></tr>
 </table></div>
 </div></div>
 <p>הדוגמה המלאה עם <span class="ltr">p = 37, g = 2</span> ב־<a href="ch3.html#dh">3.6</a> בנויה בדיוק במבנה הזה. במעבדה שם אפשר להציב <span class="ltr">p=23, g=5</span> והסודות שבחרת ולהשוות לחישוב שלך.</p>
@@ -126,7 +129,7 @@ $$27^{77} \equiv 79 = 300 - 221 \pmod{221}$$
 <li><strong>למה זה נכון:</strong> ריבוע מכפיל את המעריך ב־2 (מוסיף ביט 0), כפל מוסיף 1 (הופך אותו לביט 1).</li>
 <li><strong>עלות:</strong> לכל היותר <span class="ltr">2⌊log₂ e⌋</span> כפלים במקום <span class="ltr">e−1</span>; דוגמה מספרית אחת קטנה.</li>
 </ol>
-<p>החומר המלא: <a href="ch2.html#sam">2.11–2.12</a>. כתוב את ההסבר בניסוח שלך — זה מה שהשאלה מבקשת.</p>
+<p>החומר המלא: <a href="ch2-2.html#sam">2.11–2.12</a>. כתוב את ההסבר בניסוח שלך — זה מה שהשאלה מבקשת.</p>
 </div></div>
 
 <!-- =============================== QUIZ =============================== -->
@@ -136,7 +139,7 @@ $$27^{77} \equiv 79 = 300 - 221 \pmod{221}$$
 <p id="quiz-score" style="font-weight:700"></p>
 
 
-<div class="pager"><a class="prev" href="ch3.html"><small>▶ הקודם</small>פרק 3 — לוג דיסקרטי ו־<bdi dir="ltr">Diffie-Hellman</bdi></a><a class="next" href="ch4.html"><small>הבא ◀</small>פרק 4 — הצפנה סימטרית: <bdi dir="ltr">DES</bdi></a></div>
+<div class="pager"><a class="prev" href="ch3-2.html"><small>▶ הקודם</small>פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a><a class="next" href="ch4.html"><small>הבא ◀</small>פרק 4א — <bdi dir="ltr">DES</bdi>: המבנה ורשת פייסטל</a></div>
 </main>
 </div>
 <script src="app.js"></script>
