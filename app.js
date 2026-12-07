@@ -687,3 +687,32 @@ function diffRun(){
     $('df-out').innerHTML = h;
   } catch(e){ fail('df-out', e); }
 }
+
+/* 8.13 pool payout by shares */
+function poolRun(){
+  try{
+    const sh = $('pl-sh').value.split(/[\s,]+/).filter(Boolean).map(x => { if(!/^\d+$/.test(x)) throw new Error('מספר Shares חייב להיות שלם'); return +x; });
+    const R = parseFloat($('pl-r').value), F = parseFloat($('pl-f').value);
+    if(!sh.length || !(R > 0) || !(F >= 0 && F < 100)) throw new Error('בדוק את הקלט');
+    const tot = sh.reduce((a, b) => a + b, 0);
+    if(!tot) throw new Error('צריך לפחות Share אחד');
+    const fee = R * F / 100, rest = R - fee, f = x => x.toFixed(8).replace(/\.?0+$/, '');
+    let h = '<div class="out">total shares = ' + sh.join(' + ') + ' = ' + tot + '\nmanager fee  = ' + R + ' × ' + F + '% = ' + f(fee) + ' BTC\nto split     = ' + R + ' − ' + f(fee) + ' = ' + f(rest) + ' BTC</div>';
+    h += table(['כורה', 'Shares', 'חלק', 'תשלום (BTC)'], sh.map((s, i) => ['' + (i + 1), '' + s, s + '/' + tot + ' = ' + (100 * s / tot).toFixed(1) + '%', f(rest * s / tot)]));
+    h += '<p>כל כורה מקבל לפי חלקו ב־Shares, בלי קשר לשאלה מי מצא את ה־Nonce המנצח.</p>';
+    $('pl-out').innerHTML = h;
+  } catch(e){ fail('pl-out', e); }
+}
+
+/* 9.4 gas */
+function gasRun(){
+  try{
+    const g = Number(big('gs-g')), c = Number(big('gs-c')), p = parseFloat($('gs-p').value);
+    if(!(g > 0 && c > 0 && p > 0)) throw new Error('הכנס מספרים חיוביים');
+    const used = Math.min(g, c), fmt = x => x.toPrecision(3);
+    let h = '<div class="out">gas given  = ' + g + '\ngas needed = ' + c + '\ngas used   = min(' + g + ', ' + c + ') = ' + used + '\ncost       = ' + used + ' × ' + $('gs-p').value + ' = ' + fmt(used * p) + ' ETH</div>';
+    h += g >= c ? '<p class="msg-ok">✓ הפונקציה רצה עד הסוף, והמצב של החוזה מתעדכן. ה־Gas שלא נוצל (' + (g - c) + ') חוזר.</p>'
+      : '<p class="msg-bad">✗ ה־Gas נגמר אחרי ' + g + ' יחידות: ההרצה נעצרת, כל השינויים במצב מבוטלים — ו־' + fmt(g * p) + ' ETH משולמים בכל זאת.</p>';
+    $('gs-out').innerHTML = h;
+  } catch(e){ fail('gs-out', e); }
+}
