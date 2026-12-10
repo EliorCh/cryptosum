@@ -85,7 +85,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt>צופן קיסר</dt><dd>מזיז כל אות ב-<bdi dir="ltr">k</bdi> מקומות באלף-בית. יש רק 25 מפתחות.</dd>
 </dl></div></div>
 <details class="ctx"><summary>📅 מהקורס: תרגיל הבית</summary><p>שאלות מבחן אוהבות כאן הבנה ולא חישוב, למשל „למה ECB שבור?” ו„למה לא משתמשים ב-OTP?”.</p></details>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטים ו־<bdi dir="ltr">XOR</bdi> (<a href="ch8-sum.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch8-sum.html#security-bits">0.4</a>).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטים ו־<bdi dir="ltr">XOR</bdi> (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <h3><span class="sec">1.1</span>התמונה הגדולה: אליס, בוב ואיב</h3>
 <p>שלוש דמויות חוזרות בכל הקורס. <span class="term">Alice</span> שולחת, <span class="term">Bob</span> מקבל, ו־<span class="term">Eve</span> (מלשון <bdi dir="ltr">eavesdropper</bdi> — מצותתת) יושבת על הערוץ ורואה כל מה שעובר בו. הערוץ <strong>לא מאובטח:</strong> אינטרנט, <bdi dir="ltr">Wi-Fi</bdi>, קו טלפון. המטרה: שאיב תראה רק ג׳יבריש.</p>
 <figure>
@@ -192,7 +192,7 @@ $$C = (P + k) \bmod 26 \qquad\qquad P = (C - k) \bmod 26$$
 <div class="box formula"><div class="box-head">📐 הצפנה ופענוח (<bdi dir="ltr">A=0</bdi>, …, <bdi dir="ltr">Z=25</bdi>)</div><div class="box-body">
 $$C = (a \cdot M + b) \bmod 26$$
 $$M = a^{-1} \cdot (C - b) \bmod 26$$
-<p>בפענוח אי אפשר "לחלק ב־<bdi dir="ltr">a</bdi>" — בעולם מודולו מכפילים בהופכי <span class="ltr">a⁻¹</span> (ראו <a href="ch8-sum.html#notation">טבלת הסימונים</a>). קיסר הוא בדיוק המקרה <span class="ltr">a = 1</span>.</p>
+<p>בפענוח אי אפשר "לחלק ב־<bdi dir="ltr">a</bdi>" — בעולם מודולו מכפילים בהופכי <span class="ltr">a⁻¹</span> (ראו <a href="ch0.html#notation">טבלת הסימונים</a>). קיסר הוא בדיוק המקרה <span class="ltr">a = 1</span>.</p>
 </div></div>
 <div class="box warn"><div class="box-head">⚠️ לא כל <bdi dir="ltr">a</bdi> מותר</div><div class="box-body">
 <p>כדי שיהיה <span class="ltr">a⁻¹</span>, צריך <span class="ltr">gcd(a, 26) = 1</span>. מכיוון ש־<span class="ltr">26 = 2 · 13</span>, נפסלים כל הזוגיים ו־13. נשארים 12 ערכים:</p>

@@ -44,10 +44,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
 <a class="chap here" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
 <a class="sub" href="#ch1">פתיחה</a>
-<a class="sub" href="ch8-sum.html#kerckhoffs">עקרון קרקהוף (Kerckhoffs, 1883)</a>
-<a class="sub" href="ch8-sum.html#atbash">הצופן העתיק ביותר: אתב״ש</a>
-<a class="sub" href="ch8-sum.html#caesar">צופן קיסר (Caesar)</a>
-<a class="sub" href="ch8-sum.html#affine">צופן אפיני — ניסיון לשפר את קיסר (מהשיעור)</a>
+<a class="sub" href="ch1.html#kerckhoffs">עקרון קרקהוף (Kerckhoffs, 1883)</a>
+<a class="sub" href="ch1.html#atbash">הצופן העתיק ביותר: אתב״ש</a>
+<a class="sub" href="ch1.html#caesar">צופן קיסר (Caesar)</a>
+<a class="sub" href="ch1.html#affine">צופן אפיני — ניסיון לשפר את קיסר (מהשיעור)</a>
 <a class="sub" href="#substitution">צופן החלפה וניתוח תדירויות</a>
 <a class="sub" href="#xor">המפתח הסודי ופעולת XOR</a>
 <a class="sub" href="#otp">פנקס חד־פעמי (One-Time Pad) — סודיות מושלמת</a>
@@ -91,7 +91,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <div class="box formula"><div class="box-head">📐 גודל מרחב המפתחות</div><div class="box-body">
 $$26! = 403{,}291{,}461{,}126{,}605{,}635{,}584{,}000{,}000 \approx 2^{88}$$
-<p>מאיפה <span class="ltr">26!</span>? לאות <bdi dir="ltr">A</bdi> יש 26 אפשרויות, ל־<bdi dir="ltr">B</bdi> נשארות 25, ל־<bdi dir="ltr">C 24</bdi> וכן הלאה: <span class="ltr">26 · 25 · 24 ⋯ 1</span>. במחשב שבודק טריליון מפתחות בשנייה, לעבור על כולם ייקח כ־10 מיליון שנים (ראו <a href="ch8-sum.html#security-bits">0.4</a>). נשמע בלתי שביר — אבל:</p>
+<p>מאיפה <span class="ltr">26!</span>? לאות <bdi dir="ltr">A</bdi> יש 26 אפשרויות, ל־<bdi dir="ltr">B</bdi> נשארות 25, ל־<bdi dir="ltr">C 24</bdi> וכן הלאה: <span class="ltr">26 · 25 · 24 ⋯ 1</span>. במחשב שבודק טריליון מפתחות בשנייה, לעבור על כולם ייקח כ־10 מיליון שנים (ראו <a href="ch0.html#security-bits">0.4</a>). נשמע בלתי שביר — אבל:</p>
 </div></div>
 <div class="box theory"><div class="box-head">📘 ניתוח תדירויות (אל־כינדי, בערך 850 לספירה)</div><div class="box-body">
 <p>ההחלפה משנה את <em>שם</em> האות אבל לא את <em>כמה פעמים</em> היא מופיעה. באנגלית <span class="ltr">E</span> מופיעה בכ־<bdi dir="ltr">12.7%</bdi> מהאותיות. אם בטקסט המוצפן <span class="ltr">T</span> הכי נפוצה — כנראה <span class="ltr">T = E</span>. משם ממשיכים עם צמדים נפוצים (<span class="ltr">TH, HE</span>) ומילים קצרות (<span class="ltr">THE, AND</span>).</p>
@@ -114,7 +114,7 @@ $$26! = 403{,}291{,}461{,}126{,}605{,}635{,}584{,}000{,}000 \approx 2^{88}$$
 <div class="keypoint">💡 <b>מרחב מפתחות גדול הוא תנאי הכרחי — אבל לא מספיק.</b> צופן החלפה מראה שאם המבנה הסטטיסטי של הטקסט "שורד" את ההצפנה, אפשר לשבור אותו בלי לנסות אף מפתח.</div>
 
 <h3 id="xor"><span class="sec">1.6</span>המפתח הסודי ופעולת <bdi dir="ltr">XOR</bdi></h3>
-<p>עד עכשיו ראינו צפנים שעובדים על אותיות. צפנים מודרניים עובדים על <strong>ביטים</strong> (ראו <a href="ch8-sum.html#bits">0.1</a>), והפעולה הבסיסית שלהם היא <span class="term">XOR</span> (מסומן ⊕, "או בלעדי"): משווים שני ביטים, והתוצאה 1 אם ורק אם הם <strong>שונים</strong>. על רצף ביטים מפעילים <bdi dir="ltr">XOR</bdi> ביט אחרי ביט, כל עמודה בנפרד.</p>
+<p>עד עכשיו ראינו צפנים שעובדים על אותיות. צפנים מודרניים עובדים על <strong>ביטים</strong> (ראו <a href="ch0.html#bits">0.1</a>), והפעולה הבסיסית שלהם היא <span class="term">XOR</span> (מסומן ⊕, "או בלעדי"): משווים שני ביטים, והתוצאה 1 אם ורק אם הם <strong>שונים</strong>. על רצף ביטים מפעילים <bdi dir="ltr">XOR</bdi> ביט אחרי ביט, כל עמודה בנפרד.</p>
 <p><strong>למה דווקא <bdi dir="ltr">XOR</bdi>?</strong> כי הוא הפיך בקלות (מפעילים אותו שוב ומקבלים את המקור), מהיר מאוד בחומרה, ומשהו מעניין קורה כשהמפתח אקראי: אם ביט המפתח הוא 0 או 1 בהסתברות שווה, גם ביט התוצאה הוא 0 או 1 בהסתברות שווה — לא משנה מה היה ביט ההודעה. כלומר התוצאה לא מסגירה כלום על ההודעה.</p>
 <div class="tbl-wrap"><table style="max-width:320px">
 <tr><th class="num">A</th><th class="num">B</th><th class="num">A⊕B</th></tr>

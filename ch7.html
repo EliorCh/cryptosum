@@ -86,7 +86,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt>פרדוקס יום ההולדת</dt><dd>בקבוצה קטנה בהרבה ממה שנדמה כבר צפויה התנגשות.</dd>
 </dl></div></div>
 
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימת <bdi dir="ltr">RSA</bdi> והתקפת הזיוף (<a href="ch8-sum.html#forgery">6.6–6.8</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch8-sum.html#hash-sign">6.11</a>), אפקט המפולת (<a href="ch8-sum.html#confusion-diffusion">4.3</a>), ביטים של ביטחון (<a href="ch8-sum.html#security-bits">0.4</a>).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימת <bdi dir="ltr">RSA</bdi> והתקפת הזיוף (<a href="ch6-forgery.html#forgery">6.6–6.8</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch6-forgery.html#hash-sign">6.11</a>), אפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור (22.11) — איך ללמוד את הפרק</div><div class="box-body">
 <p>המרצה פתח ב"נלמד על <bdi dir="ltr">Hash Functions</bdi>, בלי מתמטיקה". לא נכנסים למבנה הפנימי של <bdi dir="ltr">MD5</bdi> או <bdi dir="ltr">SHA</bdi>. מה שחשוב: הדרישות, שלוש ההתקפות, ומה שבור ומה עובד.</p>
 <p>ההבדל מהצפנה: ל־<bdi dir="ltr">Hash</bdi> אין פענוח ואין "דרך חזרה", ולכן אין בו מבנה מתמטי יפה כמו ב־<bdi dir="ltr">RSA</bdi>. "מסבכים כמה שיותר".</p>
@@ -137,7 +137,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>חישוב יעיל</strong></td><td>מהיר. בכיתה: "יותר דומה ל־<bdi dir="ltr">AES</bdi>" מאשר ל־<bdi dir="ltr">RSA</bdi>.</td></tr>
 </table></div>
 </div></div>
-<p>שלוש הדרישות האלה לבד לא מספיקות לקריפטוגרפיה (נראה ב־7.5 פונקציה שעומדת בכולן ונשברת מיד). מעליהן באות תכונות הביטחון של 7.4. תכונה אחת שרואים מיד היא <strong>אפקט המפולת</strong>, שכבר פגשנו ב־<bdi dir="ltr">DES</bdi> וב־<bdi dir="ltr">AES</bdi> (<a href="ch8-sum.html#confusion-diffusion">4.3</a>): שינוי קטן בקלט משנה בערך חצי מביטי הפלט.</p>
+<p>שלוש הדרישות האלה לבד לא מספיקות לקריפטוגרפיה (נראה ב־7.5 פונקציה שעומדת בכולן ונשברת מיד). מעליהן באות תכונות הביטחון של 7.4. תכונה אחת שרואים מיד היא <strong>אפקט המפולת</strong>, שכבר פגשנו ב־<bdi dir="ltr">DES</bdi> וב־<bdi dir="ltr">AES</bdi> (<a href="ch4.html#confusion-diffusion">4.3</a>): שינוי קטן בקלט משנה בערך חצי מביטי הפלט.</p>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — הדגמה ב־<bdi dir="ltr">SHA-256</bdi></div><div class="box-body">
 <p>המרצה הקליד משפט באתר שמחשב <bdi dir="ltr">SHA-256</bdi>, ואז שינה אות אחת מקטנה לגדולה, והוסיף סימן קריאה. בכל פעם יצא פלט שונה לגמרי. נסו בעצמכם במעבדה.</p>
 </div></div>
@@ -159,7 +159,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>לכל תכונה יש התקפה שהיא מונעת. בכל השורות <bdi dir="ltr">h</bdi> היא פונקציית <bdi dir="ltr">Hash</bdi> עם פלט של <bdi dir="ltr">n</bdi> ביט.</p>
 <div class="tbl-wrap"><table>
 <tr><th>תכונה</th><th>מה התוקף מקבל</th><th>מה הוא מחפש</th><th>עלות בכוח גס</th><th>תרחיש בחתימה</th></tr>
-<tr><td><strong>עמידות ל־<bdi dir="ltr">preimage</bdi></strong> (חד־כיווניות)</td><td>ערך <bdi dir="ltr">z</bdi></td><td>הודעה <bdi dir="ltr">m</bdi> כלשהי עם <span class="ltr">h(m) = z</span></td><td><span class="ltr">2^n</span></td><td>איב בוחרת חתימה <bdi dir="ltr">s</bdi>, מחשבת <span class="ltr">z = s^e mod n</span>, ומחפשת <bdi dir="ltr">m</bdi> עם <span class="ltr">h(m) = z</span>. אם מצאה, יש לה זוג <span class="ltr">(m, s)</span> תקף. זה הזיוף של <a href="ch8-sum.html#forgery">6.8</a>.</td></tr>
+<tr><td><strong>עמידות ל־<bdi dir="ltr">preimage</bdi></strong> (חד־כיווניות)</td><td>ערך <bdi dir="ltr">z</bdi></td><td>הודעה <bdi dir="ltr">m</bdi> כלשהי עם <span class="ltr">h(m) = z</span></td><td><span class="ltr">2^n</span></td><td>איב בוחרת חתימה <bdi dir="ltr">s</bdi>, מחשבת <span class="ltr">z = s^e mod n</span>, ומחפשת <bdi dir="ltr">m</bdi> עם <span class="ltr">h(m) = z</span>. אם מצאה, יש לה זוג <span class="ltr">(m, s)</span> תקף. זה הזיוף של <a href="ch6-forgery.html#forgery">6.8</a>.</td></tr>
 <tr><td><strong>עמידות ל־<bdi dir="ltr">second preimage</bdi></strong></td><td>הודעה נתונה <span class="ltr">x1</span></td><td><span class="ltr">x2 ≠ x1</span> עם <span class="ltr">h(x2) = h(x1)</span></td><td><span class="ltr">2^n</span></td><td>אליס חתמה על "העבר 10 יורו". איב מוצאת "העבר 100,000 יורו" עם אותו <bdi dir="ltr">Hash</bdi>, ומצמידה לה את החתימה של אליס.</td></tr>
 <tr><td><strong>עמידות להתנגשות</strong> (collision)</td><td>כלום</td><td><strong>שתי</strong> הודעות כלשהן <span class="ltr">x1 ≠ x2</span> עם אותו <bdi dir="ltr">Hash</bdi></td><td><span class="ltr">2^(n/2)</span> (7.6)</td><td>אוסקר מכין מראש שתי הודעות עם אותו <bdi dir="ltr">Hash</bdi>, משכנע את בוב לחתום על התמימה (<bdi dir="ltr">x1</bdi>), ואחר כך מציג את החתימה על השנייה (<bdi dir="ltr">x2</bdi>).</td></tr>
 </table></div>
@@ -198,7 +198,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p class="mathline"><span class="ltr">44^7 mod 187 = 22  ✓</span></p>
 <p>עכשיו איב מחפשת <bdi dir="ltr">second preimage</bdi>. היא מוסיפה 101:</p>
 <p class="mathline"><span class="ltr">1335 = 13·101 + 22   ⇒   h(1335) = 22</span></p>
-<p>לכן הזוג <span class="ltr">(1335, 44)</span> עובר אימות, למרות שאליס חתמה על 1234. החתימה עצמה בסדר; הבעיה היא שה־<bdi dir="ltr">Hash</bdi> לא קריפטוגרפי. (את טבלאות הריבוע והכפל של 22 בחזקת 23 ושל 44 בחזקת 7 אפשר לראות ב<a href="ch8-sum.html#sam">מעבדה של 2.12</a>.)</p>
+<p>לכן הזוג <span class="ltr">(1335, 44)</span> עובר אימות, למרות שאליס חתמה על 1234. החתימה עצמה בסדר; הבעיה היא שה־<bdi dir="ltr">Hash</bdi> לא קריפטוגרפי. (את טבלאות הריבוע והכפל של 22 בחזקת 23 ושל 44 בחזקת 7 אפשר לראות ב<a href="ch2-sam.html#sam">מעבדה של 2.12</a>.)</p>
 </div></div>
 
 <h3 id="birthday"><span class="sec">7.6</span>פרדוקס יום ההולדת: למה התנגשות עולה רק <bdi dir="ltr">2^(n/2)</bdi></h3>

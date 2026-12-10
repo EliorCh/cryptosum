@@ -81,7 +81,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt>סבב</dt><dd>ארבעה שלבים: <bdi dir="ltr">SubBytes, ShiftRows, MixColumns</bdi> ו-<bdi dir="ltr">AddRoundKey</bdi>.</dd>
 </dl></div></div>
 <details class="ctx"><summary>📅 מהקורס: הרצאה 15.11</summary><p>בשיעור המרצה הדגיש שבבחינה לא צריך לשנן לאן עובר כל ביט, אלא להבין את הרעיון של כל שלב ואיך הוא שונה מ-DES.</p></details>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> בלבול ופיזור ואפקט המפולת (<a href="ch8-sum.html#confusion-diffusion">4.3</a>), מבנה <bdi dir="ltr">DES</bdi> וה־<bdi dir="ltr">S-box</bdi> שלו (<a href="ch8-sum.html#des-overview">4.4</a>, <a href="ch8-sum.html#sbox">4.8</a>), XOR (<a href="ch8-sum.html#xor">1.6</a>).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> בלבול ופיזור ואפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), מבנה <bdi dir="ltr">DES</bdi> וה־<bdi dir="ltr">S-box</bdi> שלו (<a href="ch4.html#des-overview">4.4</a>, <a href="ch4-feistel.html#sbox">4.8</a>), XOR (<a href="ch1-otp.html#xor">1.6</a>).</div>
 <h3 id="aes-history"><span class="sec">5.1</span>למה צריך יורש ל־<bdi dir="ltr">DES</bdi>, ותחרות ה־<bdi dir="ltr">NIST</bdi></h3>
 <p>בפרק 4 ראינו ש־<bdi dir="ltr">DES</bdi> נשבר בכוח גס בגלל מפתח של 56 ביט בלבד, ו־<bdi dir="ltr">3-DES</bdi> איטי. היה צריך צופן חדש — והפעם בחרו אותו בתהליך פתוח לגמרי.</p>
 <div class="tbl-wrap"><table>
@@ -125,7 +125,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><bdi dir="ltr">DES</bdi> (להשוואה)</td><td class="num">2^56 ≈ 7.2 × 10^16</td></tr>
 </table></div>
 <p>ל־<bdi dir="ltr">AES-128</bdi> יש פי <span class="ltr">2^128 / 2^56 = 2^72 ≈ 4.7 × 10^21</span> יותר מפתחות מאשר ל־<bdi dir="ltr">DES</bdi>.</p>
-<p><strong>הבלוק תמיד 128 ביט</strong> (16 בתים) — רק המפתח ומספר הסבבים משתנים. לפי המרצה, "גם 128 מספיק חזק עד היום": כוח גס על <span class="ltr">2^128</span> מפתחות לא אפשרי (ראו <a href="ch8-sum.html#security-bits">0.4</a>).</p>
+<p><strong>הבלוק תמיד 128 ביט</strong> (16 בתים) — רק המפתח ומספר הסבבים משתנים. לפי המרצה, "גם 128 מספיק חזק עד היום": כוח גס על <span class="ltr">2^128</span> מפתחות לא אפשרי (ראו <a href="ch0.html#security-bits">0.4</a>).</p>
 </div></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה מפתח ארוך יותר = יותר סבבים?</div><div class="box-body"><p>סטודנט שאל, והתשובה: מי שבוחר במפתח ארוך יותר רוצה ביטחון גבוה יותר — אז מוסיפים סבבים כדי שגם המבנה עצמו (לא רק גודל המפתח) יהיה חזק יותר, עם יותר מרווח ביטחון מול התקפות אנליטיות.</p></div></div>
 <div class="tbl-wrap"><table>

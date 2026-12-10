@@ -93,7 +93,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">1</td><td>בוחרים שני ראשוניים גדולים ושונים (במציאות 1,024+ ביט כל אחד).</td><td class="num">p, q</td><td>🔒 סודי</td></tr>
 <tr><td class="num">2</td><td>מחשבים את המודולוס.</td><td class="num">n = p · q</td><td>🌐 ציבורי</td></tr>
 <tr><td class="num">3</td><td>מחשבים את פונקציית אוילר.</td><td class="num">φ(n) = (p−1)(q−1)</td><td>🔒 סודי</td></tr>
-<tr><td class="num">4</td><td>בוחרים מעריך ציבורי. ערכים נפוצים: <span class="ltr">3, 17, 65537 = 2^16 + 1</span> — קטנים ועם מעט ביטים דולקים, כדי שההצפנה והאימות של חתימות יהיו מהירים (<a href="ch8-sum.html#small-e">6.7</a>).</td><td class="num">1 &lt; e &lt; φ(n),  gcd(e, φ(n)) = 1</td><td>🌐 ציבורי</td></tr>
+<tr><td class="num">4</td><td>בוחרים מעריך ציבורי. ערכים נפוצים: <span class="ltr">3, 17, 65537 = 2^16 + 1</span> — קטנים ועם מעט ביטים דולקים, כדי שההצפנה והאימות של חתימות יהיו מהירים (<a href="ch6-forgery.html#small-e">6.7</a>).</td><td class="num">1 &lt; e &lt; φ(n),  gcd(e, φ(n)) = 1</td><td>🌐 ציבורי</td></tr>
 <tr><td class="num">5</td><td>מחשבים מעריך פרטי — ההופכי של <bdi dir="ltr">e</bdi>, בעזרת <bdi dir="ltr">EEA</bdi>.</td><td class="num">e · d ≡ 1 (mod φ(n))</td><td>🔒 סודי</td></tr>
 <tr><td class="num">6</td><td>מרכיבים את זוג המפתחות.</td><td class="num">public (n, e) · private (n, d)</td><td>—</td></tr>
 </table></div>
@@ -129,9 +129,9 @@ $$M^{ed} = M^{k\varphi(n) + 1} = \left(M^{\varphi(n)}\right)^{k} \cdot M \equiv 
 
 <div class="box warn"><div class="box-head">⚠️ <bdi dir="ltr">RSA</bdi> "של ספר לימוד" — ולמה בפועל זה לא מספיק (מהשיעור)</div><div class="box-body">
 <p>המרצה הדגיש שמה שלמדנו הוא <strong><span class="term">textbook RSA</span></strong> — הגרסה הפשוטה, שמספיקה כדי להבין את הרעיון. יש לה בעיה מהותית: היא <strong>דטרמיניסטית</strong> — אותה הודעה עם אותו מפתח נותנת תמיד אותו <bdi dir="ltr">C</bdi>.</p>
-<p>בשיעור של 15.11 המרצה הוסיף שבגלל זה <bdi dir="ltr">RSA</bdi> "של ספר לימוד" חשוף גם ל־<strong>Replay:</strong> איב שרואה <bdi dir="ltr">C</bdi> יודעת מתי אותה הודעה נשלחת שוב, ויכולה לשלוח אותו <bdi dir="ltr">C</bdi> בעצמה. במערכות אמיתיות <bdi dir="ltr">RSA</bdi> עובד אחרת (עם ריפוד אקראי) — ובחתימות נראה עוד חולשה של אותה גרסה, הזיוף הקיומי (<a href="ch8-sum.html#forgery">6.8</a>).</p>
+<p>בשיעור של 15.11 המרצה הוסיף שבגלל זה <bdi dir="ltr">RSA</bdi> "של ספר לימוד" חשוף גם ל־<strong>Replay:</strong> איב שרואה <bdi dir="ltr">C</bdi> יודעת מתי אותה הודעה נשלחת שוב, ויכולה לשלוח אותו <bdi dir="ltr">C</bdi> בעצמה. במערכות אמיתיות <bdi dir="ltr">RSA</bdi> עובד אחרת (עם ריפוד אקראי) — ובחתימות נראה עוד חולשה של אותה גרסה, הזיוף הקיומי (<a href="ch6-forgery.html#forgery">6.8</a>).</p>
 <p><strong>ההתקפה שעלתה בכיתה:</strong> נניח שההודעות הן תמיד 0 או 1 (למשל "כן"/"לא"). איב לא צריכה את <bdi dir="ltr">d</bdi> בכלל. היא מצפינה בעצמה את 0 ואת 1 עם המפתח הציבורי — מותר לה, הוא ציבורי — ובודקת איזו מהן שווה ל־<bdi dir="ltr">C</bdi> שראתה. שני ניסיונות, וההודעה גלויה.</p>
-<p>זו בדיוק התקפת <span class="term">Chosen Plaintext</span> מ<a href="ch8-sum.html#attacks">פרק 1</a>, שב־<bdi dir="ltr">RSA</bdi> זמינה לכל אחד. בפועל מוסיפים להודעה ריפוד אקראי לפני ההצפנה, כך שהצפנה כפולה של אותה הודעה נותנת תוצאות שונות.</p>
+<p>זו בדיוק התקפת <span class="term">Chosen Plaintext</span> מ<a href="ch1-2.html#attacks">פרק 1</a>, שב־<bdi dir="ltr">RSA</bdi> זמינה לכל אחד. בפועל מוסיפים להודעה ריפוד אקראי לפני ההצפנה, כך שהצפנה כפולה של אותה הודעה נותנת תוצאות שונות.</p>
 </div></div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה איב לא פשוט מנחשת את <bdi dir="ltr">d</bdi></div><div class="box-body">
 <p>שאלה מהכיתה: איב יודעת <span class="ltr">e, n, C</span> ואפילו את <bdi dir="ltr">M</bdi>. למה שלא תנסה <span class="ltr">C², C³, C⁴, …</span> עד שתקבל <bdi dir="ltr">M</bdi>? כי <bdi dir="ltr">d</bdi> הוא מספר בגודל של בערך <span class="ltr">2^2048</span> — זה <span class="ltr">2^2048</span> ניסיונות. ולחשב <span class="ltr">φ(n)</span> בספירה (<bdi dir="ltr">GCD</bdi> עם כל מספר עד <bdi dir="ltr">n</bdi>) — אותו דבר.</p>

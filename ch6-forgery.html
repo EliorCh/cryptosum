@@ -55,12 +55,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
 <a class="chap here" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
 <a class="sub" href="#ch6">פתיחה</a>
-<a class="sub" href="ch8-sum.html#sig-why">מחתימה בכתב יד לחתימה דיגיטלית</a>
-<a class="sub" href="ch8-sum.html#sig-interface">הממשק: Sign ו־Verify</a>
-<a class="sub" href="ch8-sum.html#sig-props">מה חתימה נותנת — ומה לא</a>
-<a class="sub" href="ch8-sum.html#sig-symmetric">למה מפתח סימטרי לא מספיק: אי־הכחשה</a>
-<a class="sub" href="ch8-sum.html#sig-keys">איזה מפתח לאיזו פעולה</a>
-<a class="sub" href="ch8-sum.html#rsa-sig">חתימת RSA</a>
+<a class="sub" href="ch6.html#sig-why">מחתימה בכתב יד לחתימה דיגיטלית</a>
+<a class="sub" href="ch6.html#sig-interface">הממשק: Sign ו־Verify</a>
+<a class="sub" href="ch6.html#sig-props">מה חתימה נותנת — ומה לא</a>
+<a class="sub" href="ch6.html#sig-symmetric">למה מפתח סימטרי לא מספיק: אי־הכחשה</a>
+<a class="sub" href="ch6.html#sig-keys">איזה מפתח לאיזו פעולה</a>
+<a class="sub" href="ch6.html#rsa-sig">חתימת RSA</a>
 <a class="sub" href="#small-e">למה בוחרים e קטן</a>
 <a class="sub" href="#forgery">התקפת הזיוף: להריץ את התהליך הפוך</a>
 <a class="sub" href="#forgery-dos">למה זיוף של ג'יבריש מסוכן: DoS</a>
@@ -154,14 +154,14 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <div id="pd-out"></div></div>
 
 <h3 id="hash-sign"><span class="sec">6.11</span>הבא: <bdi dir="ltr">Hash</bdi> לפני חתימה</h3>
-<p>בשיעור הבא: במקום לחתום על ההודעה עצמה, מפעילים עליה קודם <strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> וחותמים על התוצאה (<span class="term">hash-then-sign</span>). זה פותר שתי בעיות בבת אחת: הודעה ארוכה מכל גודל הופכת לערך קצר שנכנס ב־<bdi dir="ltr">n</bdi>, והזיוף של 6.8 כבר לא עובד — איב תצטרך למצוא הודעה שה־<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא, כולל איזו תכונה של ה־<bdi dir="ltr">Hash</bdi> מגינה מפני איזו התקפה, בפרק 7 (<a href="ch8-sum.html#hash-why">7.1</a>, <a href="ch8-sum.html#hash-props">7.4</a>).</p>
+<p>בשיעור הבא: במקום לחתום על ההודעה עצמה, מפעילים עליה קודם <strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> וחותמים על התוצאה (<span class="term">hash-then-sign</span>). זה פותר שתי בעיות בבת אחת: הודעה ארוכה מכל גודל הופכת לערך קצר שנכנס ב־<bdi dir="ltr">n</bdi>, והזיוף של 6.8 כבר לא עובד — איב תצטרך למצוא הודעה שה־<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא, כולל איזו תכונה של ה־<bdi dir="ltr">Hash</bdi> מגינה מפני איזו התקפה, בפרק 7 (<a href="ch7.html#hash-why">7.1</a>, <a href="ch7.html#hash-props">7.4</a>).</p>
 
 <h3 id="sig-practice"><span class="sec">6.12</span>העשרה: חתימות בעולם האמיתי — <bdi dir="ltr">Stuxnet</bdi> ו־<bdi dir="ltr">Flame</bdi></h3>
-<p>בסדר היום של המצגת מופיעים גם "<bdi dir="ltr">Stuxnet", "Signatures in Practice</bdi>" ו־"<bdi dir="ltr">Flame</bdi>", אבל בקובץ שקיבלתי אין שקפים לנושאים האלה (את <bdi dir="ltr">Stuxnet</bdi> המרצה הציג בחלק האבטחה של השיעור — ראו <a href="ch8-sum.html#security-basics">1.14</a>). מה שהקשר שלהם לחתימות, בקצרה:</p>
+<p>בסדר היום של המצגת מופיעים גם "<bdi dir="ltr">Stuxnet", "Signatures in Practice</bdi>" ו־"<bdi dir="ltr">Flame</bdi>", אבל בקובץ שקיבלתי אין שקפים לנושאים האלה (את <bdi dir="ltr">Stuxnet</bdi> המרצה הציג בחלק האבטחה של השיעור — ראו <a href="ch1-modes.html#security-basics">1.14</a>). מה שהקשר שלהם לחתימות, בקצרה:</p>
 <ul>
 <li><strong>חתימת קוד:</strong> מערכות הפעלה סומכות על תוכנה ועל דרייברים <strong>חתומים</strong> על ידי יצרן מוכר. זה בדיוק אימות מקור ושלמות (6.3).</li>
 <li><strong>Stuxnet:</strong> הדרייברים שלו היו חתומים בחתימה תקפה — במפתחות פרטיים שנגנבו משתי חברות חומרה. החתימה עצמה לא נשברה; המפתח דלף. לכן "אי־הכחשה בהנחה שהמפתח לא נוצל לרעה".</li>
-<li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi> (סוג מתקדם שנקרא <bdi dir="ltr">chosen-prefix collision</bdi> — ראו <a href="ch8-sum.html#hash-flame">7.10</a>). זה מקשר לשיעור הבא: אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
+<li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi> (סוג מתקדם שנקרא <bdi dir="ltr">chosen-prefix collision</bdi> — ראו <a href="ch7-passwords.html#hash-flame">7.10</a>). זה מקשר לשיעור הבא: אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
 </ul>
 
 <h3 id="ch6-sum"><span class="sec">6.13</span>סיכום ותרגול — פרק 6</h3>

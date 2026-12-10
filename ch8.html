@@ -81,7 +81,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt>ארנק</dt><dd>תוכנה או מכשיר ששומרים את המפתחות הפרטיים.</dd>
 </dl></div></div>
 
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch8-sum.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch8-sum.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch8-sum.html#dlp-compare">3.9</a>).</div>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3-mitm.html#dlp-compare">3.9</a>).</div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעורים (22.11, 29.11 ו־6.12) — איך ללמוד את הפרק</div><div class="box-body">
 <p>המרצה: ביטקוין הוא "עקרונות קריפטוגרפיים בלבד", ו"אין פה מתמטיקה כמו בשיעורים הקודמים". הנושא הועבר יותר כמצגת ודיון מאשר על הלוח. העיקר הוא ההבנה המושגית: למה כל רכיב נמצא שם, ומה היה קורה בלעדיו.</p>
 <p>הפרק בנוי משלושת השיעורים ומהמצגת של פרק 8 במצגות הקורס ("<bdi dir="ltr">Chapter 8</bdi> — <bdi dir="ltr">Blockchain: Bitcoin</bdi>"). שיעור 6.12 התחיל בחזרה מהירה על כל המצגת (8.2–8.12), והמשיך לנושאים החדשים: <bdi dir="ltr">Mining Pools, Forks</bdi>, התקפות, פרטיות ובורסות (8.13–8.19). את הבלוקצ'יין הכללי — <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">Proof of Stake</bdi> — המרצה עבר "בריצה" בסוף השיעור, והם בפרק 9.</p>
@@ -101,7 +101,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p><strong>היסטוריה בקצרה:</strong> סאטושי נקמוטו פרסם את המאמר ב־2008, ובלוק הראשון, <span class="term">Genesis</span>, נוצר ב־2009 עם תגמול של 50 ביטקוין. עד היום לא ידוע מי סאטושי, והמטבעות שלו מעולם לא זזו.</p>
 
 <h3 id="btc-keys"><span class="sec">8.2</span>מפתחות וכתובות</h3>
-<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch8-sum.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). המרצה: "בדיוק אותו דבר" כמו חתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
+<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-mitm.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). המרצה: "בדיוק אותו דבר" כמו חתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
 <div class="box theory"><div class="box-head">📘 "הביטקוין זה בעצם המפתח הפרטי"</div><div class="box-body">
 <p>להחזיק ביטקוין פירושו לשלוט במפתח פרטי. כדי להוציא כסף צריך לחתום, ורק מי שמחזיק את המפתח הפרטי יכול לחתום. אם המפתח אבד — "הלך הכסף": אין שחזור ואין למי לפנות.</p>
 </div></div>

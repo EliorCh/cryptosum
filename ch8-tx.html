@@ -58,9 +58,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
 <a class="chap here" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
 <a class="sub" href="#ch8">פתיחה</a>
-<a class="sub" href="ch8-sum.html#btc-why">המוטיבציה: כסף דיגיטלי בלי בנק</a>
-<a class="sub" href="ch8-sum.html#btc-keys">מפתחות וכתובות</a>
-<a class="sub" href="ch8-sum.html#btc-wallets">ארנקים</a>
+<a class="sub" href="ch8.html#btc-why">המוטיבציה: כסף דיגיטלי בלי בנק</a>
+<a class="sub" href="ch8.html#btc-keys">מפתחות וכתובות</a>
+<a class="sub" href="ch8.html#btc-wallets">ארנקים</a>
 <a class="sub" href="#btc-tx">טרנזקציה: קלט, פלט, עודף ועמלה</a>
 <a class="sub" href="#btc-checks">שלוש הבדיקות של צומת, ו־UTXO</a>
 <a class="sub" href="#btc-gossip">Gossip ו־Mempool</a>
@@ -181,7 +181,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="merkle-tree"><span class="sec">8.7</span>עץ מרקל</h3>
 <p>בלוק מכיל אלפי טרנזקציות. בכותרת הבלוק לא שמים את כולן, אלא ערך אחד של 256 ביט שמייצג את כולן: <strong>שורש מרקל</strong>.</p>
 <div class="box warn"><div class="box-head">⚠️ לא לבלבל: עץ מרקל ≠ <bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi></div><div class="box-body">
-<p>אותו ראלף מרקל, שני מושגים שונים. <strong>Merkle–Damgård</strong> (<a href="ch8-sum.html#merkle-damgard">7.7</a>) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> מבפנים, בשרשרת. <strong>עץ מרקל</strong> הוא מבנה שמשתמש בפונקציית <bdi dir="ltr">Hash</bdi> קיימת כדי לסכם הרבה ערכים. כשהמרצה אמר ש־<bdi dir="ltr">SHA-3</bdi> "לא מבוסס על מרקל", הכוונה הייתה ל־<bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>.</p>
+<p>אותו ראלף מרקל, שני מושגים שונים. <strong>Merkle–Damgård</strong> (<a href="ch7-passwords.html#merkle-damgard">7.7</a>) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> מבפנים, בשרשרת. <strong>עץ מרקל</strong> הוא מבנה שמשתמש בפונקציית <bdi dir="ltr">Hash</bdi> קיימת כדי לסכם הרבה ערכים. כשהמרצה אמר ש־<bdi dir="ltr">SHA-3</bdi> "לא מבוסס על מרקל", הכוונה הייתה ל־<bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>.</p>
 </div></div>
 <p><strong>הבנייה:</strong> מחשבים <bdi dir="ltr">Hash</bdi> לכל טרנזקציה (העלים). אחר כך <bdi dir="ltr">Hash</bdi> לכל זוג, ושוב לכל זוג, עד שנשאר ערך אחד — השורש.</p>
 <figure><svg viewBox="0 0 760 230" width="100%" role="img" aria-label="Merkle tree of 8 transactions">

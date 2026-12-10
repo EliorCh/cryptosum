@@ -49,8 +49,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
 <a class="chap here" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="sub" href="#ch3-2">פתיחה</a>
-<a class="sub" href="ch8-sum.html#dlp">בעיית הלוג הדיסקרטי (DLP)</a>
-<a class="sub" href="ch8-sum.html#bsgs">התקפות על DLP: Baby-Step Giant-Step</a>
+<a class="sub" href="ch3-2.html#dlp">בעיית הלוג הדיסקרטי (DLP)</a>
+<a class="sub" href="ch3-2.html#bsgs">התקפות על DLP: Baby-Step Giant-Step</a>
 <a class="sub" href="#dlp-compare">השוואת ההתקפות ולמה עקומים אליפטיים</a>
 <a class="sub" href="#mitm">התקפה על DH: אדם בתווך (Man-in-the-Middle)</a>
 <a class="sub" href="#ch3-sum">סיכום ותרגול — פרק 3</a>
@@ -97,7 +97,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="box theory"><div class="box-head">📘 שני מונחים מהטבלה</div><div class="box-body">
 <p><strong>תת־אקספוננציאלי:</strong> מהיר יותר מכל <span class="ltr">2^(c·k)</span> (כש־<bdi dir="ltr">k</bdi> הוא מספר הביטים של <bdi dir="ltr">p</bdi>), אבל איטי יותר מכל פולינום ב־<bdi dir="ltr">k</bdi>. הסימון <span class="ltr">L_p[1/3, c]</span> מתאר זמן כזה. בפועל: לא מספיק להכפיל את גודל <bdi dir="ltr">p</bdi> כדי להכפיל את הביטחון, ולכן ב־<span class="ltr">Zp*</span> צריך <bdi dir="ltr">p</bdi> של אלפי ביטים.</p>
-<p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> חבורה שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr">DLP</bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8-sum.html#btc-keys">8.2</a>).</p>
+<p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> חבורה שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr">DLP</bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8.html#btc-keys">8.2</a>).</p>
 </div></div>
 <div class="box theory"><div class="box-head">📘 המסקנות המעשיות</div><div class="box-body">
 <ul>
