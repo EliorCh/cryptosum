@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה · קריפטוגרפיה שימושית</title>
+<title>כרייה, קונצנזוס ו-Mining Pools · מבוא לקריפטוגרפיה מעשית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -13,6 +13,26 @@
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -49,7 +69,16 @@
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch8-2"><span class="num">8ב</span>ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</h2>
+<h2 class="chapter" id="ch8-2"><span class="num">8ג</span>כרייה, קונצנזוס ו-<bdi dir="ltr">Mining Pools</bdi></h2>
+<p class="hook">מי מחליט איזה בלוק נכנס לשרשרת, בלי בנק ובלי הצבעה. בעמוד הזה: <bdi dir="ltr">Proof of Work</bdi>, כוונון הקושי, השרשרת הארוכה, התקפת 51%, והתגמול.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt><bdi dir="ltr">Proof of Work</bdi></dt><dd>חיפוש <bdi dir="ltr">nonce</bdi> שגורם ל-<bdi dir="ltr">Hash</bdi> של כותרת הבלוק להיות קטן מסף.</dd>
+<dt>קושי</dt><dd>הסף. הוא מכוונן כל 2016 בלוקים כך שבלוק ייווצר בערך כל 10 דקות.</dd>
+<dt>השרשרת הארוכה</dt><dd>כלל הקונצנזוס: הגרסה הנכונה היא זו עם הכי הרבה עבודה.</dd>
+<dt>התקפת 51%</dt><dd>תוקף עם רוב כוח החישוב יכול לכתוב מחדש בלוקים אחרונים.</dd>
+<dt><bdi dir="ltr">Mining pool</bdi></dt><dd>קבוצת כורים שמחלקת את התגמול לפי הוכחות עבודה חלקיות.</dd>
+</dl></div></div>
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch8.html">8א</a>).</div>
 <h3 id="btc-pow"><span class="sec">8.8</span><bdi dir="ltr">Proof of Work</bdi> וכותרת הבלוק</h3>
 <p>כל בלוק מתחיל בכותרת קצרה:</p>
@@ -219,7 +248,15 @@
 
 <div class="keypoint">➡️ הפרק ממשיך בחלק 8ג: <a href="ch8-3.html">ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>.</div>
 
-<div class="pager"><a class="prev" href="ch8.html"><small>▶ הקודם</small>פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a><a class="next" href="ch8-3.html"><small>הבא ◀</small>פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a></div>
+
+<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<li>מספר הניסיונות הממוצע נקבע לפי הסף: כל אפס נוסף בהתחלה מכפיל אותו פי 2.</li>
+<li>אם 2016 בלוקים נוצרו מהר מהצפוי, הקושי עולה באותו יחס.</li>
+<li>מחכים כמה אישורים לפני שסומכים על תשלום, כי בלוקים אחרונים עוד יכולים להתחלף.</li>
+<li>התגמול נחצה כל 210,000 בלוקים, ולכן יהיו לכל היותר 21 מיליון ביטקוין.</li>
+</ul></div></div>
+
+<div class="pager"><a class="prev" href="ch8-tx.html"><small>▶ הקודם</small>8ב · טרנזקציות ועץ מרקל</a><a class="next" href="ch8-3.html"><small>הבא ◀</small>8ד · פיצולים, התקפות ופרטיות</a></div>
 </main>
 </div>
 <script src="app.js"></script>

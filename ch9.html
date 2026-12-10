@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS · קריפטוגרפיה שימושית</title>
+<title>בלוקצ'יין כללי: Ethereum, חוזים חכמים ו-Proof of Stake · מבוא לקריפטוגרפיה מעשית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -13,6 +13,26 @@
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -51,9 +71,17 @@
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 9 =============================== -->
-<h2 class="chapter" id="ch9"><span class="num">9</span>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">Proof of Stake</bdi></h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8.html#btc-tx">8.4</a>, <a href="ch8-2.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-2.html#btc-pow">8.8</a>).</div>
-<p class="hook">ביטקוין הוא בלוקצ'יין אחד. כאן מפרקים אותו לרכיבים, ובודקים מה קורה כשבוחרים אחרת בכל רכיב: חשבונות במקום <bdi dir="ltr">UTXO</bdi>, תוכנה במקום <bdi dir="ltr">Script</bdi> פשוט, ו־<bdi dir="ltr">Stake</bdi> במקום חשמל.</p>
+<h2 class="chapter" id="ch9"><span class="num">9</span>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו-<bdi dir="ltr">Proof of Stake</bdi></h2>
+<p class="hook">ביטקוין הוא בלוקצ'יין אחד. כאן מפרקים אותו לרכיבים, ובודקים מה קורה כשבוחרים אחרת בכל רכיב: חשבונות במקום <bdi dir="ltr">UTXO</bdi>, תוכנה במקום <bdi dir="ltr">Script</bdi>, ו-<bdi dir="ltr">Stake</bdi> במקום חשמל.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>בלוקצ'יין</dt><dd>ספר משותף שאפשר רק להוסיף לו.</dd>
+<dt>מודל חשבונות</dt><dd>לכל חשבון יתרה ומונה. מונע הוצאה כפולה בעזרת המונה.</dd>
+<dt>חוזה חכם</dt><dd>קוד שרץ על השרשרת ואי אפשר לשנות אחרי שפורסם.</dd>
+<dt><bdi dir="ltr">Gas</bdi></dt><dd>המחיר של כל פעולת חישוב בחוזה.</dd>
+<dt><bdi dir="ltr">Proof of Stake</bdi></dt><dd>קונצנזוס שבו בוחרים מאמתים לפי הסכום שהפקידו, במקום לפי כוח חישוב.</dd>
+</dl></div></div>
+
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8-sum.html#btc-tx">8.4</a>, <a href="ch8-sum.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-sum.html#btc-pow">8.8</a>).</div>
 <div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — איך ללמוד את הפרק</div><div class="box-body">
 <p>המרצה עבר על החלק הזה בסוף שיעור 6.12 "בריצה" — "היה עמוס בסוף ורצתי" — ודילג על חלק מהשקפים. לכן הפרק בנוי בעיקר מהמצגת. מה שהמרצה כן התעכב עליו: חוזים חכמים, <bdi dir="ltr">Gas</bdi>, דטרמיניזם, ו־<bdi dir="ltr">Proof of Stake</bdi> בקצרה. על השקפים של מנגנוני קונצנזוס נוספים הוא אמר שהם "פחות קריטיים".</p>
 <p>המרצה הוסיף הקשר: לפני חמש שנים, לפני גל ה־<bdi dir="ltr">AI</bdi>, "בלוקצ'יין היה הדבר" — כולם ניסו להשתמש בו לכל דבר, גם בלי קשר לכסף. היום פחות.</p>
@@ -142,7 +170,7 @@
 <tr><td><strong>העונש על רמאות</strong></td><td>חשמל שהתבזבז</td><td>ה־<bdi dir="ltr">Stake</bdi> נהרס (<span class="term">Slashing</span>)</td></tr>
 <tr><td><strong>סופיות</strong></td><td>בהסתברות (עוד אישורים)</td><td>מפורשת, אחרי הצבעות</td></tr>
 </table></div>
-<h4><bdi dir="ltr">PoS</bdi> צעד אחר צעד (מהמצגת)</h4>
+<h4><bdi dir="ltr">PoS</bdi> צעד אחר צעד</h4>
 <ol>
 <li><strong>להפוך למאמת:</strong> נועלים מטבעות כפיקדון. יותר <bdi dir="ltr">Stake</bdi> ← יותר השפעה. את הפיקדון אפשר לאבד.</li>
 <li><strong>יצירת בלוק:</strong> בכל סבב נבחר מאמת אחד, באקראי, במשקל לפי ה־<bdi dir="ltr">Stake</bdi>.</li>
@@ -200,7 +228,10 @@
 <details class="reveal"><summary>פתרון</summary><div><p>אם כולן סומכות על מפעיל אחד — מסד נתונים רגיל אצלו פשוט ומהיר יותר, ואין צורך בבלוקצ'יין. אם הן לא סומכות על אף גורם אחד, אבל מכירות זו את זו ורק הן משתתפות — בלוקצ'יין <strong>Permissioned</strong> (למשל <bdi dir="ltr">Hyperledger Fabric</bdi>), עם קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi> בין מאמתים ידועים.</p></div></details>
 </div></div>
 
-<div class="pager"><a class="prev" href="ch8-3.html"><small>▶ הקודם</small>פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a><span style="flex:1"></span></div>
+
+
+
+<div class="pager"><a class="prev" href="ch8-sum.html"><small>▶ הקודם</small>8ה · מקצה לקצה, בורסות וסיכום</a><a class="next" href="sum-signatures.html"><small>הבא ◀</small>📌 סיכום: חתימות, Hash ובלוקצ'יין</a></div>
 </main>
 </div>
 <script src="app.js"></script>

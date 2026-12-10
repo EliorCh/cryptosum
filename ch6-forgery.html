@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקפת הזיוף, ריפוד ו-Hash לפני חתימה · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap here" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="sub" href="#ch6">פתיחה</a>
+<a class="sub" href="ch8-sum.html#sig-why">מחתימה בכתב יד לחתימה דיגיטלית</a>
+<a class="sub" href="ch8-sum.html#sig-interface">הממשק: Sign ו־Verify</a>
+<a class="sub" href="ch8-sum.html#sig-props">מה חתימה נותנת — ומה לא</a>
+<a class="sub" href="ch8-sum.html#sig-symmetric">למה מפתח סימטרי לא מספיק: אי־הכחשה</a>
+<a class="sub" href="ch8-sum.html#sig-keys">איזה מפתח לאיזו פעולה</a>
+<a class="sub" href="ch8-sum.html#rsa-sig">חתימת RSA</a>
+<a class="sub" href="#small-e">למה בוחרים e קטן</a>
+<a class="sub" href="#forgery">התקפת הזיוף: להריץ את התהליך הפוך</a>
+<a class="sub" href="#forgery-dos">למה זיוף של ג'יבריש מסוכן: DoS</a>
+<a class="sub" href="#padding">התיקון: ריפוד</a>
+<a class="sub" href="#hash-sign">הבא: Hash לפני חתימה</a>
+<a class="sub" href="#sig-practice">העשרה: חתימות בעולם האמיתי — Stuxnet ו־Flame</a>
+<a class="sub" href="#ch6-sum">סיכום ותרגול — פרק 6</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 6 =============================== -->
+<h2 class="chapter" id="ch6-forgery"><span class="num">6ב</span>התקפת הזיוף, ריפוד ו-<bdi dir="ltr">Hash</bdi> לפני חתימה</h2>
+<p class="hook">למה בוחרים <bdi dir="ltr">e</bdi> קטן, איך תוקף מזייף חתימה בלי המפתח הפרטי, ולמה גם זיוף של „ג׳יבריש” מסוכן. בסוף: סיכום ותרגול של כל פרק 6.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>זיוף קיומי</dt><dd>בוחרים חתימה אקראית, ומחשבים את ההודעה שהיא חתימה תקינה עליה.</dd>
+<dt>ריפוד</dt><dd>מבנה קבוע שמוסיפים להודעה לפני החתימה, כך שזיוף אקראי כמעט אף פעם לא ייראה תקין.</dd>
+</dl></div></div>
+
+<h3 id="small-e"><span class="sec">6.7</span>למה בוחרים <bdi dir="ltr">e</bdi> קטן</h3>
+<p>בחתימה משתמשים ב־<bdi dir="ltr">d</bdi> פעם אחת (החותם), אבל <strong>האימות</strong> עם <bdi dir="ltr">e</bdi> מתבצע פעמים רבות — כל מי שמקבל את המסמך מאמת אותו. לכן בוחרים <bdi dir="ltr">e</bdi> <strong>קטן וקבוע</strong> ומחשבים ממנו את <bdi dir="ltr">d</bdi> (בעזרת אוקלידס המורחב, 2.5). הערכים הנפוצים לפי המרצה: 3, 17 ו־<span class="ltr">2^16 + 1 = 65537</span>.</p>
+<div class="tbl-wrap"><table>
+<tr><th>e</th><th>בינארי</th><th>כפלים באימות (ריבוע וכפל, 2.12)</th></tr>
+<tr><td class="num">3</td><td class="num">11</td><td class="num">1 + 1 = 2</td></tr>
+<tr><td class="num">17</td><td class="num">10001</td><td class="num">4 + 1 = 5</td></tr>
+<tr><td class="num">65537</td><td class="num">10000000000000001</td><td class="num">16 + 1 = 17</td></tr>
+<tr><td><bdi dir="ltr">d</bdi> טיפוסי (2,048 ביט)</td><td>—</td><td class="num">≈ 2048 + 1024 ≈ 3000</td></tr>
+</table></div>
+<div class="box formula"><div class="box-head">📐 זמני חישוב (מהשקף)</div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>פעולה</th><th>חישוב</th><th>סיבוכיות</th><th>בפועל</th></tr>
+<tr><td>חתימה</td><td class="num">σ = m^d mod n</td><td class="num">O(log d)</td><td><bdi dir="ltr">d</bdi> גדול (בערך כגודל <bdi dir="ltr">n</bdi>, למשל 2,048 ביט) ← <strong>החתימה היא השלב האיטי</strong>.</td></tr>
+<tr><td>אימות</td><td class="num">m′ = σ^e mod n</td><td class="num">O(log e)</td><td>עם <bdi dir="ltr">e</bdi> קטן (3, 17, <span class="ltr">2^16+1</span>) ← <strong>האימות הרבה יותר מהיר</strong>.</td></tr>
+</table></div>
+</div></div>
+<p>כך האימות מהיר כמעט כמו <bdi dir="ltr">AES</bdi> (לפי המרצה), והחתימה (עם <bdi dir="ltr">d</bdi> הגדול) איטית — וזה בדיוק המצב הרצוי. כל ה־<bdi dir="ltr">e</bdi> האלה ראשוניים עם מעט ביטים דולקים. צריך רק לבדוק ש־<span class="ltr">gcd(e, φ(n)) = 1</span>; למשל עם <span class="ltr">φ(n) = 160</span> מקבלים <span class="ltr">e = 3 → d = 107</span> ו־<span class="ltr">e = 17 → d = 113</span>.</p>
+
+<h3 id="forgery"><span class="sec">6.8</span>התקפת הזיוף: להריץ את התהליך הפוך</h3>
+<div class="box theory"><div class="box-head">📘 הרעיון ("קונספט שונה", כלשון המרצה)</div><div class="box-body">
+<p>איב לא יכולה לחתום על הודעה <em>שהיא בוחרת</em> — לשם כך צריך את <bdi dir="ltr">d</bdi>. אבל מה אם היא מתחילה מהסוף? השקף מתאר שלושה צעדים:</p>
+<ol>
+<li>בוחרים σ אקראי עם <span class="ltr">gcd(σ, n) = 1</span>.</li>
+<li>מחשבים <span class="ltr">m = σ^e mod n</span>.</li>
+<li>מוציאים את הזוג המזויף <span class="ltr">(m, σ)</span>.</li>
+</ol>
+<p>(התנאי <span class="ltr">gcd(σ, n) = 1</span> כמעט תמיד מתקיים מעצמו. אילו איב הייתה מוצאת σ עם מחלק משותף ל־<bdi dir="ltr">n</bdi>, היא כבר הייתה מפרקת את <bdi dir="ltr">n</bdi> ושוברת את <bdi dir="ltr">RSA</bdi> לגמרי.)</p>
+<p>במילים: איב בוחרת <strong>חתימה</strong> <bdi dir="ltr">s</bdi> כלשהי, ומחשבת עם המפתח <strong>הציבורי</strong> איזו הודעה מתאימה לה:</p>
+$$m = s^{e} \bmod n$$
+<p>עכשיו היא שולחת <span class="ltr">(m, s)</span>. האימות מחשב <span class="ltr">s^e mod n</span> — ומקבל בדיוק את <bdi dir="ltr">m</bdi>. <strong>האימות עובר.</strong></p>
+<p>זה נקרא <strong>זיוף קיומי</strong> (<span class="term">existential forgery</span>): קיימת הודעה עם חתימה תקפה שאליס מעולם לא חתמה עליה.</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ דוגמה עם אותם מפתחות (<span class="ltr">n = 187, e = 7</span>)</div><div class="box-body">
+<p>איב בוחרת <span class="ltr">s = 5</span>:</p>
+<p class="mathline"><span class="ltr">m = 5^7 mod 187 :  5 → 5²=25, 25·5=125 → 125²=15625≡104, 104·5=520≡146</span></p>
+<p>איב שולחת <span class="ltr">(146, 5)</span>. בוב מאמת: <span class="ltr">5^7 mod 187 = 146 = m</span> ✓ — עובר, למרות שאליס לא חתמה.</p>
+</div></div>
+<div class="box warn"><div class="box-head">⚠️ המגבלה של איב — ולמה זה עדיין שבירה</div><div class="box-body">
+<p>איב <strong>לא שולטת</strong> במה ש־<bdi dir="ltr">m</bdi> יוצא — בפועל יוצא ג'יבריש (מספר אקראי). היא לא יכולה לכתוב "העבר מיליון לאיב". ובכל זאת זו הפרה של ההגדרה: חתימה תקפה אמורה להוכיח שבעל המפתח הפרטי חתם — וכאן הוא לא חתם. וזכרו את ההגדרה מפרק 1: מערכת שבורה גם אם התוקף משיג "רק" משהו קטן.</p>
+</div></div>
+<div class="lab"><h5>מעבדה: זייף חתימה</h5>
+<div class="row"><label>n <input id="fg-n" value="187"></label><label>e <input id="fg-e" value="7"></label><label>חתימה <bdi dir="ltr">s</bdi> שאיב בוחרת <input id="fg-s" value="5"></label><button onclick="forgeRun()">זייף</button></div>
+<div id="fg-out"></div></div>
+
+<h3 id="forgery-dos"><span class="sec">6.9</span>למה זיוף של ג'יבריש מסוכן: <bdi dir="ltr">DoS</bdi></h3>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — שרת העברות הכספים</div><div class="box-body">
+<p>נניח שרת שמקבל בקשות להעברת כסף. כדי לחסוך משאבים, הוא קודם מאמת את החתימה (פעולה זולה — <bdi dir="ltr">e</bdi> קטן), ורק הודעות שעברו את האימות הוא מעבד: מפענח, בודק בחשבון כמה כסף להעביר, כותב לבסיס הנתונים.</p>
+<p>הזיופים של איב <strong>עוברים</strong> את הסינון הזול. השרת מבזבז זמן יקר על כל אחד מהם, עד שבסוף הוא מגלה שזה ג'יבריש. איב מייצרת כמה זיופים שהיא רוצה בקלות — וכך מפילה את השרת. זו <strong>התקפת מניעת שירות</strong> (<span class="term">DoS</span>) ברמת האפליקציה, שמנצלת את חולשת הזיוף.</p>
+</div></div>
+
+<h3 id="padding"><span class="sec">6.10</span>התיקון: ריפוד</h3>
+<div class="box theory"><div class="box-head">📘 הרעיון</div><div class="box-body">
+<p>הפרוטוקול קובע שכל הודעה שנחתמת חייבת להסתיים ברצף קבוע — למשל 128 ביטים של 1. אליס פשוט מוסיפה את הרצף לפני החתימה; לה זה לא מפריע. המאמת בודק גם שהחתימה תקינה <strong>וגם</strong> שהרצף הנכון מופיע.</p>
+<p>איב, שמחשבת <span class="ltr">m = s^e mod n</span> מ־<bdi dir="ltr">s</bdi> אקראי, מקבלת <bdi dir="ltr">m</bdi> אקראי. הסיכוי שבמקרה ייצאו בדיוק 128 האחדות הנכונות בסוף:</p>
+$$P(\text{forgery passes}) = 2^{-128}$$
+<p>כלומר בלתי אפשרי בפועל.</p>
+</div></div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — דוגמת גדלים</div><div class="box-body">
+<p>הודעה של 896 ביט ועוד 128 ביט ריפוד נותנים בלוק של 1,024 ביט שנחתם. (<span class="ltr">1024 − 128 = 896</span>)</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ ריפוד צעצוע עם המספרים הקטנים</div><div class="box-body">
+<p>עם <span class="ltr">n = 187</span> אין מקום ל־128 ביט, אז נשתמש בריפוד של 4 אחדות: ההודעה האמיתית <bdi dir="ltr">p</bdi> מקודדת כ־<span class="ltr">m = 16·p + 15</span> (כלומר 4 הביטים האחרונים של <bdi dir="ltr">m</bdi> הם <span class="ltr">1111</span>). אליס עם <span class="ltr">p = 6</span>:</p>
+<p class="mathline"><span class="ltr">m = 16·6 + 15 = 111 = 1101111₂ ,  s = 111^23 mod 187 = 155</span></p>
+<p>מתוך כל 186 החתימות האפשריות של איב (<span class="ltr">s = 1 … 186</span>), רק 11 נותנות <bdi dir="ltr">m</bdi> שמסתיים ב־<span class="ltr">1111</span> — בערך <span class="ltr">1/16 = 2^−4</span>, כמו שהחשבון צופה. עם 128 ביט ריפוד הסיכוי יורד ל־<span class="ltr">2^−128</span>.</p>
+</div></div>
+<div class="lab"><h5>מעבדה: האם הזיוף עובר את בדיקת הריפוד?</h5>
+<div class="row"><label>n <input id="pd-n" value="187"></label><label>e <input id="pd-e" value="7"></label><label>ביטי ריפוד (אחדות) <input id="pd-k" type="number" value="4" min="1" max="7"></label><button onclick="padRun()">נסה את כל ה־<bdi dir="ltr">s</bdi></button></div>
+<div id="pd-out"></div></div>
+
+<h3 id="hash-sign"><span class="sec">6.11</span>הבא: <bdi dir="ltr">Hash</bdi> לפני חתימה</h3>
+<p>בשיעור הבא: במקום לחתום על ההודעה עצמה, מפעילים עליה קודם <strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> וחותמים על התוצאה (<span class="term">hash-then-sign</span>). זה פותר שתי בעיות בבת אחת: הודעה ארוכה מכל גודל הופכת לערך קצר שנכנס ב־<bdi dir="ltr">n</bdi>, והזיוף של 6.8 כבר לא עובד — איב תצטרך למצוא הודעה שה־<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא, כולל איזו תכונה של ה־<bdi dir="ltr">Hash</bdi> מגינה מפני איזו התקפה, בפרק 7 (<a href="ch8-sum.html#hash-why">7.1</a>, <a href="ch8-sum.html#hash-props">7.4</a>).</p>
+
+<h3 id="sig-practice"><span class="sec">6.12</span>העשרה: חתימות בעולם האמיתי — <bdi dir="ltr">Stuxnet</bdi> ו־<bdi dir="ltr">Flame</bdi></h3>
+<p>בסדר היום של המצגת מופיעים גם "<bdi dir="ltr">Stuxnet", "Signatures in Practice</bdi>" ו־"<bdi dir="ltr">Flame</bdi>", אבל בקובץ שקיבלתי אין שקפים לנושאים האלה (את <bdi dir="ltr">Stuxnet</bdi> המרצה הציג בחלק האבטחה של השיעור — ראו <a href="ch8-sum.html#security-basics">1.14</a>). מה שהקשר שלהם לחתימות, בקצרה:</p>
+<ul>
+<li><strong>חתימת קוד:</strong> מערכות הפעלה סומכות על תוכנה ועל דרייברים <strong>חתומים</strong> על ידי יצרן מוכר. זה בדיוק אימות מקור ושלמות (6.3).</li>
+<li><strong>Stuxnet:</strong> הדרייברים שלו היו חתומים בחתימה תקפה — במפתחות פרטיים שנגנבו משתי חברות חומרה. החתימה עצמה לא נשברה; המפתח דלף. לכן "אי־הכחשה בהנחה שהמפתח לא נוצל לרעה".</li>
+<li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi> (סוג מתקדם שנקרא <bdi dir="ltr">chosen-prefix collision</bdi> — ראו <a href="ch8-sum.html#hash-flame">7.10</a>). זה מקשר לשיעור הבא: אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
+</ul>
+
+<h3 id="ch6-sum"><span class="sec">6.13</span>סיכום ותרגול — פרק 6</h3>
+<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<ul>
+<li><bdi dir="ltr">Sign</bdi> עם <strong>הפרטי של החותם</strong>, <bdi dir="ltr">Verify</bdi> עם <strong>הציבורי של החותם</strong> — הפוך מהצפנה.</li>
+<li>חתימה נותנת אי־זיוף, שלמות, אימות מקור ואי־הכחשה — <strong>לא סודיות</strong>.</li>
+<li>מפתח סימטרי משותף לא נותן אי־הכחשה.</li>
+<li>חתימת <bdi dir="ltr">RSA</bdi>: <span class="ltr">s = m^d mod n</span>; אימות: <span class="ltr">s^e mod n = m ?</span> — וההשוואה היא העיקר.</li>
+<li><bdi dir="ltr">e</bdi> קטן (3, 17, 65537) ← אימות מהיר.</li>
+<li>זיוף קיומי: לבחור <bdi dir="ltr">s</bdi> ולחשב <span class="ltr">m = s^e mod n</span>. <bdi dir="ltr">m</bdi> יוצא ג'יבריש, אבל עדיין שבירה, ואפשר לנצל אותה ל־<bdi dir="ltr">DoS</bdi>.</li>
+<li>תיקון: ריפוד קבוע (סיכוי זיוף <span class="ltr">2^−128</span>), ובהמשך <bdi dir="ltr">Hash</bdi> לפני חתימה.</li>
+</ul>
+</div></div>
+<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<p><strong>1.</strong> המפתחות של אליס: <span class="ltr">n = 187, e = 7, d = 23</span>. בוב קיבל <span class="ltr">(m, s) = (50, 50^23 mod 187)</span>. חשב את <bdi dir="ltr">s</bdi> ובצע אימות.</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">s = 50^23 mod 187 = 84</span>. אימות: <span class="ltr">84^7 mod 187 = 50 = m</span> ← תקין. (בדקו במעבדה של 6.6.)</p></div></details>
+<p><strong>2.</strong> איב שולחת <span class="ltr">(m, s) = (2, 2)</span> עם אותו מפתח ציבורי. האם האימות עובר?</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">2^7 = 128</span>, ו־<span class="ltr">128 mod 187 = 128 ≠ 2</span> ← נכשל. אבל אם איב הייתה שולחת <span class="ltr">(128, 2)</span> — עובר. זה בדיוק הזיוף של 6.8.</p></div></details>
+<p><strong>3.</strong> אליס רוצה לשלוח לבוב הודעה <strong>סודית וחתומה</strong>. באילו מפתחות היא משתמשת, ובאיזה סדר?</p>
+<details class="reveal"><summary>פתרון</summary><div><p>חותמת עם <strong>הפרטי שלה</strong> (כדי להוכיח שהיא השולחת), ומצפינה עם <strong>הציבורי של בוב</strong> (כדי שרק בוב יקרא). בוב מפענח עם הפרטי שלו ומאמת עם הציבורי של אליס.</p></div></details>
+<p><strong>4.</strong> שרת מאמת חתימות <bdi dir="ltr">RSA</bdi> בלי ריפוד ובלי <bdi dir="ltr">Hash</bdi>, ורק אחרי האימות פונה לבסיס הנתונים. למה זה פגיע?</p>
+<details class="reveal"><summary>פתרון</summary><div><p>תוקף מייצר זיופים קיומיים (בוחר <bdi dir="ltr">s</bdi>, מחשב <span class="ltr">m = s^e mod n</span>) בלי שום מפתח. הם עוברים את האימות, והשרת מבזבז משאבים על כל אחד מהם ← <bdi dir="ltr">DoS</bdi>. התיקון: ריפוד או <bdi dir="ltr">Hash</bdi> לפני חתימה.</p></div></details>
+<p><strong>5.</strong> נכון או לא: "בחתימה דיגיטלית מצפינים את ההודעה עם המפתח הפרטי, ולכן היא סודית".</p>
+<details class="reveal"><summary>פתרון</summary><div><p><strong>לא נכון.</strong> ההודעה נשלחת גלויה לצד החתימה, וכל אחד יכול "לפתוח" את החתימה עם המפתח הציבורי. אין שום סודיות.</p></div></details>
+</div></div>
+
+
+
+
+<div class="pager"><a class="prev" href="ch6.html"><small>▶ הקודם</small>6א · חתימה ו-RSA</a><a class="next" href="ch7.html"><small>הבא ◀</small>7א · תכונות והתקפות</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חזקה יעילה: ריבוע וכפל · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap here" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="sub" href="#ch2-2">פתיחה</a>
+<a class="sub" href="ch8-sum.html#rsa">RSA — היסטוריה ויצירת מפתחות</a>
+<a class="sub" href="ch8-sum.html#rsa-enc">RSA — הצפנה, פענוח והוכחת נכונות</a>
+<a class="sub" href="ch8-sum.html#rsa-example">RSA — דוגמאות מלאות</a>
+<a class="sub" href="#sam">חזקה יעילה: ריבוע וכפל (Square & Multiply)</a>
+<a class="sub" href="#side-channel">התקפת ערוץ צד על RSA</a>
+<a class="sub" href="#ch2-sum">סיכום ותרגול — פרק 2</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<h2 class="chapter" id="ch2-sam"><span class="num">2ד</span>חזקה יעילה: ריבוע וכפל</h2>
+<p class="hook">איך מחשבים חזקה ענקית מודולו <bdi dir="ltr">n</bdi> בכמה עשרות פעולות במקום מיליארדים, ולמה הדרך הזו פותחת התקפת ערוץ צד. בסוף: סיכום ותרגול של כל פרק 2.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>ריבוע וכפל</dt><dd>עוברים על הביטים של המעריך: בכל ביט מעלים בריבוע, ובכל ביט 1 גם כופלים בבסיס.</dd>
+<dt>התקפת ערוץ צד</dt><dd>גילוי סוד מתוך זמן ריצה, צריכת חשמל או קרינה, ולא מתוך המתמטיקה.</dd>
+</dl></div></div>
+
+<h3 id="sam"><span class="sec">2.11–2.12</span>חזקה יעילה: ריבוע וכפל (<bdi dir="ltr">Square & Multiply</bdi>)</h3>
+<p>ב־<bdi dir="ltr">RSA</bdi> מחשבים <span class="ltr">M^e mod n</span> עם <bdi dir="ltr">e</bdi> של אלפי ביטים. כפל נאיבי דורש <span class="ltr">e − 1</span> כפלים — עבור <bdi dir="ltr">d</bdi> של 2,048 ביט זה יותר מכמות האטומים ביקום.</p>
+<div class="box theory"><div class="box-head">📘 רעיון 1: ריבוע חוזר</div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>נאיבי: <span class="ltr">x^8</span></th><th>ריבוע חוזר: <span class="ltr">x^8</span></th></tr>
+<tr><td class="num">x·x=x² , x²·x=x³ , … , x⁷·x=x⁸   →  7 mult</td><td class="num">x·x=x² , x²·x²=x⁴ , x⁴·x⁴=x⁸   →  3 mult</td></tr>
+</table></div>
+<p>באופן כללי <span class="ltr">x^(2^k)</span> דורש רק <bdi dir="ltr">k</bdi> ריבועים במקום <span class="ltr">2^k − 1</span> כפלים. למשל <span class="ltr">x^1024</span>: עשרה ריבועים במקום 1,023 כפלים.</p>
+</div></div>
+<div class="box formula"><div class="box-head">📐 רעיון 2: האלגוריתם לכל מעריך — לפי הייצוג הבינארי</div><div class="box-body">
+<ol>
+<li>כותבים את המעריך בבינארי.</li>
+<li>מתחילים עם <span class="ltr">z = x</span> (הביט הראשון תמיד 1).</li>
+<li>עוברים על שאר הביטים <strong>משמאל לימין:</strong>
+  <ul><li><strong>תמיד:</strong> ריבוע <span class="ltr">z = z² mod n</span>.</li><li><strong>אם הביט 1:</strong> גם כפל <span class="ltr">z = z · x mod n</span>.</li></ul></li>
+</ol>
+<p><strong>זכרו: "ריבוע תמיד, כפל רק על 1".</strong></p>
+$$\text{cost} \le 2\lfloor \log_2 e \rfloor \text{ multiplications} \quad\text{vs.}\quad e - 1$$
+<p>עבור <span class="ltr">e = 65537 = 10000000000000001₂</span>: 16 ריבועים ועוד כפל אחד = 17 פעולות, במקום 65,536. החסם העליון הוא <span class="ltr">2·16 = 34</span> פעולות, אבל ל־65537 יש רק שני ביטים דולקים.</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 למה זה נכון — הרעיון בשורה אחת</div><div class="box-body">
+<p>אם עד עכשיו <bdi dir="ltr">z</bdi> מחזיק את <span class="ltr">x^k</span>, אז ריבוע נותן <span class="ltr">x^(2k)</span> (הוספת ביט 0 מימין למעריך), וכפל ב־<bdi dir="ltr">x</bdi> נותן <span class="ltr">x^(2k+1)</span> (הוספת ביט 1). כך בונים את המעריך ביט אחרי ביט, בדיוק כמו שקוראים מספר בינארי משמאל לימין.</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ <span class="ltr">x^26</span> — <span class="ltr">26 = 11010₂</span></div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>ביט</th><th>פעולה</th><th><bdi dir="ltr">z</bdi> (המעריך במעריך בינארי)</th></tr>
+<tr><td class="num">1</td><td>התחלה</td><td class="num">x¹   (1₂)</td></tr>
+<tr><td class="num">1</td><td>ריבוע + כפל</td><td class="num">x² · x = x³   (11₂)</td></tr>
+<tr><td class="num">0</td><td>ריבוע</td><td class="num">x⁶   (110₂)</td></tr>
+<tr><td class="num">1</td><td>ריבוע + כפל</td><td class="num">x¹² · x = x¹³   (1101₂)</td></tr>
+<tr><td class="num">0</td><td>ריבוע</td><td class="num">x²⁶   (11010₂)</td></tr>
+</table></div>
+<p>4 ריבועים + 2 כפלים = <strong>6 כפלים</strong> במקום 25. (אם סופרים "ריבוע+כפל" כשלב אחד — 5 שלבים.)</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ <span class="ltr">x^67</span> — <span class="ltr">67 = 1000011₂</span></div><div class="box-body">
+<p class="mathline"><span class="ltr">x → x² → x⁴ → x⁸ → x¹⁶ → x³²·x = x³³ → x⁶⁶·x = x⁶⁷</span></p>
+<p>6 ריבועים + 2 כפלים = 8 פעולות, במקום 66. האצה של פי 8 בערך.</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ עם מספרים אמיתיים: <span class="ltr">88^7 mod 187</span> ו־<span class="ltr">11^23 mod 187</span></div><div class="box-body">
+<p><strong>הצפנה</strong>, <span class="ltr">7 = 111₂</span>:</p>
+<div class="tbl-wrap"><table>
+<tr><th>ביט</th><th>ריבוע</th><th>כפל ב־88</th><th>z</th></tr>
+<tr><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">88</td></tr>
+<tr><td class="num">1</td><td class="num">88² = 7744 mod 187 = 77</td><td class="num">77·88 = 6776 mod 187 = 44</td><td class="num">44</td></tr>
+<tr class="hl"><td class="num">1</td><td class="num">44² = 1936 mod 187 = 66</td><td class="num">66·88 = 5808 mod 187 = 11</td><td class="num">11</td></tr>
+</table></div>
+<p><strong>פענוח</strong>, <span class="ltr">23 = 10111₂</span>:</p>
+<div class="tbl-wrap"><table>
+<tr><th>ביט</th><th>ריבוע</th><th>כפל ב־11</th><th>z</th></tr>
+<tr><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">11</td></tr>
+<tr><td class="num">0</td><td class="num">11² = 121</td><td class="num">—</td><td class="num">121</td></tr>
+<tr><td class="num">1</td><td class="num">121² = 14641 mod 187 = 55</td><td class="num">55·11 = 605 mod 187 = 44</td><td class="num">44</td></tr>
+<tr><td class="num">1</td><td class="num">44² mod 187 = 66</td><td class="num">66·11 = 726 mod 187 = 165</td><td class="num">165</td></tr>
+<tr class="hl"><td class="num">1</td><td class="num">165² = 27225 mod 187 = 110</td><td class="num">110·11 = 1210 mod 187 = 88</td><td class="num">88 ✓</td></tr>
+</table></div>
+</div></div>
+<div class="lab"><h5>מעבדה: מעקב ריבוע וכפל</h5>
+<div class="row"><label>בסיס <bdi dir="ltr">x</bdi> <input id="sm-x" value="88"></label><label>מעריך <bdi dir="ltr">e</bdi> <input id="sm-e" value="7"></label><label>מודולוס <bdi dir="ltr">n</bdi> <input id="sm-n" value="187"></label><button onclick="samRun()">עקוב</button></div>
+<div id="sm-out"></div></div>
+<pre><span class="c"># Square-and-Multiply, left to right (same as Python's pow(x, e, n))</span>
+def square_and_multiply(x, e, n):
+    bits = bin(e)[2:]          <span class="c"># '111' for e = 7</span>
+    z = x % n                  <span class="c"># first bit is always 1</span>
+    for b in bits[1:]:
+        z = (z * z) % n        <span class="c"># always square</span>
+        if b == '1':
+            z = (z * x) % n    <span class="c"># multiply only on 1-bits</span>
+    return z
+
+print(square_and_multiply(88, 7, 187))   <span class="c"># 11</span>
+print(square_and_multiply(11, 23, 187))  <span class="c"># 88</span></pre>
+
+<h3 id="side-channel"><span class="sec">2.13</span>התקפת ערוץ צד על <bdi dir="ltr">RSA</bdi></h3>
+<p><strong>מה זה ערוץ צד?</strong> כל מחשב צורך חשמל, לוקח זמן ופולט קרינה בזמן שהוא מחשב. אם צריכת החשמל או הזמן תלויים במפתח הסודי, מי שמודד אותם (למשל עם אוסילוסקופ על כרטיס חכם) לומד משהו על המפתח — בלי לגעת במתמטיקה. הגרף של צריכת החשמל לאורך הזמן נקרא <strong>עקבת הספק</strong> (<span class="term">power trace</span>).</p>
+<p>האלגוריתם בטוח — <strong>המימוש</strong> מדליף. בריבוע וכפל, ביט 1 גורם לריבוע <em>וגם</em> לכפל, וביט 0 רק לריבוע. אם מודדים צריכת חשמל או זמן בזמן הפענוח (שמשתמש ב־<bdi dir="ltr">d</bdi> הסודי) — רואים את הביטים של <bdi dir="ltr">d</bdi> אחד אחרי השני.</p>
+<figure>
+<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace">
+  <polyline fill="none" stroke="#b91c1c" stroke-width="2.5" points="20,140 40,140 45,80 95,80 100,140 120,140 125,80 175,80 180,140 190,140 195,95 245,95 250,140 260,140 265,80 315,80 320,140 340,140 345,80 395,80 400,140 410,140 415,95 465,95 470,140 480,140 485,80 535,80 540,140 550,140 555,95 605,95 610,140 630,140 635,80 685,80 690,140 700,140 705,95 740,95 745,140"/>
+  <g font-size="14" text-anchor="middle" font-weight="700">
+    <text x="70" y="70">S</text><text x="150" y="70">S</text><text x="220" y="85" fill="#2563eb">M</text><text x="290" y="70">S</text><text x="370" y="70">S</text><text x="440" y="85" fill="#2563eb">M</text><text x="510" y="70">S</text><text x="580" y="85" fill="#2563eb">M</text><text x="660" y="70">S</text><text x="722" y="85" fill="#2563eb">M</text>
+  </g>
+  <g font-size="18" text-anchor="middle" font-weight="800" fill="#14213d">
+    <text x="70" y="180">0</text><text x="185" y="180">1</text><text x="290" y="180">0</text><text x="405" y="180">1</text><text x="545" y="180">1</text><text x="690" y="180">1</text>
+  </g>
+  <text x="380" y="30" text-anchor="middle" font-family="Heebo" font-size="15" direction="rtl">S לבד = ביט 0 · S ואחריו M = ביט 1 ← קוראים את d ישר מהגרף</text>
+</svg>
+<figcaption>עקבת צריכת חשמל סכמטית: כל "<bdi dir="ltr">S</bdi>" הוא ריבוע, כל "<bdi dir="ltr">M</bdi>" הוא כפל.</figcaption>
+</figure>
+<div class="tbl-wrap"><table>
+<tr><th>הגנה</th><th>הרעיון</th></tr>
+<tr><td><strong>סינוור (<span class="term">Blinding</span>)</strong></td><td>מכפילים את ההודעה במספר אקראי <span class="ltr">r^e</span> לפני הפענוח ומסירים את <bdi dir="ltr">r</bdi> אחרי — העקבה לא מתואמת עם הקלט.</td></tr>
+<tr><td><strong>זמן קבוע</strong></td><td>תמיד מבצעים גם ריבוע וגם כפל, ובביט 0 זורקים את תוצאת הכפל.</td></tr>
+<tr><td><strong><span class="term">Montgomery ladder</span></strong></td><td>אלגוריתם שבו כל ביט מבצע בדיוק אותן פעולות.</td></tr>
+<tr><td><strong>חומרה</strong></td><td>הזרקת רעש לצריכת החשמל.</td></tr>
+</table></div>
+<p>ההתקפה הודגמה על חומרה אמיתית: כרטיסים חכמים ו־<bdi dir="ltr">TPM</bdi>.</p>
+
+<h3 id="ch2-sum"><span class="sec">2.14</span>סיכום ותרגול — פרק 2</h3>
+<div class="box summary"><div class="box-head">📌 דף מצב</div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>כלי</th><th>מה הוא נותן</th><th>איפה ב־<bdi dir="ltr">RSA</bdi></th></tr>
+<tr><td>מודולו</td><td>עולם סופי שבו הכול "מתגלגל"</td><td>כל חישוב</td></tr>
+<tr><td>אוקלידס</td><td><span class="ltr">gcd</span></td><td>בדיקת <span class="ltr">gcd(e, φ(n)) = 1</span></td></tr>
+<tr><td>אוקלידס המורחב</td><td>הופכי מודולרי</td><td>חישוב <bdi dir="ltr">d</bdi></td></tr>
+<tr><td>φ</td><td>גודל החבורה הכפלית</td><td><span class="ltr">φ(n) = (p−1)(q−1)</span></td></tr>
+<tr><td>אוילר</td><td><span class="ltr">a^φ(m) ≡ 1</span></td><td>הוכחת הנכונות</td></tr>
+<tr><td>ריבוע וכפל</td><td>חזקה ב־<span class="ltr">O(log e)</span> כפלים</td><td>הצפנה ופענוח</td></tr>
+</table></div>
+</div></div>
+<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<p><strong>1.</strong> מצא את ההופכי של 17 מודולו 60.</p>
+<details class="reveal"><summary>פתרון</summary><div>
+<pre>i   r    q    s     t
+0   60   -    1     0
+1   17   -    0     1
+2    9   3    1    -3      60 - 3*17 = 9
+3    8   1   -1     4      17 - 1*9  = 8
+4    1   1    2    -7      9  - 1*8  = 1</pre>
+<p><span class="ltr">t = −7 ≡ 53</span>. בדיקה: <span class="ltr">17 · 53 = 901 = 15 · 60 + 1</span> ✓</p></div></details>
+<p><strong>2.</strong> חשב את <span class="ltr">φ(100)</span> ואת <span class="ltr">φ(97)</span>.</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">100 = 2²·5²</span> ← <span class="ltr">(4−2)(25−5) = 2·20 = 40</span>. 97 ראשוני ← <span class="ltr">φ(97) = 96</span>.</p></div></details>
+<p><strong>3.</strong> עם <span class="ltr">p = 5, q = 11</span>: האם <span class="ltr">e = 3</span> חוקי? מצא <bdi dir="ltr">e</bdi> חוקי קטן ואת <bdi dir="ltr">d</bdi>.</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">n = 55, φ(n) = 40</span>. <span class="ltr">gcd(3, 40) = 1</span> ← חוקי. <span class="ltr">3 · 27 = 81 = 2·40 + 1</span> ← <span class="ltr">d = 27</span>.</p></div></details>
+<p><strong>4.</strong> כמה ריבועים וכמה כפלים דורש <span class="ltr">x^45</span>?</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">45 = 101101₂</span> — שישה ביטים, ארבעה מהם 1. ריבועים: 5 (מספר הביטים פחות 1). כפלים: 3 (מספר האחדות פחות 1). סה״כ 8, במקום 44.</p></div></details>
+<p><strong>5.</strong> למה התקפת ערוץ הצד תוקפת את הפענוח ולא את ההצפנה?</p>
+<details class="reveal"><summary>פתרון</summary><div><p>בהצפנה המעריך הוא <bdi dir="ltr">e</bdi> — ציבורי, אין מה לגלות. בפענוח המעריך הוא <bdi dir="ltr">d</bdi> הסודי, ותבנית ה־<bdi dir="ltr">S/M</bdi> חושפת את הביטים שלו.</p></div></details>
+<p><strong>6.</strong> (הבדיחה מהשיעור) מישהו פרסם "מפתח <bdi dir="ltr">RSA</bdi> פרטי" עם <span class="ltr">d = 4</span>. למה זה בלתי אפשרי?</p>
+<details class="reveal"><summary>פתרון</summary><div><p><bdi dir="ltr">p</bdi> ו־<bdi dir="ltr">q</bdi> ראשוניים אי־זוגיים, אז <span class="ltr">p − 1</span> ו־<span class="ltr">q − 1</span> זוגיים, ולכן <span class="ltr">φ(n) = (p−1)(q−1)</span> מתחלק ב־4. כיוון ש־<bdi dir="ltr">d</bdi> הוא הופכי של <bdi dir="ltr">e</bdi> מודולו <span class="ltr">φ(n)</span>, הוא חייב להיות זר ל־<span class="ltr">φ(n)</span>. אבל <span class="ltr">gcd(4, φ(n)) = 4 ≠ 1</span>. למעשה <bdi dir="ltr">d</bdi> (וגם <bdi dir="ltr">e</bdi>) חייבים להיות <strong>אי־זוגיים</strong>.</p></div></details>
+<p><strong>7.</strong> בכמה מפתחות סימטריים צריך כדי ש־100 אנשים יוכלו לדבר בסוד כל אחד עם כל אחד? ובכמה זוגות מפתחות אסימטריים?</p>
+<details class="reveal"><summary>פתרון</summary><div><p>סימטרי: <span class="ltr">100 · 99 / 2 = 4,950</span>. אסימטרי: 100 זוגות (מפתח ציבורי ופרטי לכל אחד).</p></div></details>
+</div></div>
+
+
+
+
+<div class="pager"><a class="prev" href="ch2-2.html"><small>▶ הקודם</small>2ג · RSA: מפתחות, הצפנה ודוגמאות</a><a class="next" href="ch3.html"><small>הבא ◀</small>3א · חבורות וסדר</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

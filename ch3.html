@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 3א — חבורות, סדר והחלפת מפתחות · קריפטוגרפיה שימושית</title>
+<title>חבורות סופיות וסדר של איבר · מבוא לקריפטוגרפיה מעשית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -13,6 +13,26 @@
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -30,8 +50,8 @@
 <a class="sub" href="#ch3">פתיחה</a>
 <a class="sub" href="#groups">חבורות סופיות</a>
 <a class="sub" href="#order">סדר של איבר</a>
-<a class="sub" href="#cyclic">חבורות ציקליות ויוצרים (איברים פרימיטיביים)</a>
-<a class="sub" href="#dh">פרוטוקול Diffie-Hellman</a>
+<a class="sub" href="ch3-dh.html#cyclic">חבורות ציקליות ויוצרים (איברים פרימיטיביים)</a>
+<a class="sub" href="ch3-dh.html#dh">פרוטוקול Diffie-Hellman</a>
 <a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
 <a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
 <a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
@@ -46,12 +66,19 @@
 <a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
+<script>(function(){var M={"cyclic": "ch3-dh", "cyc-svg": "ch3-dh", "gr-p": "ch3-dh", "gr-out": "ch3-dh", "dh": "ch3-dh", "dh-p": "ch3-dh", "dh-g": "ch3-dh", "dh-a": "ch3-dh", "dh-b": "ch3-dh", "dh-out": "ch3-dh"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 3 =============================== -->
-<h2 class="chapter" id="ch3"><span class="num">3א</span>חבורות, סדר והחלפת מפתחות</h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> מודולו (<a href="ch2.html#modulo">2.2</a>), <span class="ltr">Zp*</span> (<a href="ch2.html#groups-zm">2.3</a>), אוקלידס המורחב (<a href="ch2.html#eea">2.5</a>), φ ואוילר (<a href="ch2.html#phi">2.6–2.7</a>), ריבוע וכפל (<a href="ch2-2.html#sam">2.12</a>).</div>
-<p class="hook"><bdi dir="ltr">RSA</bdi> פתר את "איך מצפינים למישהו שלא פגשתי". <bdi dir="ltr">Diffie-Hellman</bdi> פותר בעיה קצת אחרת: איך שני צדדים <strong>מייצרים יחד</strong> מפתח סודי משותף מול מצותת. שאלה 3 בתרגיל היא בדיוק הפרוטוקול הזה עם מספרים קטנים.</p>
-
+<h2 class="chapter" id="ch3"><span class="num">3א</span>חבורות סופיות וסדר של איבר</h2>
+<p class="hook">לפני <bdi dir="ltr">Diffie-Hellman</bdi> צריך כמה מושגים מתורת החבורות: מה זו חבורה, מה זה סדר של איבר, ולמה הסדר תמיד מחלק את גודל החבורה.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>חבורה</dt><dd>קבוצה עם פעולה שמקיימת סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר.</dd>
+<dt>חבורה אבלית</dt><dd>חבורה שבה הפעולה גם קומוטטיבית.</dd>
+<dt>סדר של איבר</dt><dd>החזקה הקטנה ביותר של האיבר שנותנת את האיבר הנייטרלי.</dd>
+<dt>משפט לגראנז׳</dt><dd>הסדר של כל איבר מחלק את גודל החבורה.</dd>
+</dl></div></div>
+<details class="ctx"><summary>📅 מהקורס: תרגיל הבית</summary><p>שאלה 3 בתרגיל היא בדיוק פרוטוקול Diffie-Hellman עם מספרים קטנים.</p></details>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> מודולו (<a href="ch8-sum.html#modulo">2.2</a>), <span class="ltr">Zp*</span> (<a href="ch8-sum.html#groups-zm">2.3</a>), אוקלידס המורחב (<a href="ch8-sum.html#eea">2.5</a>), φ ואוילר (<a href="ch8-sum.html#phi">2.6–2.7</a>), ריבוע וכפל (<a href="ch8-sum.html#sam">2.12</a>).</div>
 <h3><span class="sec">3.1</span>היסטוריה</h3>
 <div class="cards">
 <div class="card"><div class="ic">🏷️</div><b>1976 — המצאה פומבית</b>וויטפילד דיפי ומרטין הלמן, סטנפורד: <span class="term">"New Directions in Cryptography"</span>. פרוטוקול החלפת המפתחות הציבורי הראשון. גם ראלף מרקל תרם לרעיון.</div>
@@ -164,127 +191,14 @@ $$\operatorname{ord}(a) = \min\{\, k > 0 : a^k \equiv 1 \pmod p \,\}$$
 <p><strong>שימוש מעשי:</strong> כדי למצוא סדר לא צריך לנסות את כל החזקות — מספיק לבדוק את המחלקים של <span class="ltr">p − 1</span>.</p>
 </div></div>
 
-<h3 id="cyclic"><span class="sec">3.5</span>חבורות ציקליות ויוצרים (איברים פרימיטיביים)</h3>
-<div class="box formula"><div class="box-head">📐 הגדרה 8.2.6</div><div class="box-body">
-<p>חבורה <bdi dir="ltr">G</bdi> שיש בה איבר α שהסדר שלו שווה לגודל החבורה <span class="ltr">ord(α) = |G|</span> נקראת <strong>ציקלית</strong>, ו־α נקרא <strong>יוצר</strong> (או איבר פרימיטיבי, <span class="term">generator / primitive root</span>): החזקות שלו מייצרות את כל איברי החבורה.</p>
-$$G = \{\, \alpha^k : k \in \mathbb{Z} \,\}$$
-</div></div>
-<div class="cards">
-<div class="card"><div class="ic">♾️</div><b>קיום</b><span class="ltr">Zp*</span> ציקלית תמיד עבור <bdi dir="ltr">p</bdi> ראשוני — יש בה לפחות יוצר אחד.</div>
-<div class="card"><div class="ic">🔢</div><b>כמה יוצרים?</b>בדיוק <span class="ltr">φ(p−1)</span> (כלומר <span class="ltr">φ(φ(p))</span>). עבור <span class="ltr">p = 11</span>: <span class="ltr">φ(10) = 4</span>.</div>
-</div>
-<div class="box theory"><div class="box-head">📘 למה ב־<bdi dir="ltr">Diffie-Hellman</bdi> חייבים יוצר</div><div class="box-body">
-<p>הערך הציבורי של אליס הוא <span class="ltr">A = gᵃ mod p</span>. אם הסדר של <bdi dir="ltr">g</bdi> קטן, ל־<bdi dir="ltr">A</bdi> יש רק מעט ערכים אפשריים, ואיב יכולה פשוט לנסות את כולם. למשל ב־<span class="ltr">Z11*</span> עם <span class="ltr">g = 10</span> (סדר 2): לא משנה מה <bdi dir="ltr">a</bdi>, יוצא <bdi dir="ltr">A</bdi> שהוא 10 או 1 — אין שום סוד. עם יוצר, <bdi dir="ltr">A</bdi> יכול להיות כל אחד מ־<span class="ltr">p − 1</span> הערכים, וזה מה שהופך את הניחוש לקשה כשמשתמשים ב־<bdi dir="ltr">p</bdi> ענק.</p>
-</div></div>
-<div class="box example"><div class="box-head">✏️ כל האיברים של <span class="ltr">Z11*</span> — מי יוצר?</div><div class="box-body">
-<div class="tbl-wrap"><table>
-<tr><th>a</th><th>החזקות <bdi dir="ltr">a</bdi>¹ … <bdi dir="ltr">a</bdi>¹⁰ (<bdi dir="ltr">mod 11</bdi>)</th><th>סדר</th><th>יוצר?</th></tr>
-<tr><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>לא — טריוויאלי</td></tr>
-<tr class="good"><td class="num">2</td><td class="num">2 4 8 5 10 9 7 3 6 1</td><td class="num">10</td><td>כן ★</td></tr>
-<tr><td class="num">3</td><td class="num">3 9 5 4 1</td><td class="num">5</td><td>לא</td></tr>
-<tr><td class="num">4</td><td class="num">4 5 9 3 1</td><td class="num">5</td><td>לא</td></tr>
-<tr><td class="num">5</td><td class="num">5 3 4 9 1</td><td class="num">5</td><td>לא</td></tr>
-<tr class="good"><td class="num">6</td><td class="num">6 3 7 9 10 5 8 4 2 1</td><td class="num">10</td><td>כן ★</td></tr>
-<tr class="good"><td class="num">7</td><td class="num">7 5 2 3 10 4 6 9 8 1</td><td class="num">10</td><td>כן ★</td></tr>
-<tr class="good"><td class="num">8</td><td class="num">8 9 6 4 10 3 2 5 7 1</td><td class="num">10</td><td>כן ★</td></tr>
-<tr><td class="num">9</td><td class="num">9 4 3 5 1</td><td class="num">5</td><td>לא</td></tr>
-<tr><td class="num">10</td><td class="num">10 1</td><td class="num">2</td><td>לא</td></tr>
-</table></div>
-<p>היוצרים: <span class="ltr">{2, 6, 7, 8}</span> — בדיוק <span class="ltr">φ(10) = 4</span> ✓.</p>
-</div></div>
-<figure>
-<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" id="cyc-svg"></svg>
-<figcaption>שמאל: החזקות של 2 עוברות על כל 10 האיברים (יוצר). ימין: החזקות של 3 נסגרות אחרי 5 צעדים.</figcaption>
-</figure>
-<div class="box formula"><div class="box-head">📐 מבחן מהיר: האם <bdi dir="ltr">g</bdi> יוצר של <span class="ltr">Zp*</span>?</div><div class="box-body">
-<p><bdi dir="ltr">g</bdi> הוא יוצר אם ורק אם לכל ראשוני <bdi dir="ltr">q</bdi> שמחלק את <span class="ltr">p − 1</span>:</p>
-$$g^{(p-1)/q} \not\equiv 1 \pmod p$$
-<p>הרעיון: אם הסדר של <bdi dir="ltr">g</bdi> קטן מ־<span class="ltr">p − 1</span>, הוא מחלק אמיתי של <span class="ltr">p − 1</span>, ולכן מחלק לפחות אחד מהמספרים <span class="ltr">(p−1)/q</span> — ואז החזקה הזו תיתן 1.</p>
-<p><strong>דוגמה:</strong> <span class="ltr">p = 11, p − 1 = 10 = 2 · 5</span>. בודקים את <span class="ltr">g^5</span> ואת <span class="ltr">g^2</span>. עבור 2: <span class="ltr">2^5 = 32 ≡ 10</span>, <span class="ltr">2^2 = 4</span> — אף אחד אינו 1 ← יוצר. עבור 3: <span class="ltr">3^5 ≡ 1</span> ← לא יוצר.</p>
-</div></div>
-<div class="lab"><h5>מעבדה: סדרים ויוצרים ב־<span class="ltr">Zp*</span></h5>
-<div class="row"><label><bdi dir="ltr">p</bdi> ראשוני (עד 200) <input id="gr-p" value="11"></label><button onclick="groupRun()">הצג טבלה</button></div>
-<div id="gr-out"></div></div>
 
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הופכיים, איך מחשבים חזקות ביד, ואין "חוק" ליוצרים</div><div class="box-body">
-<ul>
-<li><strong>הופכיים מהכיתה:</strong> ב־<span class="ltr">Z9*</span> ההופכי של 2 הוא 5 (<span class="ltr">2 · 5 = 10 ≡ 1</span>). ב־<span class="ltr">Z11*</span> ההופכי של 4 הוא 3 (<span class="ltr">4 · 3 = 12 ≡ 1</span>).</li>
-<li><strong>איך מחשבים חזקות ביד מהר:</strong> לא מחשבים את <span class="ltr">3⁵</span> מאפס. כופלים את התוצאה הקודמת ב־3 ומצמצמים: <span class="ltr">3⁴ ≡ 4</span>, אז <span class="ltr">3⁵ ≡ 4 · 3 = 12 ≡ 1</span>.</li>
-<li><strong>אין חוק שמסגיר מי יוצר:</strong> ב־<span class="ltr">Z11*</span> היוצרים הם 2, 6, 7, 8. המספר 3 ראשוני ולא יוצר, 6 ו־8 פריקים ויוצרים. אין קשר לראשוניות — בודקים (למשל במבחן מ־3.5).</li>
-<li><strong>זהירות עם המילה "אחד":</strong> המרצה הדגיש שבחבורה כללית "1" הוא <strong>איבר היחידה</strong> של הפעולה, לא בהכרח המספר 1. בחבורה כפלית מודולו <bdi dir="ltr">p</bdi> זה אכן 1; בחבורה חיבורית זה 0.</li>
-</ul>
-</div></div>
-<h3 id="dh"><span class="sec">3.6</span>פרוטוקול <bdi dir="ltr">Diffie-Hellman</bdi></h3>
-<div class="box formula"><div class="box-head">📐 הפרוטוקול — ארבעה שלבים</div><div class="box-body">
-<div class="tbl-wrap"><table>
-<tr><th>שלב</th><th>אליס</th><th>ערוץ ציבורי (איב רואה)</th><th>בוב</th></tr>
-<tr><td class="num">1</td><td colspan="3" style="text-align:center">מסכימים על ראשוני גדול <bdi dir="ltr">p</bdi> ויוצר <bdi dir="ltr">g</bdi> של <span class="ltr">Zp*</span> — שניהם ציבוריים</td></tr>
-<tr><td class="num">2</td><td>בוחרת סוד <span class="ltr">a</span>, מחשבת <span class="ltr">A = gᵃ mod p</span></td><td class="num">⟵ A</td><td></td></tr>
-<tr><td class="num">3</td><td></td><td class="num">B ⟶</td><td>בוחר סוד <span class="ltr">b</span>, מחשב <span class="ltr">B = gᵇ mod p</span></td></tr>
-<tr class="hl"><td class="num">4</td><td class="num">K = Bᵃ mod p</td><td>—</td><td class="num">K = Aᵇ mod p</td></tr>
-</table></div>
-<p><strong>למה שניהם מקבלים אותו <bdi dir="ltr">K</bdi>:</strong></p>
-$$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
-</div></div>
-<div class="box theory"><div class="box-head">📘 מה איב רואה, ולמה זה לא מספיק לה</div><div class="box-body">
-<p>איב מכירה את <bdi dir="ltr">p</bdi>, את <bdi dir="ltr">g</bdi>, את <bdi dir="ltr">A</bdi> ואת <bdi dir="ltr">B</bdi>. כדי לחשב את <bdi dir="ltr">K</bdi> היא צריכה את <bdi dir="ltr">a</bdi> או את <bdi dir="ltr">b</bdi>. אבל <bdi dir="ltr">a</bdi> "מוחבא" בתוך <span class="ltr">A = gᵃ mod p</span>, ולחלץ אותו פירושו לפתור את בעיית הלוג הדיסקרטי (3.7) — הבעיה הקשה שעליה נשען הפרוטוקול. שימו לב גם שאי אפשר פשוט לכפול: <span class="ltr">A · B = g^(a+b)</span>, לא <span class="ltr">g^(ab)</span>.</p>
-</div></div>
-<div class="box warn"><div class="box-head">⚠️ מלכודות בביצוע ידני</div><div class="box-body">
-<ul>
-<li>הסודות <bdi dir="ltr">a, b</bdi> צריכים להיות בטווח <span class="ltr">2 … p−2</span> (ערכים כמו 1 או <span class="ltr">p−1</span> נותנים <bdi dir="ltr">A</bdi> טריוויאלי).</li>
-<li>אליס מעלה את <strong>B</strong> בחזקת <strong>a</strong> — לא את <bdi dir="ltr">g</bdi> ולא את <bdi dir="ltr">A</bdi>. טעות נפוצה: לחשב <span class="ltr">Aᵃ</span>.</li>
-<li>תמיד לבדוק: שני הצדדים חייבים לקבל אותו <bdi dir="ltr">K</bdi>. אם לא — יש טעות חשבון.</li>
-<li>כדאי להראות ש־<bdi dir="ltr">g</bdi> באמת יוצר (במבחן היוצרים מ־3.5).</li>
-</ul>
-</div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מלאה: <span class="ltr">p = 37, g = 2, a = 7, b = 11</span></div><div class="box-body">
-<p><strong>שלב 0 — האם 2 יוצר?</strong> <span class="ltr">p − 1 = 36 = 2² · 3²</span>. בודקים <span class="ltr">2^18</span> ו־<span class="ltr">2^12</span> מודולו 37: יוצאים 36 ו־26, לא 1 ← 2 יוצר ✓.</p>
-<p><strong>שלב 2 — אליס:</strong> <span class="ltr">A = 2^7 mod 37</span>, <span class="ltr">7 = 111₂</span>:</p>
-<p class="mathline"><span class="ltr">z=2 → 2²·2 = 8 → 8²=64≡27, 27·2 = 54 ≡ 17</span></p>
-<p>אליס שולחת <span class="ltr">A = 17</span>.</p>
-<p><strong>שלב 3 — בוב:</strong> <span class="ltr">B = 2^11 mod 37</span>, <span class="ltr">11 = 1011₂</span>:</p>
-<p class="mathline"><span class="ltr">z=2 → 2²=4 → 4²·2 = 32 → 32²=1024≡25, 25·2 = 50 ≡ 13</span></p>
-<p>בוב שולח <span class="ltr">B = 13</span>.</p>
-<p><strong>שלב 4:</strong></p>
-<div class="tbl-wrap"><table>
-<tr><th>אליס: <span class="ltr">K = 13^7 mod 37</span></th><th>בוב: <span class="ltr">K = 17^11 mod 37</span></th></tr>
-<tr><td class="num">z=13<br>13²=169≡21 , 21·13=273≡14<br>14²=196≡11 , 11·13=143≡32</td><td class="num">z=17<br>17²=289≡30   (bit 0)<br>30²=900≡12 , 12·17=204≡19<br>19²=361≡28 , 28·17=476≡32</td></tr>
-<tr class="hl"><td class="num">K = 32</td><td class="num">K = 32 ✓</td></tr>
-</table></div>
-<p>בדיקה ישירה: <span class="ltr">2^(7·11) = 2^77 mod 37 = 32</span> ✓. איב ראתה רק <span class="ltr">p=37, g=2, A=17, B=13</span>.</p>
-</div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הדוגמה מהלוח: <span class="ltr">p = 11, g = 2, a = 5, b = 3</span></div><div class="box-body">
-<p>2 הוא יוצר של <span class="ltr">Z11*</span> (ראו את הטבלה ב־3.5).</p>
-<div class="tbl-wrap"><table>
-<tr><th></th><th>אליס</th><th>בוב</th></tr>
-<tr><td>ערך ציבורי</td><td class="num">A = 2⁵ = 32 ≡ 10</td><td class="num">B = 2³ = 8</td></tr>
-<tr class="hl"><td>מפתח</td><td class="num">K = 8⁵ mod 11 = 10</td><td class="num">K = 10³ = 1000 mod 11 = 10</td></tr>
-</table></div>
-<p>טריקים שעלו בכיתה לחישוב בלי מחשבון:</p>
-<ul>
-<li><span class="ltr">10³ mod 11</span>: כי <span class="ltr">10 ≡ −1 (mod 11)</span>, אז <span class="ltr">10³ ≡ (−1)³ = −1 ≡ 10</span>.</li>
-<li><span class="ltr">8⁵ mod 11</span>: <span class="ltr">8² = 64 ≡ 9</span>, <span class="ltr">8⁴ ≡ 9² = 81 ≡ 4</span>, <span class="ltr">8⁵ = 8⁴ · 8 ≡ 32 ≡ 10</span>.</li>
-<li>אם בטעות שוכחים לצמצם (<span class="ltr">A = 32</span> במקום 10) — התוצאה הסופית לא משתנה, כי <span class="ltr">32 ≡ 10</span>. אבל החישוב נהיה כבד בלי סיבה.</li>
-</ul>
-</div></div>
-<div class="box example"><div class="box-head">✏️ הדוגמה מהשקף: <span class="ltr">p = 1,000,003, g = 2, a = 123,456, b = 789,012</span></div><div class="box-body">
-<div class="tbl-wrap"><table>
-<tr><th>ערך</th><th>תוצאה</th></tr>
-<tr><td class="num">A = 2^123456 mod p</td><td class="num">435,147</td></tr>
-<tr><td class="num">B = 2^789012 mod p</td><td class="num">989,498</td></tr>
-<tr><td class="num">K</td><td class="num">611,413</td></tr>
-</table></div>
-</div></div>
-<div class="lab"><h5>מעבדה: <bdi dir="ltr">Diffie-Hellman</bdi> צעד אחר צעד</h5>
-<div class="row"><label>p <input id="dh-p" value="37"></label><label>g <input id="dh-g" value="2"></label><label><bdi dir="ltr">a</bdi> (סוד של אליס) <input id="dh-a" value="7"></label><label><bdi dir="ltr">b</bdi> (סוד של בוב) <input id="dh-b" value="11"></label><button onclick="dhRun()">הרץ פרוטוקול</button></div>
-<div id="dh-out"></div>
-<p style="font-size:14px;color:var(--muted);margin:8px 0 0">המעבדה מראה את כל חישובי ריבוע וכפל, כך שאפשר להשוות שורה מול שורה לחישוב שלך.</p>
-</div>
+<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<li>(<bdi dir="ltr">Z9</bdi>, ×) אינה חבורה, כי לחלק מהאיברים אין הופכי. <bdi dir="ltr">Z9</bdi>* כן חבורה.</li>
+<li>את הסדר מוצאים בחזקות חוזרות עד שמגיעים ל-1.</li>
+<li>בגלל לגראנז׳, מספיק לבדוק חזקות שמחלקות את גודל החבורה.</li>
+</ul></div></div>
 
-
-<div class="keypoint">➡️ הפרק ממשיך בחלק 3ב: <a href="ch3-2.html">בעיית הלוג הדיסקרטי והתקפות עליה</a>.</div>
-
-<div class="pager"><a class="prev" href="ch2-2.html"><small>▶ הקודם</small>פרק 2ב — <bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה וריבוע וכפל</a><a class="next" href="ch3-2.html"><small>הבא ◀</small>פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a></div>
+<div class="pager"><a class="prev" href="ch2-sam.html"><small>▶ הקודם</small>2ד · ריבוע וכפל וסיכום פרק 2</a><a class="next" href="ch3-dh.html"><small>הבא ◀</small>3ב · יוצרים ו-Diffie-Hellman</a></div>
 </main>
 </div>
 <script src="app.js"></script>

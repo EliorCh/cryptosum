@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה היה לנו: יסודות והצפנה במפתח ציבורי · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap here" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="sub" href="#ch0">פתיחה</a>
+<a class="sub" href="#bits">ביטים, בתים ובסיס 2</a>
+<a class="sub" href="#primes">מספרים ראשוניים, מחלקים ומספרים זרים</a>
+<a class="sub" href="#notation">טבלת סימונים — איך קוראים כל סימן</a>
+<a class="sub" href="#security-bits">כמה "קשה" זה קשה? ביטים של ביטחון</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 0 =============================== -->
+<h2 class="chapter" id="top-h">מה היה לנו: יסודות והצפנה במפתח ציבורי</h2>
+<p class="hook">צפנים קלאסיים, מצבי הפעלה, <bdi dir="ltr">RSA</bdi> ו-<bdi dir="ltr">Diffie-Hellman</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="ch0.html">0 · ידע מקדים וסימונים</a></td><td>בינארי, ראשוניים, טבלת הסימונים, ומדידת קושי בביטים.</td></tr>
+<tr><td><a href="ch1.html">1א · מושגי יסוד וצפנים קלאסיים</a></td><td>קרקהוף: רק המפתח סודי. קיסר ואתב״ש נשברים מיד.</td></tr>
+<tr><td><a href="ch1-otp.html">1ב · החלפה, <bdi dir="ltr">XOR</bdi> ופנקס חד-פעמי</a></td><td>מרחב גדול לא מספיק. <bdi dir="ltr">OTP</bdi> מושלם, אבל רק עם מפתח חד-פעמי באורך ההודעה.</td></tr>
+<tr><td><a href="ch1-2.html">1ג · מודלי התקפה ואקראיות</a></td><td>מודלי התקפה מהחלש לחזק, ואקראיות קריפטוגרפית בלבד.</td></tr>
+<tr><td><a href="ch1-modes.html">1ד · <bdi dir="ltr">ECB, CBC</bdi> וסיכום פרק 1</a></td><td><bdi dir="ltr">ECB</bdi> מדליף מבנה ומאפשר החלפת בלוקים. <bdi dir="ltr">CBC</bdi> משרשר, ו-<bdi dir="ltr">GCM</bdi> מוסיף אימות.</td></tr>
+<tr><td><a href="ch2.html">2א · מודולו ואוקלידס</a></td><td>הצפנה אסימטרית פותרת הפצת מפתחות. מודולו מצמצמים באמצע, ו-<bdi dir="ltr">gcd</bdi> מחשבים באוקלידס.</td></tr>
+<tr><td><a href="ch2-euler.html">2ב · הופכי, φ ופרמה</a></td><td>אוקלידס המורחב נותן הופכי, φ של מכפלת ראשוניים קל לחישוב, ואוילר הוא הבסיס לנכונות <bdi dir="ltr">RSA</bdi>.</td></tr>
+<tr><td><a href="ch2-2.html">2ג · <bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה ודוגמאות</a></td><td><bdi dir="ltr">n</bdi> הוא מכפלת שני ראשוניים, <bdi dir="ltr">e</bdi> זר ל-φ(<bdi dir="ltr">n</bdi>), ו-<bdi dir="ltr">d</bdi> הוא ההופכי של <bdi dir="ltr">e</bdi>. <bdi dir="ltr">M</bdi> חייב להיות קטן מ-<bdi dir="ltr">n</bdi>.</td></tr>
+<tr><td><a href="ch2-sam.html">2ד · ריבוע וכפל וסיכום פרק 2</a></td><td>ריבוע וכפל בכמות פעולות כמספר הביטים. ערוץ צד תוקף את הפענוח, כי שם המעריך סודי.</td></tr>
+<tr><td><a href="ch3.html">3א · חבורות וסדר</a></td><td>חבורה: סגירות, אסוציאטיביות, נייטרלי והופכי. הסדר מחלק את גודל החבורה.</td></tr>
+<tr><td><a href="ch3-dh.html">3ב · יוצרים ו-<bdi dir="ltr">Diffie-Hellman</bdi></a></td><td>יוצר: איבר מסדר <bdi dir="ltr">p</bdi>−1. ב-<bdi dir="ltr">DH</bdi> שני הצדדים מגיעים ל-<bdi dir="ltr">gᵃᵇ</bdi>, ואיב צריכה לוג דיסקרטי.</td></tr>
+<tr><td><a href="ch3-2.html">3ג · לוג דיסקרטי ו-<bdi dir="ltr">BSGS</bdi></a></td><td><bdi dir="ltr">DLP</bdi> קשה. <bdi dir="ltr">BSGS</bdi> פותר אותו בשורש של גודל החבורה.</td></tr>
+<tr><td><a href="ch3-mitm.html">3ד · השוואת התקפות, אדם בתווך וסיכום</a></td><td><bdi dir="ltr">DH</bdi> בלי אימות פגיע לאדם בתווך. התיקון: חתימות ותעודות.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<li>קרקהוף: הכול ציבורי חוץ מהמפתח.</li>
+<li><bdi dir="ltr">OTP</bdi> מושלם רק עם מפתח אקראי, באורך ההודעה וחד-פעמי.</li>
+<li><bdi dir="ltr">ECB</bdi> מדליף מבנה. <bdi dir="ltr">CBC</bdi> משרשר, <bdi dir="ltr">GCM</bdi> מוסיף אימות.</li>
+<li><bdi dir="ltr">RSA</bdi>: <bdi dir="ltr">n</bdi> מכפלת שני ראשוניים, <bdi dir="ltr">e</bdi> זר ל-φ(<bdi dir="ltr">n</bdi>), <bdi dir="ltr">d</bdi> ההופכי של <bdi dir="ltr">e</bdi>, ו-<bdi dir="ltr">M</bdi> קטן מ-<bdi dir="ltr">n</bdi>.</li>
+<li><bdi dir="ltr">DH</bdi>: המפתח הוא <bdi dir="ltr">gᵃᵇ</bdi>. בלי אימות הוא פגיע לאדם בתווך.</li>
+</ul></div></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<dt><a href="ch0.html">ביט</a></dt><dd>ספרה בינארית: 0 או 1. שמונה ביטים הם בית.</dd>
+<dt><a href="ch0.html">מספר ראשוני</a></dt><dd>מספר גדול מ-1 שמתחלק רק ב-1 ובעצמו.</dd>
+<dt><a href="ch0.html">מספרים זרים</a></dt><dd>שני מספרים שהמחלק המשותף הגדול שלהם הוא 1.</dd>
+<dt><a href="ch0.html">ביטים של ביטחון</a></dt><dd>אם שבירה דורשת בערך <bdi dir="ltr">2ⁿ</bdi> ניסיונות, לצופן יש <bdi dir="ltr">n</bdi> ביטים של ביטחון.</dd>
+<dt><a href="ch1.html">טקסט גלוי</a></dt><dd>(<bdi dir="ltr">plaintext</bdi>) ההודעה המקורית, לפני ההצפנה.</dd>
+<dt><a href="ch1.html">טקסט מוצפן</a></dt><dd>(<bdi dir="ltr">ciphertext</bdi>) מה שעובר בערוץ אחרי ההצפנה.</dd>
+<dt><a href="ch1.html">מפתח</a></dt><dd>הסוד שקובע איך ההצפנה מתבצעת. בלעדיו אי אפשר לפענח.</dd>
+<dt><a href="ch1.html">עקרון קרקהוף</a></dt><dd>הכול ציבורי חוץ מהמפתח: האלגוריתם ידוע לתוקף, והביטחון נשען רק על המפתח.</dd>
+<dt><a href="ch1.html">מרחב מפתחות</a></dt><dd>כל המפתחות האפשריים. כוח גס עובר על כולם.</dd>
+<dt><a href="ch1.html">צופן קיסר</a></dt><dd>מזיז כל אות ב-<bdi dir="ltr">k</bdi> מקומות באלף-בית. יש רק 25 מפתחות.</dd>
+<dt><a href="ch1-otp.html">צופן החלפה</a></dt><dd>כל אות מוחלפת באות אחרת לפי טבלה קבועה. יש 26! מפתחות.</dd>
+<dt><a href="ch1-otp.html">ניתוח תדירויות</a></dt><dd>שבירה לפי הנחה שהאות הנפוצה בטקסט המוצפן מחליפה את האות הנפוצה בשפה.</dd>
+<dt><a href="ch1-otp.html"><bdi dir="ltr">XOR</bdi></a></dt><dd>פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים.</dd>
+<dt><a href="ch1-otp.html">פנקס חד-פעמי (<bdi dir="ltr">OTP</bdi>)</a></dt><dd><bdi dir="ltr">XOR</bdi> של ההודעה עם מפתח אקראי באורך ההודעה, שמשמש פעם אחת בלבד.</dd>
+<dt><a href="ch1-otp.html">סודיות מושלמת</a></dt><dd>הטקסט המוצפן לא מגלה שום מידע על הטקסט הגלוי, גם לתוקף עם כוח חישוב אינסופי.</dd>
+<dt><a href="ch1-2.html">מודל התקפה</a></dt><dd>מה יש לתוקף ומה הוא יכול לעשות: רק טקסט מוצפן, זוגות ידועים, או בחירה של טקסטים.</dd>
+<dt><a href="ch1-2.html"><bdi dir="ltr">Chosen plaintext</bdi></a></dt><dd>התוקף בוחר טקסטים גלויים ומקבל את ההצפנה שלהם.</dd>
+<dt><a href="ch1-2.html"><bdi dir="ltr">PRNG</bdi></a></dt><dd>מחולל מספרים פסאודו-אקראי: נוסחה שמייצרת רצף שנראה אקראי מתוך זרע.</dd>
+<dt><a href="ch1-2.html">צופן זרם</a></dt><dd>מצפין ביט או בית אחרי ביט, בדרך כלל ב-<bdi dir="ltr">XOR</bdi> עם רצף מפתח.</dd>
+<dt><a href="ch1-2.html">צופן בלוקים</a></dt><dd>מצפין בלוקים בגודל קבוע, למשל 128 ביט.</dd>
+<dt><a href="ch1-modes.html"><bdi dir="ltr">ECB</bdi></a></dt><dd>כל בלוק מוצפן בנפרד עם אותו מפתח.</dd>
+<dt><a href="ch1-modes.html"><bdi dir="ltr">CBC</bdi></a></dt><dd>כל בלוק עובר <bdi dir="ltr">XOR</bdi> עם הבלוק המוצפן הקודם לפני ההצפנה. הבלוק הראשון עם וקטור אתחול.</dd>
+<dt><a href="ch1-modes.html">וקטור אתחול (<bdi dir="ltr">IV</bdi>)</a></dt><dd>ערך אקראי שמתחיל את השרשור, כדי שאותה הודעה תוצפן כל פעם אחרת.</dd>
+<dt><a href="ch1-modes.html"><bdi dir="ltr">GCM</bdi></a></dt><dd>מצב הפעלה שמצפין וגם מוסיף אימות.</dd>
+<dt><a href="ch2.html">הצפנה אסימטרית</a></dt><dd>מפתח ציבורי להצפנה ומפתח פרטי לפענוח. פותרת את בעיית הפצת המפתחות.</dd>
+<dt><a href="ch2.html"><bdi dir="ltr">a mod m</bdi></a></dt><dd>השארית של חלוקת <bdi dir="ltr">a</bdi> ב-<bdi dir="ltr">m</bdi>, תמיד בין 0 ל-<bdi dir="ltr">m</bdi> − 1.</dd>
+<dt><a href="ch2.html"><bdi dir="ltr">Zm</bdi></a></dt><dd>המספרים 0 עד <bdi dir="ltr">m</bdi> − 1, עם חיבור מודולו <bdi dir="ltr">m</bdi>.</dd>
+<dt><a href="ch2.html"><bdi dir="ltr">Zp*</bdi></a></dt><dd>המספרים 1 עד <bdi dir="ltr">p</bdi> − 1, עם כפל מודולו <bdi dir="ltr">p</bdi>, כש-<bdi dir="ltr">p</bdi> ראשוני.</dd>
+<dt><a href="ch2.html"><bdi dir="ltr">gcd</bdi></a></dt><dd>המחלק המשותף הגדול ביותר של שני מספרים.</dd>
+<dt><a href="ch2-euler.html">הופכי מודולרי</a></dt><dd>המספר שכופל ב-<bdi dir="ltr">a</bdi> נותן 1 מודולו <bdi dir="ltr">m</bdi>. קיים רק אם <bdi dir="ltr">a</bdi> זר ל-<bdi dir="ltr">m</bdi>.</dd>
+<dt><a href="ch2-euler.html">אוקלידס המורחב</a></dt><dd>מוצא את ה-<bdi dir="ltr">gcd</bdi> וגם שני מקדמים שמבטאים אותו כצירוף של שני המספרים. אחד מהם הוא ההופכי.</dd>
+<dt><a href="ch2-euler.html"><bdi dir="ltr">φ(m)</bdi></a></dt><dd>פונקציית אוילר: כמה מספרים בין 1 ל-<bdi dir="ltr">m</bdi> זרים ל-<bdi dir="ltr">m</bdi>.</dd>
+<dt><a href="ch2-euler.html">משפט אוילר</a></dt><dd>אם <bdi dir="ltr">a</bdi> זר ל-<bdi dir="ltr">m</bdi>, אז <bdi dir="ltr">a</bdi> בחזקת φ(<bdi dir="ltr">m</bdi>) שקול ל-1 מודולו <bdi dir="ltr">m</bdi>.</dd>
+<dt><a href="ch2-2.html">מפתח ציבורי</a></dt><dd>(<bdi dir="ltr">n, e</bdi>): כל אחד יכול להצפין בו.</dd>
+<dt><a href="ch2-2.html">מפתח פרטי</a></dt><dd><bdi dir="ltr">d</bdi>: ההופכי של <bdi dir="ltr">e</bdi> מודולו φ(<bdi dir="ltr">n</bdi>). רק בעל המפתח יכול לפענח.</dd>
+<dt><a href="ch2-2.html"><bdi dir="ltr">n</bdi></a></dt><dd>מכפלה של שני ראשוניים גדולים <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi>.</dd>
+<dt><a href="ch2-2.html">הצפנה ופענוח</a></dt><dd>מצפינים בחזקת <bdi dir="ltr">e</bdi> ומפענחים בחזקת <bdi dir="ltr">d</bdi>, הכל מודולו <bdi dir="ltr">n</bdi>.</dd>
+<dt><a href="ch2-sam.html">ריבוע וכפל</a></dt><dd>עוברים על הביטים של המעריך: בכל ביט מעלים בריבוע, ובכל ביט 1 גם כופלים בבסיס.</dd>
+<dt><a href="ch2-sam.html">התקפת ערוץ צד</a></dt><dd>גילוי סוד מתוך זמן ריצה, צריכת חשמל או קרינה, ולא מתוך המתמטיקה.</dd>
+<dt><a href="ch3.html">חבורה</a></dt><dd>קבוצה עם פעולה שמקיימת סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר.</dd>
+<dt><a href="ch3.html">חבורה אבלית</a></dt><dd>חבורה שבה הפעולה גם קומוטטיבית.</dd>
+<dt><a href="ch3.html">סדר של איבר</a></dt><dd>החזקה הקטנה ביותר של האיבר שנותנת את האיבר הנייטרלי.</dd>
+<dt><a href="ch3.html">משפט לגראנז׳</a></dt><dd>הסדר של כל איבר מחלק את גודל החבורה.</dd>
+<dt><a href="ch3-dh.html">חבורה ציקלית</a></dt><dd>חבורה שיש בה איבר שהחזקות שלו נותנות את כל האיברים.</dd>
+<dt><a href="ch3-dh.html">יוצר (<bdi dir="ltr">g</bdi>)</a></dt><dd>איבר שהחזקות שלו נותנות את כל החבורה. ב-<bdi dir="ltr">Zp</bdi>* זה איבר מסדר <bdi dir="ltr">p</bdi> − 1.</dd>
+<dt><a href="ch3-dh.html">Diffie-Hellman</a></dt><dd>פרוטוקול שבו כל צד שולח <bdi dir="ltr">g</bdi> בחזקת סוד משלו, ושניהם מגיעים לאותו מפתח.</dd>
+<dt><a href="ch3-2.html">לוג דיסקרטי (<bdi dir="ltr">DLP</bdi>)</a></dt><dd>בהינתן <bdi dir="ltr">g, y</bdi> ו-<bdi dir="ltr">p</bdi>, למצוא את המעריך <bdi dir="ltr">x</bdi> שמקיים את השוויון שלמטה.</dd>
+<dt><a href="ch3-2.html"><bdi dir="ltr">Baby-Step Giant-Step</bdi></a></dt><dd>מפרקים את <bdi dir="ltr">x</bdi> לשני חלקים, שומרים טבלה של צעדים קטנים ומחפשים בה בצעדים גדולים.</dd>
+<dt><a href="ch3-mitm.html"><bdi dir="ltr">Pollard ρ</bdi></a></dt><dd>התקפה על <bdi dir="ltr">DLP</bdi> באותה מהירות כמו <bdi dir="ltr">BSGS</bdi>, אבל בלי הטבלה הגדולה.</dd>
+<dt><a href="ch3-mitm.html">עקומים אליפטיים</a></dt><dd>חבורות שבהן אין התקפות מהירות ידועות, ולכן מפתחות קצרים בהרבה מספיקים.</dd>
+<dt><a href="ch3-mitm.html">אדם בתווך (<bdi dir="ltr">MITM</bdi>)</a></dt><dd>תוקף שיושב בין שני הצדדים, מחליף את ההודעות, ומקים מפתח נפרד עם כל צד.</dd>
+</dl></div></div>
+<div class="pager"><a class="prev" href="ch3-mitm.html"><small>▶ הקודם</small>3ד · השוואת התקפות, אדם בתווך וסיכום</a><a class="next" href="ch4.html"><small>הבא ◀</small>4א · בלבול, פיזור ותמורות</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

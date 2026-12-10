@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אוקלידס המורחב, פונקציית אוילר ומשפט פרמה · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap here" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="sub" href="#ch2">פתיחה</a>
+<a class="sub" href="ch8-sum.html#modulo">פעולת מודולו</a>
+<a class="sub" href="ch8-sum.html#groups-zm">הקבוצות <span class="ltr">Zm</span> ו־<span class="ltr">Zp*</span></a>
+<a class="sub" href="ch8-sum.html#euclid">אלגוריתם אוקלידס — מחלק משותף מקסימלי (GCD)</a>
+<a class="sub" href="#eea">אוקלידס המורחב (EEA) — איך מוצאים הופכי מודולרי</a>
+<a class="sub" href="#phi">פונקציית אוילר <span class="ltr">φ(m)</span></a>
+<a class="sub" href="#fermat">המשפט הקטן של פרמה ומשפט אוילר</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 2 =============================== -->
+<h2 class="chapter" id="ch2-euler"><span class="num">2ב</span>אוקלידס המורחב, פונקציית אוילר ומשפט פרמה</h2>
+<p class="hook">שלושת הכלים שבונים את <bdi dir="ltr">RSA</bdi>: איך מוצאים הופכי מודולרי, כמה מספרים זרים יש ל-<bdi dir="ltr">m</bdi>, ולמה חזקה מסוימת תמיד מחזירה 1.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>הופכי מודולרי</dt><dd>המספר שכופל ב-<bdi dir="ltr">a</bdi> נותן 1 מודולו <bdi dir="ltr">m</bdi>. קיים רק אם <bdi dir="ltr">a</bdi> זר ל-<bdi dir="ltr">m</bdi>.</dd>
+<dt>אוקלידס המורחב</dt><dd>מוצא את ה-<bdi dir="ltr">gcd</bdi> וגם שני מקדמים שמבטאים אותו כצירוף של שני המספרים. אחד מהם הוא ההופכי.</dd>
+<dt><bdi dir="ltr">φ(m)</bdi></dt><dd>פונקציית אוילר: כמה מספרים בין 1 ל-<bdi dir="ltr">m</bdi> זרים ל-<bdi dir="ltr">m</bdi>.</dd>
+<dt>משפט אוילר</dt><dd>אם <bdi dir="ltr">a</bdi> זר ל-<bdi dir="ltr">m</bdi>, אז <bdi dir="ltr">a</bdi> בחזקת φ(<bdi dir="ltr">m</bdi>) שקול ל-1 מודולו <bdi dir="ltr">m</bdi>.</dd>
+</dl><p style="margin:12px 0 0">הופכי:</p><span class="fline mathl">a · x ≡ 1 (mod m)</span><p style="margin:12px 0 0">אוילר:</p><span class="fline mathl">a^φ(m) ≡ 1 (mod m)</span></div></div>
+
+<h3 id="eea"><span class="sec">2.5</span>אוקלידס המורחב (<bdi dir="ltr">EEA</bdi>) — איך מוצאים הופכי מודולרי</h3>
+<p>האלגוריתם המורחב מוצא, בנוסף ל־<bdi dir="ltr">GCD</bdi>, גם מקדמים <bdi dir="ltr">s</bdi> ו־<bdi dir="ltr">t</bdi> כך ש:</p>
+$$\gcd(r_0, r_1) = s \cdot r_0 + t \cdot r_1$$
+<div class="box theory"><div class="box-head">📘 למה זה מה שצריך ל־<bdi dir="ltr">RSA</bdi></div><div class="box-body">
+<p>אם <span class="ltr">gcd(n, a) = 1</span>, אז <span class="ltr">s·n + t·a = 1</span>. נקח מודולו <bdi dir="ltr">n</bdi>: האיבר <span class="ltr">s·n</span> נעלם ונשאר <span class="ltr">t·a ≡ 1 (mod n)</span>. כלומר:</p>
+$$t \equiv a^{-1} \pmod n$$
+<p>ב־<bdi dir="ltr">RSA</bdi> מציבים <span class="ltr">n = φ(n)</span> ו־<span class="ltr">a = e</span>, ומקבלים את המפתח הפרטי <span class="ltr">d</span>.</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 הרעיון מאחורי הטבלה</div><div class="box-body">
+<p>מריצים את אוקלידס הרגיל, אבל ליד כל שארית <bdi dir="ltr">r</bdi> שומרים גם "מתכון": שני מספרים <bdi dir="ltr">s</bdi> ו־<bdi dir="ltr">t</bdi> כך ש־<span class="ltr">r = s · r0 + t · r1</span>. בשתי השורות הראשונות המתכון ברור (<span class="ltr">r0 = 1·r0 + 0·r1</span>, <span class="ltr">r1 = 0·r0 + 1·r1</span>). כל שארית חדשה היא "השורה לפני־הקודמת פחות <bdi dir="ltr">q</bdi> כפול הקודמת", ולכן גם המתכון שלה מתקבל באותה פעולה בדיוק על <bdi dir="ltr">s</bdi> ועל <bdi dir="ltr">t</bdi>. כשמגיעים לשארית 1, המתכון שלה הוא בדיוק התשובה.</p>
+</div></div>
+<div class="box formula"><div class="box-head">📐 הטבלה — כלל הנסיגה</div><div class="box-body">
+<p>שתי השורות הראשונות קבועות: <span class="ltr">(r0, s=1, t=0)</span> ו־<span class="ltr">(r1, s=0, t=1)</span>. בכל שורה חדשה:</p>
+$$q_i = \left\lfloor \frac{r_{i-2}}{r_{i-1}} \right\rfloor \qquad r_i = r_{i-2} - q_i r_{i-1} \qquad s_i = s_{i-2} - q_i s_{i-1} \qquad t_i = t_{i-2} - q_i t_{i-1}$$
+<p>עוצרים כש־<span class="ltr">r = 1</span> (אם רוצים הופכי) או <span class="ltr">r = 0</span> (ה־<bdi dir="ltr">GCD</bdi> הוא ה־<bdi dir="ltr">r</bdi> שלפניו). <strong>אותו כלל בדיוק לשלוש העמודות <bdi dir="ltr">r, s, t</bdi>.</strong></p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ דוגמת הכיתה: ההופכי של 7 מודולו 160</div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>i</th><th>r</th><th>q</th><th>s</th><th>t</th><th>בדיקה: <bdi dir="ltr">s·160 + t·7</bdi></th></tr>
+<tr><td class="num">0</td><td class="num">160</td><td class="num">—</td><td class="num">1</td><td class="num">0</td><td class="num">160</td></tr>
+<tr><td class="num">1</td><td class="num">7</td><td class="num">—</td><td class="num">0</td><td class="num">1</td><td class="num">7</td></tr>
+<tr><td class="num">2</td><td class="num">6</td><td class="num">22</td><td class="num">1 − 22·0 = 1</td><td class="num">0 − 22·1 = −22</td><td class="num">160 − 154 = 6</td></tr>
+<tr class="hl"><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">0 − 1·1 = −1</td><td class="num">1 − 1·(−22) = 23</td><td class="num">−160 + 161 = 1</td></tr>
+</table></div>
+<p>הגענו ל־<span class="ltr">r = 1</span>, ולכן <span class="ltr">t = 23</span> הוא ההופכי: <span class="ltr">7 · 23 = 161 = 160 + 1 ≡ 1 (mod 160)</span> ✓</p>
+</div></div>
+<div class="keypoint">💡 <b>טריק בדיקה:</b> בכל שורה בטבלה חייב להתקיים <span class="ltr">r = s·r0 + t·r1</span>. אם שורה אחת לא מסתדרת — הטעות שם. זו הדרך הכי מהירה לתפוס טעות חשבון במבחן.</div>
+<div class="lab"><h5>מעבדה: טבלת אוקלידס המורחב</h5>
+<div class="row"><label><bdi dir="ltr">r0</bdi> (למשל φ(<bdi dir="ltr">n</bdi>)) <input id="ee-a" value="160"></label><label><bdi dir="ltr">r1</bdi> (למשל <bdi dir="ltr">e</bdi>) <input id="ee-b" value="7"></label><button onclick="eeaRun()">בנה טבלה</button></div>
+<div id="ee-out"></div></div>
+
+<h3 id="phi"><span class="sec">2.6</span>פונקציית אוילר <span class="ltr">φ(m)</span></h3>
+<div class="box formula"><div class="box-head">📐 הגדרה</div><div class="box-body">
+<p><span class="ltr">φ(m)</span> הוא מספר המספרים בטווח <span class="ltr">0 … m−1</span> שזרים ל־<bdi dir="ltr">m</bdi>:</p>
+$$\varphi(m) = \big|\{\, i \in \mathbb{Z}_m : \gcd(i, m) = 1 \,\}\big|$$
+<p>דוגמה: ב־<span class="ltr">Z6 = {0,…,5}</span> הזרים ל־6 הם רק <span class="ltr">{1, 5}</span>, לכן <span class="ltr">φ(6) = 2</span>.</p>
+</div></div>
+<div class="box formula"><div class="box-head">📐 נוסחה לפי פירוק לראשוניים</div><div class="box-body">
+<p>אם הפירוק הוא:</p>
+$$m = p_1^{a_1} \cdot p_2^{a_2} \cdots p_k^{a_k}$$
+<p>אז:</p>
+$$\varphi(m) = \prod_{i=1}^{k}\left(p_i^{a_i} - p_i^{a_i - 1}\right) = m \cdot \prod_{i=1}^{k}\left(1 - \frac{1}{p_i}\right)$$
+<p>שני מקרים שחוזרים כל הזמן:</p>
+$$\varphi(p) = p - 1 \qquad\qquad \varphi(p \cdot q) = (p-1)(q-1)$$
+<p>הראשון: לראשוני <bdi dir="ltr">p</bdi> אין מחלקים חוץ מ־1 ו־<bdi dir="ltr">p</bdi>, ולכן כל המספרים <span class="ltr">1 … p−1</span> זרים לו.</p>
+<p>השני, בספירה ישירה: מבין המספרים <span class="ltr">1 … pq</span>, אלה שאינם זרים ל־<bdi dir="ltr">pq</bdi> הם הכפולות של <bdi dir="ltr">p</bdi> (יש <bdi dir="ltr">q</bdi> כאלה) והכפולות של <bdi dir="ltr">q</bdi> (יש <bdi dir="ltr">p</bdi> כאלה), כשהמספר <bdi dir="ltr">pq</bdi> עצמו נספר פעמיים:</p>
+$$\varphi(pq) = pq - q - p + 1 = (p-1)(q-1)$$
+<p>דוגמה: <span class="ltr">φ(15) = 2 · 4 = 8</span>, ואכן המספרים הזרים ל־15 הם <span class="ltr">1, 2, 4, 7, 8, 11, 13, 14</span>.</p>
+</div></div>
+
+<div class="box example"><div class="box-head">✏️ <span class="ltr">φ(240)</span></div><div class="box-body">
+$$240 = 2^4 \cdot 3 \cdot 5$$
+$$\varphi(240) = (2^4 - 2^3)(3-1)(5-1) = 8 \cdot 2 \cdot 4 = 64$$
+<p>בדיקה בדרך השנייה: <span class="ltr">240 · (1/2) · (2/3) · (4/5) = 64</span> ✓</p>
+</div></div>
+
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — φ בשתי הדרכים</div><div class="box-body">
+<p><strong>בהגדרה, <span class="ltr">φ(8)</span>:</strong> עוברים על <span class="ltr">0 … 7</span> ובודקים מי זר ל־8. יוצאים <span class="ltr">{1, 3, 5, 7}</span>, ולכן <span class="ltr">φ(8) = 4</span>. זה עובד, אבל למספר של 2,048 ביט "ייגמר השיעור" (וגם היקום).</p>
+<p><strong>בנוסחה, <span class="ltr">φ(40)</span>:</strong></p>
+<p class="mathline"><span class="ltr">40 = 2³ · 5</span></p>
+<p class="mathline"><span class="ltr">φ(40) = (2³ − 2²)(5¹ − 5⁰) = 4 · 4 = 16</span></p>
+<p>המרצה הראה גם שאפשר לבדוק את עצמכם במחשבוני φ באינטרנט — שימושי לבדיקת תרגילים.</p>
+</div></div>
+
+<h3 id="fermat"><span class="sec">2.7</span>המשפט הקטן של פרמה ומשפט אוילר</h3>
+<div class="tbl-wrap"><table>
+<tr><th>המשפט הקטן של פרמה</th><th>משפט אוילר (הכללה)</th></tr>
+<tr><td>אם <bdi dir="ltr">p</bdi> ראשוני ו־<bdi dir="ltr">p</bdi> לא מחלק את <bdi dir="ltr">a</bdi>:
+$$a^{p-1} \equiv 1 \pmod p$$
+ובצורה השקולה:
+$$a^{p} \equiv a \pmod p$$</td>
+<td>אם <span class="ltr">gcd(a, m) = 1</span>:
+$$a^{\varphi(m)} \equiv 1 \pmod m$$
+פרמה הוא המקרה הפרטי <span class="ltr">m = p</span>, כי <span class="ltr">φ(p) = p − 1</span>.</td></tr>
+</table></div>
+<p><strong>במילים:</strong> אם מעלים מספר בחזקות שוב ושוב בעולם מודולו <bdi dir="ltr">m</bdi>, בסוף חוזרים ל־1, ו־<span class="ltr">φ(m)</span> הוא "אורך סיבוב" שתמיד מחזיר ל־1. זה מה שמאפשר ל־<bdi dir="ltr">RSA</bdi> "לבטל" חזקה: אם מעלים בחזקת <bdi dir="ltr">e</bdi> ואז בחזקת <bdi dir="ltr">d</bdi>, ו־<span class="ltr">e·d</span> הוא סיבוב שלם ועוד 1, חוזרים להודעה המקורית.</p>
+<div class="box example"><div class="box-head">✏️ <span class="ltr">5^4 mod 12</span></div><div class="box-body">
+<p><span class="ltr">φ(12) = φ(4)·φ(3) = 2·2 = 4</span>, ו־<span class="ltr">gcd(5, 12) = 1</span>, לכן לפי אוילר התוצאה 1. בדיקה: <span class="ltr">5^4 = 625 = 52·12 + 1</span> ✓</p>
+</div></div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — בדיקות פרמה מהלוח</div><div class="box-body">
+<p>עם <span class="ltr">p = 7, a = 8</span>:</p>
+<p class="mathline"><span class="ltr">8⁶ mod 7 = 1</span></p>
+<p>(קל לראות: <span class="ltr">8 ≡ 1 (mod 7)</span>, אז כל חזקה שלו היא 1.) ועם <span class="ltr">p = 13</span>:</p>
+<p class="mathline"><span class="ltr">8¹² mod 13 = 1</span></p>
+<p>וכשהגדילו את המעריך באחד, <span class="ltr">8¹³ mod 13 = 8</span> — זו הצורה השנייה של פרמה, <span class="ltr">a^p ≡ a</span>.</p>
+</div></div>
+<div class="keypoint">💡 <b>שימוש מעשי:</b> מעריכים אפשר לצמצם מודולו <span class="ltr">φ(m)</span>. למשל <span class="ltr">3^1002 mod 11</span>: כי <span class="ltr">φ(11)=10</span>, ו־<span class="ltr">1002 mod 10 = 2</span>, אז התשובה <span class="ltr">3^2 = 9</span>.</div>
+
+
+<div class="keypoint">➡️ הפרק ממשיך בחלק 2ב: <a href="ch2-2.html"><bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה וריבוע וכפל</a>.</div>
+
+
+<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<li>טבלת אוקלידס המורחב: כל שורה מחושבת משתי השורות הקודמות באותו כלל.</li>
+<li>ל-<bdi dir="ltr">p</bdi> ראשוני ולמכפלה של שני ראשוניים:<span class="fline mathl">φ(p) = p − 1</span><span class="fline mathl">φ(pq) = (p − 1)(q − 1)</span></li>
+<li>המשפט הקטן של פרמה הוא המקרה של אוילר כש-<bdi dir="ltr">m</bdi> ראשוני.</li>
+<li>בודקים כל הופכי בכפל חוזר: התוצאה צריכה להיות 1.</li>
+</ul></div></div>
+
+<div class="pager"><a class="prev" href="ch2.html"><small>▶ הקודם</small>2א · מודולו ואוקלידס</a><a class="next" href="ch2-2.html"><small>הבא ◀</small>2ג · RSA: מפתחות, הצפנה ודוגמאות</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צופן החלפה, XOR ופנקס חד-פעמי · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap here" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="sub" href="#ch1">פתיחה</a>
+<a class="sub" href="ch8-sum.html#kerckhoffs">עקרון קרקהוף (Kerckhoffs, 1883)</a>
+<a class="sub" href="ch8-sum.html#atbash">הצופן העתיק ביותר: אתב״ש</a>
+<a class="sub" href="ch8-sum.html#caesar">צופן קיסר (Caesar)</a>
+<a class="sub" href="ch8-sum.html#affine">צופן אפיני — ניסיון לשפר את קיסר (מהשיעור)</a>
+<a class="sub" href="#substitution">צופן החלפה וניתוח תדירויות</a>
+<a class="sub" href="#xor">המפתח הסודי ופעולת XOR</a>
+<a class="sub" href="#otp">פנקס חד־פעמי (One-Time Pad) — סודיות מושלמת</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+
+
+<!-- =============================== CHAPTER 1 =============================== -->
+<h2 class="chapter" id="ch1-otp"><span class="num">1ב</span>צופן החלפה, <bdi dir="ltr">XOR</bdi> ופנקס חד-פעמי</h2>
+<p class="hook">צופן עם מרחב מפתחות עצום שעדיין נשבר, הפעולה <bdi dir="ltr">XOR</bdi> שעליה בנוי כמעט כל צופן מודרני, והצופן היחיד שאי אפשר לשבור כלל.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>צופן החלפה</dt><dd>כל אות מוחלפת באות אחרת לפי טבלה קבועה. יש 26! מפתחות.</dd>
+<dt>ניתוח תדירויות</dt><dd>שבירה לפי הנחה שהאות הנפוצה בטקסט המוצפן מחליפה את האות הנפוצה בשפה.</dd>
+<dt><bdi dir="ltr">XOR</bdi></dt><dd>פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים.</dd>
+<dt>פנקס חד-פעמי (<bdi dir="ltr">OTP</bdi>)</dt><dd><bdi dir="ltr">XOR</bdi> של ההודעה עם מפתח אקראי באורך ההודעה, שמשמש פעם אחת בלבד.</dd>
+<dt>סודיות מושלמת</dt><dd>הטקסט המוצפן לא מגלה שום מידע על הטקסט הגלוי, גם לתוקף עם כוח חישוב אינסופי.</dd>
+</dl></div></div>
+
+<h3 id="substitution"><span class="sec">1.5</span>צופן החלפה וניתוח תדירויות</h3>
+<p>במקום הזזה קבועה — כל אות ממופה לאות אחרת לפי טבלה שרירותית (תמורה של האלף־בית). <strong>הטבלה היא המפתח.</strong></p>
+<div class="tbl-wrap"><table>
+<tr><th>Plain</th><td class="num">A</td><td class="num">B</td><td class="num">C</td><td class="num">D</td><td class="num">E</td><td class="num">F</td><td class="num">G</td><td class="num">H</td><td class="num">I</td><td class="num">J</td><td class="num">…</td></tr>
+<tr><th>Cipher</th><td class="num">Q</td><td class="num">W</td><td class="num">E</td><td class="num">R</td><td class="num">T</td><td class="num">Y</td><td class="num">U</td><td class="num">I</td><td class="num">O</td><td class="num">P</td><td class="num">…</td></tr>
+</table></div>
+<div class="box formula"><div class="box-head">📐 גודל מרחב המפתחות</div><div class="box-body">
+$$26! = 403{,}291{,}461{,}126{,}605{,}635{,}584{,}000{,}000 \approx 2^{88}$$
+<p>מאיפה <span class="ltr">26!</span>? לאות <bdi dir="ltr">A</bdi> יש 26 אפשרויות, ל־<bdi dir="ltr">B</bdi> נשארות 25, ל־<bdi dir="ltr">C 24</bdi> וכן הלאה: <span class="ltr">26 · 25 · 24 ⋯ 1</span>. במחשב שבודק טריליון מפתחות בשנייה, לעבור על כולם ייקח כ־10 מיליון שנים (ראו <a href="ch8-sum.html#security-bits">0.4</a>). נשמע בלתי שביר — אבל:</p>
+</div></div>
+<div class="box theory"><div class="box-head">📘 ניתוח תדירויות (אל־כינדי, בערך 850 לספירה)</div><div class="box-body">
+<p>ההחלפה משנה את <em>שם</em> האות אבל לא את <em>כמה פעמים</em> היא מופיעה. באנגלית <span class="ltr">E</span> מופיעה בכ־<bdi dir="ltr">12.7%</bdi> מהאותיות. אם בטקסט המוצפן <span class="ltr">T</span> הכי נפוצה — כנראה <span class="ltr">T = E</span>. משם ממשיכים עם צמדים נפוצים (<span class="ltr">TH, HE</span>) ומילים קצרות (<span class="ltr">THE, AND</span>).</p>
+<figure>
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace">
+  <line x1="40" y1="180" x2="620" y2="180" stroke="#999"/>
+  <g fill="#2563eb">
+    <rect x="50" y="53" width="40" height="127"/><rect x="110" y="89" width="40" height="91"/><rect x="170" y="98" width="40" height="82"/><rect x="230" y="105" width="40" height="75"/><rect x="290" y="110" width="40" height="70"/><rect x="350" y="113" width="40" height="67"/><rect x="410" y="117" width="40" height="63"/><rect x="470" y="119" width="40" height="61"/><rect x="530" y="120" width="40" height="60"/>
+  </g>
+  <g font-size="15" text-anchor="middle" font-weight="600">
+    <text x="70" y="200">E</text><text x="130" y="200">T</text><text x="190" y="200">A</text><text x="250" y="200">O</text><text x="310" y="200">I</text><text x="370" y="200">N</text><text x="430" y="200">S</text><text x="490" y="200">H</text><text x="550" y="200">R</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#333">
+    <text x="70" y="47"><bdi dir="ltr">12.7%</bdi></text><text x="130" y="83"><bdi dir="ltr">9.1%</bdi></text><text x="190" y="92"><bdi dir="ltr">8.2%</bdi></text><text x="250" y="99"><bdi dir="ltr">7.5%</bdi></text><text x="310" y="104"><bdi dir="ltr">7.0%</bdi></text><text x="370" y="107"><bdi dir="ltr">6.7%</bdi></text><text x="430" y="111"><bdi dir="ltr">6.3%</bdi></text><text x="490" y="113"><bdi dir="ltr">6.1%</bdi></text><text x="550" y="114"><bdi dir="ltr">6.0%</bdi></text>
+  </g>
+  <text x="330" y="22" text-anchor="middle" font-size="14" font-family="Heebo" direction="rtl">שכיחות האותיות הנפוצות באנגלית</text>
+</svg>
+</figure>
+</div></div>
+<div class="keypoint">💡 <b>מרחב מפתחות גדול הוא תנאי הכרחי — אבל לא מספיק.</b> צופן החלפה מראה שאם המבנה הסטטיסטי של הטקסט "שורד" את ההצפנה, אפשר לשבור אותו בלי לנסות אף מפתח.</div>
+
+<h3 id="xor"><span class="sec">1.6</span>המפתח הסודי ופעולת <bdi dir="ltr">XOR</bdi></h3>
+<p>עד עכשיו ראינו צפנים שעובדים על אותיות. צפנים מודרניים עובדים על <strong>ביטים</strong> (ראו <a href="ch8-sum.html#bits">0.1</a>), והפעולה הבסיסית שלהם היא <span class="term">XOR</span> (מסומן ⊕, "או בלעדי"): משווים שני ביטים, והתוצאה 1 אם ורק אם הם <strong>שונים</strong>. על רצף ביטים מפעילים <bdi dir="ltr">XOR</bdi> ביט אחרי ביט, כל עמודה בנפרד.</p>
+<p><strong>למה דווקא <bdi dir="ltr">XOR</bdi>?</strong> כי הוא הפיך בקלות (מפעילים אותו שוב ומקבלים את המקור), מהיר מאוד בחומרה, ומשהו מעניין קורה כשהמפתח אקראי: אם ביט המפתח הוא 0 או 1 בהסתברות שווה, גם ביט התוצאה הוא 0 או 1 בהסתברות שווה — לא משנה מה היה ביט ההודעה. כלומר התוצאה לא מסגירה כלום על ההודעה.</p>
+<div class="tbl-wrap"><table style="max-width:320px">
+<tr><th class="num">A</th><th class="num">B</th><th class="num">A⊕B</th></tr>
+<tr><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td class="num">0</td><td class="num">1</td><td class="num">1</td></tr>
+<tr><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+</table></div>
+<div class="box formula"><div class="box-head">📐 שלוש תכונות שכדאי לזכור</div><div class="box-body">
+$$A \oplus A = 0 \qquad A \oplus 0 = A \qquad A \oplus B \oplus B = A$$
+<p>התכונה השלישית היא הקסם: <strong>מצפינים ומפענחים באותה פעולה בדיוק.</strong> מבצעים <bdi dir="ltr">XOR</bdi> עם המפתח — ושוב <bdi dir="ltr">XOR</bdi> עם אותו מפתח מחזיר את המקור.</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ דוגמה מהשקף — האות <bdi dir="ltr">H</bdi></div><div class="box-body">
+<p>האות <bdi dir="ltr">H</bdi> היא המספר 72, שבבינארי הוא <span class="ltr">01001000</span>. מבצעים <bdi dir="ltr">XOR</bdi> עמודה־עמודה עם מפתח של 8 ביטים:</p>
+<pre>Plaintext :  01001000   (H)
+Key       :  11010101
+             --------  XOR
+Ciphertext:  10011101
+Key       :  11010101
+             --------  XOR
+Plaintext :  01001000   (H)  ← back to the original</pre>
+</div></div>
+<div class="lab"><h5>מעבדה: <bdi dir="ltr">XOR</bdi> בין שני בתים</h5>
+<div class="row"><label>תו / בינארי <input id="xr-p" value="H"></label><label>מפתח (8 ביט) <input id="xr-k" value="11010101" class="wide" style="width:160px"></label><button onclick="xorRun()">חשב</button></div>
+<div class="out" id="xr-out"></div></div>
+
+<h3 id="otp"><span class="sec">1.7</span>פנקס חד־פעמי (<bdi dir="ltr">One-Time Pad</bdi>) — סודיות מושלמת</h3>
+<p>מצפינים ב־<bdi dir="ltr">XOR</bdi> עם מפתח אקראי באורך ההודעה: <span class="ltr">C = P ⊕ K</span>. שאנון (<bdi dir="ltr">Shannon</bdi>) הוכיח ב־1949 שזה <strong>בלתי שביר מתמטית</strong> — לא "קשה לשבור", אלא בלתי אפשרי גם עם כוח חישוב אינסופי.</p>
+<div class="box theory"><div class="box-head">📘 למה "בלתי אפשרי" ולא רק "קשה"</div><div class="box-body">
+<p>נניח שאיב יירטה את הטקסט המוצפן <span class="ltr">C = 1011</span>. היא יכולה לנסות כל מפתח. אבל לכל הודעה <bdi dir="ltr">P</bdi> שהיא רק תדמיין יש מפתח <span class="ltr">K = C ⊕ P</span> שהיה מייצר בדיוק את אותו <bdi dir="ltr">C</bdi>:</p>
+<div class="tbl-wrap"><table>
+<tr><th>הודעה <bdi dir="ltr">P</bdi> שאיב מנחשת</th><th>המפתח שמתאים לה</th></tr>
+<tr><td class="num">0000</td><td class="num">1011</td></tr>
+<tr><td class="num">1111</td><td class="num">0100</td></tr>
+<tr><td class="num">0110</td><td class="num">1101</td></tr>
+</table></div>
+<p>כל המפתחות סבירים באותה מידה (המפתח אקראי לגמרי), ולכן כל ההודעות סבירות באותה מידה. איב לא יכולה להעדיף אף אחת — הטקסט המוצפן פשוט לא מכיל מידע על ההודעה. זו "סודיות מושלמת".</p>
+</div></div>
+<div class="cards">
+<div class="card"><div class="ic">1️⃣</div><b>אורך המפתח = אורך ההודעה</b>לפחות. אין קיצורי דרך.</div>
+<div class="card"><div class="ic">2️⃣</div><b>אקראי באמת</b>ממקור פיזיקלי (<bdi dir="ltr">TRNG</bdi>), לא ממחולל פסאודו־אקראי.</div>
+<div class="card"><div class="ic">3️⃣</div><b>לעולם לא לחזור</b>שימוש חוזר במפתח מדליף מידע ושובר את הביטחון.</div>
+</div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — מאיפה בא ה־<bdi dir="ltr">XOR</bdi></div><div class="box-body">
+<p>בשיעור המרצה לא התחיל מ־<bdi dir="ltr">XOR</bdi> אלא מ"קיסר על ביטים": להוסיף לכל ביט של ההודעה ביט של מפתח, מודולו 2:</p>
+<p class="mathline"><span class="ltr">C_i = (M_i + K_i) mod 2</span></p>
+<p>כשבודקים את ארבעת המקרים, מגלים שזו בדיוק טבלת האמת של <bdi dir="ltr">XOR</bdi>. ובמודולו 2 חיבור וחיסור הם אותו דבר (<span class="ltr">+1 ≡ −1</span>), ולכן הפענוח הוא אותה פעולה בדיוק.</p>
+<p><strong>הנימוק לסודיות מושלמת, כפי שהוצג בכיתה:</strong> אם רואים <span class="ltr">C_i = 0</span>, מה הסיכוי ש־<span class="ltr">M_i = 0</span>? בדיוק חצי — כמו בלי לראות כלום. אילו היה יוצא <bdi dir="ltr">90%</bdi>, כבר אפשר היה לנחש.</p>
+</div></div>
+<div class="box warn"><div class="box-head">⚠️ למה שימוש חוזר הורס הכול</div><div class="box-body">
+<p>אם הוצפנו שתי הודעות באותו מפתח, איב מחשבת <bdi dir="ltr">XOR</bdi> בין שני הטקסטים המוצפנים והמפתח מתבטל:</p>
+$$C_1 \oplus C_2 = (P_1 \oplus K) \oplus (P_2 \oplus K) = P_1 \oplus P_2$$
+<p>קיבלנו <bdi dir="ltr">XOR</bdi> של שתי הודעות טבעיות — ועליו כבר אפשר להפעיל ניתוח סטטיסטי.</p>
+</div></div>
+<details class="reveal"><summary>💬 שאלת השקף: אם <bdi dir="ltr">OTP</bdi> מושלם — למה לא משתמשים בו בכל מקום?</summary><div>
+<p><strong>כי הוא מעביר את הבעיה ולא פותר אותה.</strong> כדי לשלוח <bdi dir="ltr">1GB</bdi> צריך מראש מפתח סודי של <bdi dir="ltr">1GB</bdi>, שהועבר בדרך מאובטחת, שלא ישומש שוב לעולם. אם יש לך ערוץ מאובטח להעביר כזה מפתח — היית יכול להעביר בו את ההודעה עצמה. בנוסף, ייצור כמויות עצומות של אקראיות אמיתית וניהול המפתחות יקרים. זו בדיוק <strong>בעיית הפצת המפתחות</strong> שפרק 2 בא לפתור.</p>
+</div></details>
+
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — "ספרי הצפנים" — איך הפיצו מפתחות פעם</div><div class="box-body">
+<p><strong>ההיסטוריה של הפצת מפתחות:</strong> פעם צבאות העבירו ספרי מפתחות פיזיים בשליחים, וכל צד השתמש באותו ספר. הבעיה: <bdi dir="ltr">OTP</bdi> דורש מפתח באורך כל מה שתרצו לשלוח אי פעם — אי אפשר לשלוח "ספר באורך אינסופי". מכאן הגיעה ההצפנה המודרנית: מפתח קצר שמשתמשים בו <strong>שוב ושוב</strong>, ואלגוריתם שמחזיק מעמד גם כך.</p>
+</div></div>
+<div class="keypoint">➡️ הפרק ממשיך בחלק 1ב: <a href="ch1-2.html">מודלי התקפה, אקראיות ומצבי הצפנה</a>.</div>
+
+
+<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<li>מרחב מפתחות גדול לא מספיק: צופן החלפה נשבר בניתוח תדירויות.</li>
+<li>הצפנה ופענוח ב-<bdi dir="ltr">XOR</bdi> הם אותה פעולה:<span class="fline mathl">A ⊕ B ⊕ B = A</span></li>
+<li><bdi dir="ltr">OTP</bdi> מושלם רק אם המפתח באורך ההודעה, אקראי באמת וחד-פעמי.</li>
+<li>שימוש חוזר במפתח מבטל אותו:<span class="fline mathl">C1 ⊕ C2 = P1 ⊕ P2</span></li>
+<li><bdi dir="ltr">OTP</bdi> לא מעשי בגלל הפצת המפתחות.</li>
+</ul></div></div>
+
+<div class="pager"><a class="prev" href="ch1.html"><small>▶ הקודם</small>1א · מושגי יסוד וצפנים קלאסיים</a><a class="next" href="ch1-2.html"><small>הבא ◀</small>1ג · מודלי התקפה ואקראיות</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

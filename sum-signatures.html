@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה היה לנו: חתימות, Hash ובלוקצ'יין · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap here" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="sub" href="#ch6">פתיחה</a>
+<a class="sub" href="#sig-why">מחתימה בכתב יד לחתימה דיגיטלית</a>
+<a class="sub" href="#sig-interface">הממשק: Sign ו־Verify</a>
+<a class="sub" href="#sig-props">מה חתימה נותנת — ומה לא</a>
+<a class="sub" href="#sig-symmetric">למה מפתח סימטרי לא מספיק: אי־הכחשה</a>
+<a class="sub" href="#sig-keys">איזה מפתח לאיזו פעולה</a>
+<a class="sub" href="#rsa-sig">חתימת RSA</a>
+<a class="sub" href="#small-e">למה בוחרים e קטן</a>
+<a class="sub" href="#forgery">התקפת הזיוף: להריץ את התהליך הפוך</a>
+<a class="sub" href="#forgery-dos">למה זיוף של ג'יבריש מסוכן: DoS</a>
+<a class="sub" href="#padding">התיקון: ריפוד</a>
+<a class="sub" href="#hash-sign">הבא: Hash לפני חתימה</a>
+<a class="sub" href="#sig-practice">העשרה: חתימות בעולם האמיתי — Stuxnet ו־Flame</a>
+<a class="sub" href="#ch6-sum">סיכום ותרגול — פרק 6</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 6 =============================== -->
+<h2 class="chapter" id="top-h">מה היה לנו: חתימות, <bdi dir="ltr">Hash</bdi> ובלוקצ'יין</h2>
+<p class="hook">חתימות, פונקציות <bdi dir="ltr">Hash</bdi>, ביטקוין ובלוקצ'יין כללי בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="ch6.html">6א · חתימה ו-<bdi dir="ltr">RSA</bdi></a></td><td>פרטי חותם, ציבורי מאמת. חתימה לא נותנת סודיות.</td></tr>
+<tr><td><a href="ch6-forgery.html">6ב · זיוף, ריפוד וסיכום</a></td><td>זיוף קיומי: בוחרים <bdi dir="ltr">s</bdi> ומחשבים <bdi dir="ltr">m</bdi>. התיקון: ריפוד, ו-<bdi dir="ltr">Hash</bdi> לפני חתימה.</td></tr>
+<tr><td><a href="ch7.html">7א · תכונות והתקפות</a></td><td>שלוש תכונות: <bdi dir="ltr">preimage, second preimage</bdi> והתנגשות. התנגשות זולה בהרבה, בגלל פרדוקס יום ההולדת.</td></tr>
+<tr><td><a href="ch7-passwords.html">7ב · מבנה, היסטוריה וסיסמאות</a></td><td><bdi dir="ltr">MD5</bdi> ו-<bdi dir="ltr">SHA-1</bdi> שבורות, <bdi dir="ltr">SHA-2</bdi> ו-<bdi dir="ltr">SHA-3</bdi> בשימוש. סיסמאות: <bdi dir="ltr">Hash, salt</bdi> לכל משתמש, ופונקציה איטית.</td></tr>
+<tr><td><a href="ch8.html">8א · מפתחות, כתובות וארנקים</a></td><td>ביטקוין הוא שליטה במפתח פרטי. אין הצפנה, רק חתימות ו-<bdi dir="ltr">Hash</bdi>.</td></tr>
+<tr><td><a href="ch8-tx.html">8ב · טרנזקציות ועץ מרקל</a></td><td>קלט, פלט, עודף ועמלה. <bdi dir="ltr">UTXO</bdi> מונע הוצאה כפולה, ועץ מרקל נותן הוכחה ב-<bdi dir="ltr">log n</bdi>.</td></tr>
+<tr><td><a href="ch8-2.html">8ג · כרייה וקונצנזוס</a></td><td><bdi dir="ltr">PoW</bdi>, קושי שמכוונן ל-10 דקות, השרשרת הארוכה מנצחת, ואישורים נגד 51%.</td></tr>
+<tr><td><a href="ch8-3.html">8ד · פיצולים, התקפות ופרטיות</a></td><td><bdi dir="ltr">soft fork</bdi> מצמצם חוקים, <bdi dir="ltr">hard fork</bdi> מרחיב ומפצל. ביטקוין פסאודונימי, לא אנונימי.</td></tr>
+<tr><td><a href="ch8-sum.html">8ה · מקצה לקצה, בורסות וסיכום</a></td><td>מקצה לקצה: חתימה, <bdi dir="ltr">gossip</bdi>, כרייה ואישורים. בורסה מחזיקה את המפתחות במקומך.</td></tr>
+<tr><td><a href="ch9.html">9 · בלוקצ'יין כללי ו-<bdi dir="ltr">Ethereum</bdi></a></td><td>חמישה רכיבים. חשבונות או <bdi dir="ltr">UTXO</bdi>, חוזים חכמים עם <bdi dir="ltr">gas</bdi>, ו-<bdi dir="ltr">PoS</bdi> במקום כרייה.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<li>חתימה: פרטי חותם, ציבורי מאמת. אין סודיות.</li>
+<li>התנגשות זולה בהרבה מ-<bdi dir="ltr">preimage</bdi>, בגלל פרדוקס יום ההולדת.</li>
+<li>סיסמאות: <bdi dir="ltr">Hash, salt</bdi> לכל משתמש, ופונקציה איטית.</li>
+<li>ביטקוין: אין הצפנה, רק חתימות ו-<bdi dir="ltr">Hash</bdi>. <bdi dir="ltr">UTXO</bdi> מונע הוצאה כפולה.</li>
+<li>השרשרת עם הכי הרבה עבודה מנצחת.</li>
+</ul></div></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<dt><a href="ch6.html">חתימה דיגיטלית</a></dt><dd>ערך שמצורף להודעה ומוכיח מי כתב אותה ושלא שונתה.</dd>
+<dt><a href="ch6.html"><bdi dir="ltr">Sign</bdi></a></dt><dd>יוצרת חתימה עם המפתח הפרטי של החותם.</dd>
+<dt><a href="ch6.html"><bdi dir="ltr">Verify</bdi></a></dt><dd>בודקת חתימה עם המפתח הציבורי של החותם.</dd>
+<dt><a href="ch6.html">אי-הכחשה</a></dt><dd>החותם לא יכול לטעון אחר כך שלא חתם.</dd>
+<dt><a href="ch6.html">חתימת RSA</a></dt><dd>חותמים בחזקת <bdi dir="ltr">d</bdi> ומאמתים בחזקת <bdi dir="ltr">e</bdi>, מודולו <bdi dir="ltr">n</bdi>.</dd>
+<dt><a href="ch6-forgery.html">זיוף קיומי</a></dt><dd>בוחרים חתימה אקראית, ומחשבים את ההודעה שהיא חתימה תקינה עליה.</dd>
+<dt><a href="ch6-forgery.html">ריפוד</a></dt><dd>מבנה קבוע שמוסיפים להודעה לפני החתימה, כך שזיוף אקראי כמעט אף פעם לא ייראה תקין.</dd>
+<dt><a href="ch7.html"><bdi dir="ltr">Hash</bdi></a></dt><dd>פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע, מהר. אין לה פענוח.</dd>
+<dt><a href="ch7.html">עמידות ל-preimage</a></dt><dd>בהינתן פלט, קשה למצוא קלט שנותן אותו.</dd>
+<dt><a href="ch7.html">עמידות ל-second preimage</a></dt><dd>בהינתן קלט, קשה למצוא קלט אחר עם אותו פלט.</dd>
+<dt><a href="ch7.html">עמידות להתנגשויות</a></dt><dd>קשה למצוא שני קלטים כלשהם עם אותו פלט.</dd>
+<dt><a href="ch7.html">פרדוקס יום ההולדת</a></dt><dd>בקבוצה קטנה בהרבה ממה שנדמה כבר צפויה התנגשות.</dd>
+<dt><a href="ch7-passwords.html"><bdi dir="ltr">Merkle–Damgård</bdi></a></dt><dd>בונים <bdi dir="ltr">Hash</bdi> מפונקציית דחיסה שמעבדת את ההודעה בלוק אחרי בלוק.</dd>
+<dt><a href="ch7-passwords.html"><bdi dir="ltr">Salt</bdi></a></dt><dd>ערך אקראי, שונה לכל משתמש, שמוסיפים לסיסמה לפני ה-<bdi dir="ltr">Hash</bdi>.</dd>
+<dt><a href="ch7-passwords.html">פונקציה איטית</a></dt><dd><bdi dir="ltr">Hash</bdi> שמכוון להיות איטי, כדי שניחוש של הרבה סיסמאות יהיה יקר.</dd>
+<dt><a href="ch8.html"><bdi dir="ltr">Double spending</bdi></a></dt><dd>הוצאה של אותו כסף פעמיים. הבעיה שבנק מרכזי פותר, וביטקוין צריך לפתור בלעדיו.</dd>
+<dt><a href="ch8.html">מפתח פרטי</a></dt><dd>הסוד שמאפשר לחתום על טרנזקציות. מי שמחזיק בו שולט בכסף.</dd>
+<dt><a href="ch8.html">כתובת</a></dt><dd><bdi dir="ltr">Hash</bdi> של המפתח הציבורי, שאליה שולחים כסף.</dd>
+<dt><a href="ch8.html">ארנק</a></dt><dd>תוכנה או מכשיר ששומרים את המפתחות הפרטיים.</dd>
+<dt><a href="ch8-tx.html">טרנזקציה</a></dt><dd>קלטים (פלטים קודמים שמוציאים, עם חתימה) ופלטים (סכום וכתובת).</dd>
+<dt><a href="ch8-tx.html"><bdi dir="ltr">UTXO</bdi></a></dt><dd>פלט שעוד לא הוצא. רק אותו מותר להוציא.</dd>
+<dt><a href="ch8-tx.html"><bdi dir="ltr">Mempool</bdi></a></dt><dd>הטרנזקציות שצומת קיבל ועוד לא נכנסו לבלוק.</dd>
+<dt><a href="ch8-tx.html">עץ מרקל</a></dt><dd>עץ של <bdi dir="ltr">Hash-ים</bdi> מעל הטרנזקציות. השורש מייצג את כולן.</dd>
+<dt><a href="ch8-2.html"><bdi dir="ltr">Proof of Work</bdi></a></dt><dd>חיפוש <bdi dir="ltr">nonce</bdi> שגורם ל-<bdi dir="ltr">Hash</bdi> של כותרת הבלוק להיות קטן מסף.</dd>
+<dt><a href="ch8-2.html">קושי</a></dt><dd>הסף. הוא מכוונן כל 2016 בלוקים כך שבלוק ייווצר בערך כל 10 דקות.</dd>
+<dt><a href="ch8-2.html">השרשרת הארוכה</a></dt><dd>כלל הקונצנזוס: הגרסה הנכונה היא זו עם הכי הרבה עבודה.</dd>
+<dt><a href="ch8-2.html">התקפת 51%</a></dt><dd>תוקף עם רוב כוח החישוב יכול לכתוב מחדש בלוקים אחרונים.</dd>
+<dt><a href="ch8-2.html"><bdi dir="ltr">Mining pool</bdi></a></dt><dd>קבוצת כורים שמחלקת את התגמול לפי הוכחות עבודה חלקיות.</dd>
+<dt><a href="ch8-3.html"><bdi dir="ltr">Soft fork</bdi></a></dt><dd>שינוי שמצמצם את החוקים. צמתים ישנים עדיין מקבלים את הבלוקים החדשים.</dd>
+<dt><a href="ch8-3.html"><bdi dir="ltr">Hard fork</bdi></a></dt><dd>שינוי שמרחיב את החוקים. צמתים ישנים דוחים את הבלוקים החדשים, והשרשרת מתפצלת.</dd>
+<dt><a href="ch8-3.html"><bdi dir="ltr">SPV</bdi></a></dt><dd>ארנק קל שבודק רק כותרות בלוקים והוכחות מרקל.</dd>
+<dt><a href="ch8-3.html">פסאודונימיות</a></dt><dd>הכתובות לא נושאות שם, אבל כל התנועות ציבוריות וניתנות לניתוח.</dd>
+<dt><a href="ch8-sum.html"><bdi dir="ltr">Lightning</bdi></a></dt><dd>שכבה שנייה: תשלומים מחוץ לשרשרת, שנסגרים בה רק בסוף.</dd>
+<dt><a href="ch8-sum.html">בורסה</a></dt><dd>גוף שמחזיק מפתחות בשם הלקוחות. „לא המפתחות שלך, לא הכסף שלך”.</dd>
+<dt><a href="ch9.html">בלוקצ'יין</a></dt><dd>ספר משותף שאפשר רק להוסיף לו.</dd>
+<dt><a href="ch9.html">מודל חשבונות</a></dt><dd>לכל חשבון יתרה ומונה. מונע הוצאה כפולה בעזרת המונה.</dd>
+<dt><a href="ch9.html">חוזה חכם</a></dt><dd>קוד שרץ על השרשרת ואי אפשר לשנות אחרי שפורסם.</dd>
+<dt><a href="ch9.html"><bdi dir="ltr">Gas</bdi></a></dt><dd>המחיר של כל פעולת חישוב בחוזה.</dd>
+<dt><a href="ch9.html"><bdi dir="ltr">Proof of Stake</bdi></a></dt><dd>קונצנזוס שבו בוחרים מאמתים לפי הסכום שהפקידו, במקום לפי כוח חישוב.</dd>
+</dl></div></div>
+<div class="pager"><a class="prev" href="ch9.html"><small>▶ הקודם</small>9 · בלוקצ'יין כללי ו-Ethereum</a><a class="next" href="summary.html"><small>הבא ◀</small>📚 סיכום כללי: נוסחאות ומילון</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

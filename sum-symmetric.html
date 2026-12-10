@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה היה לנו: DES ו-AES · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap here" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="sub" href="#ch4">פתיחה</a>
+<a class="sub" href="#why-symmetric">למה חוזרים להצפנה סימטרית?</a>
+<a class="sub" href="#des-intro">DES — היסטוריה ופרמטרים</a>
+<a class="sub" href="#confusion-diffusion">בלבול ופיזור (שאנון, 1949)</a>
+<a class="sub" href="#des-overview">התמונה הגדולה — מבנה DES מלמעלה</a>
+<a class="sub" href="#ip">שלב 1: התמורה ההתחלתית והסופית <span class="term">(IP, IP⁻¹)</span></a>
+<a class="sub" href="#feistel">שלב 2: סבב פייסטל (Feistel)</a>
+<a class="sub" href="#f-function">שלב 3: הפונקציה f — מבפנים</a>
+<a class="sub" href="#sbox">שלב 4: תיבות ההחלפה (S-boxes)</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 4 =============================== -->
+<h2 class="chapter" id="top-h">מה היה לנו: <bdi dir="ltr">DES</bdi> ו-<bdi dir="ltr">AES</bdi></h2>
+<p class="hook"><bdi dir="ltr">DES</bdi> ו-<bdi dir="ltr">AES</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="ch4.html">4א · בלבול, פיזור ותמורות</a></td><td><bdi dir="ltr">DES</bdi>: 64 ביט, מפתח 56, 16 סבבים. שאנון: בלבול ופיזור. ל-<bdi dir="ltr">IP</bdi> אין ערך ביטחוני.</td></tr>
+<tr><td><a href="ch4-feistel.html">4ב · פייסטל, <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">S-boxes</bdi></a></td><td>סבב פייסטל מצפין חצי בכל פעם. <bdi dir="ltr">S-box</bdi>: שורה מהביט הראשון והאחרון.</td></tr>
+<tr><td><a href="ch4-2.html">4ג · תזמון מפתחות, פענוח והתקפות</a></td><td>פענוח הוא אותו אלגוריתם עם מפתחות הפוכים. 56 ביט קצר מדי.</td></tr>
+<tr><td><a href="ch4-3des.html">4ד · 2-<bdi dir="ltr">DES, 3-DES</bdi> וסיכום פרק 4</a></td><td>2-<bdi dir="ltr">DES</bdi> נותן רק בערך 57 ביט בגלל <bdi dir="ltr">Meet-in-the-Middle</bdi>. 3-<bdi dir="ltr">DES</bdi> הוא <bdi dir="ltr">EDE</bdi>.</td></tr>
+<tr><td><a href="ch5.html">5א · רקע, פרמטרים ומבנה הסבב</a></td><td>בלוק 128, מפתח 128/192/256, ו-10/12/14 סבבים על מטריצה 4×4.</td></tr>
+<tr><td><a href="ch5-steps.html">5ב · ארבעת השלבים</a></td><td><bdi dir="ltr">SubBytes</bdi> בלבול, <bdi dir="ltr">ShiftRows</bdi> ו-<bdi dir="ltr">MixColumns</bdi> פיזור, <bdi dir="ltr">AddRoundKey</bdi> המפתח.</td></tr>
+<tr><td><a href="ch5-2.html">5ג · סבב אחרון, פענוח וסיכום</a></td><td>הסבב האחרון בלי <bdi dir="ltr">MixColumns</bdi>. כל השלבים הפיכים, ובפענוח עושים אותם הפוך.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<li>פייסטל, ו-<bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה:<span class="fline mathl">L′ = R,   R′ = L ⊕ f(R, K)</span></li>
+<li><bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">DES</bdi>: שורה מהביט הראשון והאחרון, עמודה מארבעת האמצעיים.</li>
+<li>פענוח <bdi dir="ltr">DES</bdi>: אותו אלגוריתם עם מפתחות בסדר הפוך.</li>
+<li>2-<bdi dir="ltr">DES</bdi> נותן בערך 57 ביט בגלל <bdi dir="ltr">Meet-in-the-Middle</bdi>.</li>
+<li><bdi dir="ltr">AES</bdi>: 10/12/14 סבבים, הסבב האחרון בלי <bdi dir="ltr">MixColumns</bdi>, וכל השלבים הפיכים.</li>
+</ul></div></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<dt><a href="ch4.html"><bdi dir="ltr">DES</bdi></a></dt><dd>צופן בלוקים עם בלוק של 64 ביט ומפתח של 56 ביט, ב-16 סבבים.</dd>
+<dt><a href="ch4.html">בלבול</a></dt><dd>הקשר בין המפתח לטקסט המוצפן מסובך ככל האפשר.</dd>
+<dt><a href="ch4.html">פיזור</a></dt><dd>כל ביט של הטקסט הגלוי משפיע על הרבה ביטים של הטקסט המוצפן.</dd>
+<dt><a href="ch4.html">אפקט המפולת</a></dt><dd>שינוי של ביט אחד בקלט משנה בערך חצי מהביטים בפלט.</dd>
+<dt><a href="ch4.html">תמורה</a></dt><dd>סידור מחדש של הביטים לפי טבלה קבועה.</dd>
+<dt><a href="ch4-feistel.html">סבב פייסטל</a></dt><dd>מחלקים את הבלוק לשני חצאים. הימני עובר שמאלה, והשמאלי עובר <bdi dir="ltr">XOR</bdi> עם <bdi dir="ltr">f</bdi> של הימני.</dd>
+<dt><a href="ch4-feistel.html"><bdi dir="ltr">f</bdi></a></dt><dd>הפונקציה של כל סבב: הרחבה ל-48 ביט, <bdi dir="ltr">XOR</bdi> עם מפתח הסבב, <bdi dir="ltr">S-boxes</bdi> ותמורה.</dd>
+<dt><a href="ch4-feistel.html"><bdi dir="ltr">S-box</bdi></a></dt><dd>טבלה שמחליפה 6 ביטים ב-4 ביטים. הרכיב הלא-ליניארי היחיד ב-<bdi dir="ltr">DES</bdi>.</dd>
+<dt><a href="ch4-2.html">תזמון מפתחות</a></dt><dd>הפקת מפתח לכל סבב: <bdi dir="ltr">PC-1</bdi>, סיבובים שמאלה, ו-<bdi dir="ltr">PC-2</bdi>.</dd>
+<dt><a href="ch4-2.html">חיפוש ממצה</a></dt><dd>ניסיון של כל 2⁵⁶ המפתחות.</dd>
+<dt><a href="ch4-3des.html"><bdi dir="ltr">2-DES</bdi></a></dt><dd>הצפנה פעמיים, עם שני מפתחות שונים.</dd>
+<dt><a href="ch4-3des.html"><bdi dir="ltr">Meet-in-the-Middle</bdi></a></dt><dd>מצפינים מצד אחד ומפענחים מהצד השני, ומחפשים התאמה באמצע.</dd>
+<dt><a href="ch4-3des.html"><bdi dir="ltr">3-DES</bdi></a></dt><dd>הצפנה, פענוח והצפנה (<bdi dir="ltr">EDE</bdi>), עם שניים או שלושה מפתחות.</dd>
+<dt><a href="ch5.html"><bdi dir="ltr">AES</bdi></a></dt><dd>צופן בלוקים עם בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט.</dd>
+<dt><a href="ch5.html"><bdi dir="ltr">State</bdi></a></dt><dd>מטריצה של 4×4 בתים שעליה כל שלבי <bdi dir="ltr">AES</bdi> פועלים.</dd>
+<dt><a href="ch5.html">סבב</a></dt><dd>ארבעה שלבים: <bdi dir="ltr">SubBytes, ShiftRows, MixColumns</bdi> ו-<bdi dir="ltr">AddRoundKey</bdi>.</dd>
+<dt><a href="ch5-steps.html"><bdi dir="ltr">SubBytes</bdi></a></dt><dd>מחליף כל בית בבית אחר לפי טבלה. מספק בלבול.</dd>
+<dt><a href="ch5-steps.html"><bdi dir="ltr">ShiftRows</bdi></a></dt><dd>מזיז את שורה <bdi dir="ltr">i</bdi> של ה-<bdi dir="ltr">State</bdi> ב-<bdi dir="ltr">i</bdi> מקומות שמאלה.</dd>
+<dt><a href="ch5-steps.html"><bdi dir="ltr">MixColumns</bdi></a></dt><dd>מערבב כל עמודה בכפל במטריצה קבועה, בשדה גלואה. מספק פיזור.</dd>
+<dt><a href="ch5-steps.html"><bdi dir="ltr">AddRoundKey</bdi></a></dt><dd><bdi dir="ltr">XOR</bdi> של ה-<bdi dir="ltr">State</bdi> עם מפתח הסבב.</dd>
+<dt><a href="ch5-2.html">הסבב האחרון</a></dt><dd>סבב בלי <bdi dir="ltr">MixColumns</bdi>.</dd>
+<dt><a href="ch5-2.html">פענוח</a></dt><dd>השלבים ההפוכים בסדר הפוך, עם מפתחות הסבב מהאחרון לראשון.</dd>
+<dt><a href="ch5-2.html">שדה גלואה</a></dt><dd>קבוצה סופית עם חיבור וכפל. ב-<bdi dir="ltr">GF</bdi>(2ⁿ) חיבור הוא <bdi dir="ltr">XOR</bdi>.</dd>
+</dl></div></div>
+<div class="pager"><a class="prev" href="ch5-2.html"><small>▶ הקודם</small>5ג · סבב אחרון, פענוח וסיכום</a><a class="next" href="ch6.html"><small>הבא ◀</small>6א · חתימה ו-RSA</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

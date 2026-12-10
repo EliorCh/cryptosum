@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרק 0 — ידע מקדים וסימונים · קריפטוגרפיה שימושית</title>
+<title>ידע מקדים וסימונים · מבוא לקריפטוגרפיה מעשית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -13,6 +13,26 @@
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -49,9 +69,15 @@
 <main id="top">
 <!-- =============================== CHAPTER 0 =============================== -->
 <h2 class="chapter" id="ch0"><span class="num">0</span>ידע מקדים וסימונים</h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> אין — מתחילים כאן.</div>
-<p class="hook">הפרק הזה מרכז את כל מה שהשקפים מניחים שאתה כבר יודע: ביטים ובינארי, מספרים ראשוניים, מה פירוש כל סימן מתמטי, ואיך מודדים "כמה קשה" לשבור משהו. אם באמצע פרק אחר נתקלת בסימן לא ברור — חזור לכאן.</p>
+<p class="hook">כל מה שהשקפים מניחים שכבר יודעים: ביטים ובסיס 2, מספרים ראשוניים, מה פירוש כל סימן מתמטי, ואיך מודדים כמה קשה לשבור משהו. אם באמצע פרק אחר נתקלים בסימן לא ברור, חוזרים לכאן.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt>ביט</dt><dd>ספרה בינארית: 0 או 1. שמונה ביטים הם בית.</dd>
+<dt>מספר ראשוני</dt><dd>מספר גדול מ-1 שמתחלק רק ב-1 ובעצמו.</dd>
+<dt>מספרים זרים</dt><dd>שני מספרים שהמחלק המשותף הגדול שלהם הוא 1.</dd>
+<dt>ביטים של ביטחון</dt><dd>אם שבירה דורשת בערך <bdi dir="ltr">2ⁿ</bdi> ניסיונות, לצופן יש <bdi dir="ltr">n</bdi> ביטים של ביטחון.</dd>
+</dl></div></div>
 
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> אין — מתחילים כאן.</div>
 <h3 id="bits"><span class="sec">0.1</span>ביטים, בתים ובסיס 2</h3>
 <p>מחשב שומר כל מידע — טקסט, תמונה, מפתח הצפנה — כרצף של <strong>ביטים</strong>. ביט הוא ספרה אחת שערכה 0 או 1. שמונה ביטים הם <strong>בית</strong> (<span class="term">byte</span>). מפתח של 128 ביט הוא בעצם רצף של 128 אפסים ואחדות, כלומר 16 בתים.</p>
 <div class="box theory"><div class="box-head">📘 איך קוראים מספר בינארי</div><div class="box-body">
@@ -139,7 +165,15 @@
 <p>כל הקריפטוגרפיה האסימטרית בנויה על פער כזה: הפעולה הלגיטימית היא <span class="ltr">O(log n)</span>, וההתקפה הטובה ביותר דורשת מספר צעדים שגדל הרבה יותר מהר.</p>
 </div></div>
 
-<div class="pager"><a class="prev" href="index.html"><small>▶ הקודם</small>דף הבית</a><a class="next" href="ch1.html"><small>הבא ◀</small>פרק 1א — מבוא: צפנים קלאסיים, <bdi dir="ltr">XOR</bdi> ופנקס חד־פעמי</a></div>
+
+<div class="box summary"><div class="box-head">📌 סיכום הפרק</div><div class="box-body"><ul>
+<li>מספר בינארי קוראים מימין לשמאל: כל ספרה שווה לחזקה של 2.</li>
+<li>ממירים מעשרוני לבינארי בחילוק חוזר ב-2, ושארית החלוקה היא הספרה.</li>
+<li>מספר בן <bdi dir="ltr">n</bdi> ביטים הוא בערך 2ⁿ. כל ביט נוסף מכפיל את מספר האפשרויות.</li>
+<li>כדי לבדוק אם מספר קטן ראשוני, מספיק לנסות לחלק בראשוניים עד השורש שלו.</li>
+</ul></div></div>
+
+<div class="pager"><a class="prev" href="index.html"><small>▶ הקודם</small>דף הבית</a><a class="next" href="ch1.html"><small>הבא ◀</small>1א · מושגי יסוד וצפנים קלאסיים</a></div>
 </main>
 </div>
 <script src="app.js"></script>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ארבעת השלבים: SubBytes, ShiftRows, MixColumns ו-AddRoundKey · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap here" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="sub" href="#ch5">פתיחה</a>
+<a class="sub" href="ch8-sum.html#aes-history">למה צריך יורש ל־DES, ותחרות ה־NIST</a>
+<a class="sub" href="ch8-sum.html#aes-params">פרמטרים והשוואה ל־DES</a>
+<a class="sub" href="ch8-sum.html#aes-state">ה־State: מטריצה של 4×4 בתים</a>
+<a class="sub" href="ch8-sum.html#aes-round">מבנה הסבב — ארבעה שלבים</a>
+<a class="sub" href="#subbytes">שלב 1: SubBytes</a>
+<a class="sub" href="#shiftrows">שלב 2: ShiftRows</a>
+<a class="sub" href="#mixcolumns">שלב 3: MixColumns — ברמת הרעיון</a>
+<a class="sub" href="#addroundkey">שלב 4: AddRoundKey ותזמון המפתחות</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+</nav>
+<main id="top">
+<!-- =============================== CHAPTER 5 =============================== -->
+<h2 class="chapter" id="ch5-steps"><span class="num">5ב</span>ארבעת השלבים: <bdi dir="ltr">SubBytes, ShiftRows, MixColumns</bdi> ו-<bdi dir="ltr">AddRoundKey</bdi></h2>
+<p class="hook">כל שלב בסבב, מה הוא עושה ולמה הוא שם.</p>
+<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
+<dt><bdi dir="ltr">SubBytes</bdi></dt><dd>מחליף כל בית בבית אחר לפי טבלה. מספק בלבול.</dd>
+<dt><bdi dir="ltr">ShiftRows</bdi></dt><dd>מזיז את שורה <bdi dir="ltr">i</bdi> של ה-<bdi dir="ltr">State</bdi> ב-<bdi dir="ltr">i</bdi> מקומות שמאלה.</dd>
+<dt><bdi dir="ltr">MixColumns</bdi></dt><dd>מערבב כל עמודה בכפל במטריצה קבועה, בשדה גלואה. מספק פיזור.</dd>
+<dt><bdi dir="ltr">AddRoundKey</bdi></dt><dd><bdi dir="ltr">XOR</bdi> של ה-<bdi dir="ltr">State</bdi> עם מפתח הסבב.</dd>
+</dl></div></div>
+
+<h3 id="subbytes"><span class="sec">5.5</span>שלב <bdi dir="ltr">1</bdi>: <bdi dir="ltr">SubBytes</bdi></h3>
+<p>כל אחד מ־16 הבתים מוחלף <strong>בנפרד</strong> לפי טבלה קבועה אחת: ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi>. היא ממפה 8 ביטים ל־8 ביטים (ב־<bdi dir="ltr">DES</bdi> המיפוי היה 6 ← 4).</p>
+<div class="box formula"><div class="box-head">📐 איך קוראים את הטבלה</div><div class="box-body">
+<p>כותבים את הבית בשתי ספרות <bdi dir="ltr">hex</bdi>. <strong>הספרה הראשונה</strong> (4 הביטים העליונים) בוחרת <strong>שורה</strong>, <strong>הספרה השנייה</strong> (4 הביטים התחתונים) בוחרת <strong>עמודה</strong>.</p>
+<p>הדוגמה מהשקף: הבית <span class="ltr">0x32</span> ← שורה 3, עמודה 2 ← בתא כתוב <span class="ltr">23</span>.</p>
+<p class="mathline"><span class="ltr">SubBytes(0x32) = 0x23</span></p>
+<p>עוד שתי בדיקות: <span class="ltr">0x00 → 0x63</span> (שורה 0 עמודה 0), <span class="ltr">0x53 → 0xed</span> (שורה 5 עמודה 3).</p>
+</div></div>
+<div class="lab"><h5>מעבדה: טבלת ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi></h5>
+<div class="row"><label>בית (<bdi dir="ltr">hex</bdi>) <input id="asb-x" value="32"></label><button onclick="aesSboxRun()">חפש</button><button class="ghost" onclick="aesSboxRun(true)">הפוך (<bdi dir="ltr">S-box</bdi> הפוכה)</button></div>
+<div id="asb-out"></div></div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi> הפיכה</div><div class="box-body">
+<p>סטודנט שאל אם אפשר לחזור אחורה מה־<bdi dir="ltr">S-box</bdi>. התשובה: <strong>כן</strong> — זו תמורה על כל 256 הערכים, בלי כפילויות (כל ערך מופיע בטבלה פעם אחת בדיוק). לכן יש טבלה הפוכה, ואפשר לבטל את השלב הזה לבדו. מה שמונע מתוקף לחזור אחורה הוא ה־<bdi dir="ltr">XOR</bdi> עם המפתח (<bdi dir="ltr">AddRoundKey</bdi>): בלי המפתח אי אפשר לבטל אותו.</p>
+<p>זה הפוך מ־<bdi dir="ltr">DES</bdi>, שבו כל ערך הופיע 4 פעמים ב־<bdi dir="ltr">S-box</bdi> (4.8) — שם זה לא הפריע, בזכות מבנה פייסטל.</p>
+</div></div>
+<div class="box exercise"><div class="box-head">🏋️ תרגול קריאה</div><div class="box-body">
+<p>היעזר במעבדה (או בטבלה שהיא מציגה) ומצא: <span class="ltr">SubBytes(0x00)</span>, <span class="ltr">SubBytes(0x19)</span>, <span class="ltr">SubBytes(0xa0)</span>.</p>
+<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">0x00</span> ← שורה 0 עמודה 0 ← <span class="ltr">0x63</span>. <span class="ltr">0x19</span> ← שורה 1 עמודה 9 ← <span class="ltr">0xd4</span>. <span class="ltr">0xa0</span> ← שורה <bdi dir="ltr">a</bdi> (10) עמודה 0 ← <span class="ltr">0xe0</span>.</p></div></details>
+</div></div>
+
+<h3 id="shiftrows"><span class="sec">5.6</span>שלב <bdi dir="ltr">2</bdi>: <bdi dir="ltr">ShiftRows</bdi></h3>
+<div class="box formula"><div class="box-head">📐 הכלל</div><div class="box-body">
+<div class="tbl-wrap"><table>
+<tr><th>שורה</th><th>הזזה מעגלית שמאלה</th></tr>
+<tr><td class="num">0</td><td>0 — לא זזה</td></tr>
+<tr><td class="num">1</td><td>מקום אחד</td></tr>
+<tr><td class="num">2</td><td>שני מקומות</td></tr>
+<tr><td class="num">3</td><td>שלושה מקומות</td></tr>
+</table></div>
+<p>"מעגלית" = מה שיוצא משמאל חוזר מימין, כמו הרוטציה בתזמון המפתחות של <bdi dir="ltr">DES</bdi> (4.9).</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ דוגמה: <bdi dir="ltr">State</bdi> לפני ואחרי</div><div class="box-body">
+<div class="tbl-wrap"><table dir="ltr" class="ltr-table">
+<tr><th colspan="4">before</th><th></th><th colspan="4">after ShiftRows</th></tr>
+<tr><td class="num">00</td><td class="num">04</td><td class="num">08</td><td class="num">0c</td><td>←0</td><td class="num">00</td><td class="num">04</td><td class="num">08</td><td class="num">0c</td></tr>
+<tr><td class="num">01</td><td class="num">05</td><td class="num">09</td><td class="num">0d</td><td>←1</td><td class="num">05</td><td class="num">09</td><td class="num">0d</td><td class="num">01</td></tr>
+<tr><td class="num">02</td><td class="num">06</td><td class="num">0a</td><td class="num">0e</td><td>←2</td><td class="num">0a</td><td class="num">0e</td><td class="num">02</td><td class="num">06</td></tr>
+<tr><td class="num">03</td><td class="num">07</td><td class="num">0b</td><td class="num">0f</td><td>←3</td><td class="num">0f</td><td class="num">03</td><td class="num">07</td><td class="num">0b</td></tr>
+</table></div>
+<p>שימו לב לעמודה הראשונה אחרי ההזזה: <span class="ltr">00, 05, 0a, 0f</span> — בית אחד מכל עמודה מקורית. זו כל המטרה: אחרי <bdi dir="ltr">ShiftRows</bdi> כל עמודה מכילה בתים מ<strong>ארבע עמודות שונות</strong>, כך ש־<bdi dir="ltr">MixColumns</bdi> יערבב ביניהן.</p>
+</div></div>
+<div class="lab"><h5>מעבדה: <bdi dir="ltr">ShiftRows</bdi></h5>
+<div class="row"><label>State (32 hex) <input id="sr-x" class="wide" value="000102030405060708090a0b0c0d0e0f"></label><button onclick="shiftRowsRun()">הזז</button></div>
+<div id="sr-out"></div></div>
+
+<h3 id="mixcolumns"><span class="sec">5.7</span>שלב <bdi dir="ltr">3</bdi>: <bdi dir="ltr">MixColumns</bdi> — ברמת הרעיון</h3>
+<p>כל עמודה (4 בתים) מוכפלת במטריצה קבועה:</p>
+$$\begin{pmatrix} s'_0 \\ s'_1 \\ s'_2 \\ s'_3 \end{pmatrix} = \begin{pmatrix} 02 & 03 & 01 & 01 \\ 01 & 02 & 03 & 01 \\ 01 & 01 & 02 & 03 \\ 03 & 01 & 01 & 02 \end{pmatrix} \begin{pmatrix} s_0 \\ s_1 \\ s_2 \\ s_3 \end{pmatrix}$$
+<p>כל בית בפלט תלוי בכל 4 הבתים של העמודה. שינוי בבית אחד בכניסה משנה את כל 4 הבתים ביציאה.</p>
+<div class="box theory"><div class="box-head">📘 למה זה לא כפל "רגיל"</div><div class="box-body">
+<p>החשבון כאן הוא בשדה מיוחד, <span class="ltr">GF(2^8)</span> (שדה גלואה, 5.11): "חיבור" הוא <bdi dir="ltr">XOR</bdi>, ו"כפל" מוגדר כך שהתוצאה תמיד נשארת בית אחד. המקדמים 01, 02, 03 מייצגים את הפולינומים <span class="ltr">1, x, x+1</span>. בפועל: כפל ב־01 משאיר את הבית, כפל ב־02 הוא הזזה של הבית שמאלה (ואם יצא ביט 1 מהקצה — <bdi dir="ltr">XOR</bdi> עם <span class="ltr">0x1b</span>), וכפל ב־03 הוא כפל ב־02 ועוד <bdi dir="ltr">XOR</bdi> עם הבית עצמו.</p>
+<p>המתמטיקה של שדות גלואה לא לבחינה. כדאי לפחות לדעת לקרוא את חישוב הבית הראשון בדוגמה למטה.</p>
+</div></div>
+<div class="box example"><div class="box-head">✏️ הדוגמה מהשקף: עמודה <span class="ltr">db 13 53 45</span></div><div class="box-body">
+<p class="mathline"><span class="ltr">MixColumns(db 13 53 45) = 8e 4d a1 bc</span></p>
+<p>השקף מחשב את הבית הראשון לפי השורה הראשונה של המטריצה <span class="ltr">(02 03 01 01)</span>:</p>
+<p class="mathline"><span class="ltr">02·db ⊕ 03·13 ⊕ 01·53 ⊕ 01·45 = ad ⊕ 35 ⊕ 53 ⊕ 45 = 8e</span></p>
+<div class="tbl-wrap"><table>
+<tr><th>חלק</th><th>חישוב</th></tr>
+<tr><td class="num">02·db</td><td class="num">db = 11011011 → shift left → 1|10110110 ; bit fell out → b6 ⊕ 1b = ad</td></tr>
+<tr><td class="num">03·13</td><td class="num">02·13 = 26 (no bit fell out) ; 26 ⊕ 13 = 35</td></tr>
+<tr><td class="num">01·53 , 01·45</td><td class="num">53 , 45 (unchanged)</td></tr>
+<tr class="hl"><td>סכום (<bdi dir="ltr">XOR</bdi>)</td><td class="num">ad ⊕ 35 = 98 ; 98 ⊕ 53 = cb ; cb ⊕ 45 = 8e</td></tr>
+</table></div>
+<p>שלושת הכללים מהשקף: כפל ב־1 — ללא שינוי; כפל ב־2 — הזזה שמאלה, ואם נפל ביט — <bdi dir="ltr">XOR</bdi> עם <span class="ltr">0x1B</span>; כפל ב־3 — <span class="ltr">(×2) ⊕ (×1)</span>. החיבור הוא <bdi dir="ltr">XOR</bdi>.</p>
+</div></div>
+
+<h3 id="addroundkey"><span class="sec">5.8</span>שלב <bdi dir="ltr">4</bdi>: <bdi dir="ltr">AddRoundKey</bdi> ותזמון המפתחות</h3>
+<p><bdi dir="ltr">XOR</bdi> פשוט של כל 16 בתי ה־<bdi dir="ltr">State</bdi> עם 16 בתי מפתח הסבב. כמו ב־<bdi dir="ltr">DES</bdi>, זה <strong>המקום היחיד</strong> שבו המפתח נכנס — כל שאר השלבים ציבוריים וקבועים. והוא ההופכי של עצמו: <bdi dir="ltr">XOR</bdi> שוב עם אותו מפתח מבטל אותו.</p>
+<div class="box theory"><div class="box-head">📘 למה יש <bdi dir="ltr">AddRoundKey</bdi> לפני הסבב הראשון (מהשקף)</div><div class="box-body">
+<p>לפני סבב 1 מבצעים <span class="ltr">State ⊕ K0</span>. בלי זה, <bdi dir="ltr">SubBytes</bdi> ו־<bdi dir="ltr">ShiftRows</bdi> הראשונים היו פועלים על הטקסט הגלוי בלי שום מפתח — וכל אחד היה יכול לבטל אותם, כאילו הם לא קיימים. אותו היגיון בדיוק מסביר למה בסבב האחרון אין <bdi dir="ltr">MixColumns</bdi> (5.9).</p>
+<p>הספירה המלאה ל־<bdi dir="ltr">AES-128</bdi> לפי השקף:</p>
+<p class="mathline"><span class="ltr">1 pre-round XOR + 9 full rounds + 1 last round = 11 round keys (K0 … K10)</span></p>
+</div></div>
+<div class="box lecture"><div class="box-head">🎙️ מהשיעור — תזמון המפתחות</div><div class="box-body">
+<p>בשאלה של סטודנט בסוף השיעור המרצה לא נכנס לפרטים, ואמר ש־<bdi dir="ltr">AES</bdi> מייצר ב<strong>תזמון מפתחות</strong> (<span class="term">Key Schedule</span>) מפתח סבב <strong>שונה</strong> של 128 ביט לכל סבב — כי אותו מפתח בכל סבב היה מחליש את הצופן.</p>
+<p>פירוט (לא נדרש): ב־<bdi dir="ltr">AES-128</bdi> נוצרים 11 מפתחות סבב (<span class="ltr">K0 … K10</span>) מהמפתח המקורי. כל מילה חדשה של 4 בתים מתקבלת מ־<bdi dir="ltr">XOR</bdi> של מילים קודמות, ובכל מילה רביעית מפעילים סיבוב בתים, את ה־<bdi dir="ltr">S-box</bdi> וקבוע סבב. למשל עבור המפתח <span class="ltr">000102…0f</span>, מפתח הסבב הראשון הוא <span class="ltr">d6aa74fd d2af72fa daa678f1 d6ab76fe</span>.</p>
+</div></div>
+
+<div class="keypoint">➡️ הפרק ממשיך בחלק 5ב: <a href="ch5-2.html"><bdi dir="ltr">AES</bdi>: הסבב האחרון, פענוח ושדות גלואה</a>.</div>
+
+
+<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<li>ב-<bdi dir="ltr">SubBytes</bdi>, הספרה השמאלית בהקסה היא השורה והימנית היא העמודה.</li>
+<li>ה-<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi> הפיכה, בניגוד ל-<bdi dir="ltr">DES</bdi>.</li>
+<li>הכפל ב-<bdi dir="ltr">MixColumns</bdi> אינו כפל רגיל: הוא בשדה גלואה.</li>
+<li>יש <bdi dir="ltr">AddRoundKey</bdi> גם לפני הסבב הראשון.</li>
+</ul></div></div>
+
+<div class="pager"><a class="prev" href="ch5.html"><small>▶ הקודם</small>5א · רקע, פרמטרים ומבנה הסבב</a><a class="next" href="ch5-2.html"><small>הבא ◀</small>5ג · סבב אחרון, פענוח וסיכום</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
