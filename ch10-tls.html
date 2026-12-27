@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLS: מתעודה לשיחה מוצפנת · מבוא לקריפטוגרפיה מעשית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory)}
+.box.def{border-color:#c9d9fb}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+<nav class="side" id="sidebar">
+<div class="brand">🔐 קריפטוגרפיה שימושית<small>אתר למידה · פרקים 0–9 + תרגילי בית 1–2</small></div>
+<div class="progress"><span id="prog"></span></div>
+<a class="chap" href="index.html">דף הבית</a>
+<a class="chap" href="ch0.html">פרק 0 — ידע מקדים וסימונים</a>
+<a class="chap" href="ch1.html">פרק 1א — מבוא: צפנים קלאסיים, XOR ופנקס חד־פעמי</a>
+<a class="chap" href="ch1-2.html">פרק 1ב — מודלי התקפה, אקראיות ומצבי הצפנה</a>
+<a class="chap" href="ch2.html">פרק 2א — חשבון מודולרי: אוקלידס, אוילר ופרמה</a>
+<a class="chap" href="ch2-2.html">פרק 2ב — RSA: מפתחות, הצפנה וריבוע וכפל</a>
+<a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
+<a class="chap" href="ch3-2.html">פרק 3ב — בעיית הלוג הדיסקרטי והתקפות עליה</a>
+<a class="chap" href="hw1.html">תרגיל בית 1 — שיטת עבודה ובוחן מסכם</a>
+<a class="chap" href="ch4.html">פרק 4א — DES: המבנה ורשת פייסטל</a>
+<a class="chap" href="ch4-2.html">פרק 4ב — DES: תזמון מפתחות, פענוח והתקפות</a>
+<a class="chap" href="ch5.html">פרק 5א — AES: המבנה וארבעת השלבים של סבב</a>
+<a class="chap" href="ch5-2.html">פרק 5ב — AES: הסבב האחרון, פענוח ושדות גלואה</a>
+<a class="chap" href="ch6.html">פרק 6 — חתימות דיגיטליות</a>
+<a class="chap" href="ch7.html">פרק 7 — פונקציות Hash ושמירת סיסמאות</a>
+<a class="chap" href="hw2.html">תרגיל בית 2 — הצפנה עם ספריות</a>
+<a class="chap" href="ch8.html">פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a>
+<a class="chap" href="ch8-2.html">פרק 8ב — ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>
+<a class="chap" href="ch8-3.html">פרק 8ג — ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>
+<a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
+<a class="chap" href="ch10.html">פרק 10א — תעודות דיגיטליות: איך יודעים עם מי מדברים</a>
+<a class="chap here" href="ch10-tls.html">פרק 10ב — TLS: מתעודה לשיחה מוצפנת</a>
+<a class="chap" href="ch10-keys.html">פרק 10ג — DNS, שיתוף סודות וסיכום פרק 10</a>
+</nav>
+<main id="top">
+<h2 class="chapter" id="ch10-tls"><span class="num">10ב</span><bdi dir="ltr">TLS</bdi>: מתעודה לשיחה מוצפנת</h2>
+<p class="hook">התעודה נותנת מפתח ציבורי אמין. <bdi dir="ltr">TLS</bdi> הוא הפרוטוקול שמחבר אותה עם כל מה שלמדנו: <bdi dir="ltr">Diffie-Hellman</bdi>, חתימה, <bdi dir="ltr">Hash</bdi> והצפנה סימטרית. הוא רץ בכל פעם שכתוב <span class="ltr">https</span>.</p>
+<div class="box theory def"><div class="box-head"><span>📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt><bdi dir="ltr">TLS</bdi></dt><dd>פרוטוקול שמקים ערוץ מאומת ומוצפן בין לקוח לשרת. <bdi dir="ltr">HTTPS</bdi> הוא <bdi dir="ltr">HTTP</bdi> מעל <bdi dir="ltr">TLS</bdi>.</dd>
+<dt>לחיצת יד (<bdi dir="ltr">handshake</bdi>)</dt><dd>השלב הראשון: בחירת אלגוריתמים, יצירת מפתח משותף ואימות השרת.</dd>
+<dt><bdi dir="ltr">Transcript</bdi></dt><dd>כל ההודעות שעברו בלחיצת היד עד עכשיו. השרת חותם על ה-<bdi dir="ltr">Hash</bdi> שלהן.</dd>
+<dt>מפתח זמני (<bdi dir="ltr">ephemeral</bdi>)</dt><dd>מפתח שנוצר לשיחה אחת ונמחק אחריה.</dd>
+<dt>סודיות קדימה (<bdi dir="ltr">forward secrecy</bdi>)</dt><dd>גם אם המפתח הפרטי של השרת ייגנב בעתיד, אי אפשר לפענח שיחות ישנות שהוקלטו.</dd>
+</dl></div></div>
+
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> תעודות ו-<bdi dir="ltr">CA</bdi> (<a href="ch10.html">10א</a>), <bdi dir="ltr">Diffie-Hellman</bdi> (<a href="ch3-dh.html">3ב</a>), חתימה ואימות (<a href="ch6.html">6א</a>), <bdi dir="ltr">AES</bdi> (<a href="ch5.html">5א</a>).</div>
+
+<h3 id="tls-goals"><span class="sec">10.6</span>מה <bdi dir="ltr">TLS</bdi> צריך לתת</h3>
+<div class="tbl-wrap"><table>
+<tr><th>דרישה</th><th>המשמעות</th><th>איך משיגים</th></tr>
+<tr><td>אימות (<bdi dir="ltr">authentication</bdi>)</td><td>אני מדבר עם בנק לאומי, לא עם איב</td><td>תעודה, וחתימה של השרת</td></tr>
+<tr><td>סודיות (<bdi dir="ltr">confidentiality</bdi>)</td><td>מי שמאזין לא קורא</td><td>הצפנה סימטרית, למשל <bdi dir="ltr">AES</bdi></td></tr>
+<tr><td>שלמות (<bdi dir="ltr">integrity</bdi>)</td><td>מי שמשנה הודעה מתגלה</td><td>מצב הצפנה מאומת, למשל <bdi dir="ltr">AES-GCM</bdi> (<a href="ch1-modes.html">1ד</a>)</td></tr>
+</table></div>
+<p>הפרוטוקול הקודם נקרא <bdi dir="ltr">SSL</bdi> והוא לא בטוח היום. הגרסה המומלצת היא <strong><bdi dir="ltr">TLS 1.3</bdi></strong>, ועליה נדבר.</p>
+<h4>למה גם אסימטרי וגם סימטרי?</h4>
+<p>אפשר היה להצפין כל הודעה עם המפתח הציבורי של הבנק. לא עושים את זה, כי הצפנה אסימטרית <strong>איטית</strong> בהרבה, וגם עובדת רק בכיוון אחד. לכן מחלקים תפקידים: החלק האסימטרי מאמת ומסכים על מפתח, והחלק הסימטרי מצפין את כל המידע.</p>
+
+<h3 id="tls-handshake"><span class="sec">10.7</span>לחיצת היד בארבעה צעדים</h3>
+<p>הלקוח תמיד פותח. הבנק לא פונה אלינו:</p>
+<figure>
+<svg viewBox="0 0 640 372" role="img" aria-label="ארבעת הצעדים של לחיצת היד ב-TLS 1.3" style="max-width:100%;height:auto">
+<g font-family="Heebo, sans-serif" font-size="14">
+<rect x="20" y="10" width="110" height="34" rx="8" fill="#e8effe" stroke="#2f5bd0"/><text x="75" y="32" text-anchor="middle" font-weight="700" fill="#1e3a8a">Client</text>
+<rect x="510" y="10" width="110" height="34" rx="8" fill="#e9f7ee" stroke="#15803d"/><text x="565" y="32" text-anchor="middle" font-weight="700" fill="#166534">Server</text>
+<path d="M75 44V360M565 44V360" stroke="#94a3b8" stroke-dasharray="4 4"/>
+<g stroke="#475569" stroke-width="2"><path d="M78 90H556" marker-end="url(#at)"/><path d="M562 150H84" marker-end="url(#at)"/></g>
+<rect x="60" y="182" width="520" height="168" rx="10" fill="#fff7e8" stroke="#d99a2b"/>
+<g stroke="#b45309" stroke-width="2"><path d="M562 232H84" marker-end="url(#ao)"/><path d="M562 286H84" marker-end="url(#ao)"/><path d="M78 334H556" marker-end="url(#ao)"/></g>
+<defs><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+<g text-anchor="middle" fill="#1e293b"><text x="320" y="82">1. ClientHello: supported algorithms, g^a</text><text x="320" y="142">2. ServerHello: chosen algorithm, g^b</text>
+<text x="320" y="203" font-size="12.5" fill="#92400e">encrypted from here on, with a key derived from g^(ab)</text>
+<text x="320" y="225">3. Certificate</text><text x="320" y="279">4. Sign( server private key, Hash(transcript) )</text><text x="320" y="327">application data (AES)</text></g>
+</g></svg>
+<figcaption>כבר אחרי צעד 2 יש לשני הצדדים מפתח משותף, ולכן צעדים 3 ו-4 עוברים מוצפנים.</figcaption>
+</figure>
+<ol>
+<li><strong>הלקוח פותח:</strong> שולח את רשימת האלגוריתמים שהוא תומך בהם, ואת חצי ה-<bdi dir="ltr">Diffie-Hellman</bdi> שלו, <span class="ltr">g^a</span>.</li>
+<li><strong>השרת עונה:</strong> בוחר אלגוריתמים מהרשימה ושולח את <span class="ltr">g^b</span>. עכשיו שני הצדדים מחשבים את <span class="ltr">g^(ab)</span>, וגוזרים ממנו מפתחות סימטריים.</li>
+<li><strong>השרת שולח תעודה.</strong> הדפדפן בודק את השרשרת, כמו ב-<a href="ch10.html#pki-chain">10.3</a>, ולומד מה המפתח הציבורי של הבנק.</li>
+<li><strong>השרת חותם על כל השיחה עד עכשיו</strong> במפתח הפרטי שלו. הדפדפן מאמת עם המפתח הציבורי מהתעודה.</li>
+</ol>
+<p>אחר כך כל צד שולח הודעת סיום קצרה שמוכיחה ששניהם ראו את אותה שיחה. רק עכשיו שולחים סיסמה.</p>
+<p>בפועל ה-<bdi dir="ltr">Diffie-Hellman</bdi> כאן הוא לרוב על עקומים אליפטיים (<a href="ch3-mitm.html">3ד</a>). העיקרון זהה.</p>
+
+<h3 id="tls-verify"><span class="sec">10.8</span>למה צעד 4 הכרחי</h3>
+<p>נניח שמדלגים עליו: קיבלנו תעודה, השרשרת תקינה, ושלחנו סיסמה. איפה הבעיה?</p>
+<div class="box example"><div class="box-head"><span>✏️ איב עם תעודה אמיתית של הבנק</span></div><div class="box-body">
+<ol>
+<li>איב גולשת לבנק לאומי ושומרת את התעודה שהוא שולח. התעודה פומבית, אז זה מותר ופשוט.</li>
+<li>אנחנו מגיעים בטעות לשרת של איב. היא מבצעת איתנו <bdi dir="ltr">Diffie-Hellman</bdi> רגיל, ויש לה ולנו מפתח משותף.</li>
+<li>היא שולחת את התעודה של לאומי. החתימה של ה-<bdi dir="ltr">CA</bdi> תקינה, השם נכון, והתוקף בסדר. <strong>הכול עובר.</strong></li>
+<li>שלחנו סיסמה, מוצפנת במפתח שאיב מכירה.</li>
+</ol>
+<p><strong>מה השתבש:</strong> התעודה הוכיחה מהו המפתח הציבורי של לאומי. היא לא הוכיחה שמי שמולנו מחזיק במפתח <strong>הפרטי</strong> המתאים.</p>
+</div></div>
+<p>צעד 4 סוגר את זה. איב לא יכולה לחתום בשם לאומי, כי אין לה המפתח הפרטי שלו, והאימות ייכשל לפני שנשלחה סיסמה.</p>
+<p><strong>ולמה חותמים על ה-<bdi dir="ltr">transcript</bdi> ולא על הודעה קבועה?</strong> כי חתימה על הודעה קבועה אפשר להקליט ולשלוח שוב (<bdi dir="ltr">replay</bdi>). ה-<bdi dir="ltr">transcript</bdi> כולל את <span class="ltr">g^a</span> ואת <span class="ltr">g^b</span> של השיחה הזו, ולכן החתימה מתאימה רק לה. מאותה סיבה איב גם לא יכולה לשבת באמצע ולהחליף את <span class="ltr">g^b</span>: החתימה לא תתאים.</p>
+<div class="keypoint">💡 <b>התעודה</b> עונה: מה המפתח הציבורי של הבנק? <b>החתימה על השיחה</b> עונה: האם מי שמולי הוא הבנק? צריך את שתיהן.</div>
+
+<h3 id="tls-fs"><span class="sec">10.9</span>למה לא פשוט לשלוח את המפתח מוצפן?</h3>
+<p>יש תהליך שנראה פשוט יותר. הלקוח בוחר מפתח אקראי K, מצפין אותו עם המפתח הציבורי של הבנק ושולח:</p>
+<p class="mathline"><span class="ltr">C = K^e mod n</span></p>
+<p>והשרת מפענח:</p>
+<p class="mathline"><span class="ltr">K = C^d mod n</span></p>
+<p>איב שמאזינה לא יכולה לפענח, ורק הבנק האמיתי יכול. אז מה רע? הבעיה היא <strong>העתיד</strong>. מדינה או ארגון יכולים להקליט היום את כל התעבורה המוצפנת ולשמור אותה. אם בעוד שנתיים ייגנב המפתח הפרטי של הבנק, הם יפענחו את C מכל שיחה, יקבלו את K, ויקראו הכול.</p>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>שליחת K מוצפן ב-<bdi dir="ltr">RSA</bdi></th><th><bdi dir="ltr">Diffie-Hellman</bdi> זמני</th></tr>
+<tr><td>מה עובר ברשת</td><td>המפתח עצמו, מוצפן</td><td>רק <span class="ltr">g^a</span> ו-<span class="ltr">g^b</span></td></tr>
+<tr><td>איזה סוד צריך כדי לשחזר</td><td>המפתח הפרטי של השרת, שנשמר שנים</td><td><span class="ltr">a</span> או <span class="ltr">b</span> של אותה שיחה, שנמחקו</td></tr>
+<tr><td>המפתח הפרטי נגנב</td><td>כל השיחות שהוקלטו נחשפות</td><td>שיחות ישנות נשארות סודיות</td></tr>
+</table></div>
+<p>התכונה של העמודה השמאלית נקראת <span class="term">Forward Secrecy</span>. ב-<bdi dir="ltr">TLS 1.2</bdi> שתי השיטות היו מותרות. ב-<bdi dir="ltr">TLS 1.3</bdi> שליחת מפתח ב-<bdi dir="ltr">RSA</bdi> בוטלה.</p>
+<div class="box warn"><div class="box-head"><span>⚠️ מה סודיות קדימה לא נותנת</span></div><div class="box-body">
+<p>מי שגנב את המפתח הפרטי כן יכול <strong>להתחזות</strong> לבנק מעכשיו והלאה, כי הוא יכול לחתום בצעד 4. ההגנה היא רק על שיחות שכבר נגמרו. לכן עדיין צריך לבטל את התעודה.</p>
+</div></div>
+<div class="lab"><h5>מעבדה: איב הקליטה, ואחר כך גנבה את המפתח הפרטי</h5>
+<p style="margin:0 0 8px">מספרים קטנים להדגמה. לשרת מפתח <bdi dir="ltr">RSA</bdi> עם <span class="ltr">n = 3233, e = 17, d = 2753</span>. החלק של <bdi dir="ltr">Diffie-Hellman</bdi> עם <span class="ltr">p = 467, g = 2</span>.</p>
+<div class="row"><label><span>מפתח שיחה K (לשיטת <bdi dir="ltr">RSA</bdi>) </span><input id="fs-k" value="1234"></label><label>a <input id="fs-a" value="153"></label><label>b <input id="fs-b" value="197"></label><button onclick="fsRun()">הקלט וגנוב</button></div>
+<div id="fs-out"></div></div>
+
+<h3 id="tls-bugs"><span class="sec">10.10</span>כשהפרוטוקול תקין והקוד לא</h3>
+<div class="box example"><div class="box-head"><span>✏️ <bdi dir="ltr">goto fail</bdi> — <bdi dir="ltr">Apple</bdi>, 2014 (<bdi dir="ltr">CVE-2014-1266</bdi>)</span></div><div class="box-body">
+<p>הקוד של <bdi dir="ltr">Apple</bdi> שבדק את החתימה של השרת, בקיצור:</p>
+<pre>if ((err = update(&amp;hashCtx, &amp;serverRandom)) != 0)
+    goto fail;
+if ((err = update(&amp;hashCtx, &amp;signedParams)) != 0)
+    goto fail;
+    goto fail;                      <span class="c">/* duplicated line */</span>
+if ((err = final(&amp;hashCtx, &amp;hashOut)) != 0)
+    goto fail;
+err = verifySignature(...);         <span class="c">/* never reached */</span>
+fail:
+    return err;                     <span class="c">/* err == 0, "success" */</span></pre>
+<p>עוקבים אחרי הריצה:</p>
+<ol>
+<li>בלי סוגריים מסולסלים, ה-<span class="ltr">if</span> שולט רק על השורה הראשונה שאחריו. ה-<span class="ltr">goto fail</span> השני רץ <strong>תמיד</strong>, למרות ההזחה.</li>
+<li>הקוד קופץ ל-<span class="ltr">fail</span> ומדלג על <span class="ltr">verifySignature</span>.</li>
+<li>הפעולה האחרונה שהצליחה השאירה <span class="ltr">err = 0</span>, ולכן הפונקציה מחזירה „הצלחה”.</li>
+</ol>
+<p><strong>התוצאה:</strong> זה בדיוק צעד 4. החתימה של השרת לא נבדקה כלל, ואיב עם תעודה מועתקת הייתה עוברת.</p>
+</div></div>
+<p><strong><bdi dir="ltr">Heartbleed</bdi></strong> (<a href="ch1-modes.html">1ד</a>) היה גם הוא באג במימוש של <bdi dir="ltr">TLS</bdi>: השרת החזיר חתיכות מהזיכרון שלו. כאן רואים שוב את הערך של מפתחות זמניים. דליפה של <span class="ltr">b</span> חושפת שיחה אחת. דליפה של המפתח הפרטי לטווח ארוך חמורה בהרבה.</p>
+<div class="keypoint">💡 המתמטיקה כמעט אף פעם לא נקודת השבירה. <b>המימוש</b> וניהול המפתחות כן.</div>
+<div class="box lecture"><div class="box-head"><span>🎙️ מהשיעור — <bdi dir="ltr">Wi-Fi</bdi> ציבורי</span></div><div class="box-body">
+<p>המרצה לא מתחבר לרשתות בבתי קפה, שדות תעופה ומלונות. מי שנמצא איתכם באותה רשת מקומית יכול לפנות למחשב שלכם ולנסות לנצל שירותים פתוחים. גם כשהתוכן מוצפן ב-<bdi dir="ltr">TLS</bdi>, הוא יכול לראות לאילו אתרים אתם פונים. לא כל התעבורה ברשת מקומית מוצפנת, ורשתות כאלה לא תמיד מעודכנות. החלופה הפשוטה היא נקודה חמה מהטלפון עם סיסמה.</p>
+</div></div>
+
+<div class="pager"><a class="prev" href="ch10.html"><small>▶ הקודם</small>10א · תעודות ורשויות מאשרות</a><a class="next" href="ch10-keys.html"><small>הבא ◀</small>10ג · <bdi dir="ltr">DNS</bdi>, שיתוף סודות וסיכום</a></div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

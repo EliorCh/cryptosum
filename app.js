@@ -765,5 +765,106 @@ function timingAttack(){
     '<div class="out">secret found: ' + known + (known === TM_SECRET ? ' ✓' : '') + '\ntiming attack: ' + tries + ' guesses   (at most 26 · ' + TM_LEN + ' = ' + (26 * TM_LEN) + ')\nbrute force:   up to 26^' + TM_LEN + ' = ' + brute.toLocaleString('en-US') + ' guesses</div>';
 }
 
+/* ====================== chapter 10: certificates, TLS, secret sharing ====================== */
+/* 10.3 certificate chain with real (tiny) RSA signatures */
+function pkiRun(){
+  const sc = $('pk-s').value, E = 17n;
+  const root = {name: 'Root CA', n: 3233n, d: 2753n}, inter = {name: 'Intermediate CA', n: 2773n, d: 157n}, eve = {name: 'Eve CA', n: 3127n, d: powmodInv(17n, 3016n)};
+  const H = (c, n) => BigInt('0x' + SHA(c.subject + '|' + c.pub + '|' + c.exp).slice(0, 12)) % n;
+  const issue = (ca, subject, pub, exp) => { const c = {subject, pub, exp, issuer: ca.name, n: ca.n}; c.sig = powmod(H(c, ca.n), ca.d, ca.n); return c; };
+  const today = '2026-12-27', want = sc === 'typo' ? 'g00gle.com' : 'google.com';
+  const ci = issue(root, inter.name, inter.n, '2030-01-01');
+  let leaf = issue(inter, 'google.com', 8633n, '2027-03-01'), chain;
+  if(sc === 'swap') leaf.pub = 9991n;
+  if(sc === 'name') leaf = issue(inter, 'example.com', 7663n, '2027-03-01');
+  if(sc === 'old') leaf = issue(inter, 'google.com', 8633n, '2026-11-30');
+  if(sc === 'typo') leaf = issue(inter, 'g00gle.com', 9991n, '2027-03-01');
+  if(sc === 'selfca'){ leaf = issue(eve, 'google.com', 9991n, '2027-03-01'); chain = [leaf]; } else chain = [leaf, ci];
+  const mark = b => b ? '<span class="msg-ok">✓</span>' : '<span class="msg-bad">✗</span>';
+  let h = '<p>המשתמש הקליד <span class="ltr">' + want + '</span>. השרת שלח:</p>' + table(['certificate for', 'public key', 'valid until', 'signed by', 'signature'], chain.map(c => [c.subject, 'n = ' + c.pub, c.exp, c.issuer, '' + c.sig]));
+  let good = true; const step = (t, b, d) => { h += '<p>' + mark(b) + ' <strong>' + t + '</strong> ' + d + '</p>'; good = good && b; };
+  chain.forEach(c => {
+    const hv = H(c, c.n), v = powmod(c.sig, E, c.n), ok = hv === v;
+    step('חתימה על התעודה של <bdi dir="ltr">' + c.subject + '</bdi>:', ok, 'מאמתים עם המפתח הציבורי של <bdi dir="ltr">' + c.issuer + '</bdi>.');
+    h += '<div class="out">Hash(certificate) mod ' + c.n + ' = ' + hv + '\ns^e mod n = ' + c.sig + '^17 mod ' + c.n + ' = ' + v + (ok ? '   equal' : '   NOT equal') + '</div>';
+  });
+  const top = chain[chain.length - 1].issuer;
+  step('השורש מוכר לדפדפן:', top === 'Root CA', top === 'Root CA' ? 'השרשרת מסתיימת ב-<bdi dir="ltr">Root CA</bdi>, שנמצא ברשימה.' : 'השרשרת מסתיימת ב-<bdi dir="ltr">Eve CA</bdi>, שלא נמצא ברשימה. החתימה עצמה תקינה, אבל אין סיבה לסמוך על מי שחתם.');
+  step('השם מתאים:', leaf.subject === want, 'בתעודה <span class="ltr">' + leaf.subject + '</span>, הוקלד <span class="ltr">' + want + '</span>.');
+  step('בתוקף:', leaf.exp >= today, 'עד <span class="ltr">' + leaf.exp + '</span>, והיום <span class="ltr">' + today + '</span>.');
+  h += good ? (sc === 'typo' ? '<p class="msg-bad">כל הבדיקות עברו, ובכל זאת זה האתר של איב. התעודה מאשרת שזה g00gle.com, וזה נכון. רק קריאה של הכתובת מצילה כאן.</p>' : '<p class="msg-ok">הדפדפן מקבל את המפתח הציבורי של האתר.</p>') : '<p class="msg-bad">הדפדפן מציג אזהרה ועוצר.</p>';
+  $('pk-out').innerHTML = h;
+}
+
+/* 10.9 forward secrecy */
+function fsRun(){
+  try{
+    const n = 3233n, e = 17n, d = 2753n, p = 467n, g = 2n, K = big('fs-k'), a = big('fs-a'), b = big('fs-b');
+    if(K < 2n || K >= n) throw new Error('K צריך להיות בין 2 ל-3232');
+    if(a < 1n || b < 1n || a > 465n || b > 465n) throw new Error('a ו-b צריכים להיות בין 1 ל-465');
+    const C = powmod(K, e, n), A = powmod(g, a, p), B = powmod(g, b, p), S = powmod(B, a, p);
+    let h = '<h4>שיטה 1: שליחת המפתח מוצפן ב-<bdi dir="ltr">RSA</bdi></h4><div class="out">recorded on the wire:  C = K^e mod n = ' + K + '^17 mod 3233 = ' + C + '\n\nlater Eve steals d = 2753:\nK = C^d mod n = ' + C + '^2753 mod 3233 = ' + powmod(C, d, n) + '</div>';
+    h += '<p class="msg-bad">איב קיבלה את מפתח השיחה, וקוראת את כל ההקלטה.</p>';
+    h += '<h4>שיטה 2: <bdi dir="ltr">Diffie-Hellman</bdi> זמני</h4><div class="out">recorded on the wire:  A = g^a mod p = 2^' + a + ' mod 467 = ' + A + '\n                       B = g^b mod p = 2^' + b + ' mod 467 = ' + B + '\n                       signature of the server on the transcript\n\nclient: K = B^a mod p = ' + B + '^' + a + ' mod 467 = ' + S + '\nserver: K = A^b mod p = ' + A + '^' + b + ' mod 467 = ' + powmod(A, b, p) + '\n\nlater Eve steals d = 2753:\nd can only create signatures. It does not appear in A, B or K.</div>';
+    h += '<p class="msg-ok">כדי לקבל את K איב צריכה את a או את b, והם נמחקו. נשאר לה לפתור לוג דיסקרטי, וזה לא מעשי בגדלים אמיתיים (כאן p קטן רק לצורך ההדגמה).</p>';
+    $('fs-out').innerHTML = h;
+  } catch(e){ fail('fs-out', e); }
+}
+
+/* 10.15 Shamir secret sharing */
+function shamirRead(){
+  const s = big('shm-s'), t = Number(big('shm-t')), n = Number(big('shm-n')), p = big('shm-p');
+  if(p < 2n || p > 1000003n || !isPrime(p)) throw new Error('p חייב להיות ראשוני (עד 1000003)');
+  if(s < 0n || s >= p) throw new Error('הסוד חייב להיות בין 0 ל-' + (p - 1n));
+  if(n < 2 || n > 20 || BigInt(n) >= p) throw new Error('n צריך להיות בין 2 ל-20, וקטן מ-p');
+  if(t < 2 || t > n) throw new Error('הסף צריך להיות בין 2 ל-n');
+  return {s, t, n, p};
+}
+function shamirRand(){
+  try{ const {t, p} = shamirRead(); $('shm-c').value = Array.from({length: t - 1}, () => '' + (1n + BigInt(crypto.getRandomValues(new Uint32Array(1))[0]) % (p - 1n))).join(', '); shamirRun(); } catch(e){ fail('shm-out', e); }
+}
+function lagrange0(pts, p){ return pts.map(([xi]) => { let num = 1n, den = 1n; pts.forEach(([xj]) => { if(xj !== xi){ num = mod(num * -xj, p); den = mod(den * (xi - xj), p); } }); const inv = powmodInv(den, p); return {num, den, inv, l: mod(num * inv, p)}; }); }
+function shamirRun(){
+  try{
+    const {s, t, n, p} = shamirRead(), c = nums('shm-c').map(x => mod(x, p)), w = [...new Set(nums('shm-w'))];
+    if(c.length !== t - 1) throw new Error('עבור סף ' + t + ' צריך בדיוק ' + (t - 1) + ' מקדמים אקראיים (לפי הסדר: של x, של x², …)');
+    if(!w.length || w.some(x => x < 1n || x > BigInt(n))) throw new Error('מספרי האנשים צריכים להיות בין 1 ל-' + n);
+    const co = [s, ...c], f = x => co.reduceRight((acc, k) => mod(acc * x + k, p), 0n);
+    const poly = co.map((k, i) => i === 0 ? '' + k : k + '·x' + (i > 1 ? '^' + i : '')).join(' + ');
+    let h = '<p><strong>חלוקה:</strong> סף ' + t + ', ולכן פולינום ממעלה ' + (t - 1) + ':</p><div class="out">f(x) = ' + poly + '   (mod ' + p + ')\nsecret = f(0) = ' + s + '</div>';
+    const all = Array.from({length: n}, (_, i) => BigInt(i + 1));
+    h += table(['person x', 'share f(x)'], all.map(x => ['' + x, '' + f(x)]));
+    if(w.length >= t){
+      const pts = w.slice(0, t).map(x => [x, f(x)]), L = lagrange0(pts, p); let sum = 0n;
+      h += '<p><strong>שחזור:</strong> נפגשו ' + w.length + ' אנשים, וזה מספיק. לוקחים ' + t + ' נקודות, ומחשבים את f(0) בנוסחת לגראנז׳:</p>';
+      h += table(['share (xᵢ, yᵢ)', 'Π(0 − xⱼ)', 'Π(xᵢ − xⱼ)', 'inverse', 'Lᵢ', 'yᵢ · Lᵢ'], pts.map(([x, y], i) => { const r = mod(y * L[i].l, p); sum += r; return ['(' + x + ', ' + y + ')', '' + L[i].num, '' + L[i].den, '' + L[i].inv, '' + L[i].l, '' + r]; }));
+      const parts = pts.map(([, y], i) => mod(y * L[i].l, p));
+      h += '<div class="out">f(0) = ' + parts.join(' + ') + ' = ' + sum + ' ≡ ' + mod(sum, p) + '   (mod ' + p + ')</div><p class="msg-ok">הסוד שוחזר: ' + mod(sum, p) + '</p>';
+    } else {
+      const pts = w.map(x => [x, f(x)]), rows = [];
+      const extra = all.concat([BigInt(n) + 1n]).filter(x => !w.includes(x)).slice(0, t - 1 - w.length);
+      const lim = p < 6n ? p : 6n;
+      for(let cand = 0n; cand < lim; cand++){
+        const q = [[0n, cand], ...pts, ...extra.map(x => [x, f(x)])];
+        rows.push(['' + cand, interp(q, p).map((k, i) => i === 0 ? '' + k : k + '·x' + (i > 1 ? '^' + i : '')).join(' + ')]);
+      }
+      h += '<p><strong>שחזור:</strong> נפגשו רק ' + w.length + ', פחות מהסף. לכל סוד שננחש יש פולינום שעובר בדיוק דרך הנקודות שלהם:</p>' + table(['guess for the secret', 'a polynomial that fits'], rows);
+      h += '<p class="msg-bad">אותו דבר נכון לכל ' + p + ' הערכים האפשריים. הנקודות שבידם לא מעדיפות אף סוד, ולכן הם לא למדו כלום.</p>';
+    }
+    $('shm-out').innerHTML = h;
+  } catch(e){ fail('shm-out', e); }
+}
+/* coefficients (low to high) of the polynomial through the given points */
+function interp(pts, p){
+  const res = pts.map(() => 0n);
+  pts.forEach(([xi, yi]) => {
+    let poly = [1n], den = 1n;
+    pts.forEach(([xj]) => { if(xj === xi) return; const nx = Array(poly.length + 1).fill(0n); poly.forEach((k, i) => { nx[i] = mod(nx[i] - k * xj, p); nx[i + 1] = mod(nx[i + 1] + k, p); }); poly = nx; den = mod(den * (xi - xj), p); });
+    const m = mod(yi * powmodInv(den, p), p);
+    poly.forEach((k, i) => { res[i] = mod(res[i] + k * m, p); });
+  });
+  return res;
+}
+
 /* old links: an anchor that moved to another page (after chapters were split) */
 (function(){var M={"home": "index.html", "ch0": "ch0.html", "bits": "ch0.html", "primes": "ch0.html", "notation": "ch0.html", "security-bits": "ch0.html", "ch1": "ch1.html", "ar": "ch1.html", "kerckhoffs": "ch1.html", "atbash": "ch1.html", "caesar": "ch1.html", "cz-in": "ch1.html", "cz-k": "ch1.html", "cz-out": "ch1.html", "affine": "ch1.html", "af-in": "ch1.html", "af-a": "ch1.html", "af-b": "ch1.html", "af-out": "ch1.html", "substitution": "ch1.html", "xor": "ch1.html", "xr-p": "ch1.html", "xr-k": "ch1.html", "xr-out": "ch1.html", "otp": "ch1.html", "ch1-2": "ch1-2.html", "attacks": "ch1-2.html", "tm-g": "ch1-2.html", "tm-out": "ch1-2.html", "rng": "ch1-2.html", "stream-block": "ch1-2.html", "ecb": "ch1-2.html", "ar2": "ch1-2.html", "modes": "ch1-2.html", "ar3": "ch1-2.html", "ch1-sum": "ch1-2.html", "security-basics": "ch1-2.html", "ch2": "ch2.html", "modulo": "ch2.html", "clk": "ch2.html", "groups-zm": "ch2.html", "euclid": "ch2.html", "eea": "ch2.html", "ee-a": "ch2.html", "ee-b": "ch2.html", "ee-out": "ch2.html", "phi": "ch2.html", "fermat": "ch2.html", "ch2-2": "ch2-2.html", "rsa": "ch2-2.html", "rsa-enc": "ch2-2.html", "rsa-example": "ch2-2.html", "rsa-p": "ch2-2.html", "rsa-q": "ch2-2.html", "rsa-e": "ch2-2.html", "rsa-m": "ch2-2.html", "rsa-out": "ch2-2.html", "sam": "ch2-2.html", "sm-x": "ch2-2.html", "sm-e": "ch2-2.html", "sm-n": "ch2-2.html", "sm-out": "ch2-2.html", "side-channel": "ch2-2.html", "ch2-sum": "ch2-2.html", "ch3": "ch3.html", "ar4": "ch3.html", "groups": "ch3.html", "order": "ch3.html", "cyclic": "ch3.html", "cyc-svg": "ch3.html", "gr-p": "ch3.html", "gr-out": "ch3.html", "dh": "ch3.html", "dh-p": "ch3.html", "dh-g": "ch3.html", "dh-a": "ch3.html", "dh-b": "ch3.html", "dh-out": "ch3.html", "ch3-2": "ch3-2.html", "dlp": "ch3-2.html", "bsgs": "ch3-2.html", "bs-p": "ch3-2.html", "bs-g": "ch3-2.html", "bs-y": "ch3-2.html", "bs-out": "ch3-2.html", "dlp-compare": "ch3-2.html", "mitm": "ch3-2.html", "ar5": "ch3-2.html", "ar6": "ch3-2.html", "ch3-sum": "ch3-2.html", "hw1": "hw1.html", "quiz": "hw1.html", "quiz-box": "hw1.html", "quiz-score": "hw1.html", "ch4": "ch4.html", "why-symmetric": "ch4.html", "des-intro": "ch4.html", "confusion-diffusion": "ch4.html", "av-x": "ch4.html", "av-k": "ch4.html", "av-b": "ch4.html", "av-out": "ch4.html", "des-overview": "ch4.html", "d1": "ch4.html", "ip": "ch4.html", "feistel": "ch4.html", "d2": "ch4.html", "f-function": "ch4.html", "d3": "ch4.html", "sbox": "ch4.html", "sb-i": "ch4.html", "sb-x": "ch4.html", "sb-out": "ch4.html", "ch4-2": "ch4-2.html", "key-schedule": "ch4-2.html", "des-decrypt": "ch4-2.html", "des-x": "ch4-2.html", "des-k": "ch4-2.html", "des-out": "ch4-2.html", "des-attacks": "ch4-2.html", "double-des": "ch4-2.html", "d4": "ch4-2.html", "d5": "ch4-2.html", "triple-des": "ch4-2.html", "ch4-sum": "ch4-2.html", "ch5": "ch5.html", "aes-history": "ch5.html", "aes-params": "ch5.html", "aes-state": "ch5.html", "aes-round": "ch5.html", "a1": "ch5.html", "subbytes": "ch5.html", "asb-x": "ch5.html", "asb-out": "ch5.html", "shiftrows": "ch5.html", "sr-x": "ch5.html", "sr-out": "ch5.html", "mixcolumns": "ch5.html", "addroundkey": "ch5.html", "ch5-2": "ch5-2.html", "aes-last-round": "ch5-2.html", "aes-x": "ch5-2.html", "aes-k": "ch5-2.html", "aes-out": "ch5-2.html", "aav-x": "ch5-2.html", "aav-k": "ch5-2.html", "aav-b": "ch5-2.html", "aav-out": "ch5-2.html", "aes-decrypt": "ch5-2.html", "aesd-x": "ch5-2.html", "aesd-k": "ch5-2.html", "aesd-out": "ch5-2.html", "galois": "ch5-2.html", "ch5-sum": "ch5-2.html", "ch6": "ch6.html", "sig-why": "ch6.html", "sig-interface": "ch6.html", "sig-props": "ch6.html", "sig-symmetric": "ch6.html", "sig-keys": "ch6.html", "keyquiz": "ch6.html", "rsa-sig": "ch6.html", "sg-p": "ch6.html", "sg-q": "ch6.html", "sg-e": "ch6.html", "sg-m": "ch6.html", "sg-m2": "ch6.html", "sg-s2": "ch6.html", "sg-out": "ch6.html", "small-e": "ch6.html", "forgery": "ch6.html", "fg-n": "ch6.html", "fg-e": "ch6.html", "fg-s": "ch6.html", "fg-out": "ch6.html", "forgery-dos": "ch6.html", "padding": "ch6.html", "pd-n": "ch6.html", "pd-e": "ch6.html", "pd-k": "ch6.html", "pd-out": "ch6.html", "hash-sign": "ch6.html", "sig-practice": "ch6.html", "ch6-sum": "ch6.html", "ch7": "ch7.html", "hash-why": "ch7.html", "bs2-n": "ch7.html", "bs2-e": "ch7.html", "bs2-d": "ch7.html", "bs2-a": "ch7.html", "bs2-b": "ch7.html", "bs2-out": "ch7.html", "hash-reqs": "ch7.html", "sh-a": "ch7.html", "sh-b": "ch7.html", "sh-out": "ch7.html", "checksum": "ch7.html", "hash-props": "ch7.html", "pigeonhole": "ch7.html", "birthday": "ch7.html", "bd-n": "ch7.html", "bd-t": "ch7.html", "bd-bits": "ch7.html", "bd-out": "ch7.html", "merkle-damgard": "ch7.html", "mdA": "ch7.html", "hash-history": "ch7.html", "passwords": "ch7.html", "sl-p": "ch7.html", "sl-a": "ch7.html", "sl-b": "ch7.html", "sl-out": "ch7.html", "hash-flame": "ch7.html", "ch7-sum": "ch7.html", "hw2": "hw2.html", "hw2-said": "hw2.html", "hw2-theory": "hw2.html", "hw2-check": "hw2.html", "hw2-traps": "hw2.html", "ch8": "ch8.html", "btc-why": "ch8.html", "btc-keys": "ch8.html", "btc-wallets": "ch8.html", "btc-tx": "ch8.html", "tx-in": "ch8.html", "tx-outs": "ch8.html", "tx-out": "ch8.html", "btc-checks": "ch8.html", "btc-gossip": "ch8.html", "merkle-tree": "ch8.html", "mk-tx": "ch8.html", "mk-k": "ch8.html", "mk-out": "ch8.html", "ch8-2": "ch8-2.html", "btc-pow": "ch8-2.html", "pw-data": "ch8-2.html", "pw-k": "ch8-2.html", "pw-out": "ch8-2.html", "btc-difficulty": "ch8-2.html", "df-days": "ch8-2.html", "df-out": "ch8-2.html", "btc-consensus": "ch8-2.html", "btc-51": "ch8-2.html", "btc-reward": "ch8-2.html", "btc-pools": "ch8-2.html", "pl-sh": "ch8-2.html", "pl-r": "ch8-2.html", "pl-f": "ch8-2.html", "pl-out": "ch8-2.html", "ch8-3": "ch8-3.html", "btc-forks": "ch8-3.html", "btc-attacks": "ch8-3.html", "btc-privacy": "ch8-3.html", "btc-lifecycle": "ch8-3.html", "btc-limits": "ch8-3.html", "btc-exchanges": "ch8-3.html", "crypto-in-btc": "ch8-3.html", "ch8-sum": "ch8-3.html", "ch9": "ch9.html", "bc-model": "ch9.html", "bc-state": "ch9.html", "smart-contracts": "ch9.html", "gas": "ch9.html", "gs-g": "ch9.html", "gs-c": "ch9.html", "gs-p": "ch9.html", "gs-out": "ch9.html", "pos": "ch9.html", "bc-offchain": "ch9.html", "ch9-sum": "ch9.html"};var h=decodeURIComponent(location.hash.slice(1));if(h&&!document.getElementById(h)&&M[h])location.replace(M[h]+"#"+h);})();

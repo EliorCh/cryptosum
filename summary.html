@@ -76,15 +76,17 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="sum-basics.html">יסודות ומפתח ציבורי</a></td><td>ידע מקדים · מבוא והצפנה סימטרית בסיסית · מבוא והצפנה סימטרית בסיסית · חשבון מודולרי ו-<bdi dir="ltr">RSA</bdi> · חשבון מודולרי ו-<bdi dir="ltr">RSA</bdi> · חבורות, <bdi dir="ltr">Diffie-Hellman</bdi> ולוג דיסקרטי · חבורות, <bdi dir="ltr">Diffie-Hellman</bdi> ולוג דיסקרטי</td></tr>
 <tr><td><a href="sum-symmetric.html">צפני בלוקים</a></td><td><bdi dir="ltr">DES</bdi> · <bdi dir="ltr">DES</bdi> · <bdi dir="ltr">AES</bdi> · <bdi dir="ltr">AES</bdi></td></tr>
 <tr><td><a href="sum-signatures.html">חתימות, <bdi dir="ltr">Hash</bdi> ובלוקצ'יין</a></td><td>חתימות דיגיטליות · פונקציות <bdi dir="ltr">Hash</bdi> · ביטקוין · ביטקוין · ביטקוין · בלוקצ'יין כללי</td></tr>
+<tr><td><a href="ch10.html">קריפטוגרפיה בעולם האמיתי</a></td><td>תעודות דיגיטליות, <bdi dir="ltr">TLS</bdi>, <bdi dir="ltr">DNS</bdi> ושיתוף סודות</td></tr>
 </table></div>
 <h2 id="formulas">📐 כל הנוסחאות</h2>
 <div class="box theory def"><div class="box-head">📘 לפי סדר הפרקים</div><div class="box-body"><h3>2ב · הופכי, φ ופרמה</h3><p style="margin:8px 0 0">הופכי:</p><span class="fline mathl">a · x ≡ 1 (mod m)</span><p style="margin:8px 0 0">אוילר:</p><span class="fline mathl">a^φ(m) ≡ 1 (mod m)</span>
 <h3>2ג · <bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה ודוגמאות</h3><p style="margin:8px 0 0">הצפנה:</p><span class="fline mathl">C = Mᵉ mod n</span><p style="margin:8px 0 0">פענוח:</p><span class="fline mathl">M = Cᵈ mod n</span>
 <h3>3ג · לוג דיסקרטי ו-<bdi dir="ltr">BSGS</bdi></h3><p style="margin:8px 0 0">הבעיה:</p><span class="fline mathl">gˣ ≡ y (mod p)</span>
 <h3>4ב · פייסטל, <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">S-boxes</bdi></h3><p style="margin:8px 0 0">סבב פייסטל:</p><span class="fline mathl">L′ = R,   R′ = L ⊕ f(R, K)</span>
-<h3>6א · חתימה ו-<bdi dir="ltr">RSA</bdi></h3><p style="margin:8px 0 0">חתימה:</p><span class="fline mathl">s = mᵈ mod n</span><p style="margin:8px 0 0">אימות:</p><span class="fline mathl">sᵉ mod n = m ?</span></div></div>
+<h3>6א · חתימה ו-<bdi dir="ltr">RSA</bdi></h3><p style="margin:8px 0 0">חתימה:</p><span class="fline mathl">s = mᵈ mod n</span><p style="margin:8px 0 0">אימות:</p><span class="fline mathl">sᵉ mod n = m ?</span>
+<h3>10ג · שיתוף סוד של שמיר</h3><p style="margin:8px 0 0">החלק של אדם <bdi dir="ltr">i</bdi>, עם סף <bdi dir="ltr">t</bdi>:</p><span class="fline mathl">f(i),   f(x) = s + a₁x + … + a₍t−1₎x^(t−1)   (mod p)</span><p style="margin:8px 0 0">הסוד:</p><span class="fline mathl">s = f(0)</span></div></div>
 <h2 id="glossary">📚 מילון מונחים</h2>
-<div class="box theory def"><div class="box-head">📘 112 מונחים, לפי סדר האלף-בית</div><div class="box-body"><dl class="defs">
+<div class="box theory def"><div class="box-head">📘 122 מונחים, לפי סדר האלף-בית</div><div class="box-body"><dl class="defs">
 <dt><a href="ch4-3des.html"><bdi dir="ltr">2-DES</bdi></a></dt><dd>הצפנה פעמיים, עם שני מפתחות שונים.</dd>
 <dt><a href="ch4-3des.html"><bdi dir="ltr">3-DES</bdi></a></dt><dd>הצפנה, פענוח והצפנה (<bdi dir="ltr">EDE</bdi>), עם שניים או שלושה מפתחות.</dd>
 <dt><a href="ch2-euler.html"><bdi dir="ltr">φ(m)</bdi></a></dt><dd>פונקציית אוילר: כמה מספרים בין 1 ל-<bdi dir="ltr">m</bdi> זרים ל-<bdi dir="ltr">m</bdi>.</dd>
@@ -120,6 +122,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch3-dh.html">יוצר (<bdi dir="ltr">g</bdi>)</a></dt><dd>איבר שהחזקות שלו נותנות את כל החבורה. ב-<bdi dir="ltr">Zp</bdi>* זה איבר מסדר <bdi dir="ltr">p</bdi> − 1.</dd>
 <dt><a href="ch8.html">כתובת</a></dt><dd><bdi dir="ltr">Hash</bdi> של המפתח הציבורי, שאליה שולחים כסף.</dd>
 <dt><a href="ch3-2.html">לוג דיסקרטי (<bdi dir="ltr">DLP</bdi>)</a></dt><dd>בהינתן <bdi dir="ltr">g, y</bdi> ו-<bdi dir="ltr">p</bdi>, למצוא את המעריך <bdi dir="ltr">x</bdi> שמקיים את השוויון שלמטה.</dd>
+<dt><a href="ch10-tls.html">לחיצת יד (<bdi dir="ltr">handshake</bdi>)</a></dt><dd>השלב הראשון ב-<bdi dir="ltr">TLS</bdi>: בחירת אלגוריתמים, מפתח משותף ואימות השרת.</dd>
 <dt><a href="ch1-2.html">מודל התקפה</a></dt><dd>מה יש לתוקף ומה הוא יכול לעשות: רק טקסט מוצפן, זוגות ידועים, או בחירה של טקסטים.</dd>
 <dt><a href="ch9.html">מודל חשבונות</a></dt><dd>לכל חשבון יתרה ומונה. מונע הוצאה כפולה בעזרת המונה.</dd>
 <dt><a href="ch0.html">מספר ראשוני</a></dt><dd>מספר גדול מ-1 שמתחלק רק ב-1 ובעצמו.</dd>
@@ -135,6 +138,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch4-feistel.html">סבב פייסטל</a></dt><dd>מחלקים את הבלוק לשני חצאים. הימני עובר שמאלה, והשמאלי עובר <bdi dir="ltr">XOR</bdi> עם <bdi dir="ltr">f</bdi> של הימני.</dd>
 <dt><a href="ch3.html">סדר של איבר</a></dt><dd>החזקה הקטנה ביותר של האיבר שנותנת את האיבר הנייטרלי.</dd>
 <dt><a href="ch1-otp.html">סודיות מושלמת</a></dt><dd>הטקסט המוצפן לא מגלה שום מידע על הטקסט הגלוי, גם לתוקף עם כוח חישוב אינסופי.</dd>
+<dt><a href="ch10-tls.html">סודיות קדימה (<bdi dir="ltr">forward secrecy</bdi>)</a></dt><dd>גניבת המפתח הפרטי בעתיד לא חושפת שיחות ישנות שהוקלטו.</dd>
 <dt><a href="ch7.html">עמידות ל-preimage</a></dt><dd>בהינתן פלט, קשה למצוא קלט שנותן אותו.</dd>
 <dt><a href="ch7.html">עמידות ל-second preimage</a></dt><dd>בהינתן קלט, קשה למצוא קלט אחר עם אותו פלט.</dd>
 <dt><a href="ch7.html">עמידות להתנגשויות</a></dt><dd>קשה למצוא שני קלטים כלשהם עם אותו פלט.</dd>
@@ -143,6 +147,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch1.html">עקרון קרקהוף</a></dt><dd>הכול ציבורי חוץ מהמפתח: האלגוריתם ידוע לתוקף, והביטחון נשען רק על המפתח.</dd>
 <dt><a href="ch7-passwords.html">פונקציה איטית</a></dt><dd><bdi dir="ltr">Hash</bdi> שמכוון להיות איטי, כדי שניחוש של הרבה סיסמאות יהיה יקר.</dd>
 <dt><a href="ch4.html">פיזור</a></dt><dd>כל ביט של הטקסט הגלוי משפיע על הרבה ביטים של הטקסט המוצפן.</dd>
+<dt><a href="ch10.html">פישינג</a></dt><dd>אתר או הודעה שמתחזים לגוף מוכר, כדי שתמסרו להם סיסמה.</dd>
 <dt><a href="ch1-otp.html">פנקס חד-פעמי (<bdi dir="ltr">OTP</bdi>)</a></dt><dd><bdi dir="ltr">XOR</bdi> של ההודעה עם מפתח אקראי באורך ההודעה, שמשמש פעם אחת בלבד.</dd>
 <dt><a href="ch8-3.html">פסאודונימיות</a></dt><dd>הכתובות לא נושאות שם, אבל כל התנועות ציבוריות וניתנות לניתוח.</dd>
 <dt><a href="ch5-2.html">פענוח</a></dt><dd>השלבים ההפוכים בסדר הפוך, עם מפתחות הסבב מהאחרון לראשון.</dd>
@@ -154,9 +159,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch8-2.html">קושי</a></dt><dd>הסף. הוא מכוונן כל 2016 בלוקים כך שבלוק ייווצר בערך כל 10 דקות.</dd>
 <dt><a href="ch2-sam.html">ריבוע וכפל</a></dt><dd>עוברים על הביטים של המעריך: בכל ביט מעלים בריבוע, ובכל ביט 1 גם כופלים בבסיס.</dd>
 <dt><a href="ch6-forgery.html">ריפוד</a></dt><dd>מבנה קבוע שמוסיפים להודעה לפני החתימה, כך שזיוף אקראי כמעט אף פעם לא ייראה תקין.</dd>
+<dt><a href="ch10.html">רשות מאשרת (<bdi dir="ltr">CA</bdi>)</a></dt><dd>חברה שבודקת מי מבקש תעודה, וחותמת עליה במפתח הפרטי שלה.</dd>
 <dt><a href="ch5-2.html">שדה גלואה</a></dt><dd>קבוצה סופית עם חיבור וכפל. ב-<bdi dir="ltr">GF</bdi>(2ⁿ) חיבור הוא <bdi dir="ltr">XOR</bdi>.</dd>
+<dt><a href="ch10-keys.html">שיתוף סוד</a></dt><dd>חלוקת סוד בין <bdi dir="ltr">n</bdi> אנשים, כך שכל <bdi dir="ltr">t</bdi> משחזרים אותו, ופחות מזה לא לומדים כלום.</dd>
+<dt><a href="ch10.html">שרשרת אמון</a></dt><dd>רצף התעודות מהאתר ועד שורש שהדפדפן מכיר.</dd>
 <dt><a href="ch4-2.html">תזמון מפתחות</a></dt><dd>הפקת מפתח לכל סבב: <bdi dir="ltr">PC-1</bdi>, סיבובים שמאלה, ו-<bdi dir="ltr">PC-2</bdi>.</dd>
 <dt><a href="ch4.html">תמורה</a></dt><dd>סידור מחדש של הביטים לפי טבלה קבועה.</dd>
+<dt><a href="ch10.html">תעודה (<bdi dir="ltr">certificate</bdi>)</a></dt><dd>מסמך שקושר מפתח ציבורי לשם דומיין, חתום בידי רשות מאשרת.</dd>
 <dt><a href="ch2.html"><bdi dir="ltr">a mod m</bdi></a></dt><dd>השארית של חלוקת <bdi dir="ltr">a</bdi> ב-<bdi dir="ltr">m</bdi>, תמיד בין 0 ל-<bdi dir="ltr">m</bdi> − 1.</dd>
 <dt><a href="ch5-steps.html"><bdi dir="ltr">AddRoundKey</bdi></a></dt><dd><bdi dir="ltr">XOR</bdi> של ה-<bdi dir="ltr">State</bdi> עם מפתח הסבב.</dd>
 <dt><a href="ch5.html"><bdi dir="ltr">AES</bdi></a></dt><dd>צופן בלוקים עם בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט.</dd>
@@ -165,6 +174,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch1-2.html"><bdi dir="ltr">Chosen plaintext</bdi></a></dt><dd>התוקף בוחר טקסטים גלויים ומקבל את ההצפנה שלהם.</dd>
 <dt><a href="ch4.html"><bdi dir="ltr">DES</bdi></a></dt><dd>צופן בלוקים עם בלוק של 64 ביט ומפתח של 56 ביט, ב-16 סבבים.</dd>
 <dt><a href="ch3-dh.html">Diffie-Hellman</a></dt><dd>פרוטוקול שבו כל צד שולח <bdi dir="ltr">g</bdi> בחזקת סוד משלו, ושניהם מגיעים לאותו מפתח.</dd>
+<dt><a href="ch10-keys.html"><bdi dir="ltr">DNS</bdi></a></dt><dd>המערכת שמתרגמת שם דומיין לכתובת <bdi dir="ltr">IP</bdi>.</dd>
+<dt><a href="ch10-keys.html"><bdi dir="ltr">DNSSEC</bdi></a></dt><dd>תוספת ל-<bdi dir="ltr">DNS</bdi> שבה הרשומות חתומות.</dd>
 <dt><a href="ch8.html"><bdi dir="ltr">Double spending</bdi></a></dt><dd>הוצאה של אותו כסף פעמיים. הבעיה שבנק מרכזי פותר, וביטקוין צריך לפתור בלעדיו.</dd>
 <dt><a href="ch1-modes.html"><bdi dir="ltr">ECB</bdi></a></dt><dd>כל בלוק מוצפן בנפרד עם אותו מפתח.</dd>
 <dt><a href="ch4-feistel.html"><bdi dir="ltr">f</bdi></a></dt><dd>הפונקציה של כל סבב: הרחבה ל-48 ביט, <bdi dir="ltr">XOR</bdi> עם מפתח הסבב, <bdi dir="ltr">S-boxes</bdi> ותמורה.</dd>
@@ -192,13 +203,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ch8-3.html"><bdi dir="ltr">SPV</bdi></a></dt><dd>ארנק קל שבודק רק כותרות בלוקים והוכחות מרקל.</dd>
 <dt><a href="ch5.html"><bdi dir="ltr">State</bdi></a></dt><dd>מטריצה של 4×4 בתים שעליה כל שלבי <bdi dir="ltr">AES</bdi> פועלים.</dd>
 <dt><a href="ch5-steps.html"><bdi dir="ltr">SubBytes</bdi></a></dt><dd>מחליף כל בית בבית אחר לפי טבלה. מספק בלבול.</dd>
+<dt><a href="ch10-tls.html"><bdi dir="ltr">TLS</bdi></a></dt><dd>פרוטוקול שמקים ערוץ מאומת ומוצפן בין לקוח לשרת.</dd>
 <dt><a href="ch8-tx.html"><bdi dir="ltr">UTXO</bdi></a></dt><dd>פלט שעוד לא הוצא. רק אותו מותר להוציא.</dd>
 <dt><a href="ch6.html"><bdi dir="ltr">Verify</bdi></a></dt><dd>בודקת חתימה עם המפתח הציבורי של החותם.</dd>
 <dt><a href="ch1-otp.html"><bdi dir="ltr">XOR</bdi></a></dt><dd>פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים.</dd>
 <dt><a href="ch2.html"><bdi dir="ltr">Zm</bdi></a></dt><dd>המספרים 0 עד <bdi dir="ltr">m</bdi> − 1, עם חיבור מודולו <bdi dir="ltr">m</bdi>.</dd>
 <dt><a href="ch2.html"><bdi dir="ltr">Zp*</bdi></a></dt><dd>המספרים 1 עד <bdi dir="ltr">p</bdi> − 1, עם כפל מודולו <bdi dir="ltr">p</bdi>, כש-<bdi dir="ltr">p</bdi> ראשוני.</dd>
 </dl></div></div>
-<div class="pager"><a class="prev" href="sum-signatures.html"><small>▶ הקודם</small>📌 סיכום: חתימות, Hash ובלוקצ'יין</a><a class="next" href="ch1.html"><small>הבא ◀</small>פרק 1א — מבוא: צפנים קלאסיים, <bdi dir="ltr">XOR</bdi> ופנקס חד־פעמי</a></div>
+<div class="pager"><a class="prev" href="ch10-keys.html"><small>▶ הקודם</small>10ג · <bdi dir="ltr">DNS</bdi>, שיתוף סודות וסיכום</a><a class="next" href="ch1.html"><small>הבא ◀</small>פרק 1א — מבוא: צפנים קלאסיים, <bdi dir="ltr">XOR</bdi> ופנקס חד־פעמי</a></div>
 </main>
 </div>
 <script src="app.js"></script>
