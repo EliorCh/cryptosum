@@ -68,27 +68,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 3 =============================== -->
-<h2 class="chapter" id="ch3-dh"><span class="num">3ב</span>יוצרים ופרוטוקול <bdi dir="ltr">Diffie-Hellman</bdi></h2>
-<p class="hook">איך שני צדדים מייצרים יחד מפתח סודי משותף מול מצותת שרואה כל מה שעובר. בעמוד הזה: חבורות ציקליות ויוצרים, והפרוטוקול עם דוגמאות מלאות.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>חבורה ציקלית</dt><dd>חבורה שיש בה איבר שהחזקות שלו נותנות את כל האיברים.</dd>
-<dt>יוצר (<bdi dir="ltr">g</bdi>)</dt><dd>איבר שהחזקות שלו נותנות את כל החבורה. ב-<bdi dir="ltr">Zp</bdi>* זה איבר מסדר <bdi dir="ltr">p</bdi> − 1.</dd>
-<dt><bdi dir="ltr">Diffie-Hellman</bdi></dt><dd>פרוטוקול שבו כל צד שולח <bdi dir="ltr">g</bdi> בחזקת סוד משלו, ושניהם מגיעים לאותו מפתח.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 3ב · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 3 · תרגיל בית 1</p></div><h2 class="chapter" id="ch3-dh"><bdi dir="ltr">Diffie-Hellman</bdi>: יצירת מפתח משותף</h2>
+<p class="hook">שני אנשים מחליפים מספרים בגלוי, ובסוף רק הם יודעים את המפתח.</p><p class="klead">ב-<strong><bdi dir="ltr">Diffie-Hellman</bdi></strong> כל צד בוחר סוד, ושולח את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> בחזקת הסוד שלו. כל אחד מעלה את מה שקיבל בחזקת הסוד שלו, ושניהם מגיעים לאותו מפתח. <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> צריך להיות <strong>יוצר</strong>: איבר שהחזקות שלו נותנות את כל החבורה, כדי שיהיו הרבה ערכים אפשריים. חבורה שיש בה יוצר נקראת <strong>חבורה ציקלית</strong>.</p>
 
 <h3 id="cyclic"><span class="sec">3.5</span>חבורות ציקליות ויוצרים (איברים פרימיטיביים)</h3>
-<div class="box formula"><div class="box-head">📐 הגדרה 8.2.6</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הגדרה 8.2.6</span></div><div class="kbox-b">
 <p>חבורה <bdi dir="ltr">G</bdi> שיש בה איבר α שהסדר שלו שווה לגודל החבורה <span class="ltr">ord(α) = |G|</span> נקראת <strong>ציקלית</strong>, ו־α נקרא <strong>יוצר</strong> (או איבר פרימיטיבי, <span class="term">generator / primitive root</span>): החזקות שלו מייצרות את כל איברי החבורה.</p>
 $$G = \{\, \alpha^k : k \in \mathbb{Z} \,\}$$
 </div></div>
-<div class="cards">
-<div class="card"><div class="ic">♾️</div><b>קיום</b><span class="ltr">Zp*</span> ציקלית תמיד עבור <bdi dir="ltr">p</bdi> ראשוני — יש בה לפחות יוצר אחד.</div>
-<div class="card"><div class="ic">🔢</div><b>כמה יוצרים?</b>בדיוק <span class="ltr">φ(p−1)</span> (כלומר <span class="ltr">φ(φ(p))</span>). עבור <span class="ltr">p = 11</span>: <span class="ltr">φ(10) = 4</span>.</div>
-</div>
-<div class="box theory"><div class="box-head">📘 למה ב־<bdi dir="ltr">Diffie-Hellman</bdi> חייבים יוצר</div><div class="box-body">
+<ul><li><strong>קיום:</strong> <span class="ltr">Zp*</span> ציקלית תמיד עבור <bdi dir="ltr">p</bdi> ראשוני — יש בה לפחות יוצר אחד.</li><li><strong>כמה יוצרים?</strong> בדיוק <span class="ltr">φ(p−1)</span> (כלומר <span class="ltr">φ(φ(p))</span>). עבור <span class="ltr">p = 11</span>: <span class="ltr">φ(10) = 4</span>.</li></ul>
+<div class="kbox theory"><div class="kbox-h"><span>למה ב־<bdi dir="ltr">Diffie-Hellman</bdi> חייבים יוצר</span></div><div class="kbox-b">
 <p>הערך הציבורי של אליס הוא <span class="ltr">A = gᵃ mod p</span>. אם הסדר של <bdi dir="ltr">g</bdi> קטן, ל־<bdi dir="ltr">A</bdi> יש רק מעט ערכים אפשריים, ואיב יכולה פשוט לנסות את כולם. למשל ב־<span class="ltr">Z11*</span> עם <span class="ltr">g = 10</span> (סדר 2): לא משנה מה <bdi dir="ltr">a</bdi>, יוצא <bdi dir="ltr">A</bdi> שהוא 10 או 1 — אין שום סוד. עם יוצר, <bdi dir="ltr">A</bdi> יכול להיות כל אחד מ־<span class="ltr">p − 1</span> הערכים, וזה מה שהופך את הניחוש לקשה כשמשתמשים ב־<bdi dir="ltr">p</bdi> ענק.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ כל האיברים של <span class="ltr">Z11*</span> — מי יוצר?</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>כל האיברים של <span class="ltr">Z11*</span> — מי יוצר?</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>a</th><th>החזקות <bdi dir="ltr">a</bdi>¹ … <bdi dir="ltr">a</bdi>¹⁰ (<bdi dir="ltr">mod 11</bdi>)</th><th>סדר</th><th>יוצר?</th></tr>
 <tr><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>לא — טריוויאלי</td></tr>
@@ -105,29 +97,28 @@ $$G = \{\, \alpha^k : k \in \mathbb{Z} \,\}$$
 <p>היוצרים: <span class="ltr">{2, 6, 7, 8}</span> — בדיוק <span class="ltr">φ(10) = 4</span> ✓.</p>
 </div></div>
 <figure>
-<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" id="cyc-svg"></svg>
+<svg font-family="JetBrains Mono,monospace" id="cyc-svg" viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg"></svg>
 <figcaption>שמאל: החזקות של 2 עוברות על כל 10 האיברים (יוצר). ימין: החזקות של 3 נסגרות אחרי 5 צעדים.</figcaption>
 </figure>
-<div class="box formula"><div class="box-head">📐 מבחן מהיר: האם <bdi dir="ltr">g</bdi> יוצר של <span class="ltr">Zp*</span>?</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>מבחן מהיר: האם <bdi dir="ltr">g</bdi> יוצר של <span class="ltr">Zp*</span>?</span></div><div class="kbox-b">
 <p><bdi dir="ltr">g</bdi> הוא יוצר אם ורק אם לכל ראשוני <bdi dir="ltr">q</bdi> שמחלק את <span class="ltr">p − 1</span>:</p>
 $$g^{(p-1)/q} \not\equiv 1 \pmod p$$
 <p>הרעיון: אם הסדר של <bdi dir="ltr">g</bdi> קטן מ־<span class="ltr">p − 1</span>, הוא מחלק אמיתי של <span class="ltr">p − 1</span>, ולכן מחלק לפחות אחד מהמספרים <span class="ltr">(p−1)/q</span> — ואז החזקה הזו תיתן 1.</p>
 <p><strong>דוגמה:</strong> <span class="ltr">p = 11, p − 1 = 10 = 2 · 5</span>. בודקים את <span class="ltr">g^5</span> ואת <span class="ltr">g^2</span>. עבור 2: <span class="ltr">2^5 = 32 ≡ 10</span>, <span class="ltr">2^2 = 4</span> — אף אחד אינו 1 ← יוצר. עבור 3: <span class="ltr">3^5 ≡ 1</span> ← לא יוצר.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: סדרים ויוצרים ב־<span class="ltr">Zp*</span></h5>
-<div class="row"><label><bdi dir="ltr">p</bdi> ראשוני (עד 200) <input id="gr-p" value="11"></label><button onclick="groupRun()">הצג טבלה</button></div>
+<div class="row"><label><bdi dir="ltr">p</bdi> ראשוני (עד 200) <input id="gr-p" value="11"/></label><button onclick="groupRun()">הצג טבלה</button></div>
 <div id="gr-out"></div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הופכיים, איך מחשבים חזקות ביד, ואין "חוק" ליוצרים</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הופכיים, חזקות ביד ויוצרים</span></div><div class="kbox-b">
 <ul>
-<li><strong>הופכיים מהכיתה:</strong> ב־<span class="ltr">Z9*</span> ההופכי של 2 הוא 5 (<span class="ltr">2 · 5 = 10 ≡ 1</span>). ב־<span class="ltr">Z11*</span> ההופכי של 4 הוא 3 (<span class="ltr">4 · 3 = 12 ≡ 1</span>).</li>
+<li><strong>דוגמאות להופכי:</strong> ב-<span class="ltr" style="white-space:nowrap">Z9*</span> ההופכי של 2 הוא 5, כי <span class="ltr" style="white-space:nowrap">2 · 5 = 10 ≡ 1</span>. ב-<span class="ltr" style="white-space:nowrap">Z11*</span> ההופכי של 4 הוא 3, כי <span class="ltr" style="white-space:nowrap">4 · 3 = 12 ≡ 1</span>.</li>
 <li><strong>איך מחשבים חזקות ביד מהר:</strong> לא מחשבים את <span class="ltr">3⁵</span> מאפס. כופלים את התוצאה הקודמת ב־3 ומצמצמים: <span class="ltr">3⁴ ≡ 4</span>, אז <span class="ltr">3⁵ ≡ 4 · 3 = 12 ≡ 1</span>.</li>
 <li><strong>אין חוק שמסגיר מי יוצר:</strong> ב־<span class="ltr">Z11*</span> היוצרים הם 2, 6, 7, 8. המספר 3 ראשוני ולא יוצר, 6 ו־8 פריקים ויוצרים. אין קשר לראשוניות — בודקים (למשל במבחן מ־3.5).</li>
-<li><strong>זהירות עם המילה "אחד":</strong> המרצה הדגיש שבחבורה כללית "1" הוא <strong>איבר היחידה</strong> של הפעולה, לא בהכרח המספר 1. בחבורה כפלית מודולו <bdi dir="ltr">p</bdi> זה אכן 1; בחבורה חיבורית זה 0.</li>
+<li><strong>זהירות עם המילה "אחד":</strong> בחבורה כללית "1" הוא איבר היחידה של הפעולה, ולא בהכרח המספר 1. בחבורה כפלית מודולו <bdi dir="ltr">p</bdi> זה 1, ובחבורה חיבורית זה 0.</li>
 </ul>
 </div></div>
 <h3 id="dh"><span class="sec">3.6</span>פרוטוקול <bdi dir="ltr">Diffie-Hellman</bdi></h3>
-<div class="box formula"><div class="box-head">📐 הפרוטוקול — ארבעה שלבים</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הפרוטוקול — ארבעה שלבים</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>אליס</th><th>ערוץ ציבורי (איב רואה)</th><th>בוב</th></tr>
 <tr><td class="num">1</td><td colspan="3" style="text-align:center">מסכימים על ראשוני גדול <bdi dir="ltr">p</bdi> ויוצר <bdi dir="ltr">g</bdi> של <span class="ltr">Zp*</span> — שניהם ציבוריים</td></tr>
@@ -138,10 +129,10 @@ $$g^{(p-1)/q} \not\equiv 1 \pmod p$$
 <p><strong>למה שניהם מקבלים אותו <bdi dir="ltr">K</bdi>:</strong></p>
 $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 </div></div>
-<div class="box theory"><div class="box-head">📘 מה איב רואה, ולמה זה לא מספיק לה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה איב רואה, ולמה זה לא מספיק לה</span></div><div class="kbox-b">
 <p>איב מכירה את <bdi dir="ltr">p</bdi>, את <bdi dir="ltr">g</bdi>, את <bdi dir="ltr">A</bdi> ואת <bdi dir="ltr">B</bdi>. כדי לחשב את <bdi dir="ltr">K</bdi> היא צריכה את <bdi dir="ltr">a</bdi> או את <bdi dir="ltr">b</bdi>. אבל <bdi dir="ltr">a</bdi> "מוחבא" בתוך <span class="ltr">A = gᵃ mod p</span>, ולחלץ אותו פירושו לפתור את בעיית הלוג הדיסקרטי (3.7) — הבעיה הקשה שעליה נשען הפרוטוקול. שימו לב גם שאי אפשר פשוט לכפול: <span class="ltr">A · B = g^(a+b)</span>, לא <span class="ltr">g^(ab)</span>.</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ מלכודות בביצוע ידני</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מלכודות בביצוע ידני</span></div><div class="kbox-b">
 <ul>
 <li>הסודות <bdi dir="ltr">a, b</bdi> צריכים להיות בטווח <span class="ltr">2 … p−2</span> (ערכים כמו 1 או <span class="ltr">p−1</span> נותנים <bdi dir="ltr">A</bdi> טריוויאלי).</li>
 <li>אליס מעלה את <strong>B</strong> בחזקת <strong>a</strong> — לא את <bdi dir="ltr">g</bdi> ולא את <bdi dir="ltr">A</bdi>. טעות נפוצה: לחשב <span class="ltr">Aᵃ</span>.</li>
@@ -149,7 +140,7 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 <li>כדאי להראות ש־<bdi dir="ltr">g</bdi> באמת יוצר (במבחן היוצרים מ־3.5).</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מלאה: <span class="ltr">p = 37, g = 2, a = 7, b = 11</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה מלאה: <span class="ltr">p = 37, g = 2, a = 7, b = 11</span></span></div><div class="kbox-b">
 <p><strong>שלב 0 — האם 2 יוצר?</strong> <span class="ltr">p − 1 = 36 = 2² · 3²</span>. בודקים <span class="ltr">2^18</span> ו־<span class="ltr">2^12</span> מודולו 37: יוצאים 36 ו־26, לא 1 ← 2 יוצר ✓.</p>
 <p><strong>שלב 2 — אליס:</strong> <span class="ltr">A = 2^7 mod 37</span>, <span class="ltr">7 = 111₂</span>:</p>
 <p class="mathline"><span class="ltr">z=2 → 2²·2 = 8 → 8²=64≡27, 27·2 = 54 ≡ 17</span></p>
@@ -160,26 +151,26 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 <p><strong>שלב 4:</strong></p>
 <div class="tbl-wrap"><table>
 <tr><th>אליס: <span class="ltr">K = 13^7 mod 37</span></th><th>בוב: <span class="ltr">K = 17^11 mod 37</span></th></tr>
-<tr><td class="num">z=13<br>13²=169≡21 , 21·13=273≡14<br>14²=196≡11 , 11·13=143≡32</td><td class="num">z=17<br>17²=289≡30   (bit 0)<br>30²=900≡12 , 12·17=204≡19<br>19²=361≡28 , 28·17=476≡32</td></tr>
+<tr><td class="num">z=13<br/>13²=169≡21 , 21·13=273≡14<br/>14²=196≡11 , 11·13=143≡32</td><td class="num">z=17<br/>17²=289≡30   (bit 0)<br/>30²=900≡12 , 12·17=204≡19<br/>19²=361≡28 , 28·17=476≡32</td></tr>
 <tr class="hl"><td class="num">K = 32</td><td class="num">K = 32 ✓</td></tr>
 </table></div>
 <p>בדיקה ישירה: <span class="ltr">2^(7·11) = 2^77 mod 37 = 32</span> ✓. איב ראתה רק <span class="ltr">p=37, g=2, A=17, B=13</span>.</p>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הדוגמה מהלוח: <span class="ltr">p = 11, g = 2, a = 5, b = 3</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>דוגמה קטנה: <span class="ltr">p = 11, g = 2, a = 5, b = 3</span></span></div><div class="kbox-b">
 <p>2 הוא יוצר של <span class="ltr">Z11*</span> (ראו את הטבלה ב־3.5).</p>
 <div class="tbl-wrap"><table>
 <tr><th></th><th>אליס</th><th>בוב</th></tr>
 <tr><td>ערך ציבורי</td><td class="num">A = 2⁵ = 32 ≡ 10</td><td class="num">B = 2³ = 8</td></tr>
 <tr class="hl"><td>מפתח</td><td class="num">K = 8⁵ mod 11 = 10</td><td class="num">K = 10³ = 1000 mod 11 = 10</td></tr>
 </table></div>
-<p>טריקים שעלו בכיתה לחישוב בלי מחשבון:</p>
+<p>איך מחשבים בלי מחשבון:</p>
 <ul>
 <li><span class="ltr">10³ mod 11</span>: כי <span class="ltr">10 ≡ −1 (mod 11)</span>, אז <span class="ltr">10³ ≡ (−1)³ = −1 ≡ 10</span>.</li>
 <li><span class="ltr">8⁵ mod 11</span>: <span class="ltr">8² = 64 ≡ 9</span>, <span class="ltr">8⁴ ≡ 9² = 81 ≡ 4</span>, <span class="ltr">8⁵ = 8⁴ · 8 ≡ 32 ≡ 10</span>.</li>
 <li>אם בטעות שוכחים לצמצם (<span class="ltr">A = 32</span> במקום 10) — התוצאה הסופית לא משתנה, כי <span class="ltr">32 ≡ 10</span>. אבל החישוב נהיה כבד בלי סיבה.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-head">✏️ הדוגמה מהשקף: <span class="ltr">p = 1,000,003, g = 2, a = 123,456, b = 789,012</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: <span class="ltr">p = 1,000,003, g = 2, a = 123,456, b = 789,012</span></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>ערך</th><th>תוצאה</th></tr>
 <tr><td class="num">A = 2^123456 mod p</td><td class="num">435,147</td></tr>
@@ -188,22 +179,17 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 </table></div>
 </div></div>
 <div class="lab"><h5>מעבדה: <bdi dir="ltr">Diffie-Hellman</bdi> צעד אחר צעד</h5>
-<div class="row"><label>p <input id="dh-p" value="37"></label><label>g <input id="dh-g" value="2"></label><label><bdi dir="ltr">a</bdi> (סוד של אליס) <input id="dh-a" value="7"></label><label><bdi dir="ltr">b</bdi> (סוד של בוב) <input id="dh-b" value="11"></label><button onclick="dhRun()">הרץ פרוטוקול</button></div>
+<div class="row"><label>p <input id="dh-p" value="37"/></label><label>g <input id="dh-g" value="2"/></label><label><bdi dir="ltr">a</bdi> (סוד של אליס) <input id="dh-a" value="7"/></label><label><bdi dir="ltr">b</bdi> (סוד של בוב) <input id="dh-b" value="11"/></label><button onclick="dhRun()">הרץ פרוטוקול</button></div>
 <div id="dh-out"></div>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">המעבדה מראה את כל חישובי ריבוע וכפל, כך שאפשר להשוות שורה מול שורה לחישוב שלך.</p>
 </div>
-
-
 <div class="keypoint">➡️ הפרק ממשיך בחלק 3ב: <a href="ch3-2.html">בעיית הלוג הדיסקרטי והתקפות עליה</a>.</div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>ב-<bdi dir="ltr">Zp</bdi>* יש φ(<bdi dir="ltr">p</bdi> − 1) יוצרים.</li>
 <li>מבחן מהיר: <bdi dir="ltr">g</bdi> יוצר אם <bdi dir="ltr">g</bdi> בחזקת (<bdi dir="ltr">p</bdi>−1)/<bdi dir="ltr">q</bdi> שונה מ-1 לכל ראשוני <bdi dir="ltr">q</bdi> שמחלק את <bdi dir="ltr">p</bdi> − 1.</li>
 <li>אליס ובוב שולחים כל אחד <bdi dir="ltr">g</bdi> בחזקת הסוד שלו, ומגיעים לאותו מפתח (הכל מודולו <bdi dir="ltr">p</bdi>):<span class="fline mathl">A = gᵃ,  B = gᵇ,  K = Bᵃ = Aᵇ = gᵃᵇ</span></li>
 <li>איב רואה <bdi dir="ltr">g, p, A</bdi> ו-<bdi dir="ltr">B</bdi>, אבל כדי למצוא את המפתח היא צריכה לפתור לוג דיסקרטי.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch3.html"><small>▶ הקודם</small>3א · חבורות וסדר</a><a class="next" href="ch3-2.html"><small>הבא ◀</small>3ג · לוג דיסקרטי ו-BSGS</a></div>
 </main>
 </div>

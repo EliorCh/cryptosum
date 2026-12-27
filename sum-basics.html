@@ -69,10 +69,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 0 =============================== -->
 <h2 class="chapter" id="top-h">מה היה לנו: יסודות והצפנה במפתח ציבורי</h2>
-<p class="hook">צפנים קלאסיים, מצבי הפעלה, <bdi dir="ltr">RSA</bdi> ו-<bdi dir="ltr">Diffie-Hellman</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
-
+<p class="hook">כל פרקים 0 עד 3 בעמוד אחד. שורה תחתונה לכל חלק, הכללים שצריך לזכור, ומילון.</p>
 <h2 id="map">🗺️ מפת היחידה</h2>
-<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<div class="tbl tbl-wrap"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
 <tr><td><a href="ch0.html">0 · ידע מקדים וסימונים</a></td><td>בינארי, ראשוניים, טבלת הסימונים, ומדידת קושי בביטים.</td></tr>
 <tr><td><a href="ch1.html">1א · מושגי יסוד וצפנים קלאסיים</a></td><td>קרקהוף: רק המפתח סודי. קיסר ואתב״ש נשברים מיד.</td></tr>
 <tr><td><a href="ch1-otp.html">1ב · החלפה, <bdi dir="ltr">XOR</bdi> ופנקס חד-פעמי</a></td><td>מרחב גדול לא מספיק. <bdi dir="ltr">OTP</bdi> מושלם, אבל רק עם מפתח חד-פעמי באורך ההודעה.</td></tr>
@@ -88,7 +87,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="ch3-mitm.html">3ד · השוואת התקפות, אדם בתווך וסיכום</a></td><td><bdi dir="ltr">DH</bdi> בלי אימות פגיע לאדם בתווך. התיקון: חתימות ותעודות.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul>
 <li>קרקהוף: הכול ציבורי חוץ מהמפתח.</li>
 <li><bdi dir="ltr">OTP</bdi> מושלם רק עם מפתח אקראי, באורך ההודעה וחד-פעמי.</li>
 <li><bdi dir="ltr">ECB</bdi> מדליף מבנה. <bdi dir="ltr">CBC</bdi> משרשר, <bdi dir="ltr">GCM</bdi> מוסיף אימות.</li>
@@ -96,7 +95,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><bdi dir="ltr">DH</bdi>: המפתח הוא <bdi dir="ltr">gᵃᵇ</bdi>. בלי אימות הוא פגיע לאדם בתווך.</li>
 </ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
-<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>כל ההגדרות, לפי סדר הפרקים</span></div><div class="kbox-b"><dl class="defs">
 <dt><a href="ch0.html">ביט</a></dt><dd>ספרה בינארית: 0 או 1. שמונה ביטים הם בית.</dd>
 <dt><a href="ch0.html">מספר ראשוני</a></dt><dd>מספר גדול מ-1 שמתחלק רק ב-1 ובעצמו.</dd>
 <dt><a href="ch0.html">מספרים זרים</a></dt><dd>שני מספרים שהמחלק המשותף הגדול שלהם הוא 1.</dd>

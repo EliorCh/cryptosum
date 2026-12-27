@@ -72,54 +72,49 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
-<h2 class="chapter" id="ch4-feistel"><span class="num">4ב</span>רשת פייסטל, הפונקציה <bdi dir="ltr">f</bdi> ותיבות ההחלפה</h2>
-<p class="hook">הלב של <bdi dir="ltr">DES</bdi>: סבב פייסטל, מה קורה בתוך הפונקציה <bdi dir="ltr">f</bdi>, ואיך קוראים <bdi dir="ltr">S-box</bdi>.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>סבב פייסטל</dt><dd>מחלקים את הבלוק לשני חצאים. הימני עובר שמאלה, והשמאלי עובר <bdi dir="ltr">XOR</bdi> עם <bdi dir="ltr">f</bdi> של הימני.</dd>
-<dt><bdi dir="ltr">f</bdi></dt><dd>הפונקציה של כל סבב: הרחבה ל-48 ביט, <bdi dir="ltr">XOR</bdi> עם מפתח הסבב, <bdi dir="ltr">S-boxes</bdi> ותמורה.</dd>
-<dt><bdi dir="ltr">S-box</bdi></dt><dd>טבלה שמחליפה 6 ביטים ב-4 ביטים. הרכיב הלא-ליניארי היחיד ב-<bdi dir="ltr">DES</bdi>.</dd>
-</dl><p style="margin:12px 0 0">סבב פייסטל:</p><span class="fline mathl">L′ = R,   R′ = L ⊕ f(R, K)</span></div></div>
+<div class="chaprow"><div class="chapnum">פרק 4ב · <bdi dir="ltr">DES</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-feistel">סבב פייסטל, הפונקציה <bdi dir="ltr">f</bdi> ותיבות ההחלפה</h2>
+<p class="hook">מה קורה בסבב אחד של <bdi dir="ltr">DES</bdi>, ולמה אפשר לפענח גם בלי להפוך את הפונקציה שלו.</p><p class="klead">ב<strong>סבב פייסטל</strong> מחלקים את הבלוק לשני חצאים. החצי הימני עובר שמאלה, והחצי השמאלי עובר <bdi dir="ltr">XOR</bdi> עם הפלט של <strong>הפונקציה <bdi dir="ltr">f</bdi></strong>. בתוך <bdi dir="ltr">f</bdi> נמצאות <strong>תיבות ההחלפה</strong> (<bdi dir="ltr">S-boxes</bdi>), טבלאות שמחליפות 6 ביטים ב-4. הן החלק היחיד ב-<bdi dir="ltr">DES</bdi> שאינו לינארי.</p>
 
 <h3 id="feistel"><span class="sec">4.6</span>שלב 2: סבב פייסטל (<bdi dir="ltr">Feistel</bdi>)</h3>
-<div class="box formula"><div class="box-head">📐 סבב <bdi dir="ltr">i</bdi></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>סבב <bdi dir="ltr">i</bdi></span></div><div class="kbox-b">
 $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
 <p>במילים: החצי הימני הישן עובר כמו שהוא לשמאל. החצי השמאלי הישן עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span> — פונקציה שמערבבת את החצי הימני עם מפתח הסבב — והתוצאה הופכת לחצי הימני החדש.</p>
 </div></div>
 <figure>
-<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="15">
-  <defs><marker id="d2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="90" y="16" width="130" height="34" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="155" y="38">L(i−1)</text>
-  <rect x="420" y="16" width="130" height="34" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="485" y="38">R(i−1)</text>
-  <circle cx="155" cy="128" r="17" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="155" y="134" font-size="20">⊕</text>
-  <rect x="300" y="108" width="80" height="40" rx="8" fill="#7c3aed"/><text x="340" y="133" fill="#fff" font-size="18">f</text>
-  <rect x="560" y="111" width="70" height="34" rx="6" fill="#edf8f0" stroke="#15803d"/><text x="595" y="133">Ki</text>
-  <rect x="90" y="250" width="130" height="34" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="155" y="272">L(i)</text>
-  <rect x="420" y="250" width="130" height="34" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="485" y="272">R(i)</text>
-  </g>
-  <g stroke="#14213d" stroke-width="2" fill="none">
-  <path d="M155 50 V109" marker-end="url(#d2)"/>
-  <path d="M485 50 V128 H382" marker-end="url(#d2)"/>
-  <path d="M298 128 H174" marker-end="url(#d2)"/>
-  <path d="M560 128 H520" stroke="#15803d" stroke-dasharray="4 3"/><path d="M520 128 V150 H340 V150" stroke="#15803d" stroke-dasharray="4 3" fill="none"/>
-  <path d="M155 145 V190 L485 230 V248" marker-end="url(#d2)"/>
-  <path d="M485 128 V160 L155 230 V248" marker-end="url(#d2)"/>
-  </g>
+<svg font-family="JetBrains Mono,monospace" font-size="15" viewbox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d2" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<g text-anchor="middle">
+<rect fill="#eef4ff" height="34" rx="6" stroke="#2563eb" width="130" x="90" y="16"></rect><text x="155" y="38">L(i−1)</text>
+<rect fill="#eef4ff" height="34" rx="6" stroke="#2563eb" width="130" x="420" y="16"></rect><text x="485" y="38">R(i−1)</text>
+<circle cx="155" cy="128" fill="#fff" r="17" stroke="#14213d" stroke-width="2"></circle><text font-size="20" x="155" y="134">⊕</text>
+<rect fill="#7c3aed" height="40" rx="8" width="80" x="300" y="108"></rect><text fill="#fff" font-size="18" x="340" y="133">f</text>
+<rect fill="#edf8f0" height="34" rx="6" stroke="#15803d" width="70" x="560" y="111"></rect><text x="595" y="133">Ki</text>
+<rect fill="#eef4ff" height="34" rx="6" stroke="#2563eb" width="130" x="90" y="250"></rect><text x="155" y="272">L(i)</text>
+<rect fill="#eef4ff" height="34" rx="6" stroke="#2563eb" width="130" x="420" y="250"></rect><text x="485" y="272">R(i)</text>
+</g>
+<g fill="none" stroke="#14213d" stroke-width="2">
+<path d="M155 50 V109" marker-end="url(#d2)"></path>
+<path d="M485 50 V128 H382" marker-end="url(#d2)"></path>
+<path d="M298 128 H174" marker-end="url(#d2)"></path>
+<path d="M560 128 H520" stroke="#15803d" stroke-dasharray="4 3"></path><path d="M520 128 V150 H340 V150" fill="none" stroke="#15803d" stroke-dasharray="4 3"></path>
+<path d="M155 145 V190 L485 230 V248" marker-end="url(#d2)"></path>
+<path d="M485 128 V160 L155 230 V248" marker-end="url(#d2)"></path>
+</g>
 </svg>
 <figcaption>סבב פייסטל: הימני נכנס ל־<bdi dir="ltr">f</bdi> ועובר שמאלה ללא שינוי; השמאלי מוצפן ב־<bdi dir="ltr">XOR</bdi> עם הפלט של <bdi dir="ltr">f</bdi> ועובר ימינה.</figcaption>
 </figure>
-<div class="box exercise"><div class="box-head">🧭 שתי השאלות מהשקף</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שתי שאלות על הסבב</span></div><div class="kbox-b">
 <p><strong>1. איזה חלק של הטקסט מוצפן בסבב?</strong></p>
-<details class="reveal"><summary>תשובה</summary><div><p>רק החצי <strong>השמאלי</strong>. הוא עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span>. החצי הימני רק משמש "חומר גלם" ל־<bdi dir="ltr">f</bdi> ועובר הלאה כמו שהוא.</p></div></details>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>רק החצי <strong>השמאלי</strong>. הוא עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span>. החצי הימני רק משמש "חומר גלם" ל־<bdi dir="ltr">f</bdi> ועובר הלאה כמו שהוא.</p></div></details>
 <p><strong>2. מה זה אומר על החלק השני?</strong></p>
-<details class="reveal"><summary>תשובה</summary><div><p>הוא עובר לצד השמאלי <strong>גלוי</strong> — ולכן בסבב הבא הוא זה שיוצפן. החצאים מתחלפים בכל סבב, כך שאחרי שני סבבים שני החצאים כבר הוצפנו, ואחרי 16 סבבים כל חצי הוצפן 8 פעמים.</p></div></details>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>הוא עובר לצד השמאלי <strong>גלוי</strong> — ולכן בסבב הבא הוא זה שיוצפן. החצאים מתחלפים בכל סבב, כך שאחרי שני סבבים שני החצאים כבר הוצפנו, ואחרי 16 סבבים כל חצי הוצפן 8 פעמים.</p></div></details>
 </div></div>
-<div class="box theory"><div class="box-head">📘 למה פענוח לא דורש להפוך את <bdi dir="ltr">f</bdi></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>למה פענוח לא דורש להפוך את <bdi dir="ltr">f</bdi></span></div><div class="kbox-b">
 <p>זה הרעיון החכם של פייסטל. תסתכלו על <span class="ltr">f(R, K)</span> כאל <strong>זרם מפתח</strong> שמצפין את <bdi dir="ltr">L</bdi> ב־<bdi dir="ltr">XOR</bdi> — בדיוק כמו בצופן זרם (1.10). כדי לפענח צריך רק לחשב שוב את אותו ערך ולעשות <bdi dir="ltr">XOR</bdi> שוב, כי <span class="ltr">A ⊕ B ⊕ B = A</span> (1.6):</p>
 $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <p>ומה צריך כדי לחשב את <span class="ltr">f(R(i−1), K)</span>? את <span class="ltr">R(i−1)</span> — שעבר גלוי והוא בדיוק <span class="ltr">L(i)</span> — ואת המפתח. <strong>לכן <bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה בכלל</strong>, ויכולה להיות פונקציה מסובכת ובלתי הפיכה כמה שרוצים.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ פייסטל צעצוע: חצאים של 4 ביט, <bdi dir="ltr">f</bdi> לא הפיכה</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>פייסטל צעצוע: חצאים של 4 ביט, <bdi dir="ltr">f</bdi> לא הפיכה</span></div><div class="kbox-b">
 <p>נגדיר <span class="ltr">f(R, K) = (R · K) mod 16</span>. היא בכוונה <strong>לא</strong> הפיכה: למשל <span class="ltr">f(1, 2) = f(9, 2) = 2</span>, כך שמהפלט אי אפשר לדעת מה היה הקלט. נצפין <span class="ltr">L0 = 1011, R0 = 0110</span> עם <span class="ltr">K1 = 0011 (3), K2 = 0101 (5)</span>:</p>
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>חישוב</th><th>(L, R)</th></tr>
@@ -136,28 +131,27 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 </table></div>
 <p>חזרנו לטקסט המקורי, ואף פעם לא היינו צריכים "להפוך" את <bdi dir="ltr">f</bdi>.</p>
 </div></div>
-
 <h3 id="f-function"><span class="sec">4.7</span>שלב 3: הפונקציה <bdi dir="ltr">f</bdi> — מבפנים</h3>
 <p><bdi dir="ltr">f</bdi> מקבלת את החצי הימני (32 ביט) ומפתח סבב (48 ביט) ומחזירה 32 ביט. היא עוברת ארבעה שלבים:</p>
 <figure>
-<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="14">
-  <defs><marker id="d3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="230" y="10" width="200" height="32" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="330" y="31">R (32 bits)</text>
-  <rect x="230" y="64" width="200" height="34" rx="6" fill="#f2b84b"/><text x="330" y="86">E  expansion → 48</text>
-  <circle cx="330" cy="138" r="17" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="330" y="144" font-size="20">⊕</text>
-  <rect x="520" y="121" width="150" height="34" rx="6" fill="#edf8f0" stroke="#15803d"/><text x="595" y="143">Ki (48 bits)</text>
-  <text x="350" y="176" font-size="13" text-anchor="start">48 bits → 8 groups of 6</text>
-  <g font-size="13"></g>
-  </g>
-  <rect x="40" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="72" y="229" fill="#fff" text-anchor="middle">S1</text><path d="M72 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M72 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="120" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="152" y="229" fill="#fff" text-anchor="middle">S2</text><path d="M152 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M152 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="200" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="232" y="229" fill="#fff" text-anchor="middle">S3</text><path d="M232 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M232 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="280" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="312" y="229" fill="#fff" text-anchor="middle">S4</text><path d="M312 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M312 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="360" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="392" y="229" fill="#fff" text-anchor="middle">S5</text><path d="M392 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M392 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="440" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="472" y="229" fill="#fff" text-anchor="middle">S6</text><path d="M472 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M472 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="520" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="552" y="229" fill="#fff" text-anchor="middle">S7</text><path d="M552 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M552 248 V266" stroke="#14213d" stroke-width="1.5"/><rect x="600" y="200" width="64" height="48" rx="6" fill="#7c3aed"/><text x="632" y="229" fill="#fff" text-anchor="middle">S8</text><path d="M632 182 V198" stroke="#14213d" stroke-width="1.5"/><path d="M632 248 V266" stroke="#14213d" stroke-width="1.5"/><text x="680" y="229" font-size="12" text-anchor="end"></text><text x="350" y="282" text-anchor="start" font-size="13">8 × 4 = 32 bits</text>
-  <g text-anchor="middle">
-  <rect x="230" y="290" width="200" height="34" rx="6" fill="#f2b84b"/><text x="330" y="312">P  permutation</text>
-  <rect x="230" y="342" width="200" height="32" rx="6" fill="#14213d"/><text x="330" y="363" fill="#fff">f(R, K) (32 bits)</text>
-  </g>
-  <g stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#d3)">
-  <path d="M330 42 V62"/><path d="M330 98 V119"/><path d="M518 138 H349" stroke="#15803d"/><path d="M330 155 V180"/><path d="M330 266 V288"/><path d="M330 324 V340"/>
-  </g>
+<svg font-family="JetBrains Mono,monospace" font-size="14" viewbox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d3" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<g text-anchor="middle">
+<rect fill="#eef4ff" height="32" rx="6" stroke="#2563eb" width="200" x="230" y="10"></rect><text x="330" y="31">R (32 bits)</text>
+<rect fill="#f2b84b" height="34" rx="6" width="200" x="230" y="64"></rect><text x="330" y="86">E  expansion → 48</text>
+<circle cx="330" cy="138" fill="#fff" r="17" stroke="#14213d" stroke-width="2"></circle><text font-size="20" x="330" y="144">⊕</text>
+<rect fill="#edf8f0" height="34" rx="6" stroke="#15803d" width="150" x="520" y="121"></rect><text x="595" y="143">Ki (48 bits)</text>
+<text font-size="13" text-anchor="start" x="350" y="176">48 bits → 8 groups of 6</text>
+<g font-size="13"></g>
+</g>
+<rect fill="#7c3aed" height="48" rx="6" width="64" x="40" y="200"></rect><text fill="#fff" text-anchor="middle" x="72" y="229">S1</text><path d="M72 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M72 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="120" y="200"></rect><text fill="#fff" text-anchor="middle" x="152" y="229">S2</text><path d="M152 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M152 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="200" y="200"></rect><text fill="#fff" text-anchor="middle" x="232" y="229">S3</text><path d="M232 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M232 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="280" y="200"></rect><text fill="#fff" text-anchor="middle" x="312" y="229">S4</text><path d="M312 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M312 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="360" y="200"></rect><text fill="#fff" text-anchor="middle" x="392" y="229">S5</text><path d="M392 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M392 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="440" y="200"></rect><text fill="#fff" text-anchor="middle" x="472" y="229">S6</text><path d="M472 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M472 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="520" y="200"></rect><text fill="#fff" text-anchor="middle" x="552" y="229">S7</text><path d="M552 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M552 248 V266" stroke="#14213d" stroke-width="1.5"></path><rect fill="#7c3aed" height="48" rx="6" width="64" x="600" y="200"></rect><text fill="#fff" text-anchor="middle" x="632" y="229">S8</text><path d="M632 182 V198" stroke="#14213d" stroke-width="1.5"></path><path d="M632 248 V266" stroke="#14213d" stroke-width="1.5"></path><text font-size="12" text-anchor="end" x="680" y="229"></text><text font-size="13" text-anchor="start" x="350" y="282">8 × 4 = 32 bits</text>
+<g text-anchor="middle">
+<rect fill="#f2b84b" height="34" rx="6" width="200" x="230" y="290"></rect><text x="330" y="312">P  permutation</text>
+<rect fill="#14213d" height="32" rx="6" width="200" x="230" y="342"></rect><text fill="#fff" x="330" y="363">f(R, K) (32 bits)</text>
+</g>
+<g fill="none" marker-end="url(#d3)" stroke="#14213d" stroke-width="2">
+<path d="M330 42 V62"></path><path d="M330 98 V119"></path><path d="M518 138 H349" stroke="#15803d"></path><path d="M330 155 V180"></path><path d="M330 266 V288"></path><path d="M330 324 V340"></path>
+</g>
 </svg>
 <figcaption>הפונקציה <bdi dir="ltr">f</bdi>: הרחבה ← <bdi dir="ltr">XOR</bdi> עם מפתח הסבב ← שמונה תיבות <bdi dir="ltr">S</bdi> (כל אחת 6 ← 4 ביט) ← תמורה <bdi dir="ltr">P</bdi>.</figcaption>
 </figure>
@@ -168,7 +162,7 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <tr><td><strong>ג. שמונה <bdi dir="ltr">S-boxes</bdi></strong></td><td class="num">48 → 32</td><td>כל קבוצת 6 ביט נכנסת לתיבה משלה ויוצאים 4 ביט (4.8).</td><td>בלבול — <strong>הרכיב הלא־ליניארי היחיד</strong>. הלב של <bdi dir="ltr">DES</bdi>.</td></tr>
 <tr><td><strong>ד. תמורה <bdi dir="ltr">P</bdi></strong></td><td class="num">32 → 32</td><td>ערבוב קבוע של סדר הביטים.</td><td>פיזור: 4 ביטי הפלט של כל <bdi dir="ltr">S-box</bdi> נשלחים ל־<bdi dir="ltr">4 S-boxes</bdi> <strong>שונות</strong> בסבב הבא.</td></tr>
 </table></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:520px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:520px">
 <tr><th colspan="6">E — expansion table (8 groups × 6)</th></tr>
 <tr><td class="num">32</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td></tr>
 <tr><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td></tr>
@@ -180,7 +174,7 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <tr><td class="num">28</td><td class="num">29</td><td class="num">30</td><td class="num">31</td><td class="num">32</td><td class="num">1</td></tr>
 </table></div>
 <p>בטבלה רואים את ההרחבה: השורה הראשונה היא הקבוצה <span class="ltr">1,2,3,4</span> עם השכן 32 משמאל (מעגלי) ו־5 מימין; השורה השנייה היא <span class="ltr">5,6,7,8</span> עם 4 ו־9, וכן הלאה.</p>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:640px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:640px">
 <tr><th colspan="8">P — output position k ← input bit P[k]</th></tr>
 <tr><td class="num">16</td><td class="num">7</td><td class="num">20</td><td class="num">21</td><td class="num">29</td><td class="num">12</td><td class="num">28</td><td class="num">17</td></tr>
 <tr><td class="num">1</td><td class="num">15</td><td class="num">23</td><td class="num">26</td><td class="num">5</td><td class="num">18</td><td class="num">31</td><td class="num">10</td></tr>
@@ -188,10 +182,9 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <tr><td class="num">19</td><td class="num">13</td><td class="num">30</td><td class="num">6</td><td class="num">22</td><td class="num">11</td><td class="num">4</td><td class="num">25</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>למה "ליניארי" זה רע?</b> פעולות כמו <bdi dir="ltr">XOR</bdi> ותמורות מקיימות <span class="ltr">g(a ⊕ b) = g(a) ⊕ g(b)</span>. אם <strong>כל</strong> הצופן היה בנוי רק מהן, הוא כולו היה מערכת משוואות ליניאריות בביטי המפתח — ואת זה פותרים בקלות באלגברה ליניארית (כמו שפותרים מערכת משוואות בבית ספר). ה־<bdi dir="ltr">S-boxes</bdi> הן מה ששובר את הליניאריות.</div>
-
 <h3 id="sbox"><span class="sec">4.8</span>שלב 4: תיבות ההחלפה (<bdi dir="ltr">S-boxes</bdi>)</h3>
 <p>יש 8 תיבות שונות, <span class="ltr">S1 … S8</span>. כל אחת היא טבלה קבועה של 4 שורות על 16 עמודות, עם מספרים בין 0 ל־15. היא מקבלת 6 ביט ומחזירה 4 ביט.</p>
-<div class="box formula"><div class="box-head">📐 איך קוראים <bdi dir="ltr">S-box</bdi></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>איך קוראים <bdi dir="ltr">S-box</bdi></span></div><div class="kbox-b">
 <p>מתוך 6 ביטי הקלט <span class="ltr">b1 b2 b3 b4 b5 b6</span>:</p>
 <ul>
 <li><strong>השורה</strong> = שני הביטים <strong>החיצוניים</strong> <span class="ltr">b1 b6</span> כמספר בינארי (0–3).</li>
@@ -199,54 +192,50 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <li><strong>הפלט</strong> = המספר בתא, כתוב ב־4 ביטים.</li>
 </ul>
 </div></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr">
 <tr><th>S1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th><th class="num">11</th><th class="num">12</th><th class="num">13</th><th class="num">14</th><th class="num">15</th></tr>
 <tr><th class="num">0</th><td class="num">14</td><td class="num">4</td><td class="num">13</td><td class="num">1</td><td class="num">2</td><td class="num">15</td><td class="num">11</td><td class="num">8</td><td class="num">3</td><td class="num">10</td><td class="num">6</td><td class="num">12</td><td class="num">5</td><td class="num">9</td><td class="num">0</td><td class="num">7</td></tr>
 <tr><th class="num">1</th><td class="num">0</td><td class="num">15</td><td class="num">7</td><td class="num">4</td><td class="num">14</td><td class="num">2</td><td class="num">13</td><td class="num">1</td><td class="num">10</td><td class="num">6</td><td class="num">12</td><td class="num">11</td><td class="num">9</td><td class="num">5</td><td class="num">3</td><td class="num">8</td></tr>
 <tr><th class="num">2</th><td class="num">4</td><td class="num">1</td><td class="num">14</td><td class="num">8</td><td class="num">13</td><td class="num">6</td><td class="num">2</td><td class="num">11</td><td class="num">15</td><td class="num">12</td><td class="num">9</td><td class="num">7</td><td class="num">3</td><td class="num">10</td><td class="num">5</td><td class="num">0</td></tr>
 <tr><th class="num">3</th><td class="num">15</td><td class="num">12</td><td class="num" style="background:#fff3cf;font-weight:700">8</td><td class="num">2</td><td class="num">4</td><td class="num">9</td><td class="num">1</td><td class="num">7</td><td class="num">5</td><td class="num">11</td><td class="num">3</td><td class="num">14</td><td class="num">10</td><td class="num">0</td><td class="num">6</td><td class="num">13</td></tr>
 </table></div>
-<div class="box example"><div class="box-head">✏️ <span class="ltr">S1(100101)</span></div><div class="box-body">
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:420px">
+<div class="kbox example"><div class="kbox-h"><span><span class="ltr">S1(100101)</span></span></div><div class="kbox-b">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:420px">
 <tr><th>b1</th><th>b2</th><th>b3</th><th>b4</th><th>b5</th><th>b6</th></tr>
 <tr><td class="num" style="background:#fde8e8">1</td><td class="num" style="background:#eef4ff">0</td><td class="num" style="background:#eef4ff">0</td><td class="num" style="background:#eef4ff">1</td><td class="num" style="background:#eef4ff">0</td><td class="num" style="background:#fde8e8">1</td></tr>
 </table></div>
 <p>שורה: הביטים החיצוניים (באדום) <span class="ltr">11₂ = 3</span>. עמודה: הביטים הפנימיים (בכחול) <span class="ltr">0010₂ = 2</span>. בטבלה, שורה 3 עמודה 2: <strong>8</strong>, ובבינארי <span class="ltr">1000</span>.</p>
 <p class="mathline"><span class="ltr">S1(100101) = 8 = 1000</span></p>
-<p>עוד שתי בדיקות קצה מהשקף: <span class="ltr">S1(000000)</span> ← שורה 0, עמודה 0 ← 14. <span class="ltr">S1(111111)</span> ← שורה 3, עמודה 15 ← 13.</p>
+<p>עוד שתי בדיקות: <span class="ltr" style="white-space:nowrap">S1(000000)</span> היא שורה 0, עמודה 0, כלומר 14. <span class="ltr" style="white-space:nowrap">S1(111111)</span> היא שורה 3, עמודה 15, כלומר 13.</p>
 </div></div>
-<div class="box exercise"><div class="box-head">🏋️ "תורכם על הלוח" — מהשקף</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל קריאה</span></div><div class="kbox-b">
 <p><strong>א.</strong> <span class="ltr">S1(110010) = ?</span></p>
-<details class="reveal"><summary>פתרון</summary><div><p>שורה: <span class="ltr">b1 b6 = 1 0 = 2</span>. עמודה: <span class="ltr">1001₂ = 9</span>. שורה 2 עמודה 9: <strong>12</strong> = <span class="ltr">1100</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>שורה: <span class="ltr">b1 b6 = 1 0 = 2</span>. עמודה: <span class="ltr">1001₂ = 9</span>. שורה 2 עמודה 9: <strong>12</strong> = <span class="ltr">1100</span>.</p></div></details>
 <p><strong>ב.</strong> <span class="ltr">S1(011011) = ?</span></p>
-<details class="reveal"><summary>פתרון</summary><div><p>שורה: <span class="ltr">b1 b6 = 0 1 = 1</span>. עמודה: <span class="ltr">1101₂ = 13</span>. שורה 1 עמודה 13: <strong>5</strong> = <span class="ltr">0101</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>שורה: <span class="ltr">b1 b6 = 0 1 = 1</span>. עמודה: <span class="ltr">1101₂ = 13</span>. שורה 1 עמודה 13: <strong>5</strong> = <span class="ltr">0101</span>.</p></div></details>
 </div></div>
 <div class="lab"><h5>מעבדה: קריאת <bdi dir="ltr">S-box</bdi> (כל 8 התיבות)</h5>
-<div class="row"><label>תיבה <select id="sb-i"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>6 ביטים <input id="sb-x" value="100101"></label><button onclick="sboxRun()">חשב</button></div>
+<div class="row"><label>תיבה <select id="sb-i"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>6 ביטים <input id="sb-x" value="100101"/></label><button onclick="sboxRun()">חשב</button></div>
 <div id="sb-out"></div></div>
-<div class="box warn"><div class="box-head">⚠️ מלכודות בקריאת <bdi dir="ltr">S-box</bdi></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מלכודות בקריאת <bdi dir="ltr">S-box</bdi></span></div><div class="kbox-b">
 <ul>
 <li>השורה היא הביט <strong>הראשון והאחרון</strong> — לא שני הביטים הראשונים.</li>
 <li>מספור השורות והעמודות מתחיל מ־0, לא מ־1.</li>
 <li>הפלט תמיד 4 ביטים: 5 נכתב <span class="ltr">0101</span>, לא <span class="ltr">101</span>.</li>
 </ul>
 </div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">S-box</bdi> היא לא הפיכה — וזה בסדר</div><div class="box-body">
-<p>סטודנט שאל: אפשר לחזור אחורה מה־<bdi dir="ltr">S-box</bdi>? <strong>לא.</strong> נכנסים 6 ביטים (64 קלטים אפשריים) ויוצאים 4 (16 פלטים אפשריים), כך שכל פלט מגיע מכמה קלטים. ב־<bdi dir="ltr">S1</bdi> כל שורה היא סידור של כל המספרים 0–15, ולכן <strong>כל ערך מופיע בדיוק 4 פעמים</strong> בטבלה (פעם בכל שורה). למשל 0 מופיע בשורה 0 עמודה 14, בשורה 1 עמודה 0, בשורה 2 עמודה 15 ובשורה 3 עמודה 13.</p>
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">S-box</bdi> היא לא הפיכה — וזה בסדר</span></div><div class="kbox-b">
+<p>אי אפשר לחזור אחורה מה-<bdi dir="ltr">S-box</bdi>: נכנסים 6 ביטים (64 קלטים) ויוצאים 4 (16 פלטים), ולכן כל פלט מגיע מכמה קלטים. ב-<bdi dir="ltr">S1</bdi> כל שורה היא סידור של כל המספרים <span class="ltr" style="white-space:nowrap">0–15</span>, ולכן כל ערך מופיע בדיוק 4 פעמים בטבלה, פעם בכל שורה.</p>
 <p>זה לא מפריע לפענוח, כי במבנה פייסטל <bdi dir="ltr">f</bdi> אף פעם לא צריכה להתהפך (4.6).</p>
-<p>המרצה הוסיף: לחשדות סביב ה־<bdi dir="ltr">NSA</bdi> היה גם צד כזה — "למה דווקא הטבלאות האלה?", ואין הסבר רשמי לסדר של <bdi dir="ltr">E</bdi> ושל <bdi dir="ltr">IP</bdi>. ההמשך ב־4.11.</p>
+<p>אין הסבר רשמי לערכים שנבחרו בטבלאות, וזה עורר חשדות כלפי ה-<bdi dir="ltr">NSA</bdi>. ההמשך ב-<a href="ch4-2.html#des-attacks">4.11</a>.</p>
 </div></div>
 <div class="keypoint">➡️ הפרק ממשיך בחלק 4ב: <a href="ch4-2.html"><bdi dir="ltr">DES</bdi>: תזמון מפתחות, פענוח והתקפות</a>.</div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>בכל סבב מצפינים רק חצי מהבלוק.</li>
 <li><bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה, כי הפענוח לא הופך אותה.</li>
 <li><bdi dir="ltr">S-box</bdi>: השורה היא הביט הראשון והאחרון, והעמודה ארבעת הביטים האמצעיים.</li>
 <li>המפתח נכנס ל-<bdi dir="ltr">f</bdi> רק בשלב ה-<bdi dir="ltr">XOR</bdi>.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch4.html"><small>▶ הקודם</small>4א · בלבול, פיזור ותמורות</a><a class="next" href="ch4-2.html"><small>הבא ◀</small>4ג · תזמון מפתחות, פענוח והתקפות</a></div>
 </main>
 </div>

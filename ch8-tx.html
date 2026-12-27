@@ -71,14 +71,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 8 =============================== -->
-<h2 class="chapter" id="ch8-tx"><span class="num">8ב</span>טרנזקציות, בדיקות של צומת, ועץ מרקל</h2>
-<p class="hook">איך נראית טרנזקציה, מה כל צומת בודק לפני שהוא מעביר אותה הלאה, ואיך מוכיחים שטרנזקציה נמצאת בבלוק בלי להוריד את כל הבלוק.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>טרנזקציה</dt><dd>קלטים (פלטים קודמים שמוציאים, עם חתימה) ופלטים (סכום וכתובת).</dd>
-<dt><bdi dir="ltr">UTXO</bdi></dt><dd>פלט שעוד לא הוצא. רק אותו מותר להוציא.</dd>
-<dt><bdi dir="ltr">Mempool</bdi></dt><dd>הטרנזקציות שצומת קיבל ועוד לא נכנסו לבלוק.</dd>
-<dt>עץ מרקל</dt><dd>עץ של <bdi dir="ltr">Hash-ים</bdi> מעל הטרנזקציות. השורש מייצג את כולן.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 8ב · ביטקוין · חלק 2 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-29.11 וב-6.12</p></div><h2 class="chapter" id="ch8-tx">טרנזקציות, בדיקות של צומת ועץ מרקל</h2>
+<p class="hook">איך נראית העברה בביטקוין, מי בודק אותה, ואיך מוכיחים שהיא נמצאת בבלוק.</p><p class="klead"><strong>טרנזקציה</strong> לוקחת פלטים של טרנזקציות קודמות ויוצרת פלטים חדשים. רק פלט שעוד לא הוצא, <strong><bdi dir="ltr">UTXO</bdi></strong>, מותר להוציא. טרנזקציה חדשה מחכה ב-<strong><bdi dir="ltr">mempool</bdi></strong> עד שתיכנס לבלוק. <strong>עץ מרקל</strong> מסכם את כל הטרנזקציות של הבלוק ל-<bdi dir="ltr">Hash</bdi> אחד.</p>
 
 <h3 id="btc-tx"><span class="sec">8.4</span>טרנזקציה: קלט, פלט, עודף ועמלה</h3>
 <p>טרנזקציה מורכבת משני חלקים:</p>
@@ -88,19 +82,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>פלט (<bdi dir="ltr">Output</bdi>)</strong></td><td>לאן הכסף הולך: סכום וכתובת יעד.</td></tr>
 </table></div>
 <div class="tbl-wrap"><table>
-<tr><th>חלק במצגת</th><th>איפה</th><th>תפקיד</th></tr>
+<tr><th>חלק</th><th>איפה</th><th>תפקיד</th></tr>
 <tr><td><strong>scriptPubKey</strong> — "המנעול"</td><td>בפלט</td><td>התנאי להוצאה: "רק בעל המפתח הציבורי שה־<bdi dir="ltr">Hash</bdi> שלו הוא הכתובת הזו יכול להוציא".</td></tr>
 <tr><td><strong>scriptSig</strong> — "המפתח"</td><td>בקלט של הטרנזקציה הבאה</td><td>מה שעונה על התנאי: המפתח הציבורי וחתימה במפתח הפרטי.</td></tr>
 </table></div>
 <p>שני החלקים כתובים ב־<span class="term">Script</span>, שפת תכנות פשוטה מבוססת מחסנית. כל צומת מריץ את שניהם יחד ובודק שהקלט תקין. השפה מוגבלת בכוונה (לא <bdi dir="ltr">Turing-complete</bdi>) — בשביל בטיחות וצפיות. ומאיזו חתימה? <bdi dir="ltr">ECDSA</bdi>, ומאז שדרוג <bdi dir="ltr">Taproot</bdi> (2021) גם חתימות <span class="term">Schnorr</span>.</p>
-<p>אין "יתרה" בביטקוין. יש פלטים של טרנזקציות קודמות שעוד לא הוצאו, וכל קלט מצביע על פלט כזה. אם לטרנזקציה הקודמת היו כמה פלטים, האינדקס אומר איזה מהם שלך. המרצה: "פחות חשוב האינדקס, העיקר הקונספט".</p>
-<div class="box formula"><div class="box-head">📐 הכלל: כל מה שנכנס צריך לצאת</div><div class="box-body">
+<p>אין "יתרה" בביטקוין. יש פלטים של טרנזקציות קודמות שעוד לא הוצאו, וכל קלט מצביע על פלט כזה. אם לטרנזקציה הקודמת היו כמה פלטים, האינדקס אומר איזה מהם שלך.</p>
+<div class="kbox formula"><div class="kbox-h"><span>הכלל: כל מה שנכנס צריך לצאת</span></div><div class="kbox-b">
 <p>קלט מוציאים <strong>במלואו</strong>, אי אפשר להוציא "חצי". מה שלא מופנה לשום כתובת הופך לעמלה של הכורה:</p>
 <p class="mathline"><span class="ltr">fee = sum(inputs) − sum(outputs)</span></p>
 <p>והטרנזקציה חוקית רק אם:</p>
 <p class="mathline"><span class="ltr">sum(outputs) ≤ sum(inputs)</span></p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מהכיתה: אליס משלמת לדן ביטקוין אחד</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: אליס משלמת לדן ביטקוין אחד</span></div><div class="kbox-b">
 <p>לאליס יש פלט (<bdi dir="ltr">UTXO</bdi>) של 2 ביטקוין. היא רוצה להעביר 1 לדן. היא בונה טרנזקציה עם קלט אחד ושני פלטים:</p>
 <div class="tbl-wrap"><table>
 <tr><th>פלט</th><th>סכום</th><th>יעד</th></tr>
@@ -112,7 +106,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>ה־0.1 הולך לכורה. אם אליס הייתה שוכחת את פלט העודף, כל 1.0 הנותר היה הופך לעמלה.</p>
 <p><strong>למה העודף לכתובת חדשה?</strong> בכתובת הישנה המפתח הציבורי של אליס כבר נחשף (הוא חלק מהקלט), וחזרנו לבעיה של 8.2. הארנק עושה את זה אוטומטית.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ הדוגמה מהמצגת: אליס משלמת לדן, עם ובלי עודף</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: אליס משלמת לדן, עם ובלי עודף</span></div><div class="kbox-b">
 <p>לאליס יש <bdi dir="ltr">UTXO</bdi> של 1.2 ביטקוין, והיא משלמת לדן 1.0.</p>
 <p><strong>עם פלט עודף</strong> של 0.19 לכתובת חדשה שלה:</p>
 <p class="mathline"><span class="ltr">fee = 1.2 − (1.0 + 0.19) = 1.2 − 1.19 = 0.01</span></p>
@@ -122,12 +116,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>מזהה הטרנזקציה (<bdi dir="ltr">txid</bdi>) הוא <bdi dir="ltr">SHA-256</bdi> כפול שלה:</p>
 <p class="mathline"><span class="ltr">txid = SHA-256( SHA-256( transaction ) )</span></p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 יחידות ועמלות</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>יחידות ועמלות</span></div><div class="kbox-b">
 <p>יחידת הכסף הקטנה ביותר היא <span class="term">Satoshi</span>, על שם סאטושי:</p>
 <p class="mathline"><span class="ltr">1 BTC = 100,000,000 satoshi = 10^8 satoshi</span></p>
 <p>בבלוק יש מקום מוגבל, ולכן העמלה נמדדת לפי גודל הטרנזקציה ולא לפי הסכום: <strong>סאטושי לבייט</strong> (<span class="ltr">sat/vbyte</span>). כשהבלוקים מלאים, הכורים מעדיפים את העמלה לבייט הגבוהה ביותר. העמלה נקבעת בשוק, לא בפרוטוקול.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ איחוד קלטים</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>איחוד קלטים</span></div><div class="kbox-b">
 <p>לאליס יש שני <bdi dir="ltr">UTXO</bdi>, של 2 ושל 1.5, והיא רוצה להעביר הכול לבוב. טרנזקציה אחת עם שני קלטים:</p>
 <p class="mathline"><span class="ltr">inputs = 2 + 1.5 = 3.5</span></p>
 <ul>
@@ -137,13 +131,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ul>
 </div></div>
 <div class="lab"><h5>מעבדה: חשבון של טרנזקציה</h5>
-<div class="row"><label>סכומי הקלטים (<bdi dir="ltr">BTC</bdi>) <input id="tx-in" class="wide" value="2, 1.5"></label><label>סכומי הפלטים (<bdi dir="ltr">BTC</bdi>) <input id="tx-outs" class="wide" value="3.49"></label><button onclick="txRun()">בדוק</button></div>
+<div class="row"><label>סכומי הקלטים (<bdi dir="ltr">BTC</bdi>) <input class="wide" id="tx-in" value="2, 1.5"/></label><label>סכומי הפלטים (<bdi dir="ltr">BTC</bdi>) <input class="wide" id="tx-outs" value="3.49"/></label><button onclick="txRun()">בדוק</button></div>
 <div id="tx-out"></div></div>
 <p><strong>Coinbase:</strong> הטרנזקציה הראשונה בכל בלוק היא מיוחדת — אין לה קלט, והיא משלמת לכורה את התגמול. "ככה נוצרים הביטקוינים".</p>
-
 <h3 id="btc-checks"><span class="sec">8.5</span>שלוש הבדיקות של צומת, ו־<bdi dir="ltr">UTXO</bdi></h3>
 <p>כל צומת שמקבל טרנזקציה בודק אותה בעצמו, לפני שהוא מעביר אותה הלאה:</p>
-<div class="box formula"><div class="box-head">📐 שלוש הבדיקות</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>שלוש הבדיקות</span></div><div class="kbox-b">
 <ol>
 <li><strong>המפתח מתאים לכתובת:</strong> ה־<bdi dir="ltr">Hash</bdi> הכפול של המפתח הציבורי שבקלט שווה לכתובת שבפלט הקודם.</li>
 <li><strong>החתימה תקינה:</strong> אימות <bdi dir="ltr">ECDSA</bdi> עם המפתח הציבורי הזה — כמו אימות חתימת <bdi dir="ltr">RSA</bdi> בפרק 6.</li>
@@ -151,22 +144,21 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ol>
 <p>ובנוסף: הפלט שהקלט מצביע עליו עדיין לא הוצא (בדיקה מול ה־<bdi dir="ltr">UTXO</bdi>).</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 למה כאן חייבים לחשוף את המפתח הציבורי</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>למה כאן חייבים לחשוף את המפתח הציבורי</span></div><div class="kbox-b">
 <p>בחתימה "רגילה" (פרק 6), המפתח הציבורי של בוב ידוע מראש, ובוב רק שולח הודעה וחתימה. בביטקוין הכסף נשלח לכתובת, שהיא <bdi dir="ltr">Hash</bdi> של המפתח. כדי שכולם יוכלו לבדוק את בדיקה 1, השולח <strong>חייב</strong> לפרסם את המפתח הציבורי ברגע שהוא מוציא את הכסף. זו בדיוק הסיבה שהעודף הולך לכתובת חדשה.</p>
 </div></div>
-<p><strong>UTXO</strong> (<span class="term">Unspent Transaction Outputs</span>): רשימה <strong>מקומית</strong> אצל כל צומת של כל הפלטים שעוד לא הוצאו. כדי לבדוק טרנזקציה לא צריך לרוץ אחורה בכל ההיסטוריה: מספיק לבדוק שהפלט שהקלט מצביע עליו נמצא ברשימה. אחרי שהטרנזקציה נכנסת לבלוק, הפלט שהוצא נמחק מהרשימה והפלטים החדשים נוספים אליה. המרצה: "זה לא איזה משהו גלובאלי" — כל צומת מחשב את הרשימה בעצמו מהבלוקים.</p>
-<p>לפי המצגת, כל צומת מלא בונה את העותק שלו על ידי "הרצה" של כל הבלוקצ'יין מההתחלה, שומר אותו במסד נתונים על הדיסק (כמה ג'יגה־בתים) ומעדכן אותו בכל בלוק חדש. אין שרת מרכזי ש"יודע את היתרות".</p>
+<p><strong>UTXO</strong> (<span class="term">Unspent Transaction Outputs</span>): רשימה <strong>מקומית</strong> אצל כל צומת של כל הפלטים שעוד לא הוצאו. כדי לבדוק טרנזקציה לא צריך לרוץ אחורה בכל ההיסטוריה: מספיק לבדוק שהפלט שהקלט מצביע עליו נמצא ברשימה. אחרי שהטרנזקציה נכנסת לבלוק, הפלט שהוצא נמחק מהרשימה והפלטים החדשים נוספים אליה. הרשימה אינה גלובלית: כל צומת מחשב את הרשימה בעצמו מהבלוקים.</p>
+<p>כל צומת מלא בונה את העותק שלו על ידי "הרצה" של כל הבלוקצ'יין מההתחלה, שומר אותו במסד נתונים על הדיסק (כמה ג'יגה־בתים) ומעדכן אותו בכל בלוק חדש. אין שרת מרכזי ש"יודע את היתרות".</p>
 <div class="tbl-wrap"><table>
-<tr><th>למה מודל <bdi dir="ltr">UTXO</bdi>? (מהמצגת)</th><th>הסבר</th></tr>
+<tr><th>למה מודל <bdi dir="ltr">UTXO</bdi>?</th><th>הסבר</th></tr>
 <tr><td>אימות מקבילי</td><td>כל <bdi dir="ltr">UTXO</bdi> הוא חתיכת מצב עצמאית, ולכן אפשר לבדוק הרבה קלטים במקביל.</td></tr>
 <tr><td>אימות פשוט</td><td>מספיק לבדוק שהפלט קיים ברשימה ושהחתימה תקינה.</td></tr>
 <tr><td>פרטיות טובה יותר</td><td>כתובת חדשה לכל תשלום (8.16).</td></tr>
 </table></div>
-
 <h3 id="btc-gossip"><span class="sec">8.6</span><bdi dir="ltr">Gossip</bdi> ו־<bdi dir="ltr">Mempool</bdi></h3>
 <p><strong>Gossip</strong> ("לרכל"): כל צומת שמקבל טרנזקציה בודק אותה ומעביר אותה לשכנים שלו. טרנזקציה שכבר מוכרת לו — הוא לא מעביר שוב. כך תוך שניות היא מגיעה לכל הרשת.</p>
 <p><strong>Mempool:</strong> רשימה מקומית של טרנזקציות שעברו את הבדיקות ועוד לא נכנסו לבלוק.</p>
-<div class="box example"><div class="box-head">✏️ ניסיון <bdi dir="ltr">Double Spend</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>ניסיון <bdi dir="ltr">Double Spend</bdi></span></div><div class="kbox-b">
 <p>לאליס יש <bdi dir="ltr">UTXO</bdi> של 1 ביטקוין. היא שולחת באותו רגע שתי טרנזקציות סותרות: אחת לבוב ואחת לצ'ארלי, שתיהן מאותו <bdi dir="ltr">UTXO</bdi>.</p>
 <ul>
 <li>כל צומת שומר ב־<bdi dir="ltr">Mempool</bdi> את הטרנזקציה ש<strong>הגיעה אליו ראשונה</strong>, ואת השנייה זורק (הפלט כבר "תפוס").</li>
@@ -174,28 +166,27 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>מי מנצח? מה שייכנס לבלוק (8.10). רק טרנזקציה אחת תיכנס, והשנייה תיזרק לתמיד.</li>
 </ul>
 </div></div>
-<div class="keypoint">💡 <b>המרצה:</b> טרנזקציה שהגיעה לכל הרשת — "זה לא אומר שעבר הכסף". הכסף עובר רק כשהטרנזקציה נכנסת לבלוק.</div>
+<div class="keypoint">💡 טרנזקציה שהגיעה לכל הרשת עוד לא העבירה כסף. <strong>הכסף עובר רק כשהטרנזקציה נכנסת לבלוק.</strong></div>
 <p><strong>מי בוחר?</strong> הכורה בוחר מה־<bdi dir="ltr">Mempool</bdi> שלו את הטרנזקציות עם העמלה הגבוהה ביותר, כי הוא מקבל אותה. טרנזקציה בלי עמלה אולי לא תיכנס לעולם.</p>
-<p>עוד מהמצגת: גודל ה־<bdi dir="ltr">Mempool</bdi> מוגבל (בתוכנה הנפוצה, <bdi dir="ltr">Bitcoin Core</bdi>, ברירת המחדל היא <bdi dir="ltr">300MB</bdi>), וכשהוא מתמלא נזרקות קודם הטרנזקציות עם העמלה לבייט הנמוכה ביותר. טרנזקציה "תקועה" אפשר להאיץ עם <span class="term">Replace-By-Fee</span> (<bdi dir="ltr">RBF</bdi>): שולחים גרסה חדשה שלה עם עמלה גבוהה יותר.</p>
-
+<p>גודל ה־<bdi dir="ltr">Mempool</bdi> מוגבל (בתוכנה הנפוצה, <bdi dir="ltr">Bitcoin Core</bdi>, ברירת המחדל היא <bdi dir="ltr">300MB</bdi>), וכשהוא מתמלא נזרקות קודם הטרנזקציות עם העמלה לבייט הנמוכה ביותר. טרנזקציה "תקועה" אפשר להאיץ עם <span class="term">Replace-By-Fee</span> (<bdi dir="ltr">RBF</bdi>): שולחים גרסה חדשה שלה עם עמלה גבוהה יותר.</p>
 <h3 id="merkle-tree"><span class="sec">8.7</span>עץ מרקל</h3>
 <p>בלוק מכיל אלפי טרנזקציות. בכותרת הבלוק לא שמים את כולן, אלא ערך אחד של 256 ביט שמייצג את כולן: <strong>שורש מרקל</strong>.</p>
-<div class="box warn"><div class="box-head">⚠️ לא לבלבל: עץ מרקל ≠ <bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi></div><div class="box-body">
-<p>אותו ראלף מרקל, שני מושגים שונים. <strong>Merkle–Damgård</strong> (<a href="ch7-passwords.html#merkle-damgard">7.7</a>) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> מבפנים, בשרשרת. <strong>עץ מרקל</strong> הוא מבנה שמשתמש בפונקציית <bdi dir="ltr">Hash</bdi> קיימת כדי לסכם הרבה ערכים. כשהמרצה אמר ש־<bdi dir="ltr">SHA-3</bdi> "לא מבוסס על מרקל", הכוונה הייתה ל־<bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi>.</p>
+<div class="kbox warn"><div class="kbox-h"><span>לא לבלבל: עץ מרקל ≠ <bdi dir="ltr">Merkle</bdi>–<bdi dir="ltr">Damg</bdi>å<bdi dir="ltr">rd</bdi></span></div><div class="kbox-b">
+<p>אותו ראלף מרקל, שני מושגים שונים. <bdi dir="ltr">Merkle–Damgård</bdi> (<a href="ch7-passwords.html#merkle-damgard">7.7</a>) הוא שיטה לבנות פונקציית <bdi dir="ltr">Hash</bdi> מבפנים, בשרשרת. עץ מרקל הוא מבנה שמשתמש בפונקציית <bdi dir="ltr">Hash</bdi> קיימת כדי לסכם הרבה ערכים.</p>
 </div></div>
 <p><strong>הבנייה:</strong> מחשבים <bdi dir="ltr">Hash</bdi> לכל טרנזקציה (העלים). אחר כך <bdi dir="ltr">Hash</bdi> לכל זוג, ושוב לכל זוג, עד שנשאר ערך אחד — השורש.</p>
-<figure><svg viewBox="0 0 760 230" width="100%" role="img" aria-label="Merkle tree of 8 transactions">
+<figure><svg aria-label="Merkle tree of 8 transactions" role="img" viewbox="0 0 760 230" width="100%">
 <g font-family="sans-serif" font-size="13" text-anchor="middle">
-<g fill="#eef4ff" stroke="#1d4ed8"><rect x="320" y="8" width="120" height="30" rx="6"/></g><text x="380" y="28">root</text>
-<g fill="#eef4ff" stroke="#1d4ed8"><rect x="140" y="62" width="110" height="30" rx="6"/><rect x="510" y="62" width="110" height="30" rx="6" fill="#fde68a" stroke="#b45309"/></g><text x="195" y="82">H1234</text><text x="565" y="82">H5678</text>
-<g fill="#eef4ff" stroke="#1d4ed8"><rect x="45" y="116" width="90" height="30" rx="6" fill="#fde68a" stroke="#b45309"/><rect x="235" y="116" width="90" height="30" rx="6"/><rect x="435" y="116" width="90" height="30" rx="6"/><rect x="625" y="116" width="90" height="30" rx="6"/></g>
+<g fill="#eef4ff" stroke="#1d4ed8"><rect height="30" rx="6" width="120" x="320" y="8"></rect></g><text x="380" y="28">root</text>
+<g fill="#eef4ff" stroke="#1d4ed8"><rect height="30" rx="6" width="110" x="140" y="62"></rect><rect fill="#fde68a" height="30" rx="6" stroke="#b45309" width="110" x="510" y="62"></rect></g><text x="195" y="82">H1234</text><text x="565" y="82">H5678</text>
+<g fill="#eef4ff" stroke="#1d4ed8"><rect fill="#fde68a" height="30" rx="6" stroke="#b45309" width="90" x="45" y="116"></rect><rect height="30" rx="6" width="90" x="235" y="116"></rect><rect height="30" rx="6" width="90" x="435" y="116"></rect><rect height="30" rx="6" width="90" x="625" y="116"></rect></g>
 <text x="90" y="136">H12</text><text x="280" y="136">H34</text><text x="480" y="136">H56</text><text x="670" y="136">H78</text>
-<g fill="#edf8f0" stroke="#15803d"><rect x="8" y="170" width="76" height="30" rx="6"/><rect x="100" y="170" width="76" height="30" rx="6"/><rect x="196" y="170" width="76" height="30" rx="6" stroke-width="3"/><rect x="288" y="170" width="76" height="30" rx="6" fill="#fde68a" stroke="#b45309"/><rect x="396" y="170" width="76" height="30" rx="6"/><rect x="488" y="170" width="76" height="30" rx="6"/><rect x="584" y="170" width="76" height="30" rx="6"/><rect x="676" y="170" width="76" height="30" rx="6"/></g>
-<text x="46" y="190">H1</text><text x="138" y="190">H2</text><text x="234" y="190" font-weight="700">H3</text><text x="326" y="190">H4</text><text x="434" y="190">H5</text><text x="526" y="190">H6</text><text x="622" y="190">H7</text><text x="714" y="190">H8</text>
-<g stroke="#334" stroke-width="1.3" fill="none"><path d="M195 62L380 38M565 62L380 38M90 116L195 92M280 116L195 92M480 116L565 92M670 116L565 92M46 170L90 146M138 170L90 146M234 170L280 146M326 170L280 146M434 170L480 146M526 170L480 146M622 170L670 146M714 170L670 146"/></g>
-<text x="380" y="222" fill="#b45309">proof for tx3: H4, H12, H5678</text>
+<g fill="#edf8f0" stroke="#15803d"><rect height="30" rx="6" width="76" x="8" y="170"></rect><rect height="30" rx="6" width="76" x="100" y="170"></rect><rect height="30" rx="6" stroke-width="3" width="76" x="196" y="170"></rect><rect fill="#fde68a" height="30" rx="6" stroke="#b45309" width="76" x="288" y="170"></rect><rect height="30" rx="6" width="76" x="396" y="170"></rect><rect height="30" rx="6" width="76" x="488" y="170"></rect><rect height="30" rx="6" width="76" x="584" y="170"></rect><rect height="30" rx="6" width="76" x="676" y="170"></rect></g>
+<text x="46" y="190">H1</text><text x="138" y="190">H2</text><text font-weight="700" x="234" y="190">H3</text><text x="326" y="190">H4</text><text x="434" y="190">H5</text><text x="526" y="190">H6</text><text x="622" y="190">H7</text><text x="714" y="190">H8</text>
+<g fill="none" stroke="#334" stroke-width="1.3"><path d="M195 62L380 38M565 62L380 38M90 116L195 92M280 116L195 92M480 116L565 92M670 116L565 92M46 170L90 146M138 170L90 146M234 170L280 146M326 170L280 146M434 170L480 146M526 170L480 146M622 170L670 146M714 170L670 146"></path></g>
+<text fill="#b45309" x="380" y="222">proof for tx3: H4, H12, H5678</text>
 </g></svg><figcaption>כדי להוכיח את טרנזקציה 3 מספיקים שלושת הערכים הצהובים</figcaption></figure>
-<div class="box example"><div class="box-head">✏️ דוגמה מהכיתה: הוכחה לטרנזקציה 3 מתוך 8</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: הוכחה לטרנזקציה 3 מתוך 8</span></div><div class="kbox-b">
 <p>ניקח <bdi dir="ltr">SHA-256</bdi> על המחרוזות <span class="ltr">"tx1"</span> עד <span class="ltr">"tx8"</span>. צומת פנימי הוא <bdi dir="ltr">SHA-256</bdi> של שרשור מחרוזות ה־<bdi dir="ltr">hex</bdi> של שני הילדים. מוצגות 8 הספרות הראשונות.</p>
 <p>העלים:</p>
 <p class="mathline"><span class="ltr">H1=709b55bd  H2=27ca64c0  H3=1f3cb18e  H4=41b637cf</span></p>
@@ -213,13 +204,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>ועבור 4,096 טרנזקציות:</p>
 <p class="mathline"><span class="ltr">log2(4096) = 12</span></p>
 <p>לעומת כל 4,096 הטרנזקציות, אילו היינו פשוט משרשרים אותן. כך עובד ארנק "קל" (<span class="term">SPV</span>) בטלפון, שלא מוריד את כל הבלוקים — רק את הכותרות ואת ההוכחות.</p>
-<p>הטבלה מהמצגת (העיגול כלפי מעלה של <span class="ltr">log2(n)</span>):</p>
+<p>מספר השלבים בהוכחה (העיגול כלפי מעלה של <span class="ltr">log2(n)</span>):</p>
 <div class="tbl-wrap"><table class="ltr-table">
 <tr><th>טרנזקציות בבלוק</th><td>4</td><td>1,000</td><td>4,000</td></tr>
 <tr><th>ערכים בהוכחה</th><td>2</td><td>10</td><td>12</td></tr>
 </table></div>
 </div></div>
-<div class="keypoint">💡 <b>המרצה:</b> "כל ביט שאני אשנה איפשהו — זה בסוף ישנה" את השורש. אי אפשר לשנות טרנזקציה בלי שהשורש בכותרת ישתנה.</div>
+<div class="keypoint">💡 שינוי של ביט אחד במקום כלשהו משנה בסוף את השורש. לכן אי אפשר לשנות טרנזקציה בלי שהשורש שבכותרת ישתנה.</div>
 <div class="lab"><h5>מעבדה: עץ מרקל והוכחה</h5>
 <div class="row"><label>טרנזקציות (אחת בכל שורה) <textarea id="mk-tx" rows="8" style="direction:ltr;width:220px">tx1
 tx2
@@ -228,19 +219,15 @@ tx4
 tx5
 tx6
 tx7
-tx8</textarea></label><label>להוכיח את טרנזקציה מספר <input id="mk-k" value="3"></label><button onclick="merkleRun()">בנה והוכח</button></div>
+tx8</textarea></label><label>להוכיח את טרנזקציה מספר <input id="mk-k" value="3"/></label><button onclick="merkleRun()">בנה והוכח</button></div>
 <div id="mk-out"></div></div>
-
 <div class="keypoint">➡️ הפרק ממשיך בחלק 8ב: <a href="ch8-2.html">ביטקוין: כרייה, קונצנזוס ומאגרי כרייה</a>.</div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כל הקלט יוצא: מה שלא נשלח לנמען חוזר כעודף, וההפרש הוא העמלה.</li>
 <li>צומת בודק שהחתימה תקינה, שהקלט עוד לא הוצא, ושהסכומים מסתדרים.</li>
 <li>כדי לאמת חתימה חייבים לחשוף את המפתח הציבורי.</li>
 <li>הוכחה שטרנזקציה בבלוק דורשת רק <bdi dir="ltr">log₂ n</bdi> ערכי <bdi dir="ltr">Hash</bdi>.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch8.html"><small>▶ הקודם</small>8א · מפתחות, כתובות וארנקים</a><a class="next" href="ch8-2.html"><small>הבא ◀</small>8ג · כרייה וקונצנזוס</a></div>
 </main>
 </div>

@@ -71,20 +71,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"eea": "ch2-euler", "ee-a": "ch2-euler", "ee-b": "ch2-euler", "ee-out": "ch2-euler", "phi": "ch2-euler", "fermat": "ch2-euler"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 2 =============================== -->
-<h2 class="chapter" id="ch2"><span class="num">2א</span>הצפנה אסימטרית, מודולו ואלגוריתם אוקלידס</h2>
-<p class="hook">למה צריך הצפנה עם שני מפתחות, ואיך עובד החשבון שעליו היא בנויה: מודולו, הקבוצות <bdi dir="ltr">Zm</bdi> ו-<bdi dir="ltr">Zp</bdi>*, ומחלק משותף מקסימלי.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>הצפנה אסימטרית</dt><dd>מפתח ציבורי להצפנה ומפתח פרטי לפענוח. פותרת את בעיית הפצת המפתחות.</dd>
-<dt><bdi dir="ltr">a mod m</bdi></dt><dd>השארית של חלוקת <bdi dir="ltr">a</bdi> ב-<bdi dir="ltr">m</bdi>, תמיד בין 0 ל-<bdi dir="ltr">m</bdi> − 1.</dd>
-<dt><bdi dir="ltr">Zm</bdi></dt><dd>המספרים 0 עד <bdi dir="ltr">m</bdi> − 1, עם חיבור מודולו <bdi dir="ltr">m</bdi>.</dd>
-<dt><bdi dir="ltr">Zp*</bdi></dt><dd>המספרים 1 עד <bdi dir="ltr">p</bdi> − 1, עם כפל מודולו <bdi dir="ltr">p</bdi>, כש-<bdi dir="ltr">p</bdi> ראשוני.</dd>
-<dt><bdi dir="ltr">gcd</bdi></dt><dd>המחלק המשותף הגדול ביותר של שני מספרים.</dd>
-</dl></div></div>
-<details class="ctx"><summary>📅 מהקורס: תרגיל הבית</summary><p>זה הפרק החישובי של הקורס, ושאלות 1, 2 ו-4 בתרגיל הבית יושבות עליו. אם יודעים לבצע ביד את אוקלידס המורחב ואת ריבוע וכפל, RSA הוא רק הרכבה של שניהם.</p></details>
+<div class="chaprow"><div class="chapnum">פרק 2א · <bdi dir="ltr">RSA</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 2 · תרגיל בית 1</p></div><h2 class="chapter" id="ch2">הצפנה אסימטרית, מודולו ואלגוריתם אוקלידס</h2>
+<p class="hook">איך שני אנשים שלא נפגשו מעולם יכולים לדבר בסוד, ואיזה חשבון עומד מאחורי זה.</p><p class="klead">ב<strong>הצפנה אסימטרית</strong> לכל אחד יש שני מפתחות: <strong>ציבורי</strong> להצפנה ו<strong>פרטי</strong> לפענוח. היא בנויה על <strong>מודולו</strong>, חשבון שבו עובדים רק עם השארית של חלוקה: <span class="ltr" style="white-space:nowrap">a mod m</span> הוא השארית של <bdi dir="ltr">a</bdi> בחלוקה ב-<bdi dir="ltr">m</bdi>. הכלי הראשון הוא <strong>אלגוריתם אוקלידס</strong>, שמוצא מהר את המחלק המשותף הגדול ביותר של שני מספרים.</p>
+
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ראשוניים ו־<bdi dir="ltr">gcd</bdi> (<a href="ch0.html#primes">0.2</a>), טבלת הסימונים (<a href="ch0.html#notation">0.3</a>), המרה לבינארי (<a href="ch0.html#bits">0.1</a>).</div>
 <h3><span class="sec">2.1</span>למה צריך הצפנה אסימטרית? בעיית הפצת המפתחות</h3>
 <p>בהצפנה סימטרית שני הצדדים חייבים מפתח משותף מראש. אבל אם אליס ובוב <strong>מעולם לא נפגשו</strong> — איך הם יעבירו מפתח, כשכל ערוץ יכול להיות מצותת?</p>
-<div class="box theory"><div class="box-head">📘 הפתרון האסימטרי</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הפתרון האסימטרי</span></div><div class="kbox-b">
 <ul>
 <li>לכל משתתף <strong>זוג מפתחות:</strong> מפתח <strong>ציבורי</strong> (מפרסמים לכולם) ומפתח <strong>פרטי</strong> (שומרים בסוד).</li>
 <li>כל אחד יכול להצפין עם המפתח הציבורי של בוב — רק בוב יכול לפענח עם המפתח הפרטי שלו.</li>
@@ -93,9 +87,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p><strong>איך ייתכן שמפתח שמצפין לא יודע לפענח?</strong> הרעיון הוא <strong>פונקציה חד־כיוונית עם דלת סתרים</strong> (<span class="term">trapdoor</span>): פעולה שקל לחשב, שקשה מאוד להפוך — אלא אם יודעים פרט סודי אחד. המפתח הציבורי מאפשר לחשב את הכיוון הקל; המפתח הפרטי הוא "דלת הסתרים" שמאפשרת לחזור.</p>
 <p>הדימוי: <strong>תיבת דואר.</strong> כל אחד יכול להכניס מכתב דרך החריץ (מפתח ציבורי), רק לבעלים יש מפתח לפתוח אותה (מפתח פרטי).</p>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — שלושה דברים שהמרצה הדגיש</div><div class="box-body">
-<p><strong>1. איך לזכור באיזה מפתח משתמשים:</strong> "תחשבו מה יש רק לי, ומה אני רוצה לעשות." אני רוצה שכולם יוכלו לשלוח לי הודעות מוצפנות, אבל שרק אני אוכל לקרוא אותן ← כולם מצפינים עם הציבורי שלי, ורק אני מפענח עם הפרטי שלי.</p>
-<p><strong>2. כמה מפתחות צריך?</strong> בכיתה של 17 סטודנטים, שכל אחד יוכל לדבר בסוד עם כל אחד:</p>
+<div class="kbox theory"><div class="kbox-h"><span>שלוש שאלות על שני מפתחות</span></div><div class="kbox-b">
+<p><strong>1. באיזה מפתח משתמשים?</strong> שואלים מה יש רק לי, ומה אני רוצה לעשות. אני רוצה שכולם יוכלו לשלוח לי הודעות מוצפנות, ושרק אני אקרא אותן. לכן כולם מצפינים עם המפתח הציבורי שלי, ואני מפענח עם הפרטי.</p>
+<p><strong>2. כמה מפתחות צריך?</strong> בקבוצה של 17 אנשים, שכל אחד יוכל לדבר בסוד עם כל אחד:</p>
 <div class="tbl-wrap"><table>
 <tr><th>שיטה</th><th>נוסחה</th><th>17 משתתפים</th></tr>
 <tr><td>סימטרי — מפתח לכל זוג</td><td class="num">n(n−1)/2</td><td class="num">17·16/2 = 136</td></tr>
@@ -104,36 +98,34 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>במערכת של מיליון משתמשים ההבדל עצום — עוד יתרון של הצפנה אסימטרית.</p>
 <p><strong>3. מאיפה אני יודע שהמפתח הציבורי באמת של בוב?</strong> אם איב שולחת לי את המפתח הציבורי <em>שלה</em> ואומרת שהוא של בוב — אני אצפין בשבילה. הפתרון הפשוט: הבנק מפרסם את המפתח הציבורי שלו באתר שלו. הפתרון המלא הוא תעודות (<span class="term">PKI</span>) — בהמשך הקורס, ובהתקפת "אדם בתווך" ב<a href="ch3-mitm.html#mitm">פרק 3</a>.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 על מה נשען הביטחון — בעיות מתמטיות "חד־כיווניות"</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>על מה נשען הביטחון — בעיות מתמטיות "חד־כיווניות"</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>בעיה</th><th>הכיוון הקל</th><th>הכיוון הקשה</th><th>מי משתמש</th></tr>
 <tr><td>פירוק לגורמים</td><td>לכפול שני ראשוניים גדולים</td><td>לפרק את המכפלה בחזרה</td><td>RSA</td></tr>
 <tr><td>לוג דיסקרטי</td><td>לחשב <span class="ltr">g^x mod p</span></td><td>למצוא את <span class="ltr">x</span></td><td><bdi dir="ltr">Diffie-Hellman, ElGamal</bdi> (פרק 3)</td></tr>
 </table></div>
 </div></div>
-
-
 <h3 id="modulo"><span class="sec">2.2</span>פעולת מודולו</h3>
 <p>תחשוב על שעון: אחרי המקסימום חוזרים לאפס. בשעון של 24 שעות, 20 שעות אחרי 12:00 השעה היא לא 32 אלא <span class="ltr">32 mod 24 = 8</span>.</p>
 <figure>
-<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" style="max-width:300px">
-  <circle cx="150" cy="150" r="110" fill="#fff" stroke="#14213d" stroke-width="3"/>
-  <g font-size="15" text-anchor="middle" font-weight="600" id="clk"></g>
-  <path d="M150 150 L150 238" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-  <path d="M150 150 L226 194" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="150" cy="150" r="6" fill="#14213d"/>
-  <text x="150" y="292" text-anchor="middle" font-size="14" font-family="Heebo" direction="rtl">12 + 20 = 32 ≡ 8 (mod 24)</text>
+<svg font-family="JetBrains Mono,monospace" style="max-width:300px" viewbox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<circle cx="150" cy="150" fill="#fff" r="110" stroke="#14213d" stroke-width="3"></circle>
+<g font-size="15" font-weight="600" id="clk" text-anchor="middle"></g>
+<path d="M150 150 L150 238" stroke="#94a3b8" stroke-linecap="round" stroke-width="4"></path>
+<path d="M150 150 L226 194" stroke="#b91c1c" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="150" cy="150" fill="#14213d" r="6"></circle>
+<text direction="rtl" font-family="Heebo" font-size="14" text-anchor="middle" x="150" y="292">12 + 20 = 32 ≡ 8 (mod 24)</text>
 </svg>
 <figcaption>שעון של 24 שעות: אפור — 12, אדום — 8. השעון הוא פעולת מודולו.</figcaption>
 </figure>
 <p><strong>למה קריפטוגרפיה צריכה מודולו?</strong> שלוש סיבות: (1) המספרים לא גדלים בלי סוף — כל תוצאה קטנה מ־<bdi dir="ltr">m</bdi>, כך שמחשב יכול לעבוד איתם; (2) בעולם "מתגלגל" כזה פעולות פשוטות כמו חזקה הופכות לקשות מאוד להפיכה (זה כל הבסיס של <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">DH</bdi>); (3) אפשר לדבר על "הופכי" של מספר שלם, משהו שלא קיים בשלמים רגילים.</p>
-<div class="box formula"><div class="box-head">📐 הגדרה פורמלית</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הגדרה פורמלית</span></div><div class="kbox-b">
 <p>יהיו <span class="ltr">a, r, m</span> מספרים שלמים, <span class="ltr">m &gt; 0</span>. אומרים ש־<bdi dir="ltr">a</bdi> שקול ל־<bdi dir="ltr">r</bdi> מודולו <bdi dir="ltr">m</bdi> אם <bdi dir="ltr">m</bdi> מחלק את ההפרש:</p>
 $$a \equiv r \pmod m \iff m \mid (a - r)$$
 <p>קוראים את זה: "<bdi dir="ltr">a</bdi> שקול ל־<bdi dir="ltr">r</bdi> מודולו <bdi dir="ltr">m</bdi>". במילים פשוטות — ל־<bdi dir="ltr">a</bdi> ול־<bdi dir="ltr">r</bdi> אותה שארית בחלוקה ב־<bdi dir="ltr">m</bdi>. למשל <span class="ltr">17 ≡ 2 (mod 5)</span>, כי <span class="ltr">17 − 2 = 15</span> מתחלק ב־5. גם <span class="ltr">17 ≡ 7 ≡ 12 (mod 5)</span> — כולם "אותו מספר" בשעון של 5.</p>
 <p>"השארית" הסטנדרטית היא הנציג היחיד בטווח <span class="ltr">0 … m−1</span>.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמאות</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמאות</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>ביטוי</th><th>תוצאה</th><th>למה</th></tr>
 <tr><td class="num">17 mod 5</td><td class="num">2</td><td class="num">17 = 3·5 + 2</td></tr>
@@ -141,16 +133,15 @@ $$a \equiv r \pmod m \iff m \mid (a - r)$$
 <tr><td class="num">100 mod 10</td><td class="num">0</td><td>מתחלק בדיוק</td></tr>
 </table></div>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ מלכודת: מספרים שליליים</div><div class="box-body"><p>תוצאה של מודולו היא תמיד בטווח <span class="ltr">0 … m−1</span>. אם יצא שלילי — מוסיפים <bdi dir="ltr">m</bdi> עד שזה חיובי. זה קריטי באוקלידס המורחב: אם קיבלת <span class="ltr">t = −79</span> מודולו 396, ההופכי הוא <span class="ltr">−79 + 396 = 317</span>.</p></div></div>
-<div class="box theory"><div class="box-head">📘 למה מותר לצמצם באמצע החישוב</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מלכודת: מספרים שליליים</span></div><div class="kbox-b"><p>תוצאה של מודולו היא תמיד בטווח <span class="ltr">0 … m−1</span>. אם יצא שלילי — מוסיפים <bdi dir="ltr">m</bdi> עד שזה חיובי. זה קריטי באוקלידס המורחב: אם קיבלת <span class="ltr">t = −79</span> מודולו 396, ההופכי הוא <span class="ltr">−79 + 396 = 317</span>.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>למה מותר לצמצם באמצע החישוב</span></div><div class="kbox-b">
 <p>החיבור והכפל "מכבדים" מודולו, ולכן אפשר להקטין כל תוצאת ביניים ולא להגיע אף פעם למספרים ענקיים:</p>
 $$(a \cdot b) \bmod n = \big((a \bmod n)\cdot(b \bmod n)\big) \bmod n$$
 <p>זה הבסיס של ריבוע וכפל (2.12).</p>
 </div></div>
-
 <h3 id="groups-zm"><span class="sec">2.3</span>הקבוצות <span class="ltr">Zm</span> ו־<span class="ltr">Zp*</span></h3>
 <p>מעכשיו עובדים בתוך קבוצה סופית של מספרים, וכל פעולה מחזירה תוצאה מתוך אותה קבוצה. <strong>חבורה</strong> היא שם למבנה כזה שבו הפעולה "מתנהגת יפה": אפשר לחשב, יש "אפס" או "אחד" שלא משנה כלום, ולכל איבר יש איבר הפוך שמבטל אותו. ההגדרה המלאה בפרק 3.3; כאן מספיק לראות ששתי הקבוצות הבאות מקיימות את זה.</p>
-<div class="box formula"><div class="box-head">📐 <span class="ltr">Zm</span> — חבורה ביחס לחיבור</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span><span class="ltr">Zm</span> — חבורה ביחס לחיבור</span></div><div class="kbox-b">
 $$\mathbb{Z}_m = \{0, 1, 2, \dots, m-1\}$$
 <div class="tbl-wrap"><table>
 <tr><th>סגירות</th><th>איבר נייטרלי</th><th>הופכי</th><th>אסוציאטיביות</th></tr>
@@ -158,18 +149,17 @@ $$\mathbb{Z}_m = \{0, 1, 2, \dots, m-1\}$$
 </table></div>
 <p>דוגמה ב־<span class="ltr">Z5</span>: <span class="ltr">3 + 4 = 7 ≡ 2</span> (נשאר בקבוצה). האיבר ההפוך של 3 בחיבור הוא 2, כי <span class="ltr">3 + 2 = 5 ≡ 0</span>.</p>
 </div></div>
-<div class="box formula"><div class="box-head">📐 <span class="ltr">Zp*</span> — חבורה ביחס לכפל (<bdi dir="ltr">p</bdi> ראשוני)</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span><span class="ltr">Zp*</span> — חבורה ביחס לכפל (<bdi dir="ltr">p</bdi> ראשוני)</span></div><div class="kbox-b">
 $$\mathbb{Z}_p^* = \{1, 2, \dots, p-1\}$$
 <p>בכפל האיבר ה"נייטרלי" הוא 1, וההופכי של <bdi dir="ltr">a</bdi> הוא מספר <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">a · x ≡ 1</span>. את 0 מוציאים כי לו אין הופכי (0 כפול כל דבר הוא 0). דוגמה ב־<span class="ltr">Z7*</span>: ההופכי של 3 הוא 5, כי <span class="ltr">3 · 5 = 15 ≡ 1 (mod 7)</span>.</p>
 <p>מכיוון ש־<bdi dir="ltr">p</bdi> ראשוני, לכל <bdi dir="ltr">a</bdi> בקבוצה מתקיים <span class="ltr">gcd(a, p) = 1</span>, ולכן לכל איבר יש הופכי כפלי (כך מוצאים אותו — בעזרת אוקלידס המורחב, 2.5). <strong>זו החבורה שבה חיים <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi>.</strong></p>
 </div></div>
-
 <h3 id="euclid"><span class="sec">2.4</span>אלגוריתם אוקלידס — מחלק משותף מקסימלי (<bdi dir="ltr">GCD</bdi>)</h3>
-<div class="box formula"><div class="box-head">📐 התובנה המרכזית</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>התובנה המרכזית</span></div><div class="kbox-b">
 $$\gcd(r_0, r_1) = \gcd(r_1,\; r_0 \bmod r_1)$$
 <p>מחליפים כל פעם את הגדול בשארית, ועוצרים כשהשארית 0. ה־<bdi dir="ltr">GCD</bdi> הוא המספר האחרון שאינו אפס.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ <span class="ltr">gcd(27, 21)</span> ו־<span class="ltr">gcd(28, 63)</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span><span class="ltr">gcd(27, 21)</span> ו־<span class="ltr">gcd(28, 63)</span></span></div><div class="kbox-b">
 <pre>gcd(27, 21)          27 = 1·21 + 6
 = gcd(21, 6)         21 = 3·6  + 3
 = gcd( 6, 3)          6 = 2·3  + 0
@@ -179,29 +169,25 @@ gcd(63, 28)          63 = 2·28 + 7
 = gcd(28, 7)         28 = 4·7  + 0
 = gcd( 7, 0)  →  7</pre>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הדוגמאות מהלוח</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>עוד שתי דוגמאות</span></div><div class="kbox-b">
 <pre>gcd(56, 12)        56 = 4·12 + 8
 = gcd(12, 8)       12 = 1·8  + 4
 = gcd( 8, 4)        8 = 2·4  + 0
 = gcd( 4, 0)  →  4          (check: 56 = 2·2·2·7 , 12 = 2·2·3 → common 2·2 = 4)
 
 gcd(7, 5) = gcd(5, 2) = gcd(2, 1) = gcd(1, 0) = 1   → 7 and 5 are coprime</pre>
-<p>ההערה של המרצה: אם יודעים את הפירוק לראשוניים, <bdi dir="ltr">GCD</bdi> קל. אבל למספרים ענקיים אנחנו <strong>לא</strong> יודעים לפרק (זה כל הבסיס של <bdi dir="ltr">RSA</bdi>) — ואוקלידס מחשב <bdi dir="ltr">GCD</bdi> בלי לפרק בכלל.</p>
+<p>אם יודעים את הפירוק לראשוניים, קל למצוא <bdi dir="ltr">GCD</bdi>. אבל מספרים ענקיים אנחנו לא יודעים לפרק, ועל זה בנוי <bdi dir="ltr">RSA</bdi>. אוקלידס מחשב <bdi dir="ltr">GCD</bdi> בלי לפרק בכלל.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 למה התובנה נכונה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>למה התובנה נכונה</span></div><div class="kbox-b">
 <p>נכתוב <span class="ltr">r0 = q · r1 + r2</span> (חילוק עם שארית). כל מספר <bdi dir="ltr">d</bdi> שמחלק גם את <bdi dir="ltr">r0</bdi> וגם את <bdi dir="ltr">r1</bdi> מחלק גם את <span class="ltr">r2 = r0 − q · r1</span>, כי זה הפרש של כפולות של <bdi dir="ltr">d</bdi>. ולהפך: כל מספר שמחלק את <bdi dir="ltr">r1</bdi> ואת <bdi dir="ltr">r2</bdi> מחלק גם את <span class="ltr">r0 = q · r1 + r2</span>. כלומר לזוג <span class="ltr">(r0, r1)</span> ולזוג <span class="ltr">(r1, r2)</span> יש בדיוק אותם מחלקים משותפים — ולכן אותו <bdi dir="ltr">GCD</bdi>. הזוג החדש קטן יותר, וממשיכים עד שמגיעים ל־0.</p>
 </div></div>
 <p><strong>למה זה עובד גם למספרים בגודל <span class="ltr">2^1000</span>?</strong> כל שני צעדים השארית קטנה לפחות בחצי, ולכן מספר הצעדים הוא <span class="ltr">O(log min(r0, r1))</span> — כמה אלפי צעדים, לא <span class="ltr">2^1000</span>.</p>
-
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>הביטחון נשען על בעיות חד-כיווניות: קל לחשב בכיוון אחד, קשה מאוד בכיוון ההפוך.</li>
 <li>מותר לצמצם מודולו באמצע החישוב: התוצאה לא משתנה.</li>
 <li>במספרים שליליים מוסיפים <bdi dir="ltr">m</bdi> עד שהתוצאה בין 0 ל-<bdi dir="ltr">m</bdi> − 1.</li>
 <li>אוקלידס מחליף את הזוג בזוג קטן יותר, עד שהשארית 0:<span class="fline mathl">gcd(a, b) = gcd(b, a mod b)</span></li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch1-modes.html"><small>▶ הקודם</small>1ד · ECB, CBC וסיכום פרק 1</a><a class="next" href="ch2-euler.html"><small>הבא ◀</small>2ב · הופכי, φ ופרמה</a></div>
 </main>
 </div>

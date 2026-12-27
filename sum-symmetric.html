@@ -73,10 +73,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
 <h2 class="chapter" id="top-h">מה היה לנו: <bdi dir="ltr">DES</bdi> ו-<bdi dir="ltr">AES</bdi></h2>
-<p class="hook"><bdi dir="ltr">DES</bdi> ו-<bdi dir="ltr">AES</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
-
+<p class="hook">פרקים 4 ו-5 בעמוד אחד. שורה תחתונה לכל חלק, הכללים שצריך לזכור, ומילון.</p>
 <h2 id="map">🗺️ מפת היחידה</h2>
-<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<div class="tbl tbl-wrap"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
 <tr><td><a href="ch4.html">4א · בלבול, פיזור ותמורות</a></td><td><bdi dir="ltr">DES</bdi>: 64 ביט, מפתח 56, 16 סבבים. שאנון: בלבול ופיזור. ל-<bdi dir="ltr">IP</bdi> אין ערך ביטחוני.</td></tr>
 <tr><td><a href="ch4-feistel.html">4ב · פייסטל, <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">S-boxes</bdi></a></td><td>סבב פייסטל מצפין חצי בכל פעם. <bdi dir="ltr">S-box</bdi>: שורה מהביט הראשון והאחרון.</td></tr>
 <tr><td><a href="ch4-2.html">4ג · תזמון מפתחות, פענוח והתקפות</a></td><td>פענוח הוא אותו אלגוריתם עם מפתחות הפוכים. 56 ביט קצר מדי.</td></tr>
@@ -86,7 +85,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="ch5-2.html">5ג · סבב אחרון, פענוח וסיכום</a></td><td>הסבב האחרון בלי <bdi dir="ltr">MixColumns</bdi>. כל השלבים הפיכים, ובפענוח עושים אותם הפוך.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul>
 <li>פייסטל, ו-<bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה:<span class="fline mathl">L′ = R,   R′ = L ⊕ f(R, K)</span></li>
 <li><bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">DES</bdi>: שורה מהביט הראשון והאחרון, עמודה מארבעת האמצעיים.</li>
 <li>פענוח <bdi dir="ltr">DES</bdi>: אותו אלגוריתם עם מפתחות בסדר הפוך.</li>
@@ -94,7 +93,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><bdi dir="ltr">AES</bdi>: 10/12/14 סבבים, הסבב האחרון בלי <bdi dir="ltr">MixColumns</bdi>, וכל השלבים הפיכים.</li>
 </ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
-<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>כל ההגדרות, לפי סדר הפרקים</span></div><div class="kbox-b"><dl class="defs">
 <dt><a href="ch4.html"><bdi dir="ltr">DES</bdi></a></dt><dd>צופן בלוקים עם בלוק של 64 ביט ומפתח של 56 ביט, ב-16 סבבים.</dd>
 <dt><a href="ch4.html">בלבול</a></dt><dd>הקשר בין המפתח לטקסט המוצפן מסובך ככל האפשר.</dd>
 <dt><a href="ch4.html">פיזור</a></dt><dd>כל ביט של הטקסט הגלוי משפיע על הרבה ביטים של הטקסט המוצפן.</dd>

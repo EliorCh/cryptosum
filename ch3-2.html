@@ -69,16 +69,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <script>(function(){var M={"dlp-compare": "ch3-mitm", "mitm": "ch3-mitm", "ar5": "ch3-mitm", "ar6": "ch3-mitm", "ch3-sum": "ch3-mitm"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
-<h2 class="chapter" id="ch3-2"><span class="num">3ג</span>בעיית הלוג הדיסקרטי ו-<bdi dir="ltr">Baby-Step Giant-Step</bdi></h2>
-<p class="hook">חזקה מודולו <bdi dir="ltr">p</bdi> קלה, והפעולה ההפוכה קשה. בעמוד הזה: מה בדיוק קשה, ואיך תוקפים את זה מהר יותר מכוח גס.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>לוג דיסקרטי (<bdi dir="ltr">DLP</bdi>)</dt><dd>בהינתן <bdi dir="ltr">g, y</bdi> ו-<bdi dir="ltr">p</bdi>, למצוא את המעריך <bdi dir="ltr">x</bdi> שמקיים את השוויון שלמטה.</dd>
-<dt><bdi dir="ltr">Baby-Step Giant-Step</bdi></dt><dd>מפרקים את <bdi dir="ltr">x</bdi> לשני חלקים, שומרים טבלה של צעדים קטנים ומחפשים בה בצעדים גדולים.</dd>
-</dl><p style="margin:12px 0 0">הבעיה:</p><span class="fline mathl">gˣ ≡ y (mod p)</span></div></div>
+<div class="chaprow"><div class="chapnum">פרק 3ג · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-2">לוג דיסקרטי, והתקפת <bdi dir="ltr">Baby-Step Giant-Step</bdi></h2>
+<p class="hook">קל להעלות בחזקה מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, וקשה מאוד לחזור אחורה. כמה קשה בדיוק?</p><p class="klead"><strong>בעיית הלוג הדיסקרטי</strong> (<bdi dir="ltr">DLP</bdi>) היא למצוא את המעריך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> כשיודעים את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span>, את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> ואת התוצאה. <bdi dir="ltr">Diffie-Hellman</bdi> בטוח רק כי היא קשה. <strong><bdi dir="ltr">Baby-Step Giant-Step</bdi></strong> פותר אותה בשורש ממספר הניסיונות של כוח גס, במחיר של טבלה גדולה בזיכרון.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch3.html">3א</a>).</div>
 <h3 id="dlp"><span class="sec">3.7</span>בעיית הלוג הדיסקרטי (<bdi dir="ltr">DLP</bdi>)</h3>
-<div class="box formula"><div class="box-head">📐 הבעיה</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הבעיה</span></div><div class="kbox-b">
 <p>בהינתן <span class="ltr">g, y, p</span>, מצא <bdi dir="ltr">x</bdi> כך ש:</p>
 $$g^x \equiv y \pmod p$$
 <p>ובחבורה ציקלית כללית <span class="ltr">G = ⟨α⟩</span> (הבעיה המוכללת, <span class="term">GDLP</span>): בהינתן <span class="ltr">β ∈ G</span>, מצא <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">α^x = β</span>.</p>
@@ -87,11 +83,11 @@ $$g^x \equiv y \pmod p$$
 <tr><th>⚡ הכיוון הקל</th><th>🛑 הכיוון הקשה</th></tr>
 <tr><td>נתונים <span class="ltr">g, x, p</span> ← מחשבים <span class="ltr">y = g^x mod p</span> בריבוע וכפל: <span class="ltr">O(log x)</span> כפלים. מהיר גם ל־<span class="ltr">x ≈ 10^300</span>.</td><td>נתונים <span class="ltr">g, y, p</span> ← מוצאים <bdi dir="ltr">x</bdi>. אין אלגוריתם יעיל כללי. הטוב ביותר ל־<span class="ltr">Zp*</span> הוא תת־אקספוננציאלי.</td></tr>
 </table></div>
-<div class="box example"><div class="box-head">✏️ <span class="ltr">5^x ≡ 56 (mod 97)</span> בכוח גס</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span><span class="ltr">5^x ≡ 56 (mod 97)</span> בכוח גס</span></div><div class="kbox-b">
 <p class="mathline"><span class="ltr">5¹=5, 5²=25, 5³=125≡28, 5⁴=140≡43, … , 5³⁷≡56 ✓</span></p>
 <p>התשובה <span class="ltr">x = 37</span>. עבור <bdi dir="ltr">p=97</bdi> זה 37 ניסיונות; עבור <bdi dir="ltr">p</bdi> של 2,048 ביט — בלתי אפשרי.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 הקשר בין <bdi dir="ltr">DLP</bdi> לבין <bdi dir="ltr">Diffie-Hellman</bdi></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הקשר בין <bdi dir="ltr">DLP</bdi> לבין <bdi dir="ltr">Diffie-Hellman</bdi></span></div><div class="kbox-b">
 <p>בפרוטוקול <bdi dir="ltr">DH</bdi> (3.6) הערך הציבורי של אליס הוא:</p>
 <p class="mathline"><span class="ltr">A = gᵃ mod p</span></p>
 <p>איב רואה את <bdi dir="ltr">A</bdi>, את <bdi dir="ltr">g</bdi> ואת <bdi dir="ltr">p</bdi> על הערוץ. למצוא את הסוד <bdi dir="ltr">a</bdi> מתוך הנתונים האלה זו <strong>בדיוק</strong> בעיית הלוג הדיסקרטי — עם <span class="ltr">y = A</span> ו־<span class="ltr">x = a</span>.</p>
@@ -99,7 +95,6 @@ $$g^x \equiv y \pmod p$$
 <p class="mathline"><span class="ltr">K = Bᵃ mod p</span></p>
 <p><strong>המסקנה:</strong> <bdi dir="ltr">Diffie-Hellman</bdi> בטוח לכל היותר כמו שה־<bdi dir="ltr">DLP</bdi> קשה. אם יימצא אלגוריתם יעיל ל־<bdi dir="ltr">DLP</bdi> — <bdi dir="ltr">DH</bdi> נשבר. לכן ההתקפות על <bdi dir="ltr">DLP</bdi> בסעיף הבא הן בעצם התקפות על <bdi dir="ltr">DH</bdi>, והן אלה שקובעות כמה גדול <bdi dir="ltr">p</bdi> צריך להיות.</p>
 </div></div>
-
 <h3 id="bsgs"><span class="sec">3.8</span>התקפות על <bdi dir="ltr">DLP</bdi>: <bdi dir="ltr">Baby-Step Giant-Step</bdi></h3>
 <div class="tbl-wrap"><table>
 <tr><th>שיטה</th><th>הרעיון</th><th>זמן</th></tr>
@@ -107,12 +102,12 @@ $$g^x \equiv y \pmod p$$
 <tr><td>2. 👣 שורש ריבועי</td><td><span class="term">Baby-Step Giant-Step</span> (שנקס) ו־<span class="term">Pollard's ρ</span>.</td><td class="num">O(√n)</td></tr>
 <tr><td>3. 📈 <span class="term">Index Calculus</span></td><td>תת־אקספוננציאלי, עובד רק בחבורות מסוימות (<span class="ltr">Zp*</span> ו־<span class="ltr">GF(2^m)*</span>).</td><td class="num">L_p[1/3, c]</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 הרעיון של <bdi dir="ltr">BSGS</bdi> — לפרק את <bdi dir="ltr">x</bdi> לשני חלקים</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון של <bdi dir="ltr">BSGS</bdi> — לפרק את <bdi dir="ltr">x</bdi> לשני חלקים</span></div><div class="kbox-b">
 <p>נבחר <span class="ltr">m = ⌈√n⌉</span>. כל <bdi dir="ltr">x</bdi> בין 0 ל־<span class="ltr">n−1</span> אפשר לכתוב כ־<span class="ltr">x = i·m + j</span> עם <span class="ltr">0 ≤ i, j &lt; m</span> (כמו מנה ושארית בחלוקה ב־<bdi dir="ltr">m</bdi>). אז:</p>
 $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <p>הצד השמאלי תלוי רק ב־<bdi dir="ltr">j</bdi> ("צעדי תינוק" — שומרים בטבלה), הצד הימני רק ב־<bdi dir="ltr">i</bdi> ("צעדי ענק"). במקום <bdi dir="ltr">n</bdi> ניסיונות — <bdi dir="ltr">m</bdi> חישובים לכל צד, ובדיקה בטבלה. <strong>זמן וזיכרון <span class="ltr">O(√n)</span>.</strong></p>
 </div></div>
-<div class="box formula"><div class="box-head">📐 האלגוריתם</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>האלגוריתם</span></div><div class="kbox-b">
 <ol>
 <li><span class="ltr">m ← ⌈√n⌉</span>.</li>
 <li>לכל <span class="ltr">j = 0 … m−1</span>: מחשבים <span class="ltr">g^j</span> ושומרים <span class="ltr">(g^j, j)</span> בטבלה <bdi dir="ltr">T</bdi>.</li>
@@ -122,7 +117,7 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <li>אם אין התאמה: אין פתרון (או ש־<bdi dir="ltr">n</bdi> שגוי).</li>
 </ol>
 </div></div>
-<div class="box example"><div class="box-head">✏️ <bdi dir="ltr">BSGS</bdi> על <span class="ltr">5^x ≡ 56 (mod 97)</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span><bdi dir="ltr">BSGS</bdi> על <span class="ltr">5^x ≡ 56 (mod 97)</span></span></div><div class="kbox-b">
 <p>גודל החבורה <span class="ltr">n = 96</span>, ולכן <span class="ltr">m = ⌈√96⌉ = 10</span>.</p>
 <p><strong>צעדי תינוק</strong> — <span class="ltr">5^j mod 97</span>:</p>
 <div class="tbl-wrap"><table>
@@ -141,13 +136,12 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <p><span class="ltr">x = i·m + j = 3·10 + 7 = 37</span> ✓ — 10 צעדי תינוק ו־4 צעדי ענק, במקום 37 ניסיונות.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: <bdi dir="ltr">BSGS</bdi></h5>
-<div class="row"><label>p <input id="bs-p" value="97"></label><label>g <input id="bs-g" value="5"></label><label>β (y) <input id="bs-y" value="56"></label><button onclick="bsgsRun()">פתור</button></div>
+<div class="row"><label>p <input id="bs-p" value="97"/></label><label>g <input id="bs-g" value="5"/></label><label>β (y) <input id="bs-y" value="56"/></label><button onclick="bsgsRun()">פתור</button></div>
 <div id="bs-out"></div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">BSGS</bdi> על הלוח: <span class="ltr">2^x ≡ 9 (mod 23)</span> — והתעלומה של שתי התשובות</div><div class="box-body">
-<p>בכיתה בחרו <span class="ltr">m = ⌈√23⌉ = 5</span>.</p>
+<div class="kbox theory"><div class="kbox-h"><span>דוגמה עם שתי תשובות: <span class="ltr" style="white-space:nowrap">2^x ≡ 9 (mod 23)</span></span></div><div class="kbox-b">
+<p>בוחרים <span class="ltr" style="white-space:nowrap">m = ⌈√23⌉ = 5</span>.</p>
 <p><strong>צעדי תינוק</strong> — <span class="ltr">2^j mod 23</span>:</p>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:420px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:420px">
 <tr><th class="num">j</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
 <tr><th class="num">2ʲ</th><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">16</td></tr>
 </table></div>
@@ -159,24 +153,21 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <tr><td class="num">2</td><td class="num">1·18 = 18</td><td>לא</td><td>—</td></tr>
 <tr class="hl"><td class="num">3</td><td class="num">18·18 = 324 ≡ 2</td><td>כן, <span class="ltr">j = 1</span></td><td class="num">3·5 + 1 = 16</td></tr>
 </table></div>
-<p>בדיקה: <span class="ltr">2⁵ ≡ 9</span> ✓ וגם <span class="ltr">2^16 ≡ 9</span> ✓. בכיתה זה נשאר כשאלה פתוחה — <strong>למה יש שתי תשובות?</strong></p>
-<details class="reveal"><summary>ההסבר</summary><div>
+<p><strong>בדיקה:</strong> <span class="ltr" style="white-space:nowrap">2⁵ ≡ 9</span> ✓ וגם <span class="ltr" style="white-space:nowrap">2^16 ≡ 9</span> ✓. למה יש שתי תשובות?</p>
+<details class="sol"><summary>ההסבר</summary><div class="ans">
 <p><strong>2 אינו יוצר של <span class="ltr">Z23*</span>.</strong> הסדר שלו הוא 11 ולא 22:</p>
 <p class="mathline"><span class="ltr">2^11 = 2048 = 89 · 23 + 1 ≡ 1</span></p>
 <p>לכן החזקות של 2 חוזרות כל 11 צעדים, ו־<span class="ltr">2^x ≡ 9</span> נכון לכל <span class="ltr">x = 5, 16, 27, …</span> — כלומר <span class="ltr">x ≡ 5 (mod 11)</span>. שתי התשובות נכונות, ו־5 היא הקטנה ביותר.</p>
 <p>זו בדיוק הסיבה שב־<bdi dir="ltr">Diffie-Hellman</bdi> דורשים ש־<bdi dir="ltr">g</bdi> יהיה <strong>יוצר</strong> (3.5): עם יוצר, לכל <bdi dir="ltr">y</bdi> יש <bdi dir="ltr">x</bdi> אחד בלבד בטווח <span class="ltr">0 … p−2</span>.</p>
 <p><strong>הערה טכנית:</strong> ב־<bdi dir="ltr">BSGS</bdi> בוחרים <span class="ltr">m = ⌈√n⌉</span> כאשר <bdi dir="ltr">n</bdi> הוא <strong>גודל החבורה</strong> (או הסדר של <bdi dir="ltr">g</bdi>) — כאן 22 או 11, לא 23. מכיוון ש־<span class="ltr">m² = 25 ≥ 22</span>, הבחירה <span class="ltr">m = 5</span> עדיין מכסה את כל האפשרויות, כך שהחישוב תקין.</p>
 </div></details>
-<p><strong>מה המרצה אמר שצריך לזכור:</strong> לא את החישוב, אלא את הרעיון — מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה (בטבלת גיבוב, כך שכל חיפוש הוא צעד אחד), ומשווים אליה את הצד השני. אותו רעיון בדיוק חוזר ב־<bdi dir="ltr">Meet-in-the-Middle</bdi> על <bdi dir="ltr">2-DES</bdi> (<a href="ch4-3des.html#double-des">פרק 4</a>).</p>
+<p><strong>מה צריך לזכור?</strong> את הרעיון, ולא את החישוב: מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה, ומשווים אליה את הצד השני. אותו רעיון חוזר ב-<bdi dir="ltr">Meet-in-the-Middle</bdi> על <a href="ch4-3des.html#double-des"><bdi dir="ltr">2-DES</bdi></a>.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">DLP</bdi> קשה, ולכן <bdi dir="ltr">Diffie-Hellman</bdi> בטוח כל עוד <bdi dir="ltr">p</bdi> גדול מספיק.</li>
 <li><bdi dir="ltr">BSGS</bdi> לוקח בערך √<bdi dir="ltr">n</bdi> זמן וגם √<bdi dir="ltr">n</bdi> זיכרון, במקום <bdi dir="ltr">n</bdi> בכוח גס.</li>
 <li>אם אפשר לפתור <bdi dir="ltr">DLP</bdi>, אפשר לשבור את <bdi dir="ltr">Diffie-Hellman</bdi>.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch3-dh.html"><small>▶ הקודם</small>3ב · יוצרים ו-Diffie-Hellman</a><a class="next" href="ch3-mitm.html"><small>הבא ◀</small>3ד · השוואת התקפות, אדם בתווך וסיכום</a></div>
 </main>
 </div>

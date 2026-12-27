@@ -72,14 +72,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <script>(function(){var M={"btc-lifecycle": "ch8-sum", "btc-limits": "ch8-sum", "btc-exchanges": "ch8-sum", "crypto-in-btc": "ch8-sum", "ch8-sum": "ch8-sum"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
-<h2 class="chapter" id="ch8-3"><span class="num">8ד</span>פיצולים, התקפות היסטוריות ופרטיות</h2>
-<p class="hook">איך משנים את החוקים של מערכת בלי בעלים, מה השתבש בעבר, וכמה פרטי ביטקוין באמת.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Soft fork</bdi></dt><dd>שינוי שמצמצם את החוקים. צמתים ישנים עדיין מקבלים את הבלוקים החדשים.</dd>
-<dt><bdi dir="ltr">Hard fork</bdi></dt><dd>שינוי שמרחיב את החוקים. צמתים ישנים דוחים את הבלוקים החדשים, והשרשרת מתפצלת.</dd>
-<dt><bdi dir="ltr">SPV</bdi></dt><dd>ארנק קל שבודק רק כותרות בלוקים והוכחות מרקל.</dd>
-<dt>פסאודונימיות</dt><dd>הכתובות לא נושאות שם, אבל כל התנועות ציבוריות וניתנות לניתוח.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 8ד · ביטקוין · חלק 4 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch8-3">פיצולים בשרשרת, התקפות ופרטיות</h2>
+<p class="hook">איך משנים את החוקים של מערכת בלי בעלים, מה השתבש בעבר, וכמה ביטקוין פרטי.</p><p class="klead"><strong><bdi dir="ltr">Fork</bdi></strong> הוא פיצול של השרשרת. <strong><bdi dir="ltr">Soft fork</bdi></strong> מצמצם את החוקים, ולכן צמתים ישנים עדיין מקבלים את הבלוקים החדשים. <strong><bdi dir="ltr">Hard fork</bdi></strong> מרחיב אותם, והשרשרת מתפצלת. הכתובות בביטקוין לא נושאות שם, אבל כל התנועות גלויות לכולם: זו <strong>פסאודונימיות</strong>, ולא אנונימיות.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלקים הקודםים של הפרק (<a href="ch8.html">8א</a>, <a href="ch8-2.html">8ב</a>).</div>
 <h3 id="btc-forks"><span class="sec">8.14</span><bdi dir="ltr">Forks: Soft, Hard</bdi> וממשל</h3>
@@ -91,28 +85,27 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>Hard fork</strong></td><td>הכללים <strong>מקלים</strong> או שונים. צמתים ישנים <strong>דוחים</strong> את הבלוקים החדשים, והשרשרת יכולה להתפצל לתמיד.</td><td>Bitcoin Cash (2017)</td></tr>
 </table></div>
 <div class="keypoint">💡 המבחן בשאלה אחת: האם הקוד הישן מקבל את הבלוקים החדשים? כן ← <bdi dir="ltr">Soft fork</bdi>. לא ← <bdi dir="ltr">Hard fork</bdi>.</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — התרחיש: החתימה של ביטקוין נשברה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>התרחיש: החתימה של ביטקוין נשברה</span></div><div class="kbox-b">
 <p>נניח שמגלים שהעקום האליפטי של ביטקוין פגיע. "ועדת הביטקוין" (בפועל — המפתחים והקהילה) מחליטה: מבלוק מסוים עוברים לחתימה דיגיטלית מבוססת <strong>סריגים</strong> (<bdi dir="ltr">Lattices</bdi>) — מבנה מתמטי שאמור לעמוד גם במחשבים קוונטיים.</p>
-<p>אבל אני אומר: "אני לא סומך עליכם", וממשיך לכרות לפי הכללים הישנים. עכשיו יש שתי שרשראות — <bdi dir="ltr">Fork</bdi> אמיתי. מה יקרה? "הפיצול נקבע ותלוי בשוק": אם אצליח לגרור מספיק אנשים ובורסות, יהיו שני מטבעות. אם לא — הענף שלי ימות.</p>
+<p>חלק מהכורים לא מסכימים, וממשיכים לכרות לפי הכללים הישנים. עכשיו יש שתי שרשראות, כלומר <bdi dir="ltr">Fork</bdi> אמיתי. מה יקרה? השוק קובע: אם הענף הישן גורר מספיק אנשים ובורסות, יהיו שני מטבעות. אם לא, הוא ימות.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ <bdi dir="ltr">BTC</bdi> מול <bdi dir="ltr">BCH</bdi> (2017)</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span><bdi dir="ltr">BTC</bdi> מול <bdi dir="ltr">BCH</bdi> (2017)</span></div><div class="kbox-b">
 <p><strong>המחלוקת:</strong> איך להגדיל את מספר הטרנזקציות. <bdi dir="ltr">BTC</bdi>: להשאיר בלוקים קטנים ולהגדיל בעזרת שכבה שנייה (8.18). <bdi dir="ltr">BCH</bdi>: בלוקים גדולים יותר. אחרי ויכוח של שנים (2015–2017) היה <bdi dir="ltr">Hard fork</bdi> באוגוסט 2017.</p>
 <p><strong>מה קרה לבעלי המטבעות:</strong> מי שהיו לו 20 ביטקוין לפני הפיצול — אחריו היו לו <bdi dir="ltr">20 BTC</bdi> <strong>וגם</strong> <bdi dir="ltr">20 BCH</bdi>, כי שתי השרשראות מתחילות מאותה היסטוריה. הוא יכול למכור את שניהם. אבל המחיר של כל אחד נקבע בשוק: אם ביטקוין היה שווה 100 דולר והשוק התפצל חצי־חצי, אולי כל אחד יהיה שווה 50 — או כל מספר אחר.</p>
 <p><strong>התוצאה:</strong> <bdi dir="ltr">BTC</bdi> נשאר "הביטקוין" (רוב הכורים, הצמתים והמפתחים), ו־<bdi dir="ltr">BCH</bdi> הוא שרשרת נפרדת שקיימת עד היום.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">SegWit</bdi> (2017) — דוגמה ל־<bdi dir="ltr">Soft fork</bdi> (מהמצגת)</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">SegWit</bdi> (2017) — דוגמה ל־<bdi dir="ltr">Soft fork</bdi></span></div><div class="kbox-b">
 <ul>
 <li>החתימות ("<bdi dir="ltr">witness</bdi>") עוברות לחלק נפרד בטרנזקציה, וה־<bdi dir="ltr">txid</bdi> מחושב <strong>בלי</strong> החתימות. זה פותר בעיה שנקראת <span class="term">Transaction malleability</span> — שינוי ה־<bdi dir="ltr">txid</bdi> בלי לשנות את המשמעות.</li>
 <li>במקום גודל, בלוק נמדד ב"משקל", ובתי החתימה נספרים רק ברבע. לכן נכנסות יותר טרנזקציות לבלוק, והעמלות זולות יותר.</li>
 <li>צמתים ישנים עדיין מקבלים את הבלוקים — הם פשוט לא רואים את החתימות. לכן זה <bdi dir="ltr">Soft fork</bdi>.</li>
 </ul>
 </div></div>
-<p><strong>מי מחליט?</strong> אף אחד. שינויים מוצעים כ־<span class="term">BIP</span> (<bdi dir="ltr">Bitcoin Improvement Proposal</bdi>), מתפרסמים, ומפתחים, כורים, עסקים ומשתמשים דנים בהם. האימוץ הוא וולונטרי, ו"הרוב הכלכלי" (משתמשים, בורסות, שירותים) קובע אילו כללים ישרדו. המסקנה מהמצגת: במערכת מבוזרת אי אפשר לכפות שדרוג. אם הקהילה מתפצלת — השרשרת מתפצלת.</p>
-
+<p><strong>מי מחליט?</strong> אף אחד. שינויים מוצעים כ־<span class="term">BIP</span> (<bdi dir="ltr">Bitcoin Improvement Proposal</bdi>), מתפרסמים, ומפתחים, כורים, עסקים ומשתמשים דנים בהם. האימוץ הוא וולונטרי, ו"הרוב הכלכלי" (משתמשים, בורסות, שירותים) קובע אילו כללים ישרדו. המסקנה: במערכת מבוזרת אי אפשר לכפות שדרוג. אם הקהילה מתפצלת — השרשרת מתפצלת.</p>
 <h3 id="btc-attacks"><span class="sec">8.15</span>התקפות היסטוריות ולקחים</h3>
-<div class="box example"><div class="box-head">✏️ באג ה־<bdi dir="ltr">Overflow</bdi> של 2010</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>באג ה־<bdi dir="ltr">Overflow</bdi> של 2010</span></div><div class="kbox-b">
 <p>באוגוסט 2010 באג אפשר טרנזקציה אחת שיצרה <strong>184,467,440,737 ביטקוין</strong> (בערך 184 מיליארד) — הרבה יותר מכל 21 המיליון. הבאג נמצא מהר, ותוקן בעזרת <strong>חזרה לאחור מתואמת</strong> (<bdi dir="ltr">rollback</bdi>): כולם המשיכו לכרות מבלוק שלפני הבאג, והענף עם הטרנזקציה נזנח.</p>
-<p>המרצה: "בתיאוריה, מי ששילם שם ביטקוין וקנה אוטו — קיבל את האוטו בחינם". אבל ב־2010 כמעט לא היה מסחר, וביטקוין היה שווה מעט מאוד. הלקח: כל צומת חייב לבדוק כל טרנזקציה בעצמו.</p>
+<p>מי ששילם באותו זמן בביטקוין וקנה משהו, קיבל אותו בעצם בחינם. אבל ב-2010 כמעט לא היה מסחר, וביטקוין היה שווה מעט מאוד. <strong>הלקח:</strong> כל צומת חייב לבדוק כל טרנזקציה בעצמו.</p>
 </div></div>
 <div class="tbl-wrap"><table>
 <tr><th>התקפה</th><th>מה עושים</th><th>הגנה / לקח</th></tr>
@@ -122,30 +115,29 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong><bdi dir="ltr">51%</bdi> במטבעות קטנים</strong></td><td>לשכור כוח חישוב ולעקוף את השרשרת (8.11).</td><td>רשת עם הרבה כוח חישוב.</td></tr>
 </table></div>
 <h4><bdi dir="ltr">Selfish Mining</bdi> — התקפה עם פחות מ־<bdi dir="ltr">51%</bdi></h4>
-<p>המרצה: "התקפה מאוד מאוד יפה. היא תיאורטית, לא מימשו אותה, לפחות לא שאנחנו יודעים". הרעיון:</p>
+<p>ההתקפה הזו תיאורטית: לא ידוע על מקרה שבו מימשו אותה. הרעיון:</p>
 <ol>
 <li>הכורה הרע מוצא בלוק — ו<strong>לא מפרסם</strong> אותו. הוא מתחיל מיד לכרות את הבלוק הבא, מעל הבלוק הסודי שלו.</li>
 <li>כל שאר הרשת עדיין עובדת על הבלוק הקודם, בלי לדעת שהיא כבר מאחור.</li>
 <li>ברגע שמישהו אחר מפרסם בלוק — הכורה הרע מפרסם מיד את שלו. עכשיו יש <bdi dir="ltr">Fork</bdi> טבעי, אבל הוא כבר עובד דקות על הבלוק הבא, ויש לו יתרון.</li>
 <li>אם בינתיים הוא מצא <strong>שני</strong> בלוקים סודיים, הוא מפרסם את שניהם, השרשרת שלו ארוכה יותר, ולפי הכלל של 8.10 כולם עוברים אליה. הבלוק של הכורה הישר נזרק — והוא לא מקבל עליו כלום.</li>
 </ol>
-<div class="box theory"><div class="box-head">📘 כמה כוח צריך, ומה מקבלים</div><div class="box-body">
-<p>לפי המחקר (<bdi dir="ltr">Eyal</bdi> ו־<bdi dir="ltr">Sirer, 2013</bdi>), עם בערך <strong>רבע עד שליש</strong> מכוח החישוב — תלוי במהירות שבה התוקף מפיץ את הבלוקים שלו ברשת — <bdi dir="ltr">Selfish Mining</bdi> כבר משתלמת: התוקף מקבל <strong>חלק גדול יותר מהתגמולים</strong> מחלקו בכוח החישוב. זה לא שקול לשליטה של <bdi dir="ltr">51%</bdi>, אבל זה מקל על <bdi dir="ltr">Double Spend</bdi> לעומת כורה ישר באותו גודל. לכן גם <bdi dir="ltr">Pools</bdi> נזהרים לא להתקרב לשליש. לפי המצגת, ההשפעה בפועל עד היום מוגבלת, כי קשה לתאם התקפה כזו.</p>
+<div class="kbox theory"><div class="kbox-h"><span>כמה כוח צריך, ומה מקבלים</span></div><div class="kbox-b">
+<p>לפי המחקר (<bdi dir="ltr">Eyal</bdi> ו־<bdi dir="ltr">Sirer, 2013</bdi>), עם בערך <strong>רבע עד שליש</strong> מכוח החישוב — תלוי במהירות שבה התוקף מפיץ את הבלוקים שלו ברשת — <bdi dir="ltr">Selfish Mining</bdi> כבר משתלמת: התוקף מקבל <strong>חלק גדול יותר מהתגמולים</strong> מחלקו בכוח החישוב. זה לא שקול לשליטה של <bdi dir="ltr">51%</bdi>, אבל זה מקל על <bdi dir="ltr">Double Spend</bdi> לעומת כורה ישר באותו גודל. לכן גם <bdi dir="ltr">Pools</bdi> נזהרים לא להתקרב לשליש. ההשפעה בפועל עד היום מוגבלת, כי קשה לתאם התקפה כזו.</p>
 </div></div>
 <h4><bdi dir="ltr">Eclipse</bdi> — לבודד צומת</h4>
 <p>ב־<bdi dir="ltr">Gossip</bdi> כל צומת מדבר רק עם השכנים שלו. אם התוקף מצליח שכל השכנים של צומת מסוים יהיו שלו, כל מה שהקורבן שולח ומקבל עובר דרכו. הוא יכול להראות לקורבן בלוקים מזויפים או ישנים, ולהעלים טרנזקציות — והקורבן לא יידע שקיימת שרשרת ארוכה יותר. ההגנה: צומת שמצטרף לרשת מקבל משירות התחלתי רשימה של <strong>הרבה</strong> צמתים, ומתחבר להרבה צמתים מבוזרים.</p>
-<div class="box theory"><div class="box-head">📘 מה ארנק קל (<bdi dir="ltr">SPV</bdi>) בודק — ומה לא (מהמצגת)</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה ארנק קל (<bdi dir="ltr">SPV</bdi>) בודק — ומה לא</span></div><div class="kbox-b">
 <p><strong>בודק:</strong> ה־<bdi dir="ltr">PoW</bdi> של כותרות הבלוקים, והוכחת מרקל שהטרנזקציה בבלוק (8.7).</p>
 <p><strong>לא בודק:</strong> שכל הטרנזקציות עומדות בכללים. הוא סומך על רוב כוח החישוב. לכן הוא חשוף ל־<bdi dir="ltr">Eclipse</bdi>, לאישורים מזויפים (התוקף כורה כמה בלוקים אמיתיים רק בשבילו — יקר, אבל אפשרי בתשלום גדול), להסתרת טרנזקציות, ולפגיעה בפרטיות — השרתים לומדים אילו כתובות שלך.</p>
 </div></div>
 <h4>הונאות: כתובות דומות</h4>
-<p>הרבה פעמים מסתכלים רק על ההתחלה והסוף של כתובת. תוקפים מייצרים המון ארנקים, עד שמוצאים כתובת עם אותה התחלה ואותו סוף כמו כתובת אמיתית ומוכרת — ומנסים להחליף אותה. הדוגמה מהמצגת ("רוצה טסלה? העבר ביטקוין לכתובת הזו"):</p>
+<p>הרבה פעמים מסתכלים רק על ההתחלה והסוף של כתובת. תוקפים מייצרים המון ארנקים, עד שמוצאים כתובת עם אותה התחלה ואותו סוף כמו כתובת אמיתית ומוכרת — ומנסים להחליף אותה. דוגמה ("רוצה טסלה? העבר ביטקוין לכתובת הזו"):</p>
 <p class="mathline"><span class="ltr">real: bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kygt080</span></p>
 <p class="mathline"><span class="ltr">fake: bc1qw9x3k8m2a7p4r5c6d8e9f0s2u3v4w5gt080</span></p>
-<p>וריאציה מהשיעור: נוזקה שיושבת על המחשב ומחליפה את הכתובת ב־"לוח ההעתקה" בין <bdi dir="ltr">Ctrl+C</bdi> ל־<bdi dir="ltr">Ctrl+V</bdi>. בגלל שטרנזקציה בלתי הפיכה, הכלל הוא לבדוק את <strong>כל</strong> הכתובת לפני שליחה.</p>
-
+<p>וריאציה: נוזקה שיושבת על המחשב ומחליפה את הכתובת ב־"לוח ההעתקה" בין <bdi dir="ltr">Ctrl+C</bdi> ל־<bdi dir="ltr">Ctrl+V</bdi>. בגלל שטרנזקציה בלתי הפיכה, הכלל הוא לבדוק את <strong>כל</strong> הכתובת לפני שליחה.</p>
 <h3 id="btc-privacy"><span class="sec">8.16</span>פרטיות בביטקוין</h3>
-<p>האם ביטקוין אנונימי? המרצה: לא בדיוק — הוא <strong>פסאודו־אנונימי</strong> (<span class="term">Pseudonymous</span>). הכתובות הן כינויים ולא שמות, אבל כל הבלוקצ'יין פומבי. ברגע שכתובת אחת מקושרת לאדם, אפשר לעקוב אחרי הכסף שלו.</p>
+<p>האם ביטקוין אנונימי? לא בדיוק. הוא <strong>פסאודו־אנונימי</strong> (<span class="term">Pseudonymous</span>). הכתובות הן כינויים ולא שמות, אבל כל הבלוקצ'יין פומבי. ברגע שכתובת אחת מקושרת לאדם, אפשר לעקוב אחרי הכסף שלו.</p>
 <div class="tbl-wrap"><table>
 <tr><th>איך הפרטיות נשברת</th><th>למה</th></tr>
 <tr><td>שימוש חוזר בכתובת</td><td>כל התשלומים לאותה כתובת מקושרים זה לזה.</td></tr>
@@ -153,7 +145,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>פלט עודף</td><td>אם אליס מעבירה 39 לבוב ו־11 לעצמה, רואים לאן הכסף "חזר". לכן — עודף לכתובת חדשה.</td></tr>
 <tr><td>בורסות (<bdi dir="ltr">KYC</bdi>)</td><td>כדי למשוך כסף אמיתי, צריך לתת תעודה מזהה.</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">KYC, AML</bdi> וחברות מעקב</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">KYC, AML</bdi> וחברות מעקב</span></div><div class="kbox-b">
 <ul>
 <li><strong>KYC</strong> (<bdi dir="ltr">Know Your Customer</bdi>): בורסה מפוקחת חייבת לזהות כל לקוח — תעודת זהות, דרכון.</li>
 <li><strong>AML</strong> (<bdi dir="ltr">Anti-Money Laundering</bdi>): הבורסות הגדולות מחויבות לכללים נגד הלבנת הון.</li>
@@ -163,14 +155,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <p><strong>איך משפרים פרטיות:</strong> כתובת חדשה לכל תשלום, לא לאחד <bdi dir="ltr">UTXO</bdi> לא קשורים, להסתיר את כתובת ה־<bdi dir="ltr">IP</bdi> (<bdi dir="ltr">Tor</bdi> או <bdi dir="ltr">VPN</bdi>), ו־<span class="term">CoinJoin</span>: כמה משתמשים מאחדים קלטים ופלטים בטרנזקציה אחת, כך שלא ברור איזה פלט שייך למי. "מיקסרים" עושים דבר דומה דרך צד שלישי — אבל בפועל בורסות פוסלות כסף שעבר במיקסר.</p>
 <div class="keypoint">💡 <bdi dir="ltr">Pseudonymous</bdi> ≠ <bdi dir="ltr">Anonymous</bdi>. ביטקוין לא פרטי כברירת מחדל, וניתוח השרשרת רק משתפר.</div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">SegWit</bdi> הוא דוגמה ל-<bdi dir="ltr">soft fork</bdi>, ו-<bdi dir="ltr">BCH</bdi> ל-<bdi dir="ltr">hard fork</bdi>.</li>
 <li>ארנק <bdi dir="ltr">SPV</bdi> לא בודק את חוקיות הטרנזקציות עצמן.</li>
 <li>ביטקוין לא אנונימי: חברות מעקב מקשרות כתובות לאנשים.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch8-2.html"><small>▶ הקודם</small>8ג · כרייה וקונצנזוס</a><a class="next" href="ch8-sum.html"><small>הבא ◀</small>8ה · מקצה לקצה, בורסות וסיכום</a></div>
 </main>
 </div>

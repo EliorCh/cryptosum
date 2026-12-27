@@ -65,19 +65,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch10-keys.html">פרק 10ג — DNS, שיתוף סודות וסיכום פרק 10</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch10"><span class="num">10א</span>תעודות דיגיטליות: איך יודעים עם מי מדברים</h2>
-<p class="hook">בפרקים הקודמים הנחנו שהמפתח הציבורי של בוב ידוע. באינטרנט אף אחד לא נותן לנו אותו ביד: אנחנו מקלידים כתובת של בנק, ומישהו עונה. איך יודעים שזה הבנק?</p>
-<div class="box theory def"><div class="box-head"><span>📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>תעודה (<bdi dir="ltr">certificate</bdi>)</dt><dd>מסמך שאומר „המפתח הציבורי הזה שייך לשם הזה”, חתום בידי גורם מוסמך.</dd>
-<dt>רשות מאשרת (<bdi dir="ltr">CA</bdi>)</dt><dd>חברה שבודקת מי מבקש תעודה, וחותמת עליה במפתח הפרטי שלה.</dd>
-<dt>תעודת שורש</dt><dd>תעודה של <bdi dir="ltr">CA</bdi> שהמפתח הציבורי שלה כבר שמור בדפדפן או במערכת ההפעלה.</dd>
-<dt>תעודת ביניים</dt><dd>תעודה של <bdi dir="ltr">CA</bdi> משני, שהשורש חתם עליה. היא חותמת על האתרים בפועל.</dd>
-<dt>שרשרת אמון</dt><dd>רצף התעודות מהאתר ועד השורש. בודקים כל חתימה בדרך.</dd>
-<dt>פישינג</dt><dd>אתר או הודעה שמתחזים לגוף מוכר, כדי שתמסרו להם סיסמה.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 10א · קריפטוגרפיה באינטרנט · חלק 1 מתוך 3</div><p class="src">מצגת 9 · נלמד ב-20.12</p></div><h2 class="chapter" id="ch10">תעודות דיגיטליות ושרשרת אמון</h2>
+<p class="hook">מקלידים כתובת של בנק ומישהו עונה. איך יודעים שזה באמת הבנק?</p><p class="klead"><strong>תעודה</strong> היא מסמך שאומר איזה מפתח ציבורי שייך לאיזה שם. חותמת עליה <strong>רשות מאשרת</strong> (<bdi dir="ltr">CA</bdi>) שהדפדפן כבר סומך עליה. בפועל יש <strong>שרשרת אמון</strong>: רשות שורש חותמת על רשות ביניים, והיא חותמת על האתר. התעודה לא מגינה מ<strong>פישינג</strong>, אתר מתחזה עם כתובת דומה.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימה ואימות (<a href="ch6.html#sig-interface">6.2</a>, <a href="ch6.html#sig-keys">6.5</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch7.html#hash-why">7.1</a>), והתקפת אדם בתווך (<a href="ch3-mitm.html">3ד</a>).</div>
-
 <h3 id="pki-why"><span class="sec">10.1</span>הבעיה: של מי המפתח הציבורי?</h3>
 <p>נכנסים ל-<bdi dir="ltr">Gmail</bdi> ומקלידים סיסמה. ב-<a href="ch7-passwords.html">פרק 7ב</a> ראינו איך השרת שומר אותה: <bdi dir="ltr">Hash</bdi>, <bdi dir="ltr">salt</bdi> ופונקציה איטית. אבל כל זה קורה <strong>אחרי</strong> שהסיסמה הגיעה לשרת. בדרך לשם הקלדנו אותה כמו שהיא, ואם השרת הוא של תוקף, שום <bdi dir="ltr">Hash</bdi> לא יעזור.</p>
 <p>יש כמה דרכים להביא אותנו לשרת הלא נכון:</p>
@@ -95,17 +86,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <p>שתי השורות עוברות אימות. החתימה מוכיחה רק שמי ששלח מחזיק במפתח הפרטי שמתאים למפתח שצורף, ואיב באמת מחזיקה במפתח שלה. חסרה הוכחה <strong>שהמפתח הציבורי שייך ל-<bdi dir="ltr">Google</bdi></strong>.</p>
 <div class="keypoint">💡 זו אותה בעיה של אדם בתווך ב-<b>Diffie-Hellman</b>: המתמטיקה תקינה, אבל אין אימות זהות.</div>
-
 <h3 id="pki-cert"><span class="sec">10.2</span>הפתרון: תעודה שגורם מוסמך חתם עליה</h3>
 <p>מוסיפים צד שלישי שהדפדפן סומך עליו: <strong>רשות מאשרת</strong> (<span class="term">Certificate Authority</span>, <bdi dir="ltr">CA</bdi>). יש שני תהליכים נפרדים, וחשוב לא לערבב ביניהם.</p>
-<div class="box theory"><div class="box-head"><span>📘 תהליך 1: הנפקה — פעם בכמה חודשים, בלי הגולש</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>תהליך 1: הנפקה — פעם בכמה חודשים, בלי הגולש</span></div><div class="kbox-b">
 <ol>
 <li>בנק לאומי יוצר זוג מפתחות. המפתח הפרטי נשאר אצלו ולא נמסר לאף אחד, גם לא ל-<bdi dir="ltr">CA</bdi>.</li>
 <li>הבנק פונה ל-<bdi dir="ltr">CA</bdi> עם המפתח הציבורי ועם הוכחה שהדומיין שלו. לפעמים זו בדיקה אוטומטית של שליטה בדומיין, ולפעמים גם מסמכים של החברה.</li>
 <li>ה-<bdi dir="ltr">CA</bdi> כותב תעודה: שם הדומיין, המפתח הציבורי, תוקף ועוד פרטים. הוא <strong>חותם</strong> עליה במפתח הפרטי של ה-<bdi dir="ltr">CA</bdi>.</li>
 </ol>
 </div></div>
-<div class="box theory"><div class="box-head"><span>📘 תהליך 2: אימות — בכל כניסה לאתר</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>תהליך 2: אימות — בכל כניסה לאתר</span></div><div class="kbox-b">
 <ol>
 <li>השרת שולח לדפדפן את התעודה.</li>
 <li>הדפדפן מחפש אצלו את המפתח הציבורי של ה-<bdi dir="ltr">CA</bdi>. הוא כבר נמצא שם: רשימת השורשים מגיעה עם הדפדפן או עם מערכת ההפעלה.</li>
@@ -113,13 +103,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>אם הכול תקין, הדפדפן יודע מה המפתח הציבורי של הבנק.</li>
 </ol>
 </div></div>
-<div class="box formula"><div class="box-head"><span>📐 מה נחתם ומה נבדק</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>מה נחתם ומה נבדק</span></div><div class="kbox-b">
 <p>חתימת ה-<bdi dir="ltr">CA</bdi> על התעודה של האתר:</p>
 <p class="mathline"><span class="ltr">s = Sign( CA_private, Hash(name ‖ site_public ‖ validity ‖ …) )</span></p>
 <p>הבדיקה של הדפדפן:</p>
 <p class="mathline"><span class="ltr">Verify( CA_public, certificate, s ) = ✓ ?</span></p>
 </div></div>
-<div class="box warn"><div class="box-head"><span>⚠️ שאלה שחוזרת: מאיפה המפתח הציבורי של ה-<bdi dir="ltr">CA</bdi>?</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שאלה שחוזרת: מאיפה המפתח הציבורי של ה-<bdi dir="ltr">CA</bdi>?</span></div><div class="kbox-b">
 <p>לכאורה חזרנו לאותה בעיה. ההבדל: במקום לדעת מראש את המפתח של כל אתר בעולם, צריך לדעת מראש רק את המפתחות של מעט רשויות. את אלה אפשר לשמור מראש במכשיר. אם מישהו מצליח להוסיף שורש משלו למכשיר שלכם, הוא יכול להתחזות לכל אתר.</p>
 </div></div>
 <h4>מה כתוב בתעודה</h4>
@@ -133,31 +123,28 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><bdi dir="ltr">Serial number</bdi></td><td>מספר ייחודי</td><td>מאפשר לבטל תעודה מסוימת</td></tr>
 <tr><td><bdi dir="ltr">Signature</bdi></td><td>האלגוריתם (למשל <bdi dir="ltr">SHA-256</bdi> עם <bdi dir="ltr">RSA</bdi>) והחתימה עצמה</td><td>ההוכחה שה-<bdi dir="ltr">CA</bdi> אישר את כל השאר</td></tr>
 </table></div>
-
 <h3 id="pki-chain"><span class="sec">10.3</span>שרשרת אמון</h3>
 <p>יש מעט מאוד רשויות שורש, ומיליוני אתרים. השורש לא חותם על כל אתר בעצמו. הוא חותם על <strong>רשויות ביניים</strong>, והן חותמות על האתרים:</p>
 <figure>
-<svg viewBox="0 0 640 210" role="img" aria-label="שרשרת אמון: שורש חותם על רשות ביניים, והיא חותמת על האתר" style="max-width:100%;height:auto">
-<defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<svg aria-label="שרשרת אמון: שורש חותם על רשות ביניים, והיא חותמת על האתר" role="img" style="max-width:100%;height:auto" viewbox="0 0 640 210">
+<defs><marker id="ar10" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#475569"></path></marker></defs>
 <g font-family="Heebo, sans-serif" font-size="15" text-anchor="middle">
-<rect x="10" y="40" width="170" height="78" rx="10" fill="#e8effe" stroke="#2f5bd0"/><text x="95" y="70" font-weight="700" fill="#1e3a8a">Root CA</text><text x="95" y="95" font-size="13" fill="#334155">public key in browser</text>
-<rect x="235" y="40" width="170" height="78" rx="10" fill="#f3ecfe" stroke="#7c3aed"/><text x="320" y="70" font-weight="700" fill="#5b21b6">Intermediate CA</text><text x="320" y="95" font-size="13" fill="#334155">signed by Root</text>
-<rect x="460" y="40" width="170" height="78" rx="10" fill="#e9f7ee" stroke="#15803d"/><text x="545" y="70" font-weight="700" fill="#166534">leumi.co.il</text><text x="545" y="95" font-size="13" fill="#334155">signed by Intermediate</text>
-<path d="M180 79H232" stroke="#475569" stroke-width="2" marker-end="url(#ar10)"/><path d="M405 79H457" stroke="#475569" stroke-width="2" marker-end="url(#ar10)"/>
-<text x="206" y="30" font-size="13" fill="#475569">signs</text><text x="431" y="30" font-size="13" fill="#475569">signs</text>
-<path d="M545 122V165H95V122" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar10)"/><text x="320" y="190" fill="#b45309">browser verifies back to the root</text>
+<rect fill="#e8effe" height="78" rx="10" stroke="#2f5bd0" width="170" x="10" y="40"></rect><text fill="#1e3a8a" font-weight="700" x="95" y="70">Root CA</text><text fill="#334155" font-size="13" x="95" y="95">public key in browser</text>
+<rect fill="#f3ecfe" height="78" rx="10" stroke="#7c3aed" width="170" x="235" y="40"></rect><text fill="#5b21b6" font-weight="700" x="320" y="70">Intermediate CA</text><text fill="#334155" font-size="13" x="320" y="95">signed by Root</text>
+<rect fill="#e9f7ee" height="78" rx="10" stroke="#15803d" width="170" x="460" y="40"></rect><text fill="#166534" font-weight="700" x="545" y="70">leumi.co.il</text><text fill="#334155" font-size="13" x="545" y="95">signed by Intermediate</text>
+<path d="M180 79H232" marker-end="url(#ar10)" stroke="#475569" stroke-width="2"></path><path d="M405 79H457" marker-end="url(#ar10)" stroke="#475569" stroke-width="2"></path>
+<text fill="#475569" font-size="13" x="206" y="30">signs</text><text fill="#475569" font-size="13" x="431" y="30">signs</text>
+<path d="M545 122V165H95V122" fill="none" marker-end="url(#ar10)" stroke="#b45309" stroke-dasharray="6 4" stroke-width="2"></path><text fill="#b45309" x="320" y="190">browser verifies back to the root</text>
 </g></svg>
 <figcaption>החתימות יורדות מהשורש לאתר. הבדיקה עולה מהאתר, חתימה אחרי חתימה, עד שורש שהדפדפן מכיר.</figcaption>
 </figure>
 <p>האתר שולח את התעודה שלו <strong>ואת</strong> תעודת הביניים. יכולות להיות כמה רשויות ביניים בדרך, והדפדפן מאמת כל אחת. חתימה אחת שנכשלת מפילה את כל השרשרת.</p>
 <p>יש לזה גם יתרון ביטחוני: המפתח הפרטי של השורש כמעט לא בשימוש, ולכן אפשר לשמור אותו מנותק מהרשת. אם רשות ביניים נפרצת, מבטלים רק אותה.</p>
-
 <div class="lab"><h5>מעבדה: הדפדפן בודק שרשרת תעודות</h5>
 <p style="margin:0 0 8px">חתימות <bdi dir="ltr">RSA</bdi> אמיתיות עם מפתחות קטנים. בחרו מה איב מנסה, וראו באיזו בדיקה היא נתפסת.</p>
 <div class="row"><label>תרחיש <select id="pk-s" style="width:auto;text-align:right;direction:rtl">
 <option value="ok">האתר האמיתי</option><option value="swap">איב החליפה את המפתח הציבורי בתעודה</option><option value="selfca">איב הקימה CA משלה</option><option value="name">איב שולחת תעודה של אתר אחר</option><option value="old">תעודה שפג תוקפה</option><option value="typo">כתובת דומה: g00gle.com</option></select></label><button onclick="pkiRun()">בדוק</button></div>
 <div id="pk-out"></div></div>
-
 <h3 id="pki-limits"><span class="sec">10.4</span>מה תעודה מוכיחה, ומה לא</h3>
 <div class="tbl-wrap"><table>
 <tr><th>טענה</th><th>מוכח?</th><th>הסבר</th></tr>
@@ -167,7 +154,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>מי ששלח לי את התעודה הוא הבעלים שלה</td><td>לא</td><td>תעודה היא מסמך פומבי שכל אחד יכול להעתיק. את זה משלים הפרוטוקול (<a href="ch10-tls.html#tls-verify">10.8</a>).</td></tr>
 </table></div>
 <p>אם אחת הבדיקות נכשלת, הדפדפן מציג אזהרה (<bdi dir="ltr">Not secure</bdi>). הסיבה יכולה להיות תמימה, למשל תעודה שפג תוקפה, אבל היא יכולה להיות גם התחזות, ומבחוץ אי אפשר להבדיל. באתר שבו מקלידים סיסמה לא ממשיכים.</p>
-
 <h3 id="pki-breach"><span class="sec">10.5</span>ומה אם ה-<bdi dir="ltr">CA</bdi> עצמו נפרץ?</h3>
 <p>מי שגונב מפתח פרטי של <bdi dir="ltr">CA</bdi> יכול להנפיק תעודה על <span class="ltr">google.com</span> עם המפתח הציבורי <strong>שלו</strong>, וכל דפדפן יקבל אותה. זה קרה פעמיים באותה שנה:</p>
 <div class="tbl-wrap"><table>
@@ -176,13 +162,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong><bdi dir="ltr">DigiNotar</bdi></strong> (קיץ 2011)</td><td>הונפקו יותר מ-500 תעודות מזויפות. אחת מהן, על <span class="ltr">google.com</span>, שימשה להאזנה לכ-300 אלף משתמשי <bdi dir="ltr">Gmail</bdi>, כמעט כולם באיראן. הדפדפנים הסירו את החברה מרשימת השורשים.</td></tr>
 </table></div>
 <p><strong>מה עושים אחרי פריצה:</strong> מוצאים את התוקף ומוציאים אותו מהרשת, מבטלים (<bdi dir="ltr">revoke</bdi>) את התעודות שהונפקו, ומנפיקים חדשות. גילוי של תוקף ברשת יכול לקחת חודשים, ולכן מקצרים גם את חיי התעודות: ממרץ 2026 תעודת אתר תקפה עד 200 יום, ממרץ 2027 עד 100, וממרץ 2029 עד 47.</p>
-<div class="box lecture"><div class="box-head"><span>🎙️ מהשיעור (20.12) — <bdi dir="ltr">Chrome</bdi> מפסיק לסמוך על <bdi dir="ltr">P-256</bdi> אצל רשויות</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">Chrome</bdi> מפסיק לסמוך על <bdi dir="ltr">P-256</bdi> אצל רשויות</span></div><div class="kbox-b">
 <p>ב-3.12.2026 הודיעה <bdi dir="ltr">Google</bdi>: מ-15.3.2027 <bdi dir="ltr">Chrome</bdi> ידחה שרשרת שיש בה <strong>רשות מאשרת</strong> (שורש או ביניים) עם מפתח <bdi dir="ltr">ECDSA</bdi> על העקום <bdi dir="ltr">P-256</bdi>. אתר שנחתם בידי רשות כזו צריך תעודה חדשה מרשות עם אלגוריתם אחר. המפתח של האתר עצמו לא נבדק בכלל הזה.</p>
 <p>ההודעה לא מציינת חולשה מסוימת בעקום, ולכן יש סביבה הרבה ניחושים. שימו לב: <bdi dir="ltr">P-256</bdi> הוא לא העקום של ביטקוין, שמשתמש ב-<bdi dir="ltr">secp256k1</bdi> (<a href="ch8.html#btc-keys">8.2</a>).</p>
 <p>זו הדגמה של <strong>גמישות קריפטוגרפית</strong>: מערכת טובה בנויה כך שאפשר להחליף בה אלגוריתם.</p>
 </div></div>
 <div class="keypoint">➡️ עכשיו יש לנו מפתח ציבורי שאפשר לסמוך עליו. איך פותחים איתו שיחה מוצפנת? <a href="ch10-tls.html" style="color:#f2b84b">10ב · TLS</a>.</div>
-
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>הבעיה:</strong> חתימה לא עוזרת אם לא יודעים של מי המפתח הציבורי.</p><p><strong>הפתרון:</strong> תעודה קושרת שם של אתר למפתח ציבורי, ורשות מאשרת חותמת עליה במפתח הפרטי שלה.</p><p><strong>מאיפה מתחיל האמון:</strong> המפתחות של רשויות השורש כבר שמורים בדפדפן או במערכת ההפעלה.</p><p><strong>מה הדפדפן בודק:</strong> כל חתימה בשרשרת, את שם האתר ואת התוקף.</p><p><strong>מה תעודה לא מוכיחה:</strong> שבעל האתר ישר. גם אתר פישינג יכול לקבל תעודה תקינה על הכתובת שלו.</p></div></div>
 <div class="pager"><a class="prev" href="sum-signatures.html"><small>▶ הקודם</small>📌 סיכום: חתימות, Hash ובלוקצ'יין</a><a class="next" href="ch10-tls.html"><small>הבא ◀</small>10ב · <bdi dir="ltr">TLS</bdi>: מתעודה לשיחה מוצפנת</a></div>
 </main>
 </div>

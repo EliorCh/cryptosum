@@ -71,45 +71,36 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <script>(function(){var M={"substitution": "ch1-otp", "xor": "ch1-otp", "xr-p": "ch1-otp", "xr-k": "ch1-otp", "xr-out": "ch1-otp", "otp": "ch1-otp"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
-
-
 <!-- =============================== CHAPTER 1 =============================== -->
-<h2 class="chapter" id="ch1"><span class="num">1א</span>מושגי יסוד וצפנים קלאסיים: אתב״ש, קיסר ואפיני</h2>
-<p class="hook">מי התוקף, מה הוא יודע, ולמה מרחב מפתחות ענק לא מספיק. בעמוד הזה: אוצר המילים של כל הקורס, עקרון קרקהוף, ושלושת הצפנים הקלאסיים הראשונים.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>טקסט גלוי</dt><dd>(<bdi dir="ltr">plaintext</bdi>) ההודעה המקורית, לפני ההצפנה.</dd>
-<dt>טקסט מוצפן</dt><dd>(<bdi dir="ltr">ciphertext</bdi>) מה שעובר בערוץ אחרי ההצפנה.</dd>
-<dt>מפתח</dt><dd>הסוד שקובע איך ההצפנה מתבצעת. בלעדיו אי אפשר לפענח.</dd>
-<dt>עקרון קרקהוף</dt><dd>הכול ציבורי חוץ מהמפתח: האלגוריתם ידוע לתוקף, והביטחון נשען רק על המפתח.</dd>
-<dt>מרחב מפתחות</dt><dd>כל המפתחות האפשריים. כוח גס עובר על כולם.</dd>
-<dt>צופן קיסר</dt><dd>מזיז כל אות ב-<bdi dir="ltr">k</bdi> מקומות באלף-בית. יש רק 25 מפתחות.</dd>
-</dl></div></div>
-<details class="ctx"><summary>📅 מהקורס: תרגיל הבית</summary><p>שאלות מבחן אוהבות כאן הבנה ולא חישוב, למשל „למה ECB שבור?” ו„למה לא משתמשים ב-OTP?”.</p></details>
+<div class="chaprow"><div class="chapnum">פרק 1א · צפנים קלאסיים · חלק 1 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1">מושגי יסוד וצפנים קלאסיים: אתב״ש, קיסר ואפיני</h2>
+<p class="hook">מה זה צופן, מה התוקף יודע, ולמה שלושת הצפנים הראשונים נשברים בקלות.</p><p class="klead"><strong>הצפנה</strong> הופכת <strong>טקסט גלוי</strong> ל<strong>טקסט מוצפן</strong> בעזרת <strong>מפתח</strong> סודי. לפי <strong>עקרון קרקהוף</strong>, האלגוריתם ידוע לכולם, ורק המפתח סודי. לכן השאלה הראשונה על כל צופן היא כמה מפתחות אפשריים יש, וכמה זמן לוקח לנסות את כולם.</p>
+
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטים ו־<bdi dir="ltr">XOR</bdi> (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <h3><span class="sec">1.1</span>התמונה הגדולה: אליס, בוב ואיב</h3>
 <p>שלוש דמויות חוזרות בכל הקורס. <span class="term">Alice</span> שולחת, <span class="term">Bob</span> מקבל, ו־<span class="term">Eve</span> (מלשון <bdi dir="ltr">eavesdropper</bdi> — מצותתת) יושבת על הערוץ ורואה כל מה שעובר בו. הערוץ <strong>לא מאובטח:</strong> אינטרנט, <bdi dir="ltr">Wi-Fi</bdi>, קו טלפון. המטרה: שאיב תראה רק ג׳יבריש.</p>
 <figure>
-<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,sans-serif">
-  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <rect x="20" y="40" width="190" height="170" rx="14" fill="#eef4ff" stroke="#2563eb"/>
-  <text x="115" y="68" text-anchor="middle" font-weight="700" font-size="18" direction="rtl">Alice (שולחת)</text>
-  <rect x="45" y="85" width="140" height="30" rx="6" fill="#fff" stroke="#999"/><text x="115" y="105" text-anchor="middle" font-size="14">Plaintext</text>
-  <text x="115" y="135" text-anchor="middle" font-size="14" fill="#2563eb">Encrypt (🔑)</text>
-  <rect x="45" y="150" width="140" height="30" rx="6" fill="#14213d"/><text x="115" y="170" text-anchor="middle" font-size="14" fill="#fff">Ciphertext</text>
-  <rect x="550" y="40" width="190" height="170" rx="14" fill="#edf8f0" stroke="#15803d"/>
-  <text x="645" y="68" text-anchor="middle" font-weight="700" font-size="18" direction="rtl">Bob (מקבל)</text>
-  <rect x="575" y="85" width="140" height="30" rx="6" fill="#14213d"/><text x="645" y="105" text-anchor="middle" font-size="14" fill="#fff">Ciphertext</text>
-  <text x="645" y="135" text-anchor="middle" font-size="14" fill="#15803d">Decrypt (🔑)</text>
-  <rect x="575" y="150" width="140" height="30" rx="6" fill="#fff" stroke="#999"/><text x="645" y="170" text-anchor="middle" font-size="14">Plaintext</text>
-  <line x1="210" y1="165" x2="545" y2="100" stroke="#14213d" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>
-  <text x="380" y="118" text-anchor="middle" font-size="14" fill="#555" direction="rtl">ערוץ לא מאובטח</text>
-  <circle cx="380" cy="205" r="26" fill="#fde8e8" stroke="#b91c1c"/><text x="380" y="212" text-anchor="middle" font-size="20">👁️</text>
-  <text x="380" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c" direction="rtl">Eve — רואה רק Ciphertext</text>
-  <line x1="380" y1="178" x2="380" y2="140" stroke="#b91c1c" stroke-dasharray="3 4"/>
+<svg font-family="Heebo,sans-serif" viewbox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<rect fill="#eef4ff" height="170" rx="14" stroke="#2563eb" width="190" x="20" y="40"></rect>
+<text direction="rtl" font-size="18" font-weight="700" text-anchor="middle" x="115" y="68">Alice (שולחת)</text>
+<rect fill="#fff" height="30" rx="6" stroke="#999" width="140" x="45" y="85"></rect><text font-size="14" text-anchor="middle" x="115" y="105">Plaintext</text>
+<text fill="#2563eb" font-size="14" text-anchor="middle" x="115" y="135">Encrypt (🔑)</text>
+<rect fill="#14213d" height="30" rx="6" width="140" x="45" y="150"></rect><text fill="#fff" font-size="14" text-anchor="middle" x="115" y="170">Ciphertext</text>
+<rect fill="#edf8f0" height="170" rx="14" stroke="#15803d" width="190" x="550" y="40"></rect>
+<text direction="rtl" font-size="18" font-weight="700" text-anchor="middle" x="645" y="68">Bob (מקבל)</text>
+<rect fill="#14213d" height="30" rx="6" width="140" x="575" y="85"></rect><text fill="#fff" font-size="14" text-anchor="middle" x="645" y="105">Ciphertext</text>
+<text fill="#15803d" font-size="14" text-anchor="middle" x="645" y="135">Decrypt (🔑)</text>
+<rect fill="#fff" height="30" rx="6" stroke="#999" width="140" x="575" y="150"></rect><text font-size="14" text-anchor="middle" x="645" y="170">Plaintext</text>
+<line marker-end="url(#ar)" stroke="#14213d" stroke-dasharray="8 6" stroke-width="2.5" x1="210" x2="545" y1="165" y2="100"></line>
+<text direction="rtl" fill="#555" font-size="14" text-anchor="middle" x="380" y="118">ערוץ לא מאובטח</text>
+<circle cx="380" cy="205" fill="#fde8e8" r="26" stroke="#b91c1c"></circle><text font-size="20" text-anchor="middle" x="380" y="212">👁️</text>
+<text direction="rtl" fill="#b91c1c" font-size="15" font-weight="700" text-anchor="middle" x="380" y="245">Eve — רואה רק Ciphertext</text>
+<line stroke="#b91c1c" stroke-dasharray="3 4" x1="380" x2="380" y1="178" y2="140"></line>
 </svg>
 <figcaption><bdi dir="ltr">Plaintext</bdi> ← הצפנה ← <bdi dir="ltr">Ciphertext</bdi> ← ערוץ ← פענוח ← <bdi dir="ltr">Plaintext</bdi></figcaption>
 </figure>
-<div class="box theory"><div class="box-head">📘 מה בעצם רוצים להשיג? שלוש מטרות</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה בעצם רוצים להשיג? שלוש מטרות</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>מטרה</th><th>השאלה שהיא עונה עליה</th><th>איפה תפגוש אותה</th></tr>
 <tr><td><strong>סודיות</strong> (<span class="term">confidentiality</span>)</td><td>האם איב יכולה <em>לקרוא</em> את ההודעה?</td><td>כל צופן: קיסר, <bdi dir="ltr">AES, RSA</bdi>.</td></tr>
@@ -118,10 +109,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>אי־הכחשה</strong> (<span class="term">non-repudiation</span>)</td><td>האם השולח יכול לטעון אחר כך "לא אני שלחתי"?</td><td>חתימות דיגיטליות (פרק 6).</td></tr>
 <tr><td><strong>זמינות</strong> (<span class="term">availability</span>)</td><td>האם המערכת זמינה למשתמשים הלגיטימיים?</td><td>התקפות מניעת שירות (<bdi dir="ltr">DoS</bdi>), למשל דרך זיוף חתימות (6.9).</td></tr>
 </table></div>
-<p><strong>משולש <bdi dir="ltr">CIA</bdi>:</strong> בשיעור של 15.11 המרצה הציג את הראשי התיבות המקובלים בתעשייה — <span class="term">Confidentiality, Integrity, Availability</span> (סודיות, שלמות, זמינות). אימות ואי־הכחשה הם תכונות שמשלימות אותו, ויופיעו בחתימות דיגיטליות.</p>
+<p><strong>משולש <bdi dir="ltr">CIA</bdi>:</strong> בתעשייה מקובלים ראשי התיבות <bdi dir="ltr">Confidentiality, Integrity, Availability</bdi>, כלומר סודיות, שלמות וזמינות. אימות ואי-הכחשה משלימים אותן, ויופיעו בחתימות דיגיטליות.</p>
 <p>שימו לב: הצפנה לבדה נותנת רק סודיות. חלק גדול מההתקפות בקורס מנצלות בדיוק את הפער הזה — ההודעה סודית, אבל אפשר לשנות אותה או להתחזות לשולח.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 מילון מונחים בסיסי</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מילון מונחים בסיסי</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>מונח</th><th>אנגלית</th><th>משמעות</th></tr>
 <tr><td>טקסט גלוי</td><td class="mono">Plaintext (P / M)</td><td>ההודעה המקורית, הקריאה.</td></tr>
@@ -132,27 +123,20 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>אסימטרי</td><td class="mono">Asymmetric</td><td>זוג מפתחות: בהצפנה — ציבורי להצפנה, פרטי לפענוח (<bdi dir="ltr">RSA</bdi>, פרק 2). בחתימה דיגיטלית הכיוון הפוך — חותמים בפרטי ומאמתים בציבורי (פרק 6).</td></tr>
 </table></div>
 </div></div>
-
 <h3 id="kerckhoffs"><span class="sec">1.2</span>עקרון קרקהוף (<bdi dir="ltr">Kerckhoffs, 1883</bdi>)</h3>
-<div class="box formula"><div class="box-head">📐 העיקרון</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>העיקרון</span></div><div class="kbox-b">
 <p>מערכת הצפנה צריכה להיות בטוחה <strong>גם אם כל פרטיה ידועים לתוקף — חוץ מהמפתח.</strong></p>
 </div></div>
 <p><strong>למה זה הגיוני?</strong> אלגוריתם מוטמע באלפי מכשירים ותוכנות — מישהו בסוף יפרק אחד מהם וישחזר אותו. לעומת זאת מפתח הוא רק מספר, וקל להחליף אותו אם הוא דלף. לכן מתכננים כך שהדליפה ה"צפויה" (האלגוריתם) לא תזיק, וכל הסוד מרוכז בדבר שקל להגן עליו ולהחליף (המפתח).</p>
-<div class="cards">
-<div class="card"><div class="ic">✅</div><b>תכנון נכון</b>הביטחון נשען רק על המפתח הסודי. את האלגוריתם אפשר לפרסם בקוד פתוח.</div>
-<div class="card"><div class="ic">🔬</div><b>ביקורת עמיתים</b>אלגוריתם ציבורי נבדק על ידי אלפי קריפטוגרפים, כך שבאגים מתגלים מוקדם.</div>
-<div class="card"><div class="ic">🚫</div><b>ביטחון באמצעות הסתרה</b>הסתרת האלגוריתם (<span class="term">security by obscurity</span>) אינה תחליף למפתח חזק. ברגע שהאלגוריתם דולף — הכול נשבר.</div>
-<div class="card"><div class="ic">🌍</div><b>בעולם האמיתי</b><span class="term">AES, RSA, ChaCha20</span> — כולם ציבוריים לחלוטין, וזה בדיוק מה שנותן בהם אמון.</div>
-</div>
+<ul><li><strong>תכנון נכון:</strong> הביטחון נשען רק על המפתח הסודי. את האלגוריתם אפשר לפרסם בקוד פתוח.</li><li><strong>ביקורת עמיתים:</strong> אלגוריתם ציבורי נבדק על ידי אלפי קריפטוגרפים, כך שבאגים מתגלים מוקדם.</li><li><strong>ביטחון באמצעות הסתרה:</strong> הסתרת האלגוריתם (<span class="term">security by obscurity</span>) אינה תחליף למפתח חזק. ברגע שהאלגוריתם דולף — הכול נשבר.</li><li><strong>בעולם האמיתי:</strong> <span class="term">AES, RSA, ChaCha20</span> — כולם ציבוריים לחלוטין, וזה בדיוק מה שנותן בהם אמון.</li></ul>
 <div class="keypoint">💡 <b>משפט למבחן:</b> אם הביטחון של מערכת תלוי בכך שהתוקף לא יודע <em>איך</em> היא עובדת — היא מתוכננת לא נכון.</div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה לא כדאי להמציא צופן לבד</div><div class="box-body">
-<p>המרצה הציע ניסוי מחשבתי: "מי שכותב תוך ארבע שעות אלגוריתם הצפנה מאובטח מקבל 100 אלף דולר". הרבה יחשבו שהאלגוריתם שלהם מצוין — ומספר האלגוריתמים הטובים שיצאו יהיה כנראה אפס. גם כשמומחים גדולים מציעים אלגוריתמים חדשים, רבים מהם נשברים כשכל העולם מנסה לתקוף אותם.</p>
+<div class="kbox theory"><div class="kbox-h"><span>למה לא כדאי להמציא צופן לבד</span></div><div class="kbox-b">
+<p>כמעט כל אלגוריתם שאדם אחד ממציא בכמה שעות נשבר. גם כשמומחים גדולים מציעים אלגוריתמים חדשים, רבים מהם נשברים כשכל העולם מנסה לתקוף אותם.</p>
 <p><strong>הנקודה החשובה:</strong> לרוב האלגוריתמים בשימוש <strong>אין הוכחה</strong> שהם בטוחים. סומכים עליהם כי הם פורסמו, הרבה אנשים ניסו לשבור אותם, ואף אחד עדיין לא הצליח. זו בדיוק הסיבה שעקרון קרקהוף דורש אלגוריתם ציבורי.</p>
 </div></div>
 <h3 id="atbash"><span class="sec">1.3</span>הצופן העתיק ביותר: אתב״ש</h3>
 <p>האות הראשונה מוחלפת באחרונה, השנייה בלפני־אחרונה, וכן הלאה. בעברית: א↔ת, ב↔ש, ג↔ר… ומכאן השם <strong>את־בש</strong>. באנגלית: <span class="ltr">A↔Z, B↔Y, C↔X</span>.</p>
-<div class="box example"><div class="box-head">✏️ דוגמה מהתנ״ך — ירמיהו כ״ה, כ״ו</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה מהתנ״ך — ירמיהו כ״ה, כ״ו</span></div><div class="kbox-b">
 <p>"וּמֶלֶךְ <strong>שֵׁשַׁךְ</strong> יִשְׁתֶּה אַחֲרֵיהֶם" — <strong>ששך</strong> הוא <strong>בבל</strong> בצופן אתב״ש:</p>
 <div class="tbl-wrap"><table>
 <tr><th>בבל</th><td>ב</td><td>ב</td><td>ל</td></tr>
@@ -160,69 +144,64 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <p>ב↔ש כי ב׳ היא השנייה מההתחלה ו־ש׳ השנייה מהסוף; ל↔כ כי שתיהן ה־11 מכל צד.</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ למה זה צופן חלש</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>למה זה צופן חלש</span></div><div class="kbox-b">
 <p><strong>המפתח הוא האלגוריתם.</strong> אין שום סוד מעבר לשיטה עצמה — מי שמכיר את השיטה מפענח מיד. זו בדיוק הפרה של עקרון קרקהוף.</p>
 </div></div>
-
 <h3 id="caesar"><span class="sec">1.4</span>צופן קיסר (<bdi dir="ltr">Caesar</bdi>)</h3>
 <p>מזיזים כל אות במספר קבוע של מקומות באלף־בית. המפתח הוא גודל ההזזה <span class="ltr">k</span> (קיסר השתמש ב־3).</p>
-<div class="box formula"><div class="box-head">📐 נוסחה <span class="ltr">(A=0, B=1, …, Z=25)</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>נוסחה <span class="ltr">(A=0, B=1, …, Z=25)</span></span></div><div class="kbox-b">
 $$C = (P + k) \bmod 26 \qquad\qquad P = (C - k) \bmod 26$$
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה עם <bdi dir="ltr">k=3</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה עם <bdi dir="ltr">k=3</bdi></span></div><div class="kbox-b">
 <p class="mathline"><span class="ltr">HELLO WORLD → KHOOR ZRUOG</span></p>
 <p>למשל <span class="ltr">H=7 → 7+3=10 = K</span>, ו־<span class="ltr">W=22 → 25 = Z</span>. מה עם <span class="ltr">Y</span>? <span class="ltr">24+3 = 27 mod 26 = 1 = B</span> — כאן נכנס המודולו ("גלגול" חזרה להתחלה).</p>
 </div></div>
 <div class="lab"><h5>מעבדה: צופן קיסר + תקיפת כוח גס</h5>
-<div class="row"><label>טקסט <input id="cz-in" class="wide" value="HELLO WORLD"></label><label>הזזה <bdi dir="ltr">k</bdi> <input id="cz-k" type="number" value="3" min="0" max="25"></label>
+<div class="row"><label>טקסט <input class="wide" id="cz-in" value="HELLO WORLD"/></label><label>הזזה <bdi dir="ltr">k</bdi> <input id="cz-k" max="25" min="0" type="number" value="3"/></label>
 <button onclick="caesarRun()">הצפן</button><button class="ghost" onclick="caesarBrute()">נסה את כל 25 המפתחות</button></div>
 <div class="out" id="cz-out"></div></div>
 <div class="tbl-wrap"><table>
 <tr><th>🔑 מרחב מפתחות</th><th>⚡ כוח גס</th><th>📊 חולשה</th></tr>
 <tr><td>רק 25 מפתחות אפשריים (הזזה 1–25).</td><td><strong>כוח גס</strong> (<span class="term">brute force</span>) פירושו לנסות כל מפתח אפשרי עד שיוצא טקסט הגיוני. כאן זה 25 ניסיונות — שבריר שנייה (נסה במעבדה למעלה).</td><td>כל אות מוזזת באותו מרחק, כך שהאות הנפוצה ביותר בטקסט המוצפן היא כנראה <span class="ltr">E</span> המוזזת — ומזה מקבלים את <bdi dir="ltr">k</bdi> מיד.</td></tr>
 </table></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — תרגיל הפענוח מהלוח</div><div class="box-body">
-<p>בשיעור הראשון המרצה כתב על הלוח טקסט מוצפן בקיסר עם <span class="ltr">k = 3</span>, והכיתה פענחה אותו בהזזה של <span class="ltr">−3</span>:</p>
+<div class="kbox theory"><div class="kbox-h"><span>תרגיל: פענחו את ההודעה</span></div><div class="kbox-b">
+<p>הטקסט הזה הוצפן בצופן קיסר עם <span class="ltr" style="white-space:nowrap">k = 3</span>. מה ההודעה?</p>
 <p class="mathline"><span class="ltr">ZHOFRPH WR FUBSWR FRXUVH</span></p>
-<details class="reveal"><summary>פתרון</summary><div><p class="mathline"><span class="ltr">WELCOME TO CRYPTO COURSE</span></p><p>נסו במעבדה למעלה: הדביקו את הטקסט המוצפן ולחצו על "נסה את כל 25 המפתחות" — שורה <span class="ltr">k = 3</span> היא היחידה שנקראת.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p class="mathline"><span class="ltr">WELCOME TO CRYPTO COURSE</span></p><p>נסו במעבדה למעלה: הדביקו את הטקסט המוצפן ולחצו על "נסה את כל 25 המפתחות" — שורה <span class="ltr">k = 3</span> היא היחידה שנקראת.</p></div></details>
 </div></div>
-<h3 id="affine"><span class="sec">1.4ב</span>צופן אפיני — ניסיון לשפר את קיסר (מהשיעור)</h3>
-<p>הצופן הזה לא מופיע בשקפים — המרצה פיתח אותו בכיתה כדי להראות שגם "שיפור" של קיסר עדיין נשבר. הרעיון: במקום רק להזיז, גם <strong>לכפול</strong> במספר. המפתח הוא זוג <span class="ltr">(a, b)</span>:</p>
-<div class="box formula"><div class="box-head">📐 הצפנה ופענוח (<bdi dir="ltr">A=0</bdi>, …, <bdi dir="ltr">Z=25</bdi>)</div><div class="box-body">
+<h3 id="affine"><span class="sec">1.4ב</span>צופן אפיני: ניסיון לשפר את קיסר</h3>
+<p>הרעיון: במקום רק להזיז, גם <strong>לכפול</strong> במספר. כך יש יותר מפתחות, אבל גם הצופן הזה נשבר. המפתח הוא זוג <span class="ltr" style="white-space:nowrap">(a, b)</span>:</p>
+<div class="kbox formula"><div class="kbox-h"><span>הצפנה ופענוח (<bdi dir="ltr">A=0</bdi>, …, <bdi dir="ltr">Z=25</bdi>)</span></div><div class="kbox-b">
 $$C = (a \cdot M + b) \bmod 26$$
 $$M = a^{-1} \cdot (C - b) \bmod 26$$
 <p>בפענוח אי אפשר "לחלק ב־<bdi dir="ltr">a</bdi>" — בעולם מודולו מכפילים בהופכי <span class="ltr">a⁻¹</span> (ראו <a href="ch0.html#notation">טבלת הסימונים</a>). קיסר הוא בדיוק המקרה <span class="ltr">a = 1</span>.</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ לא כל <bdi dir="ltr">a</bdi> מותר</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>לא כל <bdi dir="ltr">a</bdi> מותר</span></div><div class="kbox-b">
 <p>כדי שיהיה <span class="ltr">a⁻¹</span>, צריך <span class="ltr">gcd(a, 26) = 1</span>. מכיוון ש־<span class="ltr">26 = 2 · 13</span>, נפסלים כל הזוגיים ו־13. נשארים 12 ערכים:</p>
 <p class="mathline"><span class="ltr">a ∈ {1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25}</span></p>
 <p>למה זה חשוב? עם <bdi dir="ltr">a</bdi> זוגי, למשל <span class="ltr">a = 2</span>, גם <bdi dir="ltr">A</bdi> (0) וגם <bdi dir="ltr">N</bdi> (13) מוצפנות לאותה אות (<span class="ltr">2·0 = 0</span>, <span class="ltr">2·13 = 26 ≡ 0</span>) — ואז אי אפשר לפענח.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מהשיעור: <span class="ltr">a = 5, b = 17</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: <span class="ltr">a = 5, b = 17</span></span></div><div class="kbox-b">
 <p><strong>הצפנת <bdi dir="ltr">B</bdi></strong> (B = 1):</p>
 <p class="mathline"><span class="ltr">5 · 1 + 17 = 22 → W</span></p>
 <p><strong>הופכי:</strong> <span class="ltr">5⁻¹ mod 26 = 21</span>, כי <span class="ltr">5 · 21 = 105 = 4 · 26 + 1</span>.</p>
 <p><strong>פענוח <bdi dir="ltr">W</bdi></strong> (W = 22):</p>
 <p class="mathline"><span class="ltr">21 · (22 − 17) = 105 ≡ 1 → B ✓</span></p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 כמה מפתחות יש?</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>כמה מפתחות יש?</span></div><div class="kbox-b">
 <p>12 אפשרויות ל־<bdi dir="ltr">a</bdi> כפול 26 אפשרויות ל־<bdi dir="ltr">b</bdi>:</p>
 <p class="mathline"><span class="ltr">|K| = 12 · 26 = 312</span></p>
-<p>עדיין שבריר שנייה לכוח גס. המסקנה של המרצה: כל "תעלול" כזה שמגדיל קצת את מרחב המפתחות עדיין משאיר מספר סופי וקטן של אפשרויות — וזה מה שמוביל לרעיון הבא: להחליף כל אות באות שרירותית.</p>
+<p>עדיין שבריר שנייה לכוח גס. גם תוספת כזו למרחב המפתחות משאירה מעט מאוד אפשרויות. מכאן מגיע הרעיון הבא: להחליף כל אות באות שרירותית.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: צופן אפיני</h5>
-<div class="row"><label>טקסט <input id="af-in" class="wide" value="HELLO"></label><label>a <input id="af-a" type="number" value="5"></label><label>b <input id="af-b" type="number" value="17"></label><button onclick="affineRun()">הצפן ופענח</button></div>
+<div class="row"><label>טקסט <input class="wide" id="af-in" value="HELLO"/></label><label>a <input id="af-a" type="number" value="5"/></label><label>b <input id="af-b" type="number" value="17"/></label><button onclick="affineRun()">הצפן ופענח</button></div>
 <div id="af-out"></div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>שלוש המטרות: סודיות, שלמות ואימות.</li>
 <li>באתב״ש אין מפתח: השיטה עצמה היא הסוד, וזה בדיוק מה שקרקהוף פוסל.</li>
 <li>קיסר נשבר בכוח גס מיידי: 25 מפתחות בלבד.</li>
 <li>בצופן אפיני לא כל <bdi dir="ltr">a</bdi> מותר: <bdi dir="ltr">a</bdi> חייב להיות זר ל-26, אחרת אי אפשר לפענח.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch0.html"><small>▶ הקודם</small>0 · ידע מקדים וסימונים</a><a class="next" href="ch1-otp.html"><small>הבא ◀</small>1ב · החלפה, XOR ופנקס חד-פעמי</a></div>
 </main>
 </div>

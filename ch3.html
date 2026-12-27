@@ -69,52 +69,42 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"cyclic": "ch3-dh", "cyc-svg": "ch3-dh", "gr-p": "ch3-dh", "gr-out": "ch3-dh", "dh": "ch3-dh", "dh-p": "ch3-dh", "dh-g": "ch3-dh", "dh-a": "ch3-dh", "dh-b": "ch3-dh", "dh-out": "ch3-dh"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 3 =============================== -->
-<h2 class="chapter" id="ch3"><span class="num">3א</span>חבורות סופיות וסדר של איבר</h2>
-<p class="hook">לפני <bdi dir="ltr">Diffie-Hellman</bdi> צריך כמה מושגים מתורת החבורות: מה זו חבורה, מה זה סדר של איבר, ולמה הסדר תמיד מחלק את גודל החבורה.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>חבורה</dt><dd>קבוצה עם פעולה שמקיימת סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר.</dd>
-<dt>חבורה אבלית</dt><dd>חבורה שבה הפעולה גם קומוטטיבית.</dd>
-<dt>סדר של איבר</dt><dd>החזקה הקטנה ביותר של האיבר שנותנת את האיבר הנייטרלי.</dd>
-<dt>משפט לגראנז׳</dt><dd>הסדר של כל איבר מחלק את גודל החבורה.</dd>
-</dl></div></div>
-<details class="ctx"><summary>📅 מהקורס: תרגיל הבית</summary><p>שאלה 3 בתרגיל היא בדיוק פרוטוקול Diffie-Hellman עם מספרים קטנים.</p></details>
+<div class="chaprow"><div class="chapnum">פרק 3א · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 3 · תרגיל בית 1</p></div><h2 class="chapter" id="ch3">חבורות סופיות וסדר של איבר</h2>
+<p class="hook">המושגים שצריך כדי להבין איך שני אנשים מייצרים מפתח משותף מול מי שמקשיב.</p><p class="klead"><strong>חבורה</strong> היא קבוצה עם פעולה שאפשר לבטל: לכל איבר יש הופכי. <strong>הסדר</strong> של איבר הוא כמה פעמים צריך להפעיל אותו על עצמו עד שמקבלים 1. לפי <strong>משפט לגראנז׳</strong>, הסדר מחלק את גודל החבורה, ולכן יש מעט אפשרויות לבדוק.</p>
+
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> מודולו (<a href="ch2.html#modulo">2.2</a>), <span class="ltr">Zp*</span> (<a href="ch2.html#groups-zm">2.3</a>), אוקלידס המורחב (<a href="ch2-euler.html#eea">2.5</a>), φ ואוילר (<a href="ch2-euler.html#phi">2.6–2.7</a>), ריבוע וכפל (<a href="ch2-sam.html#sam">2.12</a>).</div>
 <h3><span class="sec">3.1</span>היסטוריה</h3>
-<div class="cards">
-<div class="card"><div class="ic">🏷️</div><b>1976 — המצאה פומבית</b>וויטפילד דיפי ומרטין הלמן, סטנפורד: <span class="term">"New Directions in Cryptography"</span>. פרוטוקול החלפת המפתחות הציבורי הראשון. גם ראלף מרקל תרם לרעיון.</div>
-<div class="card"><div class="ic">🇬🇧</div><b>1974 — המצאה סודית</b>מלקולם וויליאמסון ב־<bdi dir="ltr">GCHQ</bdi> פיתח את אותו רעיון באופן עצמאי. מסווג עד 1997.</div>
-<div class="card"><div class="ic">📰</div><b>היום</b><bdi dir="ltr">DH</bdi> ב־<span class="ltr">Zp*</span>: <bdi dir="ltr">p</bdi> של 2,048 ביט לפחות (מומלץ 3,072). <span class="term">ECDH</span>: כ־256 ביט לאותו ביטחון. בשימוש ב־<bdi dir="ltr">TLS, SSH, Signal, WhatsApp, iMessage</bdi>.</div>
-</div>
-
+<ul><li><strong>1976 — המצאה פומבית:</strong> וויטפילד דיפי ומרטין הלמן, סטנפורד: <span class="term">"New Directions in Cryptography"</span>. פרוטוקול החלפת המפתחות הציבורי הראשון. גם ראלף מרקל תרם לרעיון.</li><li><strong>1974 — המצאה סודית:</strong> מלקולם וויליאמסון ב־<bdi dir="ltr">GCHQ</bdi> פיתח את אותו רעיון באופן עצמאי. מסווג עד 1997.</li><li><strong>היום:</strong> <bdi dir="ltr">DH</bdi> ב־<span class="ltr">Zp*</span>: <bdi dir="ltr">p</bdi> של 2,048 ביט לפחות (מומלץ 3,072). <span class="term">ECDH</span>: כ־256 ביט לאותו ביטחון. בשימוש ב־<bdi dir="ltr">TLS, SSH, Signal, WhatsApp, iMessage</bdi>.</li></ul>
 <h3><span class="sec">3.2</span>אנלוגיית הצבעים</h3>
 <p>האינטואיציה: <strong>לערבב צבעים קל, להפריד אותם בחזרה קשה מאוד.</strong></p>
 <figure>
-<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="Heebo,sans-serif" font-size="14">
-  <text x="160" y="26" text-anchor="middle" font-weight="700" font-size="17">Alice</text>
-  <text x="600" y="26" text-anchor="middle" font-weight="700" font-size="17">Bob</text>
-  <text x="380" y="26" text-anchor="middle" font-weight="700" font-size="17" fill="#b91c1c" direction="rtl">Eve רואה</text>
-  <!-- step1 -->
-  <text x="20" y="66" font-size="13" fill="#555" direction="rtl" text-anchor="start">1</text>
-  <circle cx="160" cy="62" r="20" fill="#f6e27a" stroke="#555"/><circle cx="600" cy="62" r="20" fill="#f6e27a" stroke="#555"/><circle cx="380" cy="62" r="20" fill="#f6e27a" stroke="#555"/>
-  <text x="380" y="98" text-anchor="middle" direction="rtl">צבע משותף ציבורי (p, g)</text>
-  <!-- step2 -->
-  <circle cx="110" cy="140" r="18" fill="#e4572e" stroke="#555"/><text x="110" y="176" text-anchor="middle" direction="rtl">סוד a</text>
-  <circle cx="650" cy="140" r="18" fill="#2e86de" stroke="#555"/><text x="650" y="176" text-anchor="middle" direction="rtl">סוד b</text>
-  <circle cx="200" cy="140" r="20" fill="#f0a04b" stroke="#555"/><text x="200" y="176" text-anchor="middle">A = gᵃ</text>
-  <circle cx="560" cy="140" r="20" fill="#8fc49b" stroke="#555"/><text x="560" y="176" text-anchor="middle">B = gᵇ</text>
-  <!-- exchange -->
-  <path d="M222 140 C 330 120, 430 120, 538 200" stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
-  <path d="M538 140 C 430 120, 330 120, 222 200" stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
-  <defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <circle cx="360" cy="175" r="16" fill="#f0a04b" stroke="#555"/><circle cx="400" cy="175" r="16" fill="#8fc49b" stroke="#555"/>
-  <text x="380" y="214" text-anchor="middle" direction="rtl" fill="#b91c1c">שתי התערובות — אבל לא את הסודות</text>
-  <!-- step3 -->
-  <circle cx="200" cy="230" r="20" fill="#8fc49b" stroke="#555"/><text x="236" y="236">+</text><circle cx="270" cy="230" r="16" fill="#e4572e" stroke="#555"/>
-  <circle cx="560" cy="230" r="20" fill="#f0a04b" stroke="#555"/><text x="516" y="236">+</text><circle cx="490" cy="230" r="16" fill="#2e86de" stroke="#555"/>
-  <circle cx="200" cy="300" r="26" fill="#8a6a3b" stroke="#222" stroke-width="2"/><circle cx="560" cy="300" r="26" fill="#8a6a3b" stroke="#222" stroke-width="2"/>
-  <text x="380" y="296" text-anchor="middle" font-weight="700" direction="rtl">אותו צבע סופי לשניהם</text>
-  <text x="380" y="320" text-anchor="middle">K = gᵃᵇ mod p</text>
-  <path d="M200 252 V272" stroke="#555" marker-end="url(#ar4)"/><path d="M560 252 V272" stroke="#555" marker-end="url(#ar4)"/>
+<svg font-family="Heebo,sans-serif" font-size="14" viewbox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
+<text font-size="17" font-weight="700" text-anchor="middle" x="160" y="26">Alice</text>
+<text font-size="17" font-weight="700" text-anchor="middle" x="600" y="26">Bob</text>
+<text direction="rtl" fill="#b91c1c" font-size="17" font-weight="700" text-anchor="middle" x="380" y="26">Eve רואה</text>
+<!-- step1 -->
+<text direction="rtl" fill="#555" font-size="13" text-anchor="start" x="20" y="66">1</text>
+<circle cx="160" cy="62" fill="#f6e27a" r="20" stroke="#555"></circle><circle cx="600" cy="62" fill="#f6e27a" r="20" stroke="#555"></circle><circle cx="380" cy="62" fill="#f6e27a" r="20" stroke="#555"></circle>
+<text direction="rtl" text-anchor="middle" x="380" y="98">צבע משותף ציבורי (p, g)</text>
+<!-- step2 -->
+<circle cx="110" cy="140" fill="#e4572e" r="18" stroke="#555"></circle><text direction="rtl" text-anchor="middle" x="110" y="176">סוד a</text>
+<circle cx="650" cy="140" fill="#2e86de" r="18" stroke="#555"></circle><text direction="rtl" text-anchor="middle" x="650" y="176">סוד b</text>
+<circle cx="200" cy="140" fill="#f0a04b" r="20" stroke="#555"></circle><text text-anchor="middle" x="200" y="176">A = gᵃ</text>
+<circle cx="560" cy="140" fill="#8fc49b" r="20" stroke="#555"></circle><text text-anchor="middle" x="560" y="176">B = gᵇ</text>
+<!-- exchange -->
+<path d="M222 140 C 330 120, 430 120, 538 200" fill="none" marker-end="url(#ar4)" stroke="#14213d" stroke-width="2"></path>
+<path d="M538 140 C 430 120, 330 120, 222 200" fill="none" marker-end="url(#ar4)" stroke="#14213d" stroke-width="2"></path>
+<defs><marker id="ar4" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<circle cx="360" cy="175" fill="#f0a04b" r="16" stroke="#555"></circle><circle cx="400" cy="175" fill="#8fc49b" r="16" stroke="#555"></circle>
+<text direction="rtl" fill="#b91c1c" text-anchor="middle" x="380" y="214">שתי התערובות — אבל לא את הסודות</text>
+<!-- step3 -->
+<circle cx="200" cy="230" fill="#8fc49b" r="20" stroke="#555"></circle><text x="236" y="236">+</text><circle cx="270" cy="230" fill="#e4572e" r="16" stroke="#555"></circle>
+<circle cx="560" cy="230" fill="#f0a04b" r="20" stroke="#555"></circle><text x="516" y="236">+</text><circle cx="490" cy="230" fill="#2e86de" r="16" stroke="#555"></circle>
+<circle cx="200" cy="300" fill="#8a6a3b" r="26" stroke="#222" stroke-width="2"></circle><circle cx="560" cy="300" fill="#8a6a3b" r="26" stroke="#222" stroke-width="2"></circle>
+<text direction="rtl" font-weight="700" text-anchor="middle" x="380" y="296">אותו צבע סופי לשניהם</text>
+<text text-anchor="middle" x="380" y="320">K = gᵃᵇ mod p</text>
+<path d="M200 252 V272" marker-end="url(#ar4)" stroke="#555"></path><path d="M560 252 V272" marker-end="url(#ar4)" stroke="#555"></path>
 </svg>
 <figcaption>שלב 1: צבע משותף ציבורי · שלב 2: כל צד מוסיף סוד ושולח את התערובת · שלב 3: כל צד מוסיף את הסוד שלו לתערובת של השני.</figcaption>
 </figure>
@@ -126,9 +116,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>הצבע הסופי המשותף</td><td class="num">K = Bᵃ = Aᵇ = gᵃᵇ mod p</td></tr>
 <tr><td>"קשה להפריד צבעים"</td><td>קשה לחלץ את <bdi dir="ltr">a</bdi> מתוך <span class="ltr">gᵃ mod p</span> — בעיית הלוג הדיסקרטי</td></tr>
 </table></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — ניסיון ראשון שנכשל: "<bdi dir="ltr">Diffie-Hellman</bdi> עם חיבור"</div><div class="box-body">
-<p>לפני המתמטיקה המרצה בנה בכיתה גרסה עם חיבור רגיל, כדי להראות למה צריך משהו קשה יותר:</p>
+<div class="kbox theory"><div class="kbox-h"><span>למה חיבור רגיל לא מספיק</span></div><div class="kbox-b">
+<p>ננסה לבנות את הפרוטוקול עם חיבור רגיל, כדי לראות למה צריך פעולה קשה יותר:</p>
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>אליס</th><th>ערוץ (איב רואה)</th><th>בוב</th></tr>
 <tr><td>ציבורי</td><td colspan="3" style="text-align:center">המספר המשותף 3</td></tr>
@@ -139,10 +128,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>שניהם הגיעו ל־14 — אבל איב רואה 3 ו־10 ופשוט מחסרת: <span class="ltr">10 − 3 = 7</span>, הסוד של אליס. משם <span class="ltr">7 + 7 = 14</span>. מספיקה לה הודעה אחת.</p>
 <p><strong>המסקנה:</strong> הפעולה צריכה להיות כזו שקל לחשב אותה אבל <strong>קשה להפוך</strong> — כמו ערבוב צבעים. חיבור קל להפוך (חיסור). חזקה מודולו <bdi dir="ltr">p</bdi> קשה להפוך — זה ה־<bdi dir="ltr">DLP</bdi>. ובשביל זה צריך את תורת החבורות שבסעיף הבא.</p>
 </div></div>
-
 <h3 id="groups"><span class="sec">3.3</span>חבורות סופיות</h3>
 <p><strong>למה פתאום תורת החבורות?</strong> בפרוטוקול <bdi dir="ltr">Diffie-Hellman</bdi> (3.6) שני הצדדים מעלים מספר בחזקה מודולו <bdi dir="ltr">p</bdi>. כדי שזה יעבוד וגם יהיה בטוח צריך לוודא שלושה דברים: שהחישוב תמיד נשאר בתוך קבוצה מוגדרת, שאפשר "לחזור אחורה" (הופכיים), ושהחזקות של המספר שבחרנו מכסות הרבה ערכים ולא מעט מאוד. מושגי החבורה, הסדר והיוצר הם בדיוק הכלים לבדוק את זה.</p>
-<div class="box formula"><div class="box-head">📐 הגדרה: חבורה <span class="ltr">(G, ∘)</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הגדרה: חבורה <span class="ltr">(G, ∘)</span></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>תכונה</th><th>נוסחה</th></tr>
 <tr><td class="num">1</td><td>סגירות</td><td class="num">a ∘ b = c ∈ G</td></tr>
@@ -160,7 +148,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>קומוטטיביות:</strong> <span class="ltr">3 · 5 = 5 · 3</span> — כפל רגיל, אז החבורה אבלית.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-head">✏️ האם <span class="ltr">(Z9, ×)</span> חבורה?</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>האם <span class="ltr">(Z9, ×)</span> חבורה?</span></div><div class="kbox-b">
 <p><strong>לא.</strong> הבעיה היא תכונה 4 — לא לכל איבר יש הופכי:</p>
 <ul>
 <li><span class="ltr">gcd(3, 9) = 3 ≠ 1</span> ← ל־3 אין הופכי (כל הכפולות של 3 מודולו 9 הן 0, 3, 6 — אף פעם 1).</li>
@@ -171,13 +159,12 @@ $$\mathbb{Z}_9^* = \{x \in \mathbb{Z}_9 : \gcd(x, 9) = 1\} = \{1, 2, 4, 5, 7, 8\
 <p>זו כן חבורה כפלית (גודלה <span class="ltr">φ(9) = 6</span>). הופכיים: <span class="ltr">2·5 = 10 ≡ 1</span>, <span class="ltr">4·7 = 28 ≡ 1</span>, <span class="ltr">8·8 = 64 ≡ 1</span>.</p>
 </div></div>
 <div class="keypoint">💡 <b>הכלל הכללי:</b> <span class="ltr">Zp*</span> עם <bdi dir="ltr">p</bdi> ראשוני היא תמיד חבורה כפלית, כי כל <span class="ltr">1 … p−1</span> זרים ל־<bdi dir="ltr">p</bdi>.</div>
-
 <h3 id="order"><span class="sec">3.4</span>סדר של איבר</h3>
-<div class="box formula"><div class="box-head">📐 הגדרה</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הגדרה</span></div><div class="kbox-b">
 <p>הסדר של <bdi dir="ltr">a</bdi> הוא החזקה החיובית <strong>הקטנה ביותר</strong> שנותנת 1:</p>
-$$\operatorname{ord}(a) = \min\{\, k > 0 : a^k \equiv 1 \pmod p \,\}$$
+$$\operatorname{ord}(a) = \min\{\, k &gt; 0 : a^k \equiv 1 \pmod p \,\}$$
 </div></div>
-<div class="box example"><div class="box-head">✏️ חזקות של 3 ב־<span class="ltr">Z11*</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>חזקות של 3 ב־<span class="ltr">Z11*</span></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th class="num">k</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
 <tr><th class="num">3ᵏ mod 11</th><td class="num">3</td><td class="num">9</td><td class="num">5</td><td class="num">4</td><td class="num" style="background:#fff3cf;font-weight:700">1</td><td class="num">3</td><td class="num">9</td></tr>
@@ -185,19 +172,16 @@ $$\operatorname{ord}(a) = \min\{\, k > 0 : a^k \equiv 1 \pmod p \,\}$$
 <p>מחשבים כל חזקה מהקודמת: <span class="ltr">3³ = 9 · 3 = 27 ≡ 5</span>, <span class="ltr">3⁴ = 5 · 3 = 15 ≡ 4</span>, <span class="ltr">3⁵ = 4 · 3 = 12 ≡ 1</span>.</p>
 <p>החזקה הראשונה שנותנת 1 היא 5, לכן <span class="ltr">ord(3) = 5</span>. מכאן והלאה הסדרה חוזרת במחזור של 5 — היא "מבקרת" רק ב־5 מתוך 10 האיברים.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 משפט לגראנז׳</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט לגראנז׳</span></div><div class="kbox-b">
 <p>הסדר של כל איבר <strong>מחלק</strong> את גודל החבורה. ב־<span class="ltr">Z11*</span> הגודל 10, לכן הסדרים האפשריים הם רק 1, 2, 5, 10. ואכן <span class="ltr">ord(3) = 5</span> ו־5 מחלק את 10 ✓.</p>
 <p><strong>אינטואיציה:</strong> החזקות של <bdi dir="ltr">a</bdi> חוזרות על עצמן במחזור באורך <span class="ltr">ord(a)</span>, והמחזורים של כל האיברים "מחלקים" את החבורה לחלקים שווים — לכן אורך המחזור חייב לחלק את גודל החבורה.</p>
 <p><strong>שימוש מעשי:</strong> כדי למצוא סדר לא צריך לנסות את כל החזקות — מספיק לבדוק את המחלקים של <span class="ltr">p − 1</span>.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>(<bdi dir="ltr">Z9</bdi>, ×) אינה חבורה, כי לחלק מהאיברים אין הופכי. <bdi dir="ltr">Z9</bdi>* כן חבורה.</li>
 <li>את הסדר מוצאים בחזקות חוזרות עד שמגיעים ל-1.</li>
 <li>בגלל לגראנז׳, מספיק לבדוק חזקות שמחלקות את גודל החבורה.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch2-sam.html"><small>▶ הקודם</small>2ד · ריבוע וכפל וסיכום פרק 2</a><a class="next" href="ch3-dh.html"><small>הבא ◀</small>3ב · יוצרים ו-Diffie-Hellman</a></div>
 </main>
 </div>

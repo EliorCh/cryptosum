@@ -70,12 +70,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <script>(function(){var M={"double-des": "ch4-3des", "d4": "ch4-3des", "d5": "ch4-3des", "triple-des": "ch4-3des", "ch4-sum": "ch4-3des"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
-<h2 class="chapter" id="ch4-2"><span class="num">4ג</span>תזמון מפתחות, פענוח והתקפות על <bdi dir="ltr">DES</bdi></h2>
-<p class="hook">איך מ-56 ביטים מייצרים 16 מפתחות סבב, למה הפענוח הוא אותו אלגוריתם עם מפתחות בסדר הפוך, ואיך שברו את <bdi dir="ltr">DES</bdi>.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>תזמון מפתחות</dt><dd>הפקת מפתח לכל סבב: <bdi dir="ltr">PC-1</bdi>, סיבובים שמאלה, ו-<bdi dir="ltr">PC-2</bdi>.</dd>
-<dt>חיפוש ממצה</dt><dd>ניסיון של כל 2⁵⁶ המפתחות.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 4ג · <bdi dir="ltr">DES</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-2"><bdi dir="ltr">DES</bdi>: מפתחות הסבב, פענוח והתקפות</h2>
+<p class="hook">מאיפה מגיעים 16 מפתחות הסבב, איך מפענחים, ואיך שברו את <bdi dir="ltr">DES</bdi>.</p><p class="klead"><strong>תזמון המפתחות</strong> מייצר מ-56 ביט של מפתח 16 מפתחות של 48 ביט, אחד לכל סבב. הפענוח הוא אותו אלגוריתם בדיוק, עם המפתחות בסדר הפוך. מפתח של 56 ביט קצר מדי, ולכן <strong>חיפוש ממצה</strong> על כל המפתחות אפשרי היום.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch4.html">4א</a>).</div>
 <h3 id="key-schedule"><span class="sec">4.9</span>שלב 5: תזמון המפתחות (<bdi dir="ltr">Key Schedule</bdi>)</h3>
@@ -87,17 +83,17 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">3</td><td><strong>סיבוב <span class="ltr">LSi</span></strong></td><td class="num">28, 28</td><td>בכל סבב מסובבים את שני החצאים שמאלה ב־1 או 2 מקומות. זו <strong>רוטציה</strong> — הביטים שיוצאים משמאל חוזרים מימין, שום ביט לא הולך לאיבוד.</td></tr>
 <tr><td class="num">4</td><td><strong>PC-2</strong></td><td class="num">56 → 48</td><td>מתוך <span class="ltr">Ci‖Di</span> בוחרים 48 ביט ומסדרים אותם ← <span class="ltr">Ki</span>. 8 ביטים לא נבחרים: 9, 18, 22, 25, 35, 38, 43, 54.</td></tr>
 </table></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr">
 <tr><th>round i</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td><td class="num">10</td><td class="num">11</td><td class="num">12</td><td class="num">13</td><td class="num">14</td><td class="num">15</td><td class="num">16</td></tr>
 <tr><th>left shifts</th><td class="num" style="background:#fff3cf">1</td><td class="num" style="background:#fff3cf">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num" style="background:#fff3cf">1</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num" style="background:#fff3cf">1</td></tr>
 </table></div>
-<div class="box formula"><div class="box-head">📐 הסיבובים מסתכמים בסיבוב שלם</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הסיבובים מסתכמים בסיבוב שלם</span></div><div class="kbox-b">
 <p>סבבים 1, 2, 9, 16 מסובבים ב־1; כל השאר ב־2:</p>
 $$\sum S_i = 4 \cdot 1 + 12 \cdot 2 = 28$$
 <p>וזה בדיוק אורך כל חצי. כלומר אחרי 16 סבבים כל חצי חזר למקומו המקורי: <span class="ltr">C16 = C0</span> ו־<span class="ltr">D16 = D0</span>. זה מה שהופך את תזמון המפתחות של הפענוח לפשוט (4.10).</p>
 </div></div>
 <div class="keypoint">💡 <b>תצפית:</b> כל מפתח־סבב <span class="ltr">Ki</span> הוא פשוט <strong>בחירה של 48 ביטים</strong> מתוך 56 ביטי המפתח, בסדר אחר. אין שם שום חישוב "מסובך" — רק סידור מחדש.</div>
-<div class="box example"><div class="box-head">✏️ דוגמה: המפתח <span class="ltr">133457799BBCDFF1</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: המפתח <span class="ltr">133457799BBCDFF1</span></span></div><div class="kbox-b">
 <pre>C0 = 1111000011001100101010101111      D0 = 0101010101100110011110001111
 LS1 (rotate left by 1):
 C1 = 1110000110011001010101011111      D1 = 1010101011001100111100011110
@@ -105,13 +101,12 @@ K1 = PC-2(C1‖D1) = 000110 110000 001011 101111 111111 000111 000001 110010
    = 1B02EFFC7072 (hex)</pre>
 <p>שימו לב שב־<span class="ltr">C1</span> הביט 1 הראשון של <span class="ltr">C0</span> "עבר" לסוף.</p>
 </div></div>
-
 <h3 id="des-decrypt"><span class="sec">4.10</span>שלב 6: פענוח — ולמה הוא עובד</h3>
-<div class="box theory"><div class="box-head">📘 הכלל</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הכלל</span></div><div class="kbox-b">
 <p><strong>פענוח <bdi dir="ltr">DES</bdi> = אותו אלגוריתם בדיוק, עם מפתחות הסבבים בסדר הפוך:</strong> <span class="ltr">K16, K15, …, K1</span>. סבב <bdi dir="ltr">i</bdi> של הפענוח מבטל את סבב <span class="ltr">17 − i</span> של ההצפנה. <bdi dir="ltr">f</bdi> אף פעם לא מתהפכת.</p>
 <p>זו תכונה מצוינת לחומרה: אותו שבב מצפין ומפענח, רק מזינים את המפתחות בסדר הפוך.</p>
 </div></div>
-<div class="box formula"><div class="box-head">📐 ההוכחה לסבב 1 של הפענוח</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>ההוכחה לסבב 1 של הפענוח</span></div><div class="kbox-b">
 <p>נסמן ב־<bdi dir="ltr">e</bdi> ערכים מההצפנה וב־<bdi dir="ltr">d</bdi> ערכים מהפענוח. סוף ההצפנה (סבב 16 עם <span class="ltr">K16</span>):</p>
 $$L_{16}^e = R_{15}^e \qquad R_{16}^e = L_{15}^e \oplus f(R_{15}^e, K_{16}) \qquad y = IP^{-1}(R_{16}^e, L_{16}^e)$$
 <p>תחילת הפענוח: <bdi dir="ltr">IP</bdi> מבטלת את <span class="ltr">IP⁻¹</span>, ובגלל ההחלפה שלפני <span class="ltr">IP⁻¹</span> מקבלים:</p>
@@ -121,16 +116,16 @@ $$L_1^d = R_0^d = L_{16}^e = R_{15}^e \;\checkmark$$
 $$R_1^d = L_0^d \oplus f(R_0^d, K_{16}) = R_{16}^e \oplus f(R_{15}^e, K_{16}) = L_{15}^e \oplus f \oplus f = L_{15}^e \;\checkmark$$
 <p>אותו טיעון בדיוק לכל סבב, ובסוף ההחלפה ו־<span class="ltr">IP⁻¹</span> מחזירות את <bdi dir="ltr">x</bdi>.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 תזמון המפתחות לפענוח</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>תזמון המפתחות לפענוח</span></div><div class="kbox-b">
 <p>סבב 1 של הפענוח צריך את <span class="ltr">K16 = PC-2(C16, D16) = PC-2(C0, D0)</span> — כי <span class="ltr">C16 = C0</span> (4.9). לכן בסבב הראשון <strong>לא מסובבים בכלל</strong>, ואחר כך מסובבים <strong>ימינה</strong> לפי:</p>
 <p class="mathline"><span class="ltr">0, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1</span></p>
 </div></div>
 <div class="lab"><h5>מעבדה: <bdi dir="ltr">DES</bdi> מלא, סבב אחרי סבב</h5>
-<div class="row"><label>בלוק (<bdi dir="ltr">hex</bdi>) <input id="des-x" class="wide" value="0123456789ABCDEF"></label><label>מפתח (<bdi dir="ltr">hex</bdi>) <input id="des-k" class="wide" value="133457799BBCDFF1"></label><button onclick="desRun(false)">הצפן</button><button class="ghost" onclick="desRun(true)">פענח</button></div>
+<div class="row"><label>בלוק (<bdi dir="ltr">hex</bdi>) <input class="wide" id="des-x" value="0123456789ABCDEF"/></label><label>מפתח (<bdi dir="ltr">hex</bdi>) <input class="wide" id="des-k" value="133457799BBCDFF1"/></label><button onclick="desRun(false)">הצפן</button><button class="ghost" onclick="desRun(true)">פענח</button></div>
 <div id="des-out"></div>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">ערכי ברירת המחדל הם וקטור הבדיקה הקלאסי של <bdi dir="ltr">DES</bdi>. אחרי הצפנה, העתק את הפלט לשדה הבלוק ולחץ "פענח" — תקבל בחזרה את המקור.</p>
 </div>
-<div class="box example"><div class="box-head">✏️ סבב 1 על וקטור הבדיקה, צעד אחר צעד</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>סבב 1 על וקטור הבדיקה, צעד אחר צעד</span></div><div class="kbox-b">
 <pre>x        = 0123456789ABCDEF
 IP(x)    = CC00CCFF F0AAF0AA        → L0 = CC00CCFF , R0 = F0AAF0AA
 E(R0)    = 011110 100001 010101 010101 011110 100001 010101 010101
@@ -144,7 +139,6 @@ R1 = L0 ⊕ f = CC00CCFF ⊕ 234AA9BB = EF4A6544
 L1 = R0     = F0AAF0AA</pre>
 <p>אחרי 16 סבבים: <span class="ltr">y = 85E813540F0AB405</span>.</p>
 </div></div>
-
 <h3 id="des-attacks"><span class="sec">4.11</span>התקפות על <bdi dir="ltr">DES</bdi></h3>
 <h4>הסיפור של ה־<bdi dir="ltr">NSA</bdi></h4>
 <div class="tbl-wrap"><table>
@@ -159,7 +153,7 @@ L1 = R0     = F0AAF0AA</pre>
 </table></div>
 <p>שתיהן "שוברות" את <bdi dir="ltr">DES</bdi> תיאורטית (פחות מ־<span class="ltr">2^56</span>), אבל להשיג <span class="ltr">2^43</span> זוגות של טקסט גלוי ומוצפן עם אותו מפתח לא מעשי (ראו את מודלי ההתקפה ב־1.8). <strong>בפועל, האיום האמיתי על <bdi dir="ltr">DES</bdi> הוא כוח גס.</strong></p>
 <h4>כוח גס</h4>
-<div class="box formula"><div class="box-head">📐 חיפוש ממצה</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>חיפוש ממצה</span></div><div class="kbox-b">
 <p>בהינתן זוג אחד <span class="ltr">(x0, y0)</span>, מנסים כל מפתח:</p>
 $$DES_{k_i}(x_0) \overset{?}{=} y_0 \qquad i = 0, 1, \dots, 2^{56}-1$$
 <p>יש <span class="ltr">2^56 ≈ 7.2 × 10^16</span> מפתחות. בממוצע מוצאים את הנכון אחרי חצי מהם — <span class="ltr">2^55</span> ניסיונות.</p>
@@ -174,18 +168,15 @@ $$DES_{k_i}(x_0) \overset{?}{=} y_0 \qquad i = 0, 1, \dots, 2^{56}-1$$
 <tr><td class="num">2006</td><td>COPACOBANA (120 FPGA)</td><td class="num">~$10,000</td><td>כ־6.4 ימים</td></tr>
 <tr><td class="num">2012</td><td>crack.sh (48 FPGA)</td><td>שירות</td><td>כ־26 שעות</td></tr>
 </table></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — "אני אחליף מפתח כל חמש דקות — אז אני מוגן?"</div><div class="box-body">
-<p>סטודנט שאל: אם פריצת <bdi dir="ltr">DES</bdi> לוקחת 26 שעות, אפשר להשתמש בו לשיחות קצרות ולהחליף מפתח כל פעם? התשובה: <strong>לא.</strong> התוקף יכול להקליט את התעבורה עכשיו ולפרוץ אותה <strong>בדיעבד</strong>. אם המידע עדיין רגיש אחרי יום, שבוע או שנה — הוא נחשף. הביטחון צריך להחזיק כל עוד המידע צריך להישאר סודי, לא רק כל עוד השיחה נמשכת.</p>
+<div class="kbox theory"><div class="kbox-h"><span>האם החלפת מפתח תכופה מצילה את <bdi dir="ltr">DES</bdi>?</span></div><div class="kbox-b">
+<p>לא. גם אם פריצה לוקחת 26 שעות ומחליפים מפתח כל כמה דקות, התוקף יכול <strong>להקליט את התעבורה עכשיו ולפרוץ אותה אחר כך</strong>. הביטחון צריך להחזיק כל עוד המידע צריך להישאר סודי, ולא רק כל עוד השיחה נמשכת.</p>
 </div></div>
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>64 ביט של מפתח הופכים ל-56 (ביטי הזוגיות נזרקים), ומהם 16 מפתחות של 48 ביט.</li>
 <li>סך הסיבובים לאורך 16 הסבבים הוא 28, ולכן המפתח חוזר למצב ההתחלתי.</li>
 <li>פענוח: אותו אלגוריתם בדיוק, עם מפתחות הסבב בסדר הפוך.</li>
 <li>מפתח של 56 ביט קצר מדי: חיפוש ממצה אפשרי היום בשעות.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch4-feistel.html"><small>▶ הקודם</small>4ב · פייסטל, f ו-S-boxes</a><a class="next" href="ch4-3des.html"><small>הבא ◀</small>4ד · 2-DES, 3-DES וסיכום פרק 4</a></div>
 </main>
 </div>

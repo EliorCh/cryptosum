@@ -71,15 +71,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <script>(function(){var M={"ecb": "ch1-modes", "ar2": "ch1-modes", "modes": "ch1-modes", "ar3": "ch1-modes", "ch1-sum": "ch1-modes", "security-basics": "ch1-modes"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
-<h2 class="chapter" id="ch1-2"><span class="num">1ג</span>מודלי התקפה, אקראיות, וצופן זרם מול צופן בלוקים</h2>
-<p class="hook">כשאומרים שצופן „בטוח”, צריך לשאול: בטוח מול מה? בעמוד הזה: מה התוקף יודע ומה הוא מסוגל לעשות, איך מייצרים מפתחות אקראיים, ושתי המשפחות של צפנים סימטריים.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>מודל התקפה</dt><dd>מה יש לתוקף ומה הוא יכול לעשות: רק טקסט מוצפן, זוגות ידועים, או בחירה של טקסטים.</dd>
-<dt><bdi dir="ltr">Chosen plaintext</bdi></dt><dd>התוקף בוחר טקסטים גלויים ומקבל את ההצפנה שלהם.</dd>
-<dt><bdi dir="ltr">PRNG</bdi></dt><dd>מחולל מספרים פסאודו-אקראי: נוסחה שמייצרת רצף שנראה אקראי מתוך זרע.</dd>
-<dt>צופן זרם</dt><dd>מצפין ביט או בית אחרי ביט, בדרך כלל ב-<bdi dir="ltr">XOR</bdi> עם רצף מפתח.</dd>
-<dt>צופן בלוקים</dt><dd>מצפין בלוקים בגודל קבוע, למשל 128 ביט.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 1ג · צפנים קלאסיים · חלק 3 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1-2">מודלי התקפה, אקראיות, וצופן זרם לעומת צופן בלוקים</h2>
+<p class="hook">צופן בטוח מול מה? תלוי מה התוקף יודע ומה הוא יכול לעשות.</p><p class="klead"><strong>מודל התקפה</strong> מתאר מה יש לתוקף: רק טקסט מוצפן, או גם אפשרות להצפין ולפענח הודעות שהוא בוחר. צופן מודרני צריך לעמוד במודל החזק ביותר. בנוסף, המפתח חייב להיות <strong>אקראי</strong> באמת. צפנים סימטריים מתחלקים ל<strong>צופן זרם</strong> ול<strong>צופן בלוקים</strong>.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch1.html">1א</a>).</div>
 <h3 id="attacks"><span class="sec">1.8</span>סוגי התקפות קריפטואנליטיות</h3>
@@ -91,10 +84,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>✏️ <span class="term">Chosen Plaintext</span></td><td>יכול להצפין הודעות לבחירתו.</td><td>לשחזר מפתח או לזייף טקסטים מוצפנים.</td><td>ב־<bdi dir="ltr">RSA</bdi> זה תמיד אפשרי — המפתח הציבורי גלוי.</td></tr>
 <tr><td>⚡ <span class="term">Chosen Ciphertext</span></td><td>יכול לפענח טקסטים מוצפנים לבחירתו (חוץ מזה שהוא רוצה לפענח).</td><td>לשחזר טקסט גלוי או מפתח.</td><td>שרת שמחזיר "שגיאת ריפוד" כשמשהו לא תקין בפענוח — התוקף שולח לו טקסטים מוצפנים מעוותים ולומד מהתגובות (<span class="term">padding oracle</span>). המודל החזק ביותר.</td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — מתי צופן נחשב "שבור", ומאיפה התוקף משיג טקסט גלוי</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מתי צופן נחשב "שבור", ומאיפה התוקף משיג טקסט גלוי</span></div><div class="kbox-b">
 <ul>
 <li><strong>המטרה של התוקף</strong> היא לא רק המפתח. גם אם הוא מצליח לפענח הודעה <em>חדשה</em> שלא ראה קודם — הצופן שבור.</li>
-<li><strong>אפילו ביט אחד מספיק:</strong> לפי ההגדרה בשיעור, אם התוקף מנחש ביט אחד של המפתח או של ההודעה בהסתברות טובה מ־<bdi dir="ltr">50%</bdi> (חצי ועוד משהו קטן), המערכת נחשבת שבורה — "זורקים אותה לפח".</li>
+<li><strong>אפילו ביט אחד מספיק:</strong> אם התוקף מנחש ביט אחד של המפתח או של ההודעה בהסתברות טובה מ-50%, המערכת נחשבת שבורה.</li>
 <li><strong>תמיד נותנים לתוקף את מירב הכוח:</strong> מערכת מודרנית צריכה לעמוד גם במודל החזק ביותר (<bdi dir="ltr">Chosen Ciphertext</bdi>).</li>
 <li><strong>איך משיגים <bdi dir="ltr">Known Plaintext</bdi> במציאות:</strong> התוקף משכנע אותך לשלוח הודעה שהוא יודע מה כתוב בה ("שלח את המייל הזה למזכירות"). עכשיו יש לו גם את <bdi dir="ltr">M</bdi> וגם את <bdi dir="ltr">C</bdi>.</li>
 </ul>
@@ -109,8 +102,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>יום הולדת:</strong> בקבוצה של 23 אנשים יש סיכוי של מעל <bdi dir="ltr">50%</bdi> ששניים חולקים יום הולדת. באותו אופן, מוצאים שני קלטים עם אותו פלט הרבה יותר מהר משנדמה (פירוט ומעבדה ב־<a href="ch7.html#birthday">7.6</a>).</td><td><strong><span class="term">Padding Oracle</span>:</strong> ניצול הודעות שגיאה (למשל <bdi dir="ltr">POODLE</bdi>).</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>אלגוריתם מושלם עדיין יכול להישבר דרך המימוש שלו.</b> זה יחזור בפרק 2 עם התקפת ערוץ הצד על ריבוע וכפל.</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — התקפת תזמון על בדיקת סיסמה</div><div class="box-body">
-<p>הדוגמה שהמרצה נתן להתקפת ערוץ צד — בלי שום קריפטוגרפיה. קוד רגיל שבודק סיסמה תו אחרי תו, ו<strong>עוצר בתו הראשון שלא מתאים</strong> (כי זה יעיל):</p>
+<div class="kbox theory"><div class="kbox-h"><span>התקפת תזמון על בדיקת סיסמה</span></div><div class="kbox-b">
+<p>דוגמה להתקפת ערוץ צד בלי שום קריפטוגרפיה. קוד רגיל בודק סיסמה תו אחרי תו, ו<strong>עוצר בתו הראשון שלא מתאים</strong>, כי זה יעיל:</p>
 <pre>for (i = 0; i &lt; len; i++) {
     if (input[i] != secret[i])
         return false;      <span class="c">// early exit - fast "no"</span>
@@ -127,15 +120,13 @@ return true;</pre>
 <tr><td>כוח גס על כל הסיסמה</td><td class="num">72^8 ≈ 7.2 × 10^14</td></tr>
 <tr class="hl"><td>תזמון — תו אחרי תו</td><td class="num">72 · 8 = 576</td></tr>
 </table></div>
-<p>מהמעריך הפכנו למכפלה. לפי המרצה זה עובד אפילו דרך האינטרנט, כשממצעים הרבה מדידות. <strong>התיקון:</strong> השוואה בזמן קבוע — תמיד עוברים על כל התווים, ומחליטים רק בסוף.</p>
-<p>המרצה הזכיר גם מחקרים שבהם שחזרו מפתח פרטי ממדידת החום או המתח של המעבד — אותו רעיון בדיוק.</p>
+<p>במקום להכפיל את האפשרויות של כל התווים, מחברים אותן. זה עובד אפילו דרך האינטרנט, אם ממצעים הרבה מדידות. <strong>התיקון:</strong> השוואה בזמן קבוע. עוברים תמיד על כל התווים, ומחליטים רק בסוף.</p>
+<p>באותו רעיון שחזרו מפתח פרטי ממדידת החום או המתח של המעבד.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: התקפת תזמון (סימולציה)</h5>
 <p style="margin:0 0 8px">המחשב מחזיק סיסמה סודית. כל ניחוש מחזיר רק "שגוי" — וגם את "הזמן" (כמה תווים נבדקו עד העצירה).</p>
-<div class="row"><label>ניחוש <input id="tm-g" class="wide" value="AAAAAA"></label><button onclick="timingGuess()">בדוק ניחוש</button><button class="ghost" onclick="timingAttack()">הרץ את ההתקפה</button><button class="ghost" onclick="timingNew()">סיסמה חדשה</button></div>
+<div class="row"><label>ניחוש <input class="wide" id="tm-g" value="AAAAAA"/></label><button onclick="timingGuess()">בדוק ניחוש</button><button class="ghost" onclick="timingAttack()">הרץ את ההתקפה</button><button class="ghost" onclick="timingNew()">סיסמה חדשה</button></div>
 <div id="tm-out"></div></div>
-
-
 <h3 id="rng"><span class="sec">1.9</span>מחוללי מספרים אקראיים (<bdi dir="ltr">RNG</bdi>)</h3>
 <div class="tbl-wrap"><table>
 <tr><th></th><th><span class="term">TRNG</span> — אקראי אמיתי</th><th><span class="term">PRNG</span> — פסאודו־אקראי</th></tr>
@@ -145,13 +136,12 @@ return true;</pre>
 <tr><td><strong>ביטחון</strong></td><td>מצוין למפתחות.</td><td>לא בטוח אם הזרע צפוי. הגרסה הבטוחה: <span class="term">CSPRNG</span>.</td></tr>
 </table></div>
 <p><strong>למה בכלל צריך אקראיות?</strong> כל מפתח, כל <bdi dir="ltr">IV</bdi> וכל סוד ב־<bdi dir="ltr">Diffie-Hellman</bdi> חייבים להיות בלתי צפויים. אם התוקף יכול לנחש איך המפתח נוצר — הוא לא צריך לשבור את הצופן בכלל.</p>
-<div class="box formula"><div class="box-head">📐 <bdi dir="ltr">PRNG</bdi> כנוסחת נסיגה</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span><bdi dir="ltr">PRNG</bdi> כנוסחת נסיגה</span></div><div class="kbox-b">
 <p>מחולל פסאודו־אקראי מתחיל ממספר התחלתי (<strong>זרע</strong>) ומפעיל עליו שוב ושוב פונקציה קבועה. הסדרה נראית אקראית, אבל היא נקבעת לגמרי על ידי הזרע:</p>
 $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 </div></div>
 <p><strong><span class="term">CSPRNG</span></strong> (מחולל פסאודו־אקראי בטוח קריפטוגרפית) הוא <bdi dir="ltr">PRNG</bdi> שגם מי שרואה חלק מהפלט לא יכול לנחש את ההמשך, והזרע שלו נלקח ממקור אנטרופיה של מערכת ההפעלה.</p>
-<div class="box warn"><div class="box-head">⚠️ לעולם לא <code>rand()</code> לקריפטוגרפיה</div><div class="box-body"><p>אם התוקף מנחש את הזרע (למשל השעה שבה התוכנה עלתה), הוא משחזר את כל "המפתחות האקראיים". בפייתון משתמשים ב־<code>secrets</code> ולא ב־<code>random</code>.</p></div></div>
-
+<div class="kbox warn"><div class="kbox-h"><span>לעולם לא <code>rand()</code> לקריפטוגרפיה</span></div><div class="kbox-b"><p>אם התוקף מנחש את הזרע (למשל השעה שבה התוכנה עלתה), הוא משחזר את כל "המפתחות האקראיים". בפייתון משתמשים ב־<code>secrets</code> ולא ב־<code>random</code>.</p></div></div>
 <h3 id="stream-block"><span class="sec">1.10</span>צופן זרם מול צופן בלוקים</h3>
 <p>צפנים סימטריים מודרניים מתחלקים לשתי משפחות, לפי <em>כמה מידע</em> הם מעבדים בכל פעם:</p>
 <ul>
@@ -167,15 +157,12 @@ $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 <tr><td>מהירות</td><td>מהיר יותר, השהיה נמוכה.</td><td>מעט איטי יותר.</td></tr>
 <tr><td>הדבר הקריטי לביטחון</td><td>זרם המפתח <strong>אסור שיחזור</strong> (כמו <bdi dir="ltr">OTP</bdi>).</td><td><strong>מצב ההפעלה</strong> קובע הכול.</td></tr>
 </table></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>מהחלש לחזק: <bdi dir="ltr">ciphertext-only, known plaintext, chosen plaintext, chosen ciphertext</bdi>.</li>
 <li>צופן נחשב „שבור” אם יש התקפה מהירה יותר מכוח גס.</li>
 <li>לעולם לא <bdi dir="ltr">rand</bdi>() לקריפטוגרפיה: הוא צפוי.</li>
 <li>צופן זרם מהיר ומתאים לתקשורת רציפה. צופן בלוקים צריך מצב הפעלה.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch1-otp.html"><small>▶ הקודם</small>1ב · החלפה, XOR ופנקס חד-פעמי</a><a class="next" href="ch1-modes.html"><small>הבא ◀</small>1ד · ECB, CBC וסיכום פרק 1</a></div>
 </main>
 </div>

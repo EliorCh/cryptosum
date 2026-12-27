@@ -71,22 +71,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <!-- =============================== CHAPTER 9 =============================== -->
-<h2 class="chapter" id="ch9"><span class="num">9</span>בלוקצ'יין כללי: <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו-<bdi dir="ltr">Proof of Stake</bdi></h2>
-<p class="hook">ביטקוין הוא בלוקצ'יין אחד. כאן מפרקים אותו לרכיבים, ובודקים מה קורה כשבוחרים אחרת בכל רכיב: חשבונות במקום <bdi dir="ltr">UTXO</bdi>, תוכנה במקום <bdi dir="ltr">Script</bdi>, ו-<bdi dir="ltr">Stake</bdi> במקום חשמל.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt>בלוקצ'יין</dt><dd>ספר משותף שאפשר רק להוסיף לו.</dd>
-<dt>מודל חשבונות</dt><dd>לכל חשבון יתרה ומונה. מונע הוצאה כפולה בעזרת המונה.</dd>
-<dt>חוזה חכם</dt><dd>קוד שרץ על השרשרת ואי אפשר לשנות אחרי שפורסם.</dd>
-<dt><bdi dir="ltr">Gas</bdi></dt><dd>המחיר של כל פעולת חישוב בחוזה.</dd>
-<dt><bdi dir="ltr">Proof of Stake</bdi></dt><dd>קונצנזוס שבו בוחרים מאמתים לפי הסכום שהפקידו, במקום לפי כוח חישוב.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 9 · בלוקצ׳יין כללי</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch9"><bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו-<bdi dir="ltr">Proof of Stake</bdi></h2>
+<p class="hook">ביטקוין הוא בלוקצ׳יין אחד. מה קורה כשבוחרים אחרת בכל רכיב?</p><p class="klead"><strong>בלוקצ׳יין</strong> הוא ספר משותף שאפשר רק להוסיף לו. ב-<bdi dir="ltr">Ethereum</bdi> יש לכל חשבון יתרה, ואפשר לפרסם <strong>חוזה חכם</strong>: קוד שרץ על השרשרת ואי אפשר לשנות. על כל פעולת חישוב משלמים <strong><bdi dir="ltr">gas</bdi></strong>. ב-<strong><bdi dir="ltr">Proof of Stake</bdi></strong> בוחרים מי יוצר בלוק לפי הסכום שהפקיד, ולא לפי כוח חישוב.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8-tx.html#btc-tx">8.4</a>, <a href="ch8-2.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-2.html#btc-pow">8.8</a>).</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — איך ללמוד את הפרק</div><div class="box-body">
-<p>המרצה עבר על החלק הזה בסוף שיעור 6.12 "בריצה" — "היה עמוס בסוף ורצתי" — ודילג על חלק מהשקפים. לכן הפרק בנוי בעיקר מהמצגת. מה שהמרצה כן התעכב עליו: חוזים חכמים, <bdi dir="ltr">Gas</bdi>, דטרמיניזם, ו־<bdi dir="ltr">Proof of Stake</bdi> בקצרה. על השקפים של מנגנוני קונצנזוס נוספים הוא אמר שהם "פחות קריטיים".</p>
-<p>המרצה הוסיף הקשר: לפני חמש שנים, לפני גל ה־<bdi dir="ltr">AI</bdi>, "בלוקצ'יין היה הדבר" — כולם ניסו להשתמש בו לכל דבר, גם בלי קשר לכסף. היום פחות.</p>
-</div></div>
+<div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
+<p>העיקר בפרק: חוזים חכמים, <bdi dir="ltr">Gas</bdi>, דטרמיניזם, ו-<bdi dir="ltr">Proof of Stake</bdi> בקצרה. מנגנוני קונצנזוס נוספים פחות חשובים.</p>
 
+</div></div>
 <h3 id="bc-model"><span class="sec">9.1</span>המודל הכללי של בלוקצ'יין</h3>
 <p>בלוקצ'יין הוא <strong>ספר משותף שאפשר רק להוסיף לו</strong> (<bdi dir="ltr">append-only</bdi>), שמתוחזק על ידי הרבה צמתים. הצמתים מסכימים על מצב אחד בלי גוף מרכזי. המידע מקובץ לבלוקים שמצביעים על הבלוק הקודם, ולכן שינוי של העבר מתגלה.</p>
 <div class="tbl-wrap"><table>
@@ -104,9 +96,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>דוגמאות</strong></td><td>Bitcoin, Ethereum</td><td>Hyperledger Fabric, Corda</td></tr>
 <tr><td><strong>המחיר</strong></td><td>קונצנזוס יקר ואיטי</td><td>מהיר יותר — אבל נשען על אמון במוסדות</td></tr>
 </table></div>
-<p>דוגמה מהשיעור ל־<bdi dir="ltr">Permissioned</bdi>: כמה חברות מקימות קונסורציום ובלוקצ'יין משותף, ורק הן יכולות להיכנס.</p>
-<div class="keypoint">💡 השאלה מהמצגת: <b>האם בכלל צריך בלוקצ'יין?</b> אם כל הצדדים סומכים על מפעיל אחד — מסד נתונים רגיל פשוט ומהיר יותר.</div>
-
+<p>דוגמה ל־<bdi dir="ltr">Permissioned</bdi>: כמה חברות מקימות קונסורציום ובלוקצ'יין משותף, ורק הן יכולות להיכנס.</p>
+<div class="keypoint">💡 <b>האם בכלל צריך בלוקצ'יין?</b> אם כל הצדדים סומכים על מפעיל אחד — מסד נתונים רגיל פשוט ומהיר יותר.</div>
 <h3 id="bc-state"><span class="sec">9.2</span>שני מודלים של מצב: <bdi dir="ltr">UTXO</bdi> מול חשבונות</h3>
 <div class="tbl-wrap"><table>
 <tr><th></th><th><bdi dir="ltr">UTXO</bdi> (ביטקוין)</th><th>חשבונות (<bdi dir="ltr">Ethereum</bdi>)</th></tr>
@@ -116,13 +107,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>אימות</strong></td><td>מקבילי ופשוט</td><td>סדרתי לכל חשבון</td></tr>
 <tr><td><strong>תכנות</strong></td><td>מוגבל (<bdi dir="ltr">Script</bdi>)</td><td>עשיר (חוזים חכמים)</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 למה מונה מונע <bdi dir="ltr">Double Spending</bdi> במודל חשבונות</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>למה מונה מונע <bdi dir="ltr">Double Spending</bdi> במודל חשבונות</span></div><div class="kbox-b">
 <p>לכל חשבון יש מונה טרנזקציות. כל טרנזקציה חתומה כוללת את מספר המונה הנוכחי, והרשת מקבלת רק את המספר הבא בתור. אם אליס שולחת שתי טרנזקציות עם אותו מספר, רק אחת תתקבל — והשנייה פסולה, בדיוק כמו פלט שכבר הוצא.</p>
 </div></div>
-
 <h3 id="smart-contracts"><span class="sec">9.3</span><bdi dir="ltr">Ethereum</bdi> וחוזים חכמים</h3>
 <p><strong>חוזה חכם</strong> (<span class="term">Smart Contract</span>) הוא תוכנה שיושבת על הבלוקצ'יין ורצה עליו — לא על שרת. הקוד פומבי, והכללים נאכפים אוטומטית.</p>
-<div class="box example"><div class="box-head">✏️ האנלוגיה מהמצגת: מכונת משקאות</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>אנלוגיה: מכונת משקאות</span></div><div class="kbox-b">
 <p>מכניסים מטבע ובוחרים משקה — והמכונה נותנת. אין מוכר באמצע: הכללים בנויים בתוך המכונה. חוזה חכם הוא אותו דבר: כללים שנכתבו מראש כקוד ← בודקים אם התנאים מתקיימים ← הקוד רץ לבד, בלי התערבות אדם. כך שני צדדים שלא סומכים זה על זה יכולים לעשות עסקה, בלי בנק, עורך דין או פלטפורמה באמצע.</p>
 </div></div>
 <h4>מחזור החיים של חוזה</h4>
@@ -131,8 +121,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>פרסום (<bdi dir="ltr">Deploy</bdi>):</strong> שולחים את הקוד בטרנזקציה. החוזה מקבל כתובת קבועה ו"יושב שם לנצח".</li>
 <li><strong>הרצה:</strong> כדי להריץ, שולחים לחוזה טרנזקציה עם: הפונקציה לקריאה, הפרמטרים, וכמות <strong>Gas</strong>. הטרנזקציה נכנסת לבלוק, וכל הצמתים מריצים את הקוד.</li>
 </ol>
-<div class="box theory"><div class="box-head">📘 למה אי אפשר לשנות חוזה</div><div class="box-body">
-<p>המרצה שאל את הכיתה: למה אי אפשר לשנות את הקוד של חוזה אחרי הפרסום? כי הקוד נמצא בבלוק — וכמו שאי אפשר לשנות טרנזקציה בבלוק (8.8), אי אפשר לשנות גם את הקוד. <strong>הקוד קבוע, אבל המצב משתנה:</strong> המשתנים של החוזה נשמרים בבלוקצ'יין ומתעדכנים בכל הרצה. לכן באג בחוזה הוא לנצח. כדי "לתקן" צריך לפרסם חוזה חדש, ואיכשהו להפנות את כולם אליו.</p>
+<div class="kbox theory"><div class="kbox-h"><span>למה אי אפשר לשנות חוזה</span></div><div class="kbox-b">
+<p>למה אי אפשר לשנות את הקוד של חוזה אחרי הפרסום? כי הקוד נמצא בבלוק, וכמו שאי אפשר לשנות טרנזקציה בבלוק (8.8), אי אפשר לשנות גם את הקוד. הקוד קבוע, אבל <strong>המצב משתנה</strong>: המשתנים של החוזה נשמרים בבלוקצ׳יין ומתעדכנים בכל הרצה. לכן באג בחוזה נשאר לנצח. כדי "לתקן" צריך לפרסם חוזה חדש, ולהפנות אליו את כולם.</p>
 </div></div>
 <h4>דטרמיניזם וה־<bdi dir="ltr">EVM</bdi></h4>
 <p>כל הצמתים מריצים את אותו קוד, בתוך <span class="term">EVM</span> (<bdi dir="ltr">Ethereum Virtual Machine</bdi>). כדי שכולם יסכימו על התוצאה, הקוד חייב להיות <strong>דטרמיניסטי:</strong> אותו קלט ← תמיד אותו פלט, בכל מחשב ובכל זמן. לכן בחוזה:</p>
@@ -142,25 +132,23 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>אין מידע חיצוני כברירת מחדל — צריך שירות חיצוני שנקרא <span class="term">Oracle</span>.</li>
 <li>אין אקראיות "אמיתית" — כל צומת היה מקבל מספר אחר.</li>
 </ul>
-
 <h3 id="gas"><span class="sec">9.4</span>Gas</h3>
 <p><strong>Gas</strong> הוא תשלום על חישוב. כל פקודה בקוד עולה כמות מסוימת של <bdi dir="ltr">Gas</bdi>, ומי שקורא לחוזה משלם — בכסף אמיתי (<bdi dir="ltr">ETH</bdi>). ה־<bdi dir="ltr">Gas</bdi> משלם לצמתים על העבודה, ומונע ניצול לרעה ולולאות אינסופיות.</p>
-<div class="box example"><div class="box-head">✏️ הדוגמה מהשיעור</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>מקרה</th><th>מה קורה</th></tr>
 <tr><td>נתתי <bdi dir="ltr">100 Gas</bdi>, הפונקציה עולה 50</td><td>הקוד רץ עד הסוף.</td></tr>
 <tr><td>נתתי <bdi dir="ltr">50 Gas</bdi>, הפונקציה עולה 100</td><td>הקוד מתחיל לרוץ, ה־<bdi dir="ltr">Gas</bdi> נגמר באמצע ← ההרצה <strong>נעצרת</strong>, כל השינויים במצב <strong>מבוטלים</strong> — וה־<bdi dir="ltr">Gas</bdi> <strong>עדיין משולם</strong>.</td></tr>
 </table></div>
-<p><strong>למה לגבות גם כשההרצה נכשלה?</strong> המרצה: אילו ה־<bdi dir="ltr">Gas</bdi> היה חוזר, תוקף היה יכול לגרום לכל הצמתים להריץ קוד יקר בחינם, שוב ושוב — ולקבל את הכסף בחזרה. כך אין לאף אחד אינטרס "סתם" להריץ טרנזקציות.</p>
+<p><strong>למה לגבות גם כשההרצה נכשלה?</strong> אילו ה־<bdi dir="ltr">Gas</bdi> היה חוזר, תוקף היה יכול לגרום לכל הצמתים להריץ קוד יקר בחינם, שוב ושוב — ולקבל את הכסף בחזרה. כך אין לאף אחד אינטרס "סתם" להריץ טרנזקציות.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: מה קורה עם ה־<bdi dir="ltr">Gas</bdi></h5>
-<div class="row"><label><bdi dir="ltr">Gas</bdi> שנתתי <input id="gs-g" value="50"></label><label>עלות הפונקציה (<bdi dir="ltr">Gas</bdi>) <input id="gs-c" value="100"></label><label>מחיר ל־<bdi dir="ltr">Gas</bdi> (<bdi dir="ltr">ETH</bdi>) <input id="gs-p" value="0.00000002"></label><button onclick="gasRun()">הרץ</button></div>
+<div class="row"><label><bdi dir="ltr">Gas</bdi> שנתתי <input id="gs-g" value="50"/></label><label>עלות הפונקציה (<bdi dir="ltr">Gas</bdi>) <input id="gs-c" value="100"/></label><label>מחיר ל־<bdi dir="ltr">Gas</bdi> (<bdi dir="ltr">ETH</bdi>) <input id="gs-p" value="0.00000002"/></label><button onclick="gasRun()">הרץ</button></div>
 <div id="gs-out"></div></div>
-<div class="keypoint">💡 מהמצגת: <bdi dir="ltr">Ethereum</bdi> אוכפת <b>הרצה</b>, לא אמון. הרשת מריצה את הקוד כמו שהוא — "<bdi dir="ltr">Code is law</bdi>". חוסר האפשרות לשנות נותן כוח, אבל גם סיכון: רוב הכשלים הם באגים לוגיים בקוד.</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">NFT</bdi></div><div class="box-body">
-<p>דוגמה לשימוש שהיה מאוד פופולרי: <span class="term">NFT</span> — "בעלות" על פריט דיגיטלי שנרשמת בבלוקצ'יין. המרצה סיפר על ציור דיגיטלי שנמכר ב־69 מיליון דולר, ועל הקופים שכולם קנו. "שזה מצחיק, משהו דיגיטלי" — אפשר להעתיק אותו, ובכל זאת קונים את הבעלות. האם זה שווה כסף? תלוי אם אנשים חושבים שכן.</p>
+<div class="keypoint">💡 <bdi dir="ltr">Ethereum</bdi> אוכפת <b>הרצה</b>, לא אמון. הרשת מריצה את הקוד כמו שהוא — "<bdi dir="ltr">Code is law</bdi>". חוסר האפשרות לשנות נותן כוח, אבל גם סיכון: רוב הכשלים הם באגים לוגיים בקוד.</div>
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">NFT</bdi></span></div><div class="kbox-b">
+<p>שימוש שהיה מאוד פופולרי: <strong><bdi dir="ltr">NFT</bdi></strong>, "בעלות" על פריט דיגיטלי שנרשמת בבלוקצ׳יין. ציור דיגיטלי אחד נמכר ב-69 מיליון דולר. את הקובץ אפשר להעתיק, ובכל זאת אנשים קונים את הבעלות. השווי תלוי במה שאנשים מוכנים לשלם.</p>
 </div></div>
-
 <h3 id="pos"><span class="sec">9.5</span><bdi dir="ltr">Proof of Stake</bdi> ו־<bdi dir="ltr">BFT</bdi>: קונצנזוס בלי כרייה</h3>
 <p>למה לחפש משהו אחר? <bdi dir="ltr">PoW</bdi> בטוח, אבל צורך המון חשמל, איטי, ונותן סופיות רק בהסתברות. יש מערכות שצריכות סופיות מהירה או מוחלטת.</p>
 <div class="tbl-wrap"><table>
@@ -177,10 +165,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>אימות:</strong> המאמתים האחרים בודקים את הטרנזקציות והכללים, ומצביעים.</li>
 <li><strong>סופיות:</strong> אחרי מספיק הצבעות הבלוק סופי — אי אפשר לבטל אותו.</li>
 </ol>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הרעיון בקצרה</div><div class="box-body">
-<p>"במקום לבזבז המון המון כוח חישוב": מי שמחזיק מטבעות מוכיח שיש לו בעלות על משהו, ולכן יש לו יותר סיכוי לבחור את הבלוק הבא ולקבל את התגמול. לפני כן הוא מפקיד סכום כסף, ואם ייצור בלוק מזויף — הכסף הזה ייעלם לו. כך "זה פותר לנו את כל הבעיות של בזבוז האנרגיה". <bdi dir="ltr">Ethereum</bdi> עברה ל־<bdi dir="ltr">PoS</bdi> באמצע הדרך — היא לא התחילה כך.</p>
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון בקצרה</span></div><div class="kbox-b">
+<p>מי שמפקיד מטבעות מקבל סיכוי גדול יותר לבחור את הבלוק הבא ולקבל את התגמול. אם ייצור בלוק מזויף, הוא יאבד את ההפקדה. כך אין צורך לבזבז אנרגיה על חישובים. <bdi dir="ltr">Ethereum</bdi> עברה ל-<bdi dir="ltr">PoS</bdi> באמצע הדרך: היא לא התחילה כך.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 תגמולים, <bdi dir="ltr">Slashing</bdi> ולמה זה בטוח</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>תגמולים, <bdi dir="ltr">Slashing</bdi> ולמה זה בטוח</span></div><div class="kbox-b">
 <ul>
 <li><strong>תגמולים:</strong> מאמתים ישרים מקבלים תגמול — על הצעת בלוק ועל השתתפות בהצבעות.</li>
 <li><strong>Slashing:</strong> חתימה כפולה (על שני בלוקים סותרים) עולה ב־<bdi dir="ltr">Stake</bdi>. גם השבתה ארוכה נענשת.</li>
@@ -188,7 +176,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ul>
 </div></div>
 <p><strong>קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi></strong> (<span class="term">Byzantine Fault Tolerance</span>): המאמתים מחליפים הודעות והצבעות עד שהם מסכימים על בלוק, ואז הוא סופי. בדרך כלל זה דורש קבוצת מאמתים ידועה, ועומד בכך שפחות משליש מהמאמתים זדוניים. מהיר מ־<bdi dir="ltr">PoW</bdi>, אבל דורש הרבה תקשורת.</p>
-
 <h3 id="bc-offchain"><span class="sec">9.6</span>מידע מחוץ לשרשרת, ומערכות בפועל</h3>
 <p>לשמור מידע בבלוקצ'יין יקר ומוגבל, כי כל צומת מלא צריך לשמור ולבדוק אותו. הפתרון הנפוץ: שומרים בשרשרת רק <strong>Hash</strong> של המידע (התחייבות, <bdi dir="ltr">Commitment</bdi>), והמידע עצמו יושב במקום אחר. מי שמוריד את המידע מחשב את ה־<bdi dir="ltr">Hash</bdi> ובודק שהוא תואם. פונקציית ה־<bdi dir="ltr">Hash</bdi> (פרק 7) היא הגשר: אימות בשרשרת, אחסון מחוצה לה.</p>
 <div class="tbl-wrap"><table>
@@ -200,9 +187,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>Hyperledger Fabric</strong></td><td>מורשה</td><td><bdi dir="ltr">BFT</bdi>, מאמתים ידועים</td><td>מודולרי, לארגונים, בלי מטבע</td><td>אמון בארגונים</td></tr>
 <tr><td><strong>Corda</strong></td><td>מורשה</td><td>שיתוף בין צדדים, בלי שידור גלובלי</td><td>פרטיות, לגופים מפוקחים (פיננסים)</td><td>ביזור מוגבל</td></tr>
 </table></div>
-
 <h3 id="ch9-sum"><span class="sec">9.7</span>סיכום ותרגול — פרק 9</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
 <li>בלוקצ'יין = ספר <bdi dir="ltr">append-only</bdi> משותף. חמישה רכיבים: מצב, טרנזקציות, בלוקים, קונצנזוס, רשת.</li>
 <li><bdi dir="ltr">Permissionless</bdi> (כל אחד) מול <bdi dir="ltr">Permissioned</bdi> (רק מאושרים, מהיר יותר, נשען על אמון). ולפעמים לא צריך בלוקצ'יין בכלל.</li>
@@ -213,24 +199,20 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>מידע מחוץ לשרשרת: רק <bdi dir="ltr">Hash</bdi> בשרשרת.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> אליס קוראת לחוזה עם <bdi dir="ltr">30,000 Gas</bdi>, והפונקציה צריכה 45,000. מה קורה למצב של החוזה ולכסף של אליס? ולמה זה מתוכנן כך?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>ההרצה נעצרת כשה־<bdi dir="ltr">Gas</bdi> נגמר, וכל השינויים שהפונקציה עשתה במצב מבוטלים — כאילו לא רצה. אבל אליס משלמת על כל 30,000 ה־<bdi dir="ltr">Gas</bdi>, כי הצמתים עשו את העבודה. אילו ה־<bdi dir="ltr">Gas</bdi> היה חוזר, אפשר היה להעמיס על כל הרשת חישובים יקרים בחינם.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>ההרצה נעצרת כשה־<bdi dir="ltr">Gas</bdi> נגמר, וכל השינויים שהפונקציה עשתה במצב מבוטלים — כאילו לא רצה. אבל אליס משלמת על כל 30,000 ה־<bdi dir="ltr">Gas</bdi>, כי הצמתים עשו את העבודה. אילו ה־<bdi dir="ltr">Gas</bdi> היה חוזר, אפשר היה להעמיס על כל הרשת חישובים יקרים בחינם.</p></div></details>
 <p><strong>2.</strong> מתכנת רוצה שחוזה יבחר זוכה בהגרלה בעזרת <span class="ltr">Math.random()</span> או לפי השעה הנוכחית. למה זה לא יעבוד?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כל הצמתים מריצים את אותו קוד וחייבים להגיע לאותה תוצאה. מספר אקראי או שעון היו נותנים לכל צומת תוצאה אחרת, והרשת לא הייתה מסכימה על המצב. לכן ב־<bdi dir="ltr">EVM</bdi> אין אקראיות ושעון "אמיתיים"; מידע כזה מגיע רק משירות חיצוני (<bdi dir="ltr">Oracle</bdi>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>כל הצמתים מריצים את אותו קוד וחייבים להגיע לאותה תוצאה. מספר אקראי או שעון היו נותנים לכל צומת תוצאה אחרת, והרשת לא הייתה מסכימה על המצב. לכן ב־<bdi dir="ltr">EVM</bdi> אין אקראיות ושעון "אמיתיים"; מידע כזה מגיע רק משירות חיצוני (<bdi dir="ltr">Oracle</bdi>).</p></div></details>
 <p><strong>3.</strong> נמצא באג בחוזה שמחזיק כסף של משתמשים. למה אי אפשר פשוט לתקן אותו, ומה כן אפשר לעשות?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>הקוד נשמר בבלוק, ולשנות אותו זה כמו לשנות טרנזקציה בבלוק ישן — צריך לכרות מחדש את כל השרשרת. אפשר רק לפרסם חוזה חדש ומתוקן, ולשכנע את המשתמשים לעבור אליו (ולהעביר אליו את הכסף, אם החוזה הישן מאפשר).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>הקוד נשמר בבלוק, ולשנות אותו זה כמו לשנות טרנזקציה בבלוק ישן — צריך לכרות מחדש את כל השרשרת. אפשר רק לפרסם חוזה חדש ומתוקן, ולשכנע את המשתמשים לעבור אליו (ולהעביר אליו את הכסף, אם החוזה הישן מאפשר).</p></div></details>
 <p><strong>4.</strong> במודל חשבונות, אליס שולחת שתי טרנזקציות חתומות, כל אחת מעבירה את כל היתרה שלה לאדם אחר. מה מונע <bdi dir="ltr">Double Spend</bdi>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>המונה (<bdi dir="ltr">nonce</bdi>) של החשבון. שתי הטרנזקציות נושאות את אותו מספר מונה, והרשת מקבלת רק את הראשונה שנכנסת לבלוק. אחריה המונה עולה, והשנייה פסולה. וגם אילו היו לה מספרים שונים — אחרי הראשונה כבר אין יתרה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>המונה (<bdi dir="ltr">nonce</bdi>) של החשבון. שתי הטרנזקציות נושאות את אותו מספר מונה, והרשת מקבלת רק את הראשונה שנכנסת לבלוק. אחריה המונה עולה, והשנייה פסולה. וגם אילו היו לה מספרים שונים — אחרי הראשונה כבר אין יתרה.</p></div></details>
 <p><strong>5.</strong> מה מחליף ב־<bdi dir="ltr">Proof of Stake</bdi> את "החשמל שהתבזבז" של <bdi dir="ltr">PoW</bdi>? מה קורה למאמת שחותם על שני בלוקים סותרים?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>הפיקדון — המטבעות הנעולים (<bdi dir="ltr">Stake</bdi>). מאמת שחותם על שני בלוקים סותרים נענש ב־<bdi dir="ltr">Slashing</bdi>: חלק מה־<bdi dir="ltr">Stake</bdi> שלו נהרס. כך רמאות עולה כסף אמיתי, כמו שב־<bdi dir="ltr">PoW</bdi> היא עולה חשמל.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>הפיקדון — המטבעות הנעולים (<bdi dir="ltr">Stake</bdi>). מאמת שחותם על שני בלוקים סותרים נענש ב־<bdi dir="ltr">Slashing</bdi>: חלק מה־<bdi dir="ltr">Stake</bdi> שלו נהרס. כך רמאות עולה כסף אמיתי, כמו שב־<bdi dir="ltr">PoW</bdi> היא עולה חשמל.</p></div></details>
 <p><strong>6.</strong> שלוש חברות רוצות לשתף ביניהן רישום של משלוחים, וכולן סומכות על חברה רביעית שתנהל את הרישום. האם צריך בלוקצ'יין? ואם הן לא סומכות על אף גורם, איזה סוג?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>אם כולן סומכות על מפעיל אחד — מסד נתונים רגיל אצלו פשוט ומהיר יותר, ואין צורך בבלוקצ'יין. אם הן לא סומכות על אף גורם אחד, אבל מכירות זו את זו ורק הן משתתפות — בלוקצ'יין <strong>Permissioned</strong> (למשל <bdi dir="ltr">Hyperledger Fabric</bdi>), עם קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi> בין מאמתים ידועים.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>אם כולן סומכות על מפעיל אחד — מסד נתונים רגיל אצלו פשוט ומהיר יותר, ואין צורך בבלוקצ'יין. אם הן לא סומכות על אף גורם אחד, אבל מכירות זו את זו ורק הן משתתפות — בלוקצ'יין <strong>Permissioned</strong> (למשל <bdi dir="ltr">Hyperledger Fabric</bdi>), עם קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi> בין מאמתים ידועים.</p></div></details>
 </div></div>
-
-
-
-
 <div class="pager"><a class="prev" href="ch8-sum.html"><small>▶ הקודם</small>8ה · מקצה לקצה, בורסות וסיכום</a><a class="next" href="sum-signatures.html"><small>הבא ◀</small>📌 סיכום: חתימות, Hash ובלוקצ'יין</a></div>
 </main>
 </div>

@@ -70,23 +70,22 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 0 =============================== -->
 <h2 class="chapter" id="top-h">כל הקורס: נוסחאות ומילון מונחים</h2>
 <p class="hook">כל הקורס בעמוד אחד: היחידות, כל הנוסחאות לפי סדר הפרקים, ומילון אלפביתי של כל המונחים. כל מונח מקשר לפרק שבו הוא מוסבר.</p>
-
 <h2 id="units">🗺️ היחידות</h2>
-<div class="tbl"><table class="unit"><tr><th>יחידה</th><th>פרקים</th></tr>
+<div class="tbl tbl-wrap"><table class="unit"><tr><th>יחידה</th><th>פרקים</th></tr>
 <tr><td><a href="sum-basics.html">יסודות ומפתח ציבורי</a></td><td>ידע מקדים · מבוא והצפנה סימטרית בסיסית · מבוא והצפנה סימטרית בסיסית · חשבון מודולרי ו-<bdi dir="ltr">RSA</bdi> · חשבון מודולרי ו-<bdi dir="ltr">RSA</bdi> · חבורות, <bdi dir="ltr">Diffie-Hellman</bdi> ולוג דיסקרטי · חבורות, <bdi dir="ltr">Diffie-Hellman</bdi> ולוג דיסקרטי</td></tr>
 <tr><td><a href="sum-symmetric.html">צפני בלוקים</a></td><td><bdi dir="ltr">DES</bdi> · <bdi dir="ltr">DES</bdi> · <bdi dir="ltr">AES</bdi> · <bdi dir="ltr">AES</bdi></td></tr>
 <tr><td><a href="sum-signatures.html">חתימות, <bdi dir="ltr">Hash</bdi> ובלוקצ'יין</a></td><td>חתימות דיגיטליות · פונקציות <bdi dir="ltr">Hash</bdi> · ביטקוין · ביטקוין · ביטקוין · בלוקצ'יין כללי</td></tr>
 <tr><td><a href="ch10.html">קריפטוגרפיה בעולם האמיתי</a></td><td>תעודות דיגיטליות, <bdi dir="ltr">TLS</bdi>, <bdi dir="ltr">DNS</bdi> ושיתוף סודות</td></tr>
 </table></div>
 <h2 id="formulas">📐 כל הנוסחאות</h2>
-<div class="box theory def"><div class="box-head">📘 לפי סדר הפרקים</div><div class="box-body"><h3>2ב · הופכי, φ ופרמה</h3><p style="margin:8px 0 0">הופכי:</p><span class="fline mathl">a · x ≡ 1 (mod m)</span><p style="margin:8px 0 0">אוילר:</p><span class="fline mathl">a^φ(m) ≡ 1 (mod m)</span>
+<div class="kbox theory"><div class="kbox-h"><span>לפי סדר הפרקים</span></div><div class="kbox-b"><h3>2ב · הופכי, φ ופרמה</h3><p style="margin:8px 0 0">הופכי:</p><span class="fline mathl">a · x ≡ 1 (mod m)</span><p style="margin:8px 0 0">אוילר:</p><span class="fline mathl">a^φ(m) ≡ 1 (mod m)</span>
 <h3>2ג · <bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה ודוגמאות</h3><p style="margin:8px 0 0">הצפנה:</p><span class="fline mathl">C = Mᵉ mod n</span><p style="margin:8px 0 0">פענוח:</p><span class="fline mathl">M = Cᵈ mod n</span>
 <h3>3ג · לוג דיסקרטי ו-<bdi dir="ltr">BSGS</bdi></h3><p style="margin:8px 0 0">הבעיה:</p><span class="fline mathl">gˣ ≡ y (mod p)</span>
 <h3>4ב · פייסטל, <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">S-boxes</bdi></h3><p style="margin:8px 0 0">סבב פייסטל:</p><span class="fline mathl">L′ = R,   R′ = L ⊕ f(R, K)</span>
 <h3>6א · חתימה ו-<bdi dir="ltr">RSA</bdi></h3><p style="margin:8px 0 0">חתימה:</p><span class="fline mathl">s = mᵈ mod n</span><p style="margin:8px 0 0">אימות:</p><span class="fline mathl">sᵉ mod n = m ?</span>
 <h3>10ג · שיתוף סוד של שמיר</h3><p style="margin:8px 0 0">החלק של אדם <bdi dir="ltr">i</bdi>, עם סף <bdi dir="ltr">t</bdi>:</p><span class="fline mathl">f(i),   f(x) = s + a₁x + … + a₍t−1₎x^(t−1)   (mod p)</span><p style="margin:8px 0 0">הסוד:</p><span class="fline mathl">s = f(0)</span></div></div>
 <h2 id="glossary">📚 מילון מונחים</h2>
-<div class="box theory def"><div class="box-head">📘 122 מונחים, לפי סדר האלף-בית</div><div class="box-body"><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>122 מונחים, לפי סדר האלף-בית</span></div><div class="kbox-b"><dl class="defs">
 <dt><a href="ch4-3des.html"><bdi dir="ltr">2-DES</bdi></a></dt><dd>הצפנה פעמיים, עם שני מפתחות שונים.</dd>
 <dt><a href="ch4-3des.html"><bdi dir="ltr">3-DES</bdi></a></dt><dd>הצפנה, פענוח והצפנה (<bdi dir="ltr">EDE</bdi>), עם שניים או שלושה מפתחות.</dd>
 <dt><a href="ch2-euler.html"><bdi dir="ltr">φ(m)</bdi></a></dt><dd>פונקציית אוילר: כמה מספרים בין 1 ל-<bdi dir="ltr">m</bdi> זרים ל-<bdi dir="ltr">m</bdi>.</dd>

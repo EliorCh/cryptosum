@@ -73,16 +73,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"feistel": "ch4-feistel", "d2": "ch4-feistel", "f-function": "ch4-feistel", "d3": "ch4-feistel", "sbox": "ch4-feistel", "sb-i": "ch4-feistel", "sb-x": "ch4-feistel", "sb-out": "ch4-feistel"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
-<h2 class="chapter" id="ch4"><span class="num">4א</span><bdi dir="ltr">DES</bdi>: היסטוריה, בלבול ופיזור, והתמורה ההתחלתית</h2>
-<p class="hook">חוזרים לעולם הסימטרי ופותחים את הקופסה השחורה של צופן בלוקים אמיתי. בעמוד הזה: למה עדיין צריך הצפנה סימטרית, הפרמטרים של <bdi dir="ltr">DES</bdi>, שני העקרונות של שאנון, והתמורה ההתחלתית.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">DES</bdi></dt><dd>צופן בלוקים עם בלוק של 64 ביט ומפתח של 56 ביט, ב-16 סבבים.</dd>
-<dt>בלבול</dt><dd>הקשר בין המפתח לטקסט המוצפן מסובך ככל האפשר.</dd>
-<dt>פיזור</dt><dd>כל ביט של הטקסט הגלוי משפיע על הרבה ביטים של הטקסט המוצפן.</dd>
-<dt>אפקט המפולת</dt><dd>שינוי של ביט אחד בקלט משנה בערך חצי מהביטים בפלט.</dd>
-<dt>תמורה</dt><dd>סידור מחדש של הביטים לפי טבלה קבועה.</dd>
-</dl></div></div>
-<details class="ctx"><summary>📅 מהקורס: מבחן</summary><p>במבחן שואלים בעיקר על המבנה (רשת פייסטל, תפקיד כל רכיב), קריאת S-box, למה הפענוח עובד, ולמה 2-DES לא נותן 112 ביט ביטחון.</p></details>
+<div class="chaprow"><div class="chapnum">פרק 4א · <bdi dir="ltr">DES</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 4 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch4"><bdi dir="ltr">DES</bdi>: בלבול, פיזור והתמורה ההתחלתית</h2>
+<p class="hook">פותחים צופן בלוקים אמיתי ורואים אילו חלקים יש בו ולמה.</p><p class="klead"><strong><bdi dir="ltr">DES</bdi></strong> מצפין בלוק של 64 ביט עם מפתח של 56 ביט, ב-16 סבבים. בכל סבב הוא משלב <strong>בלבול</strong>, שמסתיר את הקשר למפתח, ו<strong>פיזור</strong>, שגורם לכל ביט להשפיע על הרבה ביטים אחרים. כך שינוי של ביט אחד בקלט משנה בערך חצי מהפלט: <strong>אפקט המפולת</strong>.</p>
+
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> XOR (<a href="ch1-otp.html#xor">1.6</a>), צופן זרם מול בלוקים (<a href="ch1-2.html#stream-block">1.10</a>), מודלי התקפה (<a href="ch1-2.html#attacks">1.8</a>), בינארי (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <h3 id="why-symmetric"><span class="sec">4.1</span>למה חוזרים להצפנה סימטרית?</h3>
 <p>בהצפנה סימטרית שני הצדדים משתמשים <strong>באותו מפתח</strong> להצפנה ולפענוח (פרק 1). אם <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi> פותרים את בעיית הפצת המפתחות, למה צריך גם צפנים סימטריים?</p>
@@ -94,14 +88,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>תפקיד בפועל</strong></td><td>להסכים על מפתח / לחתום</td><td>להצפין את כל המידע עצמו</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>בעולם האמיתי משתמשים בשניהם יחד:</b> בתחילת חיבור <bdi dir="ltr">TLS</bdi> הצדדים מריצים <bdi dir="ltr">Diffie-Hellman</bdi> (פרק 3) כדי להסכים על מפתח סודי משותף, ומשם כל התעבורה מוצפנת בצופן סימטרי מהיר עם המפתח הזה. זה נקרא <strong>הצפנה היברידית</strong>. הפרוטוקול המלא ב־<a href="ch10-tls.html" style="color:#f2b84b">פרק 10ב</a>.</div>
-
 <h3 id="des-intro"><span class="sec">4.2</span><bdi dir="ltr">DES</bdi> — היסטוריה ופרמטרים</h3>
-<div class="cards">
-<div class="card"><div class="ic">🏢</div><b>מקור — 1974</b><bdi dir="ltr">IBM</bdi> הציעה אותו על בסיס צופן קודם שלה בשם <span class="term">Lucifer</span>, עם מעורבות של ה־<bdi dir="ltr">NSA</bdi>.</div>
-<div class="card"><div class="ic">📜</div><b>תקן — 1977 עד ~1998</b>התקן האמריקאי הרשמי (<span class="term">FIPS 46</span>). הצופן הנחקר ביותר בעולם.</div>
-<div class="card"><div class="ic">⚠️</div><b>היום</b>שבור בכוח גס בגלל מפתח קצר מדי (4.11). הוחלף ב־<bdi dir="ltr">AES</bdi>. אבל המבנה שלו הוא הבסיס להבנת צפני בלוקים.</div>
-</div>
-<div class="box formula"><div class="box-head">📐 הפרמטרים של <bdi dir="ltr">DES</bdi></div><div class="box-body">
+<ul><li><strong>מקור — 1974:</strong> <bdi dir="ltr">IBM</bdi> הציעה אותו על בסיס צופן קודם שלה בשם <span class="term">Lucifer</span>, עם מעורבות של ה־<bdi dir="ltr">NSA</bdi>.</li><li><strong>תקן — 1977 עד ~1998:</strong> התקן האמריקאי הרשמי (<span class="term">FIPS 46</span>). הצופן הנחקר ביותר בעולם.</li><li><strong>היום:</strong> שבור בכוח גס בגלל מפתח קצר מדי (4.11). הוחלף ב־<bdi dir="ltr">AES</bdi>. אבל המבנה שלו הוא הבסיס להבנת צפני בלוקים.</li></ul>
+<div class="kbox formula"><div class="kbox-h"><span>הפרמטרים של <bdi dir="ltr">DES</bdi></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>פרמטר</th><th>ערך</th><th>הסבר</th></tr>
 <tr><td>גודל בלוק</td><td class="num">64 bits</td><td>מצפינים 8 בתים בכל פעם (טקסט גלוי <bdi dir="ltr">x</bdi> ← טקסט מוצפן <bdi dir="ltr">y</bdi>, שניהם 64 ביט).</td></tr>
@@ -110,7 +99,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>מבנה</td><td>רשת פייסטל</td><td>מבנה שבו כל סבב מצפין רק חצי מהבלוק (4.6).</td></tr>
 </table></div>
 </div></div>
-
 <h3 id="confusion-diffusion"><span class="sec">4.3</span>בלבול ופיזור (שאנון, 1949)</h3>
 <p>איך בונים צופן בלוקים טוב? קלוד שאנון (אבי תורת האינפורמציה — אותו אחד שהוכיח ש־<bdi dir="ltr">OTP</bdi> מושלם) הגדיר שתי תכונות שכל צופן חזק צריך:</p>
 <div class="tbl-wrap"><table>
@@ -120,38 +108,37 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>הכלי</strong></td><td>טבלת החלפה (<bdi dir="ltr">S-box</bdi>) — פעולה <strong>לא ליניארית</strong>.</td><td>פרמוטציה של ביטים — ערבוב המיקומים.</td></tr>
 <tr><td><strong>מה הולך לא טוב בלעדיו</strong></td><td>צופן החלפה פשוט: רק החלפה, בלי פיזור ← ניתוח תדירויות שובר אותו (1.5).</td><td>פרמוטציה בלבד: הביטים רק זזים, ואפשר לשחזר את המיקומים.</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 צופן מכפלה (<bdi dir="ltr">Product Cipher</bdi>) ואפקט המפולת</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>צופן מכפלה (<bdi dir="ltr">Product Cipher</bdi>) ואפקט המפולת</span></div><div class="kbox-b">
 <p>אף אחת מהפעולות לבדה לא בטוחה. הרעיון: לשלב אותן ולחזור על השילוב שוב ושוב — <strong>בלבול ← פיזור ← בלבול ← פיזור ←</strong> … כל סבב לוקח את ההשפעה של ביט אחד ומגדיל אותה, עד שאחרי מספיק סבבים כל ביט בפלט תלוי בכל ביט בקלט ובכל ביט במפתח. <bdi dir="ltr">DES</bdi> הוא בדיוק זה: 16 סבבים.</p>
 <p>המטרה המדידה היא <strong>אפקט המפולת</strong> (<span class="term">avalanche effect</span>): הפיכת ביט <strong>אחד</strong> בטקסט הגלוי צריכה לשנות בממוצע <strong>חצי</strong> מביטי הפלט (כ־32 מתוך 64), ובאופן שנראה אקראי. אם ישתנו רק מעט ביטים, התוקף לומד על הקשר בין קלט לפלט.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: אפקט המפולת ב־<bdi dir="ltr">DES</bdi> אמיתי</h5>
-<div class="row"><label>טקסט גלוי (<bdi dir="ltr">hex</bdi>) <input id="av-x" class="wide" value="0000000000000000"></label><label>מפתח (<bdi dir="ltr">hex</bdi>) <input id="av-k" class="wide" value="133457799BBCDFF1"></label><label>ביט להפוך (1–64) <input id="av-b" type="number" value="64" min="1" max="64"></label><button onclick="avalancheRun()">השווה</button></div>
+<div class="row"><label>טקסט גלוי (<bdi dir="ltr">hex</bdi>) <input class="wide" id="av-x" value="0000000000000000"/></label><label>מפתח (<bdi dir="ltr">hex</bdi>) <input class="wide" id="av-k" value="133457799BBCDFF1"/></label><label>ביט להפוך (1–64) <input id="av-b" max="64" min="1" type="number" value="64"/></label><button onclick="avalancheRun()">השווה</button></div>
 <div id="av-out"></div></div>
-
 <h3 id="des-overview"><span class="sec">4.4</span>התמונה הגדולה — מבנה <bdi dir="ltr">DES</bdi> מלמעלה</h3>
 <p>נפרק את <bdi dir="ltr">DES</bdi> "מלמעלה למטה": קודם המבנה הכללי, ואז נפתח כל קופסה. המבנה הכללי הוא שלושה חלקים:</p>
 <figure>
-<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="14">
-  <defs><marker id="d1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="200" y="10" width="260" height="34" rx="6" fill="#fff" stroke="#555"/><text x="330" y="32">plaintext x (64)</text>
-  <rect x="230" y="66" width="200" height="34" rx="6" fill="#f2b84b"/><text x="330" y="88">IP</text>
-  <rect x="180" y="122" width="140" height="30" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="250" y="142">L0 (32)</text>
-  <rect x="340" y="122" width="140" height="30" rx="6" fill="#eef4ff" stroke="#2563eb"/><text x="410" y="142">R0 (32)</text>
-  <rect x="180" y="174" width="300" height="40" rx="8" fill="#7c3aed"/><text x="330" y="199" fill="#fff">round 1  (K1)</text>
-  <rect x="180" y="226" width="300" height="40" rx="8" fill="#7c3aed"/><text x="330" y="251" fill="#fff">round 2  (K2)</text>
-  <text x="330" y="288" font-size="20">⋮</text>
-  <rect x="180" y="298" width="300" height="40" rx="8" fill="#7c3aed"/><text x="330" y="323" fill="#fff">round 16  (K16)</text>
-  <rect x="230" y="350" width="200" height="30" rx="6" fill="#fde8e8" stroke="#b91c1c"/><text x="330" y="370">swap halves</text>
-  <rect x="230" y="392" width="200" height="30" rx="6" fill="#f2b84b"/><text x="330" y="412">IP⁻¹</text>
-  <rect x="200" y="432" width="260" height="32" rx="6" fill="#14213d"/><text x="330" y="453" fill="#fff">ciphertext y (64)</text>
-  <rect x="560" y="174" width="170" height="164" rx="10" fill="#edf8f0" stroke="#15803d"/><text x="645" y="200" font-weight="700">key schedule</text>
-  <text x="645" y="228">key k (64)</text><text x="645" y="252">→ PC-1 → 56</text><text x="645" y="276">→ K1 … K16</text><text x="645" y="300">(48 bits each)</text>
-  </g>
-  <g stroke="#14213d" stroke-width="2" marker-end="url(#d1)" fill="none">
-  <path d="M330 44 V64"/><path d="M330 100 V120"/><path d="M330 152 V172"/><path d="M330 214 V224"/><path d="M330 338 V348"/><path d="M330 380 V390"/><path d="M330 422 V430"/>
-  <path d="M560 194 H484" stroke="#15803d"/><path d="M560 246 H484" stroke="#15803d"/><path d="M560 318 H484" stroke="#15803d"/>
-  </g>
+<svg font-family="JetBrains Mono,monospace" font-size="14" viewbox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="d1" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<g text-anchor="middle">
+<rect fill="#fff" height="34" rx="6" stroke="#555" width="260" x="200" y="10"></rect><text x="330" y="32">plaintext x (64)</text>
+<rect fill="#f2b84b" height="34" rx="6" width="200" x="230" y="66"></rect><text x="330" y="88">IP</text>
+<rect fill="#eef4ff" height="30" rx="6" stroke="#2563eb" width="140" x="180" y="122"></rect><text x="250" y="142">L0 (32)</text>
+<rect fill="#eef4ff" height="30" rx="6" stroke="#2563eb" width="140" x="340" y="122"></rect><text x="410" y="142">R0 (32)</text>
+<rect fill="#7c3aed" height="40" rx="8" width="300" x="180" y="174"></rect><text fill="#fff" x="330" y="199">round 1  (K1)</text>
+<rect fill="#7c3aed" height="40" rx="8" width="300" x="180" y="226"></rect><text fill="#fff" x="330" y="251">round 2  (K2)</text>
+<text font-size="20" x="330" y="288">⋮</text>
+<rect fill="#7c3aed" height="40" rx="8" width="300" x="180" y="298"></rect><text fill="#fff" x="330" y="323">round 16  (K16)</text>
+<rect fill="#fde8e8" height="30" rx="6" stroke="#b91c1c" width="200" x="230" y="350"></rect><text x="330" y="370">swap halves</text>
+<rect fill="#f2b84b" height="30" rx="6" width="200" x="230" y="392"></rect><text x="330" y="412">IP⁻¹</text>
+<rect fill="#14213d" height="32" rx="6" width="260" x="200" y="432"></rect><text fill="#fff" x="330" y="453">ciphertext y (64)</text>
+<rect fill="#edf8f0" height="164" rx="10" stroke="#15803d" width="170" x="560" y="174"></rect><text font-weight="700" x="645" y="200">key schedule</text>
+<text x="645" y="228">key k (64)</text><text x="645" y="252">→ PC-1 → 56</text><text x="645" y="276">→ K1 … K16</text><text x="645" y="300">(48 bits each)</text>
+</g>
+<g fill="none" marker-end="url(#d1)" stroke="#14213d" stroke-width="2">
+<path d="M330 44 V64"></path><path d="M330 100 V120"></path><path d="M330 152 V172"></path><path d="M330 214 V224"></path><path d="M330 338 V348"></path><path d="M330 380 V390"></path><path d="M330 422 V430"></path>
+<path d="M560 194 H484" stroke="#15803d"></path><path d="M560 246 H484" stroke="#15803d"></path><path d="M560 318 H484" stroke="#15803d"></path>
+</g>
 </svg>
 <figcaption><bdi dir="ltr">DES</bdi>: תמורה התחלתית ← 16 סבבי פייסטל (כל אחד עם מפתח־סבב משלו) ← החלפת החצאים ← תמורה סופית.</figcaption>
 </figure>
@@ -160,8 +147,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>16 סבבים</strong> — כל סבב מקבל <span class="ltr">(L, R)</span> ומפתח־סבב של 48 ביט, ומחזיר <span class="ltr">(L, R)</span> חדשים. מפתחות הסבבים נגזרים מהמפתח הראשי ב<strong>תזמון המפתחות</strong> (4.9).</li>
 <li><strong>החלפה ותמורה סופית</strong> — מחליפים בין החצאים ומפעילים <span class="ltr">IP⁻¹</span>.</li>
 </ol>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — <bdi dir="ltr">DES</bdi> בהקשר</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">DES</bdi> בהקשר</span></div><div class="kbox-b">
 <ul>
 <li>לפני 1977 (<bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi>) <strong>כל</strong> ההצפנה בעולם הייתה סימטרית; איכשהו השיגו מפתח בשני הצדדים ומצפינים.</li>
 <li><bdi dir="ltr">DES</bdi> היה הפעם הראשונה שתקן הצפנה הוצע לשימוש אזרחי רחב, לא רק לצבאות.</li>
@@ -169,11 +155,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ul>
 </div></div>
 <h3 id="ip"><span class="sec">4.5</span>שלב 1: התמורה ההתחלתית והסופית <span class="term">(IP, IP⁻¹)</span></h3>
-<div class="box theory"><div class="box-head">📘 איך קוראים טבלת תמורה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>איך קוראים טבלת תמורה</span></div><div class="kbox-b">
 <p>תמורה (<span class="term">permutation</span>) רק <strong>מסדרת מחדש</strong> ביטים — לא מוסיפה ולא מוחקת. הטבלה נקראת כך: <strong>במקום ה־<bdi dir="ltr">k</bdi> בפלט שמים את הביט שמספרו כתוב בתא ה־<bdi dir="ltr">k</bdi> בטבלה.</strong> קוראים את הטבלה שורה אחרי שורה, משמאל לימין.</p>
 <p>בטבלת <bdi dir="ltr">IP</bdi> למטה התא הראשון הוא 58: ביט מספר 1 בפלט הוא ביט מספר 58 של הקלט. התא השני הוא 50: ביט 2 בפלט הוא ביט 50 בקלט, וכן הלאה.</p>
 </div></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:640px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:640px">
 <tr><th colspan="8">IP — output bit k ← input bit IP[k]</th></tr>
 <tr><td class="num">58</td><td class="num">50</td><td class="num">42</td><td class="num">34</td><td class="num">26</td><td class="num">18</td><td class="num">10</td><td class="num">2</td></tr>
 <tr><td class="num">60</td><td class="num">52</td><td class="num">44</td><td class="num">36</td><td class="num">28</td><td class="num">20</td><td class="num">12</td><td class="num">4</td></tr>
@@ -184,7 +170,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">61</td><td class="num">53</td><td class="num">45</td><td class="num">37</td><td class="num">29</td><td class="num">21</td><td class="num">13</td><td class="num">5</td></tr>
 <tr><td class="num">63</td><td class="num">55</td><td class="num">47</td><td class="num">39</td><td class="num">31</td><td class="num">23</td><td class="num">15</td><td class="num">7</td></tr>
 </table></div>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:640px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:640px">
 <tr><th colspan="8">IP⁻¹ (final permutation)</th></tr>
 <tr><td class="num">40</td><td class="num">8</td><td class="num">48</td><td class="num">16</td><td class="num">56</td><td class="num">24</td><td class="num">64</td><td class="num">32</td></tr>
 <tr><td class="num">39</td><td class="num">7</td><td class="num">47</td><td class="num">15</td><td class="num">55</td><td class="num">23</td><td class="num">63</td><td class="num">31</td></tr>
@@ -195,28 +181,25 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">34</td><td class="num">2</td><td class="num">42</td><td class="num">10</td><td class="num">50</td><td class="num">18</td><td class="num">58</td><td class="num">26</td></tr>
 <tr><td class="num">33</td><td class="num">1</td><td class="num">41</td><td class="num">9</td><td class="num">49</td><td class="num">17</td><td class="num">57</td><td class="num">25</td></tr>
 </table></div>
-<div class="box example"><div class="box-head">✏️ בדיקה ש־<bdi dir="ltr">IP</bdi>⁻¹ מבטלת את <bdi dir="ltr">IP</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>בדיקה ש־<bdi dir="ltr">IP</bdi>⁻¹ מבטלת את <bdi dir="ltr">IP</bdi></span></div><div class="kbox-b">
 <p><bdi dir="ltr">IP</bdi> לוקחת את ביט 58 של הקלט ושמה אותו במקום 1. כדי לבטל, <bdi dir="ltr">IP</bdi>⁻¹ צריכה להחזיר את מה שבמקום 1 למקום 58. ואכן בטבלת <bdi dir="ltr">IP</bdi>⁻¹, התא במקום 58 (שורה 8, עמודה 2) הוא 1 — "במקום 58 שים את ביט 1". ✓</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ אין להן שום ערך ביטחוני</div><div class="box-body"><p><bdi dir="ltr">IP</bdi> ו־<bdi dir="ltr">IP</bdi>⁻¹ הן תמורות קבועות וציבוריות, ואחת מבטלת את השנייה. תוקף פשוט מפעיל אותן בעצמו. הן נוספו בשנות ה־70 מסיבות של נוחות בחומרה (חיווט ל־<bdi dir="ltr">bus</bdi> של 8 ביט). במבחן: "האם <bdi dir="ltr">IP</bdi> מוסיפה ביטחון?" — <strong>לא.</strong></p></div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — תמורה צעצוע של 4 ביטים</div><div class="box-body">
-<p>כדי להבין את רעיון התמורה, בכיתה לקחו תמורה של 4 ביטים שמזיזה את ביט 1 למקום 3, ביט 2 למקום 2, ביט 3 למקום 4 וביט 4 למקום 1. בכיתה הפעילו אותה על <span class="ltr">1011</span> (ובמקרה יצא אותו רצף). כאן נפעיל אותה על <span class="ltr">1100</span> כדי לראות את הביטים זזים:</p>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:460px">
+<div class="kbox warn"><div class="kbox-h"><span>אין להן שום ערך ביטחוני</span></div><div class="kbox-b"><p><bdi dir="ltr">IP</bdi> ו־<bdi dir="ltr">IP</bdi>⁻¹ הן תמורות קבועות וציבוריות, ואחת מבטלת את השנייה. תוקף פשוט מפעיל אותן בעצמו. הן נוספו בשנות ה־70 מסיבות של נוחות בחומרה (חיווט ל־<bdi dir="ltr">bus</bdi> של 8 ביט). במבחן: "האם <bdi dir="ltr">IP</bdi> מוסיפה ביטחון?" — <strong>לא.</strong></p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>תמורה צעצוע של 4 ביטים</span></div><div class="kbox-b">
+<p>נסתכל על תמורה של 4 ביטים שמזיזה את ביט 1 למקום 3, ביט 2 למקום 2, ביט 3 למקום 4 וביט 4 למקום 1. נפעיל אותה על <span class="ltr" style="white-space:nowrap">1100</span>:</p>
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:460px">
 <tr><th>position</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
 <tr><th>input</th><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
 <tr><th>output</th><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
 </table></div>
-<p>מקום 1 מקבל את ביט 4 (0), מקום 2 את ביט 2 (1), מקום 3 את ביט 1 (1), מקום 4 את ביט 3 (0). התמורה ההפוכה מחזירה כל ביט למקומו. המרצה הדגיש: כל עוד אין שם מפתח, אין בזה שום סוד — כל אחד יכול להפעיל את התמורה ואת ההפוכה שלה.</p>
+<p>מקום 1 מקבל את ביט 4 (0), מקום 2 את ביט 2 (1), מקום 3 את ביט 1 (1), ומקום 4 את ביט 3 (0). התמורה ההפוכה מחזירה כל ביט למקומו. אין כאן מפתח, ולכן אין שום סוד: כל אחד יכול להפעיל את התמורה ואת ההפוכה שלה.</p>
 </div></div>
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>הצפנה סימטרית מהירה פי אלפים מאסימטרית, ולכן מצפינים בה את הנתונים עצמם.</li>
 <li>צופן מכפלה משלב שלבים פשוטים של בלבול ופיזור, שוב ושוב.</li>
 <li>בטבלת תמורה, המספר במקום <bdi dir="ltr">i</bdi> אומר מאיזה ביט בקלט מגיע ביט <bdi dir="ltr">i</bdi> בפלט.</li>
 <li>ל-<bdi dir="ltr">IP</bdi> ול-<bdi dir="ltr">IP</bdi>⁻¹ אין שום ערך ביטחוני.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="sum-basics.html"><small>▶ הקודם</small>📌 סיכום: יסודות ומפתח ציבורי</a><a class="next" href="ch4-feistel.html"><small>הבא ◀</small>4ב · פייסטל, f ו-S-boxes</a></div>
 </main>
 </div>

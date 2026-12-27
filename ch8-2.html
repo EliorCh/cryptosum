@@ -69,15 +69,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch8-2"><span class="num">8ג</span>כרייה, קונצנזוס ו-<bdi dir="ltr">Mining Pools</bdi></h2>
-<p class="hook">מי מחליט איזה בלוק נכנס לשרשרת, בלי בנק ובלי הצבעה. בעמוד הזה: <bdi dir="ltr">Proof of Work</bdi>, כוונון הקושי, השרשרת הארוכה, התקפת 51%, והתגמול.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Proof of Work</bdi></dt><dd>חיפוש <bdi dir="ltr">nonce</bdi> שגורם ל-<bdi dir="ltr">Hash</bdi> של כותרת הבלוק להיות קטן מסף.</dd>
-<dt>קושי</dt><dd>הסף. הוא מכוונן כל 2016 בלוקים כך שבלוק ייווצר בערך כל 10 דקות.</dd>
-<dt>השרשרת הארוכה</dt><dd>כלל הקונצנזוס: הגרסה הנכונה היא זו עם הכי הרבה עבודה.</dd>
-<dt>התקפת 51%</dt><dd>תוקף עם רוב כוח החישוב יכול לכתוב מחדש בלוקים אחרונים.</dd>
-<dt><bdi dir="ltr">Mining pool</bdi></dt><dd>קבוצת כורים שמחלקת את התגמול לפי הוכחות עבודה חלקיות.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 8ג · ביטקוין · חלק 3 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-29.11 וב-6.12</p></div><h2 class="chapter" id="ch8-2">כרייה, קונצנזוס ו-<bdi dir="ltr">Mining Pools</bdi></h2>
+<p class="hook">מי מחליט איזה בלוק נכנס לשרשרת, בלי בנק ובלי הצבעה.</p><p class="klead">כדי להוסיף בלוק צריך <strong><bdi dir="ltr">Proof of Work</bdi></strong>: למצוא מספר, <bdi dir="ltr">nonce</bdi>, שגורם ל-<bdi dir="ltr">Hash</bdi> של כותרת הבלוק להיות קטן מסף. <strong>הקושי</strong> מתכוונן כך שבלוק נוצר בערך כל 10 דקות. אם יש שתי גרסאות, מנצחת <strong>השרשרת עם הכי הרבה עבודה</strong>. מי שיש לו רוב של כוח החישוב יכול לשכתב בלוקים אחרונים, וזו <strong>התקפת <bdi dir="ltr">51%</bdi></strong>.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch8.html">8א</a>).</div>
 <h3 id="btc-pow"><span class="sec">8.8</span><bdi dir="ltr">Proof of Work</bdi> וכותרת הבלוק</h3>
@@ -92,12 +85,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>Nonce</strong></td><td>המספר שהכורה משנה עד שמצליח.</td></tr>
 </table></div>
 <p>כל הכותרת היא <strong>80 בתים</strong>, ורק <strong>היא</strong> עוברת <bdi dir="ltr">Hash</bdi> ב־<bdi dir="ltr">Proof of Work</bdi> — לא כל הבלוק, שיכול להגיע למגה־בתים. בכל זאת היא "מחויבת" לכל הטרנזקציות, דרך שורש מרקל. ה־<bdi dir="ltr">Nonce</bdi> הוא רק 32 ביט, ולכן כורים משנים גם שדה נוסף בטרנזקציית ה־<bdi dir="ltr">Coinbase</bdi> (<span class="term">extra-nonce</span>) — וזה משנה את שורש מרקל ונותן עוד ניסיונות.</p>
-<div class="box formula"><div class="box-head">📐 Proof of Work</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>Proof of Work</span></div><div class="kbox-b">
 <p>הכורה משנה את ה־<bdi dir="ltr">Nonce</bdi> שוב ושוב, עד שה־<bdi dir="ltr">Hash</bdi> של הכותרת קטן מה־<bdi dir="ltr">target</bdi> — כלומר מתחיל בהרבה אפסים:</p>
 <p class="mathline"><span class="ltr">SHA256(header) &lt; target</span></p>
-<p>אין דרך חכמה למצוא <bdi dir="ltr">Nonce</bdi> כזה, רק לנסות. המרצה: "אין פה חידה", זה פשוט בזבוז אנרגיה מכוון. אבל <strong>לבדוק</strong> פתרון לוקח <bdi dir="ltr">Hash</bdi> אחד.</p>
+<p>אין דרך חכמה למצוא <bdi dir="ltr">Nonce</bdi> כזה, רק לנסות. זו לא חידה חכמה אלא בזבוז אנרגיה מכוון. אבל <strong>לבדוק</strong> פתרון לוקח <bdi dir="ltr">Hash</bdi> אחד.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ כמה ניסיונות בממוצע?</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>כמה ניסיונות בממוצע?</span></div><div class="kbox-b">
 <p>כל ספרת <bdi dir="ltr">hex</bdi> של ה־<bdi dir="ltr">Hash</bdi> היא 0 בהסתברות 1/16, בלי תלות בספרות האחרות. לכן ההסתברות שה־<bdi dir="ltr">Hash</bdi> מתחיל ב־<bdi dir="ltr">k</bdi> אפסים, ומספר הניסיונות הממוצע:</p>
 <p class="mathline"><span class="ltr">P = (1/16)^k        E[tries] = 16^k</span></p>
 <p>עבור אפס אחד: 16 ניסיונות בממוצע. עבור שני אפסים: 256. באותו אופן, <bdi dir="ltr">d</bdi> אפסים <strong>בביטים</strong> דורשים בממוצע <span class="ltr">2^d</span> ניסיונות.</p>
@@ -108,14 +101,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>2</td><td>109</td><td><span class="ltr">0068fdc0…</span></td></tr>
 <tr><td>3</td><td>202</td><td><span class="ltr">0006b123…</span></td></tr>
 </table></div>
-<p>כאן יצא <strong>פחות</strong> מהממוצע. אצל המרצה, עם 2 אפסים, זה לקח 946 ניסיונות במקום 256. זו לא טעות: מספר הניסיונות מתפזר מאוד סביב הממוצע (התפלגות גיאומטרית). 16^<bdi dir="ltr">k</bdi> הוא רק ממוצע.</p>
+<p>כאן יצא <strong>פחות</strong> מהממוצע. בהרצה אחרת, עם 2 אפסים, זה לקח 946 ניסיונות במקום 256. זו לא טעות: מספר הניסיונות מתפזר מאוד סביב הממוצע (התפלגות גיאומטרית). 16^<bdi dir="ltr">k</bdi> הוא רק ממוצע.</p>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — כמה זמן ייקח ללפטופ שלי?</div><div class="box-body">
-<p>המרצה שאל בכיתה: אם אריץ עכשיו כרייה על הלפטופ שלי, תוך כמה זמן אמצא בלוק? עם כרטיס גרפי (<bdi dir="ltr">GPU</bdi>) רגיל אחד: <strong>עשרות עד מאות מיליוני שנים בממוצע</strong> — תלוי בכרטיס ובקושי של הרשת. כולם מסתמכים על מזל — פשוט לחוות השרתים יש הרבה יותר "כרטיסי הגרלה". זו בדיוק הסיבה ל־<bdi dir="ltr">Mining Pools</bdi> (8.13).</p>
+<div class="kbox theory"><div class="kbox-h"><span>כמה זמן ייקח למחשב ביתי למצוא בלוק?</span></div><div class="kbox-b">
+<p>כורה עם כרטיס גרפי (<bdi dir="ltr">GPU</bdi>) רגיל אחד ימצא בלוק בממוצע אחרי עשרות עד מאות מיליוני שנים, תלוי בכרטיס ובקושי של הרשת. כולם מסתמכים על מזל, ולחוות השרתים יש הרבה יותר "כרטיסי הגרלה". זו הסיבה ל-<bdi dir="ltr">Mining Pools</bdi> (8.13).</p>
 <p>ומה קורה לכורה שבאמצע החישוב מקבל בלוק של מישהו אחר? הוא מכוון את הבלוק שלו לבלוק החדש (<bdi dir="ltr">Previous hash</bdi> משתנה), מוציא ממנו טרנזקציות שכבר נכנסו, מוסיף אחרות — ומתחיל את החישוב מחדש. כל העבודה שעשה עד עכשיו לא עוזרת.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: כורים בלוק</h5>
-<div class="row"><label>תוכן הבלוק <input id="pw-data" class="wide" value="block"></label><label>מספר אפסים (<bdi dir="ltr">hex</bdi>) <input id="pw-k" value="3"></label><button onclick="powRun()">כרה</button></div>
+<div class="row"><label>תוכן הבלוק <input class="wide" id="pw-data" value="block"/></label><label>מספר אפסים (<bdi dir="ltr">hex</bdi>) <input id="pw-k" value="3"/></label><button onclick="powRun()">כרה</button></div>
 <div id="pw-out"></div></div>
 <h4>למה אי אפשר לשנות בלוק ישן</h4>
 <p>נניח שמישהו משנה טרנזקציה בבלוק 100. השרשרת של התוצאות:</p>
@@ -125,7 +118,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>בלוק 101 מכיל את ה־<bdi dir="ltr">Hash</bdi> של בלוק 100, ולכן גם הכותרת שלו משתנה, וגם אותו צריך לכרות מחדש.</li>
 <li>וכך הלאה, עד הבלוק האחרון. וכל הזמן הזה שאר הרשת ממשיכה להוסיף בלוקים.</li>
 </ol>
-
 <h3 id="btc-difficulty"><span class="sec">8.9</span>כוונון הקושי</h3>
 <p>המטרה: בלוק אחד כל <strong>10 דקות</strong> בממוצע, לא משנה כמה כורים יש. כל <strong>2016 בלוקים</strong> כל צומת מחשב מחדש את ה־<bdi dir="ltr">target</bdi>:</p>
 <p class="mathline"><span class="ltr">2016 × 10 min = 20160 min = 14 days</span></p>
@@ -133,30 +125,28 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>אם 2016 הבלוקים האחרונים נכרו <strong>מהר</strong> מ־14 ימים ← <bdi dir="ltr">target</bdi> קטן יותר ← <strong>קשה</strong> יותר.</li>
 <li>אם הם נכרו <strong>לאט</strong> ← <bdi dir="ltr">target</bdi> גדול יותר ← <strong>קל</strong> יותר.</li>
 </ul>
-<div class="box example"><div class="box-head">✏️ דוגמה: 2016 בלוקים ב־10 ימים</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: 2016 בלוקים ב־10 ימים</span></div><div class="kbox-b">
 <p class="mathline"><span class="ltr">new_target = old_target × (10 / 14) ≈ 0.714 × old_target</span></p>
 <p><bdi dir="ltr">target</bdi> קטן יותר, ולכן בממוצע צריך פי <span class="ltr">14/10 = 1.4</span> יותר ניסיונות לבלוק. אם כוח הכרייה נשאר כמו שהוא, הבלוקים יחזרו לקצב של 10 דקות.</p>
 </div></div>
 <p>אין מי שמחליט: כל צומת מחשב לפי <strong>אותו אלגוריתם</strong> מתוך אותם בלוקים, ולכן כולם מגיעים לאותו <bdi dir="ltr">target</bdi>.</p>
 <div class="keypoint">💡 לזכור את הכיוון: <b>לאט ← הקלה, מהר ← הקשחה</b>.</div>
 <div class="lab"><h5>מעבדה: חישוב קושי חדש</h5>
-<div class="row"><label>כמה ימים לקחו 2016 הבלוקים האחרונים? <input id="df-days" value="10"></label><button onclick="diffRun()">חשב</button></div>
+<div class="row"><label>כמה ימים לקחו 2016 הבלוקים האחרונים? <input id="df-days" value="10"/></label><button onclick="diffRun()">חשב</button></div>
 <div id="df-out"></div></div>
-<p><strong>מה שקובע הוא כוח החישוב, לא מספר המשתתפים.</strong> אם ההחלטות היו לפי "קול לכל משתמש", תוקף היה פותח 20 זהויות. ב־<bdi dir="ltr">PoW</bdi> אי אפשר לזייף כוח חישוב. המרצה: "מה שמשנה זה כוח העבודה, ולא מספר היוזרים".</p>
-
+<p><strong>מה שקובע הוא כוח החישוב, לא מספר המשתתפים.</strong> אם ההחלטות היו לפי "קול לכל משתמש", תוקף היה פותח 20 זהויות. ב־<bdi dir="ltr">PoW</bdi> אי אפשר לזייף כוח חישוב.</p>
 <h3 id="btc-consensus"><span class="sec">8.10</span>קונצנזוס: השרשרת הארוכה מנצחת</h3>
-<div class="box formula"><div class="box-head">📐 הכלל היחיד</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הכלל היחיד</span></div><div class="kbox-b">
 <p>השרשרת התקינה <strong>הארוכה ביותר</strong> (עם הכי הרבה עבודה) היא האמת. ברגע שמתפרסם בלוק תקין, כל הכורים זורקים את מה שעבדו עליו ומתחילים לכרות מעליו.</p>
 </div></div>
 <p><strong><bdi dir="ltr">Fork</bdi> טבעי:</strong> שני כורים מוצאים בלוק כמעט באותו רגע. חלק מהרשת רואה קודם את האחד, וחלק את השני, והשרשרת מתפצלת. ברגע שאחד הענפים מתארך בבלוק נוסף, כולם עוברים אליו. הבלוק בענף שהפסיד נקרא <span class="term">Orphan</span> (בלוק יתום), והטרנזקציות שלו שלא נמצאות בענף המנצח חוזרות ל־<bdi dir="ltr">Mempool</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ לא לבלבל עם <bdi dir="ltr">Soft fork</bdi></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>לא לבלבל עם <bdi dir="ltr">Soft fork</bdi></span></div><div class="kbox-b">
 <p>פיצול זמני כזה נקרא <span class="term">Natural fork</span> או <span class="term">Temporary fork</span>. <strong>Soft fork</strong> ו־<strong>Hard fork</strong> הם משהו אחר — שינויים בכללי הפרוטוקול (8.14).</p>
 </div></div>
 <p><strong>בלוק לא חוקי:</strong> גם אם ה־<bdi dir="ltr">PoW</bdi> שלו תקין, אם יש בו טרנזקציה לא חוקית (למשל חתימה שגויה, או פלטים גדולים מהקלטים), כל צומת זורק אותו. כוח חישוב לא נותן לכורה לשבור את הכללים — רק לבחור את סדר הטרנזקציות.</p>
 <p><strong>הכורה לא חותם על בלוקים.</strong> הוא רק מוצא <bdi dir="ltr">Nonce</bdi>. אין חתימה על הבלוק, וכל אחד מאמת אותו בעצמו.</p>
-
 <h3 id="btc-51"><span class="sec">8.11</span>התקפת <bdi dir="ltr">51%</bdi> ואישורים</h3>
-<div class="box example"><div class="box-head">✏️ התקפת <bdi dir="ltr">51%</bdi> — התרחיש מהכיתה</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>התקפת <bdi dir="ltr">51%</bdi>: תרחיש</span></div><div class="kbox-b">
 <ol>
 <li>אליס משלמת לסוחר על אוטו. הטרנזקציה נכנסת לבלוק בשרשרת הציבורית.</li>
 <li>במקביל, בסוד, אליס כורה שרשרת משלה מהבלוק שלפני התשלום. בשרשרת הזו הכסף <strong>לא</strong> עבר לסוחר (או עבר בחזרה אליה).</li>
@@ -165,7 +155,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ol>
 <p>כדי שהשרשרת הסודית תעקוף את הציבורית, אליס צריכה יותר כוח חישוב <strong>מכל שאר הרשת ביחד</strong> — מכאן השם.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 הנחות הביטחון של ביטקוין</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הנחות הביטחון של ביטקוין</span></div><div class="kbox-b">
 <ul>
 <li>לאף תוקף אין רוב של כוח החישוב.</li>
 <li>פונקציית ה־<bdi dir="ltr">Hash</bdi> מאובטחת (פרק 7).</li>
@@ -182,10 +172,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>סכום בינוני</td><td>1 עד 3</td><td>10 עד 30 דקות</td></tr>
 <tr><td>אוטו או בית</td><td>6</td><td>בערך שעה</td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — סטארבקס</div><div class="box-body">
-<p>"ברגע שיש טרנזקציה הם אומרים: הנה, קח את הקפה". על כוס קפה הסיכון קטן מכדי שמישהו ינסה <bdi dir="ltr">Double Spend</bdi>. בדרך כלל 3 עד 6 אישורים נחשבים בטוחים, וזה תלוי בסכום, במוניטין של הצד השני ובמצב הרשת.</p>
+<div class="kbox theory"><div class="kbox-h"><span>כמה אישורים צריך?</span></div><div class="kbox-b">
+<p><strong>כמה אישורים מחכים?</strong> על כוס קפה הסיכון קטן מכדי שמישהו ינסה <bdi dir="ltr">Double Spend</bdi>, ולכן מסתפקים בטרנזקציה עצמה. בדרך כלל 3 עד 6 אישורים נחשבים בטוחים, וזה תלוי בסכום, במוניטין של הצד השני ובמצב הרשת.</p>
 </div></div>
-
 <h3 id="btc-reward"><span class="sec">8.12</span>תגמול, <bdi dir="ltr">Halving</bdi> ו־21 מיליון</h3>
 <p>הכורה שמצא בלוק מקבל תגמול (בטרנזקציית ה־<bdi dir="ltr">Coinbase</bdi>) ועוד את כל העמלות. התגמול נחתך בחצי כל <strong>210,000 בלוקים</strong> (<span class="term">Halving</span>):</p>
 <p class="mathline"><span class="ltr">210000 × 10 min ≈ 3.99 years</span></p>
@@ -198,20 +187,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>4 (היום)</td><td>3.125</td><td>2024</td></tr>
 <tr><td>5 (הבאה)</td><td>1.5625</td><td>2028</td></tr>
 </table></div>
-<p>במצגת יש גם את גובה הבלוקים: התקופה הנוכחית היא בלוקים 840,000 עד 1,049,999 — כל תקופה היא בדיוק 210,000 בלוקים.</p>
+<p>התקופה הנוכחית היא בלוקים 840,000 עד 1,049,999 — כל תקופה היא בדיוק 210,000 בלוקים.</p>
 <p>כמה ביטקוין ייווצרו בסך הכול? סכום של סדרה הנדסית:</p>
 <p class="mathline"><span class="ltr">210000 × (50 + 25 + 12.5 + …) = 210000 × 50 × 2 = 21,000,000</span></p>
 <p>בערך ב־2140 התגמול יגיע לאפס, ומאז הכורים יחיו רק מעמלות.</p>
-<div class="box theory"><div class="box-head">📘 המטבעות של סאטושי (מהמצגת)</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>המטבעות של סאטושי</span></div><div class="kbox-b">
 <p>סאטושי כרה בתחילת הדרך בערך מיליון ביטקוין — כ־<bdi dir="ltr">5%</bdi> מכל ההיצע — והם מעולם לא הוצאו ולא זזו. הוא תקשר רק במייל ובפורומים, ונעלם בסביבות 2010, כך שביטקוין נשאר מבוזר לגמרי.</p>
 </div></div>
 <p>מאז אפריל 2024 התגמול הוא <strong>3.125</strong> ביטקוין לבלוק.</p>
 <p><strong>חומרה ואנרגיה:</strong> בהתחלה כרו ב־<bdi dir="ltr">CPU</bdi>, אחר כך ב־<bdi dir="ltr">FPGA</bdi>, והיום ב־<bdi dir="ltr">ASIC</bdi> — חומרה "שכל מה שהיא יודעת לעשות זה <bdi dir="ltr">SHA-256</bdi>". חוות כרייה יושבות במקומות קרים (למשל איסלנד) בגלל הקירור. יש ביקורת חריפה על בזבוז החשמל, ויש מטבעות שעברו לשיטת קונצנזוס אחרת.</p>
 <p><strong>איזון שוק:</strong> אם המחיר צונח, חלק מהכורים מפסיקים כי זה לא משתלם, הבלוקים מתעכבים, והקושי יורד (8.9). כורים קטנים מתאגדים ב־<span class="term">Mining Pools</span> — נושא לשיעור הבא.</p>
-
 <h3 id="btc-pools"><span class="sec">8.13</span>Mining Pools</h3>
 <p>אם כורה בודד עם <bdi dir="ltr">GPU</bdi> צריך בממוצע 227 מיליון שנה כדי למצוא בלוק, הוא כנראה לא יראה תגמול אף פעם. הפתרון: <strong>מאגר כרייה</strong> (<span class="term">Mining Pool</span>). הרבה כורים מחברים את כוח החישוב שלהם, וכשמישהו מהם מוצא בלוק — מחלקים את התגמול.</p>
-<div class="keypoint">💡 Pool <strong>לא</strong> מגדיל את הרווח הממוצע. הוא מחליק אותו: במקום ביטקוין שלם אחת לכמה מיליוני שנים, "אלף דולר כל חודש" (הדוגמה מהשיעור).</div>
+<div class="keypoint">💡 Pool <strong>לא</strong> מגדיל את הרווח הממוצע. הוא מחליק אותו: במקום ביטקוין שלם אחת לכמה מיליוני שנים, למשל אלף דולר בכל חודש.</div>
 <h4>איך זה עובד</h4>
 <ol>
 <li><strong>מנהל ה־<bdi dir="ltr">Pool</bdi></strong> בונה את הבלוק המועמד: בוחר טרנזקציות, ושם טרנזקציית <bdi dir="ltr">Coinbase</bdi> שמשלמת <strong>אליו</strong>. "זו טרנזקציה רגילה, רק שאין לה קלט".</li>
@@ -219,18 +207,18 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>הכורים מחשבים, וכשמישהו מוצא <bdi dir="ltr">Nonce</bdi> מנצח — הוא שולח אותו למנהל.</li>
 <li>המנהל מפרסם את הבלוק ומקבל את התגמול. עכשיו הוא צריך לחלק אותו.</li>
 </ol>
-<h4>איך מחלקים? הדיון בכיתה</h4>
+<h4>איך מחלקים את התגמול?</h4>
 <div class="tbl-wrap"><table>
 <tr><th>הצעה</th><th>למה היא לא עובדת</th></tr>
 <tr><td>חלוקה שווה בין כולם</td><td>לא כולם השקיעו אותו כוח חישוב. ובנוסף, אפשר להירשם 200 פעם עם אותו מחשב — אין רישום ואין זהויות.</td></tr>
 <tr><td>הכול למי שמצא את ה־<bdi dir="ltr">Nonce</bdi></td><td>אז אין טעם ב־<bdi dir="ltr">Pool</bdi> — זה בדיוק כרייה לבד.</td></tr>
 <tr><td>לפי כמה כוח כל אחד <strong>מדווח</strong></td><td>"איך אתה יודע? אני אומר לך שעבדתי ממש קשה". אי אפשר לסמוך על דיווח עצמי.</td></tr>
 </table></div>
-<div class="box formula"><div class="box-head">📐 הפתרון: <bdi dir="ltr">Shares</bdi> — הוכחת עבודה מקומית</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הפתרון: <bdi dir="ltr">Shares</bdi> — הוכחת עבודה מקומית</span></div><div class="kbox-b">
 <p>המנהל מגדיר <strong>יעד קל יותר</strong> מזה של הרשת. כל כורה שולח כל <bdi dir="ltr">Hash</bdi> שעומד ביעד הקל — זה נקרא <span class="term">Share</span>. <bdi dir="ltr">Share</bdi> הוא לא בלוק תקין ברשת, אבל הוא <strong>מוכיח</strong> שהכורה עשה עבודה, בדיוק באותו מנגנון של <bdi dir="ltr">PoW</bdi>. התגמול מתחלק לפי מספר ה־<bdi dir="ltr">Shares</bdi> של כל אחד.</p>
-<p>כמו שהמרצה אמר: "אותו מנגנון — רק להקטין אותו קצת", ו־<bdi dir="ltr">Proof of Work</bdi> מקומי במקום הגלובלי.</p>
+<p>זה אותו מנגנון עם יעד קל יותר: <bdi dir="ltr">Proof of Work</bdi> מקומי במקום הגלובלי.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מהשיעור: 20 אפסים לבלוק, 15 ל־<bdi dir="ltr">Share</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: 20 אפסים לבלוק, 15 ל־<bdi dir="ltr">Share</bdi></span></div><div class="kbox-b">
 <p>נניח שהרשת דורשת <bdi dir="ltr">Hash</bdi> שמתחיל ב־20 אפסים (בביטים), והמנהל אומר: "כל מי שמוצא 15 אפסים או יותר — תשלחו לי". כמה ניסיונות בממוצע לכל אחד?</p>
 <p class="mathline"><span class="ltr">E[tries per block] = 2^20 = 1,048,576</span></p>
 <p class="mathline"><span class="ltr">E[tries per share] = 2^15 = 32,768</span></p>
@@ -238,24 +226,20 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>כלומר, על כל בלוק שה־<bdi dir="ltr">Pool</bdi> מוצא, מגיעים בממוצע <bdi dir="ltr">32 Shares</bdi>. מספיק כדי למדוד את התרומה של כל אחד, ולא כל כך הרבה שהמנהל "יקרוס" מהודעות. כל <bdi dir="ltr">Share</bdi> בדיקה של <bdi dir="ltr">Hash</bdi> אחד — זול מאוד לבדוק.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: חלוקת התגמול לפי <bdi dir="ltr">Shares</bdi></h5>
-<div class="row"><label><bdi dir="ltr">Shares</bdi> של כל כורה <input id="pl-sh" class="wide" value="12, 4, 30, 2"></label><label>תגמול הבלוק (<bdi dir="ltr">BTC</bdi>) <input id="pl-r" value="3.125"></label><label>עמלת המנהל (%) <input id="pl-f" value="2"></label><button onclick="poolRun()">חלק</button></div>
+<div class="row"><label><bdi dir="ltr">Shares</bdi> של כל כורה <input class="wide" id="pl-sh" value="12, 4, 30, 2"/></label><label>תגמול הבלוק (<bdi dir="ltr">BTC</bdi>) <input id="pl-r" value="3.125"/></label><label>עמלת המנהל (%) <input id="pl-f" value="2"/></label><button onclick="poolRun()">חלק</button></div>
 <div id="pl-out"></div></div>
 <h4>הסכנה: ריכוזיות</h4>
-<p>לפי המצגת, בשלב מסוים שני <bdi dir="ltr">Pools</bdi> (<bdi dir="ltr">Foundry USA</bdi> ו־<bdi dir="ltr">AntPool</bdi>) כרו יחד <strong>כ־<bdi dir="ltr">51%</bdi> מכל הבלוקים</strong>. <bdi dir="ltr">Pool</bdi> שמתקרב ל־<bdi dir="ltr">50%</bdi> מעורר חשש מהתקפת <bdi dir="ltr">51%</bdi>, ויכול גם לצנזר טרנזקציות — פשוט לא להכניס אותן לבלוקים שלו.</p>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה <bdi dir="ltr">Pools</bdi> לא רוצים להיות גדולים מדי</div><div class="box-body">
-<p>המרצה שאל: מה יקרה אם תשמעו ש־<bdi dir="ltr">Pool</bdi> אחד מחזיק <bdi dir="ltr">51%</bdi>? "הביטקוין יפסיק להתקיים" — אנשים יברחו, והמחיר יקרוס. ולכן גם ל־<bdi dir="ltr">Pool</bdi> עצמו, שהשקיע המון כסף בחומרה ומרוויח בביטקוין, אין אינטרס להיות חזק מדי. כשזה קרה, הכורים עצמם עברו בין <bdi dir="ltr">Pools</bdi> והמצב התאזן. בנוסף, הכורים צריכים לסמוך על המנהל שישלם בהגינות ויבחר טרנזקציות בהגינות.</p>
+<p>בשלב מסוים שני <bdi dir="ltr">Pools</bdi> (<bdi dir="ltr">Foundry USA</bdi> ו־<bdi dir="ltr">AntPool</bdi>) כרו יחד <strong>כ־<bdi dir="ltr">51%</bdi> מכל הבלוקים</strong>. <bdi dir="ltr">Pool</bdi> שמתקרב ל־<bdi dir="ltr">50%</bdi> מעורר חשש מהתקפת <bdi dir="ltr">51%</bdi>, ויכול גם לצנזר טרנזקציות — פשוט לא להכניס אותן לבלוקים שלו.</p>
+<div class="kbox theory"><div class="kbox-h"><span>למה <bdi dir="ltr">Pools</bdi> לא רוצים להיות גדולים מדי</span></div><div class="kbox-b">
+<p>אם <bdi dir="ltr">Pool</bdi> אחד יחזיק <bdi dir="ltr">51%</bdi>, אנשים יברחו מביטקוין והמחיר יקרוס. ה-<bdi dir="ltr">Pool</bdi> עצמו השקיע המון כסף בחומרה ומרוויח בביטקוין, ולכן גם לו אין אינטרס להיות חזק מדי. כשזה קרה, הכורים עצמם עברו בין <bdi dir="ltr">Pools</bdi> והמצב התאזן. בנוסף, הכורים צריכים לסמוך על המנהל שישלם ויבחר טרנזקציות בהגינות.</p>
 </div></div>
-
 <div class="keypoint">➡️ הפרק ממשיך בחלק 8ג: <a href="ch8-3.html">ביטקוין: פיצולים, התקפות, פרטיות ובורסות</a>.</div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>מספר הניסיונות הממוצע נקבע לפי הסף: כל אפס נוסף בהתחלה מכפיל אותו פי 2.</li>
 <li>אם 2016 בלוקים נוצרו מהר מהצפוי, הקושי עולה באותו יחס.</li>
 <li>מחכים כמה אישורים לפני שסומכים על תשלום, כי בלוקים אחרונים עוד יכולים להתחלף.</li>
 <li>התגמול נחצה כל 210,000 בלוקים, ולכן יהיו לכל היותר 21 מיליון ביטקוין.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch8-tx.html"><small>▶ הקודם</small>8ב · טרנזקציות ועץ מרקל</a><a class="next" href="ch8-3.html"><small>הבא ◀</small>8ד · פיצולים, התקפות ופרטיות</a></div>
 </main>
 </div>

@@ -73,14 +73,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"subbytes": "ch5-steps", "asb-x": "ch5-steps", "asb-out": "ch5-steps", "shiftrows": "ch5-steps", "sr-x": "ch5-steps", "sr-out": "ch5-steps", "mixcolumns": "ch5-steps", "addroundkey": "ch5-steps"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 5 =============================== -->
-<h2 class="chapter" id="ch5"><span class="num">5א</span><bdi dir="ltr">AES</bdi>: רקע, פרמטרים ומבנה הסבב</h2>
-<p class="hook">הצופן הסימטרי הנפוץ בעולם. בעמוד הזה: איך נבחר, במה הוא שונה מ-<bdi dir="ltr">DES</bdi>, ה-<bdi dir="ltr">State</bdi> שעליו הוא עובד, וארבעת השלבים של כל סבב.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">AES</bdi></dt><dd>צופן בלוקים עם בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט.</dd>
-<dt><bdi dir="ltr">State</bdi></dt><dd>מטריצה של 4×4 בתים שעליה כל שלבי <bdi dir="ltr">AES</bdi> פועלים.</dd>
-<dt>סבב</dt><dd>ארבעה שלבים: <bdi dir="ltr">SubBytes, ShiftRows, MixColumns</bdi> ו-<bdi dir="ltr">AddRoundKey</bdi>.</dd>
-</dl></div></div>
-<details class="ctx"><summary>📅 מהקורס: הרצאה 15.11</summary><p>בשיעור המרצה הדגיש שבבחינה לא צריך לשנן לאן עובר כל ביט, אלא להבין את הרעיון של כל שלב ואיך הוא שונה מ-DES.</p></details>
+<div class="chaprow"><div class="chapnum">פרק 5א · <bdi dir="ltr">AES</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת 5 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch5"><bdi dir="ltr">AES</bdi>: פרמטרים, <bdi dir="ltr">State</bdi> ומבנה הסבב</h2>
+<p class="hook">הצופן הסימטרי הנפוץ בעולם: איך נבחר, על מה הוא עובד, ומה קורה בכל סבב.</p><p class="klead"><strong><bdi dir="ltr">AES</bdi></strong> מצפין בלוק של 128 ביט עם מפתח של 128, 192 או 256 ביט. את הבלוק מסדרים בטבלה של 4×4 בתים שנקראת <strong><bdi dir="ltr">State</bdi></strong>. כל <strong>סבב</strong> מפעיל על הטבלה ארבעה שלבים: החלפה, הזזה, ערבוב, ו-<bdi dir="ltr">XOR</bdi> עם מפתח הסבב.</p>
+
+
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> בלבול ופיזור ואפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), מבנה <bdi dir="ltr">DES</bdi> וה־<bdi dir="ltr">S-box</bdi> שלו (<a href="ch4.html#des-overview">4.4</a>, <a href="ch4-feistel.html#sbox">4.8</a>), XOR (<a href="ch1-otp.html#xor">1.6</a>).</div>
 <h3 id="aes-history"><span class="sec">5.1</span>למה צריך יורש ל־<bdi dir="ltr">DES</bdi>, ותחרות ה־<bdi dir="ltr">NIST</bdi></h3>
 <p>בפרק 4 ראינו ש־<bdi dir="ltr">DES</bdi> נשבר בכוח גס בגלל מפתח של 56 ביט בלבד, ו־<bdi dir="ltr">3-DES</bdi> איטי. היה צריך צופן חדש — והפעם בחרו אותו בתהליך פתוח לגמרי.</p>
@@ -92,7 +88,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">Oct 2, 2000</td><td><bdi dir="ltr">Rijndael</bdi> נבחר כזוכה.</td></tr>
 <tr><td class="num">2001</td><td>פורסם כתקן <bdi dir="ltr">AES</bdi> (<span class="term">FIPS 197</span>).</td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — מה היה שונה הפעם</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה היה שונה הפעם</span></div><div class="kbox-b">
 <ul>
 <li><strong>תהליך פתוח:</strong> בניגוד ל־<bdi dir="ltr">DES</bdi>, ש"הגיע מוכן" מ־<bdi dir="ltr">IBM</bdi> וה־<bdi dir="ltr">NSA</bdi> (ראו החשדות ב־4.11), כאן כל הקריפטוגרפים בעולם ניסו לשבור את המועמדים. בדיוק אותו תהליך התקיים לאחרונה בתחרות של הצפנה פוסט־קוונטית — נושא בהמשך הקורס.</li>
 <li><strong>למה <bdi dir="ltr">Rijndael</bdi> ניצח:</strong> לא רק בגלל הביטחון, אלא גם בגלל <strong>מהירות</strong> והתאמה טובה <strong>לחומרה</strong>.</li>
@@ -100,17 +96,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>המצב היום:</strong> אחרי כ־26 שנה אין שבירה מעשית ידועה של <bdi dir="ltr">AES</bdi>. הוא נתמך כמעט בכל רכיב (במעבדים מודרניים יש לו אפילו פקודות חומרה ייעודיות).</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">AES</bdi> ומידע מסווג</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">AES</bdi> ומידע מסווג</span></div><div class="kbox-b">
 <p>ה־<bdi dir="ltr">NSA</bdi> מתירה <bdi dir="ltr">AES</bdi> למידע מסווג:</p>
 <ul>
 <li><strong>המדיניות המקורית</strong> (<span class="term">CNSSP-15</span>, 2003): <strong>כל</strong> גדלי המפתח של <bdi dir="ltr">AES</bdi>, כולל 128, מספיקים עד רמת <bdi dir="ltr">SECRET</bdi>; לרמת <bdi dir="ltr">TOP SECRET</bdi> נדרש 192 או 256.</li>
 <li><strong>מאז 2015</strong> (חבילת <span class="term">CNSA</span>): ה־<bdi dir="ltr">NSA</bdi> דורשת <bdi dir="ltr">AES-256</bdi> לכל רמות הסיווג.</li>
 </ul>
-<p>לא סביר שישאלו על זה בבחינה; זה הקשר.</p>
-</div></div>
 
+</div></div>
 <h3 id="aes-params"><span class="sec">5.2</span>פרמטרים והשוואה ל־<bdi dir="ltr">DES</bdi></h3>
-<div class="box formula"><div class="box-head">📐 הפרמטרים של <bdi dir="ltr">AES</bdi></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>הפרמטרים של <bdi dir="ltr">AES</bdi></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>גרסה</th><th>גודל בלוק</th><th>גודל מפתח</th><th>מספר סבבים</th></tr>
 <tr><td>AES-128</td><td class="num">128 bits</td><td class="num">128 bits</td><td class="num">10</td></tr>
@@ -118,16 +113,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>AES-256</td><td class="num">128 bits</td><td class="num">256 bits</td><td class="num">14</td></tr>
 </table></div>
 <div class="tbl-wrap"><table>
-<tr><th>גודל מפתח</th><th>מספר מפתחות אפשריים (מהשקף)</th></tr>
+<tr><th>גודל מפתח</th><th>מספר מפתחות אפשריים</th></tr>
 <tr><td class="num">128</td><td class="num">2^128 ≈ 3.4 × 10^38</td></tr>
 <tr><td class="num">192</td><td class="num">2^192 ≈ 6.3 × 10^57</td></tr>
 <tr><td class="num">256</td><td class="num">2^256 ≈ 1.2 × 10^77</td></tr>
 <tr><td><bdi dir="ltr">DES</bdi> (להשוואה)</td><td class="num">2^56 ≈ 7.2 × 10^16</td></tr>
 </table></div>
 <p>ל־<bdi dir="ltr">AES-128</bdi> יש פי <span class="ltr">2^128 / 2^56 = 2^72 ≈ 4.7 × 10^21</span> יותר מפתחות מאשר ל־<bdi dir="ltr">DES</bdi>.</p>
-<p><strong>הבלוק תמיד 128 ביט</strong> (16 בתים) — רק המפתח ומספר הסבבים משתנים. לפי המרצה, "גם 128 מספיק חזק עד היום": כוח גס על <span class="ltr">2^128</span> מפתחות לא אפשרי (ראו <a href="ch0.html#security-bits">0.4</a>).</p>
+<p><strong>הבלוק תמיד 128 ביט</strong> (16 בתים) — רק המפתח ומספר הסבבים משתנים. גם 128 ביט מספיקים היום: כוח גס על <span class="ltr">2^128</span> מפתחות לא אפשרי (ראו <a href="ch0.html#security-bits">0.4</a>).</p>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — למה מפתח ארוך יותר = יותר סבבים?</div><div class="box-body"><p>סטודנט שאל, והתשובה: מי שבוחר במפתח ארוך יותר רוצה ביטחון גבוה יותר — אז מוסיפים סבבים כדי שגם המבנה עצמו (לא רק גודל המפתח) יהיה חזק יותר, עם יותר מרווח ביטחון מול התקפות אנליטיות.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>למה מפתח ארוך יותר = יותר סבבים?</span></div><div class="kbox-b"><p>מי שבוחר במפתח ארוך יותר רוצה ביטחון גבוה יותר. לכן מוסיפים סבבים, כדי שגם המבנה עצמו יהיה חזק יותר מול התקפות אנליטיות, ולא רק גודל המפתח.</p></div></div>
 <div class="tbl-wrap"><table>
 <tr><th></th><th><bdi dir="ltr">DES</bdi> (פרק 4)</th><th>AES</th></tr>
 <tr><td>גודל בלוק</td><td class="num">64 bits</td><td class="num">128 bits</td></tr>
@@ -140,10 +135,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>מצב היום</td><td>שבור (כוח גס)</td><td>אין שבירה מעשית ידועה</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>ההבדל המבני החשוב:</b> בפייסטל <bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה, כי רק חצי מוצפן בכל פעם (4.6). ב־<bdi dir="ltr">AES</bdi> כל הבלוק מוצפן בכל סבב, ולכן <strong>כל</strong> שלב חייב להיות הפיך — אחרת אי אפשר לפענח.</div>
-
 <h3 id="aes-state"><span class="sec">5.3</span>ה־<bdi dir="ltr">State</bdi>: מטריצה של 4×4 בתים</h3>
 <p><bdi dir="ltr">AES</bdi> לא רואה את הבלוק כ־128 ביטים ברצף, אלא כ־16 בתים מסודרים במטריצה של 4 שורות על 4 עמודות, שנקראת <strong>State</strong>. הבתים נכנסים <strong>עמודה אחרי עמודה:</strong></p>
-<div class="tbl-wrap"><table dir="ltr" class="ltr-table" style="max-width:420px">
+<div class="tbl-wrap"><table class="ltr-table" dir="ltr" style="max-width:420px">
 <tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th><th>col 3</th></tr>
 <tr><th>row 0</th><td class="num">b0</td><td class="num">b4</td><td class="num">b8</td><td class="num">b12</td></tr>
 <tr><th>row 1</th><td class="num">b1</td><td class="num">b5</td><td class="num">b9</td><td class="num">b13</td></tr>
@@ -151,28 +145,27 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><th>row 3</th><td class="num">b3</td><td class="num">b7</td><td class="num">b11</td><td class="num">b15</td></tr>
 </table></div>
 <p>בית אחד = 8 ביטים = שתי ספרות <bdi dir="ltr">hex</bdi> (בסיס 16: <span class="ltr">0…9, a…f</span>). למשל הבית <span class="ltr">0x32</span> הוא <span class="ltr">0011 0010</span> בבינארי, כלומר 50 בעשרוני. התחילית <span class="ltr">0x</span> רק מסמנת "<bdi dir="ltr">hex</bdi>".</p>
-
 <h3 id="aes-round"><span class="sec">5.4</span>מבנה הסבב — ארבעה שלבים</h3>
 <figure>
-<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="15">
-  <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="230" y="10" width="240" height="34" rx="6" fill="#fff" stroke="#555"/><text x="350" y="32">plaintext (16 bytes)</text>
-  <rect x="230" y="62" width="240" height="34" rx="6" fill="#edf8f0" stroke="#15803d"/><text x="350" y="84">AddRoundKey (K0)</text>
-  <rect x="180" y="118" width="340" height="170" rx="12" fill="#f4efff" stroke="#7c3aed" stroke-dasharray="6 4"/>
-  <text x="600" y="140" fill="#7c3aed" font-size="13">rounds 1 … 9</text>
-  <text x="600" y="158" fill="#7c3aed" font-size="13">(AES-128)</text>
-  <rect x="230" y="130" width="240" height="30" rx="6" fill="#7c3aed"/><text x="350" y="150" fill="#fff">1. SubBytes</text>
-  <rect x="230" y="168" width="240" height="30" rx="6" fill="#2563eb"/><text x="350" y="188" fill="#fff">2. ShiftRows</text>
-  <rect x="230" y="206" width="240" height="30" rx="6" fill="#2563eb"/><text x="350" y="226" fill="#fff">3. MixColumns</text>
-  <rect x="230" y="244" width="240" height="30" rx="6" fill="#15803d"/><text x="350" y="264" fill="#fff">4. AddRoundKey (Ki)</text>
-  <rect x="180" y="300" width="340" height="40" rx="10" fill="#fff8e7" stroke="#b45309"/>
-  <text x="350" y="325" font-size="13">round 10: SubBytes, ShiftRows, AddRoundKey</text>
-  <rect x="230" y="348" width="240" height="30" rx="6" fill="#14213d"/><text x="350" y="368" fill="#fff">ciphertext</text>
-  </g>
-  <g stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#a1)">
-  <path d="M350 44 V60"/><path d="M350 96 V128"/><path d="M350 288 V298"/><path d="M350 340 V346"/>
-  </g>
+<svg font-family="JetBrains Mono,monospace" font-size="15" viewbox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a1" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<g text-anchor="middle">
+<rect fill="#fff" height="34" rx="6" stroke="#555" width="240" x="230" y="10"></rect><text x="350" y="32">plaintext (16 bytes)</text>
+<rect fill="#edf8f0" height="34" rx="6" stroke="#15803d" width="240" x="230" y="62"></rect><text x="350" y="84">AddRoundKey (K0)</text>
+<rect fill="#f4efff" height="170" rx="12" stroke="#7c3aed" stroke-dasharray="6 4" width="340" x="180" y="118"></rect>
+<text fill="#7c3aed" font-size="13" x="600" y="140">rounds 1 … 9</text>
+<text fill="#7c3aed" font-size="13" x="600" y="158">(AES-128)</text>
+<rect fill="#7c3aed" height="30" rx="6" width="240" x="230" y="130"></rect><text fill="#fff" x="350" y="150">1. SubBytes</text>
+<rect fill="#2563eb" height="30" rx="6" width="240" x="230" y="168"></rect><text fill="#fff" x="350" y="188">2. ShiftRows</text>
+<rect fill="#2563eb" height="30" rx="6" width="240" x="230" y="206"></rect><text fill="#fff" x="350" y="226">3. MixColumns</text>
+<rect fill="#15803d" height="30" rx="6" width="240" x="230" y="244"></rect><text fill="#fff" x="350" y="264">4. AddRoundKey (Ki)</text>
+<rect fill="#fff8e7" height="40" rx="10" stroke="#b45309" width="340" x="180" y="300"></rect>
+<text font-size="13" x="350" y="325">round 10: SubBytes, ShiftRows, AddRoundKey</text>
+<rect fill="#14213d" height="30" rx="6" width="240" x="230" y="348"></rect><text fill="#fff" x="350" y="368">ciphertext</text>
+</g>
+<g fill="none" marker-end="url(#a1)" stroke="#14213d" stroke-width="2">
+<path d="M350 44 V60"></path><path d="M350 96 V128"></path><path d="M350 288 V298"></path><path d="M350 340 V346"></path>
+</g>
 </svg>
 <figcaption><bdi dir="ltr">AES-128</bdi>: הוספת מפתח התחלתית, 9 סבבים מלאים, וסבב אחרון בלי <bdi dir="ltr">MixColumns</bdi>.</figcaption>
 </figure>
@@ -183,15 +176,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>MixColumns</strong></td><td>מערבב את 4 הבתים של כל עמודה (כפל במטריצה קבועה).</td><td>פיזור בתוך <strong>עמודה</strong></td></tr>
 <tr><td><strong>AddRoundKey</strong></td><td><bdi dir="ltr">XOR</bdi> של ה־<bdi dir="ltr">State</bdi> עם מפתח הסבב (128 ביט).</td><td>המקום היחיד שבו המפתח נכנס</td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — סגנון הבחינה</div><div class="box-body"><p>בשיחה עם סטודנטים בהפסקה המרצה אמר (התמלול לא חד לגמרי) שלא צריך לשנן בדיוק לאן עובר כל ביט בכל שלב. צריך להבין <strong>את הרעיון:</strong> מה כל שלב עושה ולמה, באילו מפתחות משתמשים, ואיך אפשר לתקוף. שאלות פתוחות יכולות להיות מסוג "למה זה פגיע?" או "הצע אלגוריתם שמשלב כמה רכיבים".</p></div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox theory"><div class="kbox-h"><span>מה חשוב להבין בכל שלב</span></div><div class="kbox-b"><p>לא צריך לשנן לאן עובר כל ביט. צריך להבין מה כל שלב עושה ולמה, באילו מפתחות משתמשים, ואיך אפשר לתקוף. שאלות אופייניות: "למה זה פגיע?" או "הצע אלגוריתם שמשלב כמה רכיבים".</p></div></div>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">AES</bdi> נבחר בתחרות פתוחה של <bdi dir="ltr">NIST</bdi>, בין 1997 ל-2001.</li>
 <li>מפתח של 128, 192 או 256 ביט נותן 10, 12 או 14 סבבים.</li>
 <li><bdi dir="ltr">AES</bdi> עובד על בתים ולא על ביטים, ואינו רשת פייסטל.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch4-3des.html"><small>▶ הקודם</small>4ד · 2-DES, 3-DES וסיכום פרק 4</a><a class="next" href="ch5-steps.html"><small>הבא ◀</small>5ב · ארבעת השלבים</a></div>
 </main>
 </div>

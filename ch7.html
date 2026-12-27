@@ -76,31 +76,23 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"merkle-damgard": "ch7-passwords", "mdA": "ch7-passwords", "hash-history": "ch7-passwords", "passwords": "ch7-passwords", "sl-p": "ch7-passwords", "sl-a": "ch7-passwords", "sl-b": "ch7-passwords", "sl-out": "ch7-passwords", "hash-flame": "ch7-passwords", "ch7-sum": "ch7-passwords"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 7 =============================== -->
-<h2 class="chapter" id="ch7"><span class="num">7א</span>פונקציות <bdi dir="ltr">Hash</bdi>: דרישות, תכונות ביטחון והתקפות</h2>
-<p class="hook">חותמים בפועל לא על ההודעה עצמה, אלא על „טביעת אצבע” קצרה שלה. בעמוד הזה: מה דורשים מפונקציה כזו, שלוש תכונות הביטחון, ולמה התנגשות זולה יותר משנדמה.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Hash</bdi></dt><dd>פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע, מהר. אין לה פענוח.</dd>
-<dt>עמידות ל-<bdi dir="ltr">preimage</bdi></dt><dd>בהינתן פלט, קשה למצוא קלט שנותן אותו.</dd>
-<dt>עמידות ל-<bdi dir="ltr">second preimage</bdi></dt><dd>בהינתן קלט, קשה למצוא קלט אחר עם אותו פלט.</dd>
-<dt>עמידות להתנגשויות</dt><dd>קשה למצוא שני קלטים כלשהם עם אותו פלט.</dd>
-<dt>פרדוקס יום ההולדת</dt><dd>בקבוצה קטנה בהרבה ממה שנדמה כבר צפויה התנגשות.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 7א · פונקציות <bdi dir="ltr">Hash</bdi> · חלק 1 מתוך 2</div><p class="src">מצגת 7 · נלמד ב-22.11</p></div><h2 class="chapter" id="ch7">פונקציות <bdi dir="ltr">Hash</bdi>: דרישות, תכונות ביטחון והתקפות</h2>
+<p class="hook">חותמים בפועל על "טביעת אצבע" קצרה של ההודעה, ולא על ההודעה עצמה.</p><p class="klead"><strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> מקבלת קלט בכל אורך ומחזירה פלט קצר באורך קבוע, ואי אפשר לחזור ממנו לקלט. היא בטוחה אם קשה למצוא קלט לפלט נתון (<bdi dir="ltr">preimage</bdi>), קלט שני עם אותו פלט (<bdi dir="ltr">second preimage</bdi>), או <strong>התנגשות</strong>: שני קלטים כלשהם עם אותו פלט. התנגשות היא הקלה ביותר למציאה, בגלל <strong>פרדוקס יום ההולדת</strong>.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימת <bdi dir="ltr">RSA</bdi> והתקפת הזיוף (<a href="ch6-forgery.html#forgery">6.6–6.8</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch6-forgery.html#hash-sign">6.11</a>), אפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (22.11) — איך ללמוד את הפרק</div><div class="box-body">
-<p>המרצה פתח ב"נלמד על <bdi dir="ltr">Hash Functions</bdi>, בלי מתמטיקה". לא נכנסים למבנה הפנימי של <bdi dir="ltr">MD5</bdi> או <bdi dir="ltr">SHA</bdi>. מה שחשוב: הדרישות, שלוש ההתקפות, ומה שבור ומה עובד.</p>
-<p>ההבדל מהצפנה: ל־<bdi dir="ltr">Hash</bdi> אין פענוח ואין "דרך חזרה", ולכן אין בו מבנה מתמטי יפה כמו ב־<bdi dir="ltr">RSA</bdi>. "מסבכים כמה שיותר".</p>
+<div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
+<p>לא נכנסים כאן למבנה הפנימי של <bdi dir="ltr">MD5</bdi> או <bdi dir="ltr">SHA</bdi>. מה שחשוב: הדרישות, שלוש ההתקפות, ומה שבור ומה עובד.</p>
+<p><strong>ההבדל מהצפנה:</strong> ל-<bdi dir="ltr">Hash</bdi> אין פענוח ואין דרך חזרה. לכן אין בו מבנה מתמטי כמו ב-<bdi dir="ltr">RSA</bdi>: המטרה היא לסבך כמה שיותר.</p>
 </div></div>
-
 <h3 id="hash-why"><span class="sec">7.1</span>המוטיבציה: למה לא חותמים על הודעה ארוכה ישירות</h3>
-<p>ב־<bdi dir="ltr">RSA</bdi> חותמים על מספר <bdi dir="ltr">m</bdi> שקטן מ־<bdi dir="ltr">n</bdi>. אבל הודעה אמיתית, למשל קובץ <bdi dir="ltr">PDF</bdi>, ארוכה בהרבה מ־<bdi dir="ltr">n</bdi>. הרעיון הנאיבי: לחלק אותה לבלוקים ולחתום על כל בלוק בנפרד. בכיתה מנו <strong>שלוש בעיות</strong> ברעיון הזה:</p>
+<p>ב-<bdi dir="ltr">RSA</bdi> חותמים על מספר <bdi dir="ltr">m</bdi> שקטן מ-<bdi dir="ltr">n</bdi>. אבל הודעה אמיתית, למשל קובץ <bdi dir="ltr">PDF</bdi>, ארוכה בהרבה. הרעיון הנאיבי: לחלק אותה לבלוקים ולחתום על כל בלוק בנפרד. יש בו שלוש בעיות:</p>
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>הבעיה</th><th>הסבר</th></tr>
 <tr><td class="num">1</td><td><strong>החתימה ענקית</strong></td><td>חתימה על כל בלוק. קובץ של <bdi dir="ltr">1 MB</bdi> נותן חתימה של <bdi dir="ltr">1 MB</bdi>.</td></tr>
 <tr><td class="num">2</td><td><strong>איטי</strong></td><td><bdi dir="ltr">RSA</bdi> היא פעולה יקרה, וכאן מריצים אותה פעם אחת לכל בלוק.</td></tr>
 <tr><td class="num">3</td><td><strong>החלפת בלוקים</strong></td><td>תוקף יכול לקחת בלוקים חתומים מכמה הודעות ולהרכיב מהם הודעה <strong>חדשה</strong> שכל הבלוקים שלה חתומים. ראו את הדוגמה מתחת.</td></tr>
 </table></div>
-<div class="box example"><div class="box-head">✏️ דוגמה מלאה: אוסקר מרכיב הודעה מבלוקים חתומים</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה מלאה: אוסקר מרכיב הודעה מבלוקים חתומים</span></div><div class="kbox-b">
 <p>המפתחות של אליס (מפרק 6):</p>
 <p class="mathline"><span class="ltr">n = 187 ,  e = 7 ,  d = 23</span></p>
 <p>אליס חותמת על שתי הודעות, כל אחת משני בלוקים. חתימה על בלוק היא <span class="ltr">s = m^23 mod 187</span>:</p>
@@ -116,35 +108,33 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>האימות עובר, על הודעה שאליס מעולם לא חתמה עליה. כל טבלאות הריבוע והכפל של החישובים האלה מופיעות במעבדה.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: החלפת בלוקים — כל החישובים</h5>
-<div class="row"><label>n <input id="bs2-n" value="187"></label><label>e <input id="bs2-e" value="7"></label><label>d <input id="bs2-d" value="23"></label></div>
-<div class="row"><label>הודעה <bdi dir="ltr">A</bdi> <input id="bs2-a" class="wide" value="50, 20"></label><label>הודעה <bdi dir="ltr">B</bdi> <input id="bs2-b" class="wide" value="99, 30"></label><button onclick="blockSwapRun()">חתום והחלף</button></div>
+<div class="row"><label>n <input id="bs2-n" value="187"/></label><label>e <input id="bs2-e" value="7"/></label><label>d <input id="bs2-d" value="23"/></label></div>
+<div class="row"><label>הודעה <bdi dir="ltr">A</bdi> <input class="wide" id="bs2-a" value="50, 20"/></label><label>הודעה <bdi dir="ltr">B</bdi> <input class="wide" id="bs2-b" value="99, 30"/></label><button onclick="blockSwapRun()">חתום והחלף</button></div>
 <div id="bs2-out"></div></div>
 <p><strong>הפתרון (<bdi dir="ltr">hash-then-sign</bdi>):</strong> מכווצים את כל ההודעה לערך קצר אחד, וחותמים רק עליו.</p>
-<div class="box formula"><div class="box-head">📐 <bdi dir="ltr">Hash</bdi> לפני חתימה</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span><bdi dir="ltr">Hash</bdi> לפני חתימה</span></div><div class="kbox-b">
 <p>אליס מחשבת <bdi dir="ltr">Hash</bdi> של ההודעה וחותמת עליו במפתח הפרטי שלה:</p>
 <p class="mathline"><span class="ltr">z = h(m)        s = z^d mod n</span></p>
 <p>היא שולחת לבוב את הזוג <span class="ltr">(m, s)</span>. בוב מחשב בעצמו <span class="ltr">h(m)</span> ובודק:</p>
 <p class="mathline"><span class="ltr">s^e mod n  =  h(m) ?</span></p>
 <p>חתימה אחת, קצרה ומהירה. ואי אפשר להחליף חלקים, כי הערך <bdi dir="ltr">z</bdi> תלוי <strong>בכל</strong> ההודעה.</p>
 </div></div>
-
 <h3 id="hash-reqs"><span class="sec">7.2</span>דרישות הבסיס ואפקט המפולת</h3>
-<div class="box theory"><div class="box-head">📘 שלוש דרישות בסיס</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלוש דרישות בסיס</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>דרישה</th><th>פירוש</th></tr>
 <tr><td><strong>קלט בכל אורך</strong></td><td>מילה אחת, קובץ של ג'יגה — הכול נכנס.</td></tr>
 <tr><td><strong>פלט באורך קבוע</strong></td><td>למשל 256 ביט ב־<bdi dir="ltr">SHA-256</bdi>, לא משנה מה הקלט.</td></tr>
-<tr><td><strong>חישוב יעיל</strong></td><td>מהיר. בכיתה: "יותר דומה ל־<bdi dir="ltr">AES</bdi>" מאשר ל־<bdi dir="ltr">RSA</bdi>.</td></tr>
+<tr><td><strong>חישוב יעיל</strong></td><td>מהיר. מבחינת מהירות הוא דומה יותר ל־<bdi dir="ltr">AES</bdi>" מאשר ל־<bdi dir="ltr">RSA</bdi>.</td></tr>
 </table></div>
 </div></div>
 <p>שלוש הדרישות האלה לבד לא מספיקות לקריפטוגרפיה (נראה ב־7.5 פונקציה שעומדת בכולן ונשברת מיד). מעליהן באות תכונות הביטחון של 7.4. תכונה אחת שרואים מיד היא <strong>אפקט המפולת</strong>, שכבר פגשנו ב־<bdi dir="ltr">DES</bdi> וב־<bdi dir="ltr">AES</bdi> (<a href="ch4.html#confusion-diffusion">4.3</a>): שינוי קטן בקלט משנה בערך חצי מביטי הפלט.</p>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הדגמה ב־<bdi dir="ltr">SHA-256</bdi></div><div class="box-body">
-<p>המרצה הקליד משפט באתר שמחשב <bdi dir="ltr">SHA-256</bdi>, ואז שינה אות אחת מקטנה לגדולה, והוסיף סימן קריאה. בכל פעם יצא פלט שונה לגמרי. נסו בעצמכם במעבדה.</p>
+<div class="kbox theory"><div class="kbox-h"><span>הדגמה ב־<bdi dir="ltr">SHA-256</bdi></span></div><div class="kbox-b">
+<p>הקלידו משפט במעבדה, ואז שנו אות אחת מקטנה לגדולה או הוסיפו סימן קריאה. בכל פעם יוצא פלט שונה לגמרי.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: <bdi dir="ltr">SHA-256</bdi> ואפקט המפולת</h5>
-<div class="row"><label>קלט 1 <input id="sh-a" class="wide" value="Hello world"></label><label>קלט 2 <input id="sh-b" class="wide" value="Hello world!"></label><button onclick="shaRun()">חשב</button></div>
+<div class="row"><label>קלט 1 <input class="wide" id="sh-a" value="Hello world"/></label><label>קלט 2 <input class="wide" id="sh-b" value="Hello world!"/></label><button onclick="shaRun()">חשב</button></div>
 <div id="sh-out"></div></div>
-
 <h3 id="checksum"><span class="sec">7.3</span><bdi dir="ltr">Checksum</bdi> מול <bdi dir="ltr">Hash</bdi> קריפטוגרפי</h3>
 <p>יש פונקציות שגם הן "מכווצות" קלט לערך קצר, אבל נועדו לגלות <strong>טעויות</strong> ולא לעמוד מול <strong>תוקף:</strong></p>
 <div class="tbl-wrap"><table>
@@ -153,8 +143,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>דוגמה</strong></td><td>הספרה האחרונה בתעודת זהות. היא מחושבת מהספרות האחרות, ולכן טעות הקלדה בספרה אחת מתגלה.</td><td>הכתובת בביטקוין, חתימות, שמירת סיסמאות.</td></tr>
 <tr><td><strong>קל לזייף?</strong></td><td>כן. קל לבנות קלט אחר עם אותו <bdi dir="ltr">Checksum</bdi>.</td><td>לא (כל עוד הפונקציה לא שבורה).</td></tr>
 </table></div>
-<div class="keypoint">💡 <b>המרצה:</b> "לשים לב לא להשתמש בדברים האלו בקריפטוגרפיה". <bdi dir="ltr">Checksum</bdi> שומר מפני טעויות, לא מפני תוקף.</div>
-
+<div class="keypoint">💡 <bdi dir="ltr">Checksum</bdi> שומר מפני טעויות, לא מפני תוקף. אין להשתמש בו בקריפטוגרפיה.</div>
 <h3 id="hash-props"><span class="sec">7.4</span>שלוש תכונות הביטחון — ושלוש ההתקפות</h3>
 <p>לכל תכונה יש התקפה שהיא מונעת. בכל השורות <bdi dir="ltr">h</bdi> היא פונקציית <bdi dir="ltr">Hash</bdi> עם פלט של <bdi dir="ltr">n</bdi> ביט.</p>
 <div class="tbl-wrap"><table>
@@ -163,17 +152,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>עמידות ל־<bdi dir="ltr">second preimage</bdi></strong></td><td>הודעה נתונה <span class="ltr">x1</span></td><td><span class="ltr">x2 ≠ x1</span> עם <span class="ltr">h(x2) = h(x1)</span></td><td><span class="ltr">2^n</span></td><td>אליס חתמה על "העבר 10 יורו". איב מוצאת "העבר 100,000 יורו" עם אותו <bdi dir="ltr">Hash</bdi>, ומצמידה לה את החתימה של אליס.</td></tr>
 <tr><td><strong>עמידות להתנגשות</strong> (collision)</td><td>כלום</td><td><strong>שתי</strong> הודעות כלשהן <span class="ltr">x1 ≠ x2</span> עם אותו <bdi dir="ltr">Hash</bdi></td><td><span class="ltr">2^(n/2)</span> (7.6)</td><td>אוסקר מכין מראש שתי הודעות עם אותו <bdi dir="ltr">Hash</bdi>, משכנע את בוב לחתום על התמימה (<bdi dir="ltr">x1</bdi>), ואחר כך מציג את החתימה על השנייה (<bdi dir="ltr">x2</bdi>).</td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — מה יותר קל: התנגשות או <bdi dir="ltr">preimage</bdi>?</div><div class="box-body">
-<p>התנגשות קלה הרבה יותר, כי התוקף שולט <strong>בשני</strong> הקלטים. לכן: "ברגע שמצאנו <bdi dir="ltr">collision</bdi>, זהו, שהולך לפח". פונקציה שנמצאה בה התנגשות מוכרזת כ־<span class="term">Deprecated</span> (מיושנת, לא להשתמש), גם אם עדיין אין התקפת <bdi dir="ltr">preimage</bdi> עליה.</p>
-<p>לפי המרצה, זה בדיוק סוג השאלה "למה זה פגיע": מתארים תרחיש, ומזהים איזו תכונה התוקף שובר.</p>
+<div class="kbox theory"><div class="kbox-h"><span>מה יותר קל: התנגשות או <bdi dir="ltr">preimage</bdi>?</span></div><div class="kbox-b">
+<p>התנגשות קלה הרבה יותר, כי התוקף שולט <strong>בשני</strong> הקלטים. לכן: ברגע שמצאנו <bdi dir="ltr">collision</bdi>, הפונקציה הולכת לפח. פונקציה שנמצאה בה התנגשות מוכרזת כ־<span class="term">Deprecated</span> (מיושנת, לא להשתמש), גם אם עדיין אין התקפת <bdi dir="ltr">preimage</bdi> עליה.</p>
+<p>כך נראית שאלת "למה זה פגיע": מתארים תרחיש, ומזהים איזו תכונה התוקף שובר.</p>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ האם בחתימות צריך עמידות ל־<bdi dir="ltr">preimage</bdi>?</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>האם בחתימות צריך עמידות ל־<bdi dir="ltr">preimage</bdi>?</span></div><div class="kbox-b">
 <p>בחתימה דיגיטלית ההודעה ממילא נשלחת גלויה, ולכן אין צורך להסתיר אותה. אבל עמידות ל־<bdi dir="ltr">preimage</bdi> היא בדיוק מה שחוסם את הזיוף מ־6.8, כמו שכתוב בשורה הראשונה בטבלה: בלי התכונה הזו, איב בוחרת <bdi dir="ltr">s</bdi> ואז מוצאת הודעה שמתאימה לו. לכן בחתימות צריך את <strong>שלוש</strong> התכונות.</p>
 </div></div>
-
 <h3 id="pigeonhole"><span class="sec">7.5</span>שובך היונים, ודוגמה של פונקציה שבורה</h3>
 <p><strong>התנגשויות תמיד קיימות.</strong> יש אינסוף קלטים אפשריים ורק <span class="ltr">2^n</span> פלטים, ולכן לפי <strong>עקרון שובך היונים</strong> יש קלטים שונים עם אותו פלט. השאלה היא לא אם יש התנגשויות, אלא אם אפשר <strong>למצוא</strong> אותן.</p>
-<div class="box example"><div class="box-head">✏️ דוגמה מהשיעור: <bdi dir="ltr">h(x) = x mod 7</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה: <bdi dir="ltr">h(x) = x mod 7</bdi></span></div><div class="kbox-b">
 <p>הפונקציה:</p>
 <p class="mathline"><span class="ltr">h(x) = x mod 7</span></p>
 <p>היא עומדת בשלוש דרישות הבסיס: מקבלת כל מספר, הפלט תמיד בין 0 ל־6, והחישוב מהיר. אבל כל שלוש תכונות הביטחון נשברות מיד.</p>
@@ -187,7 +175,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p class="mathline"><span class="ltr">1 mod 7 = 1</span></p>
 <p><strong>שבירת התנגשות.</strong> כל זוג מספרים שההפרש ביניהם מתחלק ב־7, למשל 0 ו־7.</p>
 </div></div>
-<div class="box example"><div class="box-head">✏️ <bdi dir="ltr">hash-then-sign</bdi> עם פונקציה חלשה</div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span><bdi dir="ltr">hash-then-sign</bdi> עם פונקציה חלשה</span></div><div class="kbox-b">
 <p>אותם מפתחות של אליס (<span class="ltr">n = 187, e = 7, d = 23</span>), והפונקציה:</p>
 <p class="mathline"><span class="ltr">h(m) = m mod 101</span></p>
 <p>אליס חותמת על <span class="ltr">m = 1234</span>. קודם <bdi dir="ltr">Hash</bdi>:</p>
@@ -200,13 +188,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p class="mathline"><span class="ltr">1335 = 13·101 + 22   ⇒   h(1335) = 22</span></p>
 <p>לכן הזוג <span class="ltr">(1335, 44)</span> עובר אימות, למרות שאליס חתמה על 1234. החתימה עצמה בסדר; הבעיה היא שה־<bdi dir="ltr">Hash</bdi> לא קריפטוגרפי. (את טבלאות הריבוע והכפל של 22 בחזקת 23 ושל 44 בחזקת 7 אפשר לראות ב<a href="ch2-sam.html#sam">מעבדה של 2.12</a>.)</p>
 </div></div>
-
 <h3 id="birthday"><span class="sec">7.6</span>פרדוקס יום ההולדת: למה התנגשות עולה רק <bdi dir="ltr">2^(n/2)</bdi></h3>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — הניסוי בכיתה</div><div class="box-body">
-<p>המרצה ניסה למצוא בכיתה שני סטודנטים עם אותו יום הולדת (הניסוי לא הצליח, וזה בסדר — זו הסתברות). הנתונים שנתן: 23 אנשים נותנים סיכוי של כ־<bdi dir="ltr">50%</bdi>, 41 אנשים כ־<bdi dir="ltr">90%</bdi>, ו־57 אנשים כ־<bdi dir="ltr">99%</bdi>.</p>
+<div class="kbox theory"><div class="kbox-h"><span>כמה אנשים צריך?</span></div><div class="kbox-b">
+<p>הסיכוי ששני אנשים בחדר נולדו באותו יום: עם 23 אנשים כ-<bdi dir="ltr">50%</bdi>, עם 41 אנשים כ-<bdi dir="ltr">90%</bdi>, ועם 57 אנשים כ-<bdi dir="ltr">99%</bdi>.</p>
 </div></div>
 <p>למה כל כך מעט? לא מחפשים מישהו עם יום הולדת <strong>מסוים</strong>, אלא <strong>זוג כלשהו</strong>. בין 23 אנשים יש 253 זוגות, וכל אחד מהם הוא הזדמנות להתנגשות.</p>
-<div class="box formula"><div class="box-head">📐 החישוב</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>החישוב</span></div><div class="kbox-b">
 <p>הסיכוי ש־<bdi dir="ltr">t</bdi> אנשים <strong>כולם</strong> בימים שונים: הראשון חופשי, השני צריך להימנע מיום אחד, השלישי משניים, וכן הלאה:</p>
 <p class="mathline"><span class="ltr">P(no collision) = (1 − 1/365)(1 − 2/365) ⋯ (1 − (t−1)/365)</span></p>
 <p>והסיכוי להתנגשות הוא המשלים:</p>
@@ -231,22 +218,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>SHA-1</td><td>160</td><td><span class="ltr">2^160</span></td><td>בערך <span class="ltr">2^80</span> (בפועל נשבר בכ־<span class="ltr">2^63</span>, ראו 7.8)</td></tr>
 <tr><td>SHA-256</td><td>256</td><td><span class="ltr">2^256</span></td><td>בערך <span class="ltr">2^128</span></td></tr>
 </table></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — דוגמה של 80 ביט</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>דוגמה של 80 ביט</span></div><div class="kbox-b">
 <p>עם <bdi dir="ltr">Hash</bdi> של 80 ביט, חיפוש <bdi dir="ltr">second preimage</bdi> עולה כ־<span class="ltr">2^80</span> ניסיונות. התנגשות כלשהי עולה רק כ־<span class="ltr">2^40</span>, וזה בר־ביצוע במחשב רגיל. לכן היום גודל הפלט המינימלי הוא 256 ביט: התנגשות עולה <span class="ltr">2^128</span>, כמו מפתח <bdi dir="ltr">AES</bdi> של 128 ביט.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: כמה ניסיונות עד התנגשות?</h5>
-<div class="row"><label>מספר הפלטים האפשריים <bdi dir="ltr">N</bdi> <input id="bd-n" value="365"></label><label>מספר הניסיונות <bdi dir="ltr">t</bdi> <input id="bd-t" value="23"></label><button onclick="bdayRun()">חשב</button></div>
-<div class="row"><label>או: אורך <bdi dir="ltr">Hash</bdi> בביטים <input id="bd-bits" value="64"></label><button onclick="bdayBitsRun()">כמה ניסיונות ל־<bdi dir="ltr">50%</bdi>?</button></div>
+<div class="row"><label>מספר הפלטים האפשריים <bdi dir="ltr">N</bdi> <input id="bd-n" value="365"/></label><label>מספר הניסיונות <bdi dir="ltr">t</bdi> <input id="bd-t" value="23"/></label><button onclick="bdayRun()">חשב</button></div>
+<div class="row"><label>או: אורך <bdi dir="ltr">Hash</bdi> בביטים <input id="bd-bits" value="64"/></label><button onclick="bdayBitsRun()">כמה ניסיונות ל־<bdi dir="ltr">50%</bdi>?</button></div>
 <div id="bd-out"></div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">Hash</bdi> לפני חתימה פותר שלוש בעיות: חתימה גדולה, איטיות, והחלפת בלוקים.</li>
 <li><bdi dir="ltr">checksum</bdi> מגלה שגיאות מקריות, לא תוקף.</li>
 <li><bdi dir="ltr">preimage</bdi> ו-<bdi dir="ltr">second preimage</bdi> דורשים בערך 2 בחזקת <bdi dir="ltr">n</bdi> ניסיונות, והתנגשות רק 2 בחזקת <bdi dir="ltr">n/2</bdi>.</li>
 <li>התנגשויות תמיד קיימות (שובך היונים). השאלה היא אם אפשר למצוא אותן.</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch6-forgery.html"><small>▶ הקודם</small>6ב · זיוף, ריפוד וסיכום</a><a class="next" href="ch7-passwords.html"><small>הבא ◀</small>7ב · מבנה, היסטוריה וסיסמאות</a></div>
 </main>
 </div>

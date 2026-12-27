@@ -68,13 +68,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch3-mitm"><span class="num">3ד</span>השוואת ההתקפות, ואדם בתווך</h2>
-<p class="hook">אילו התקפות קיימות על לוג דיסקרטי, למה עוברים לעקומים אליפטיים, ומה קורה כשהתוקף לא רק מקשיב אלא גם משנה. בסוף: סיכום ותרגול של כל פרק 3.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Pollard ρ</bdi></dt><dd>התקפה על <bdi dir="ltr">DLP</bdi> באותה מהירות כמו <bdi dir="ltr">BSGS</bdi>, אבל בלי הטבלה הגדולה.</dd>
-<dt>עקומים אליפטיים</dt><dd>חבורות שבהן אין התקפות מהירות ידועות, ולכן מפתחות קצרים בהרבה מספיקים.</dd>
-<dt>אדם בתווך (<bdi dir="ltr">MITM</bdi>)</dt><dd>תוקף שיושב בין שני הצדדים, מחליף את ההודעות, ומקים מפתח נפרד עם כל צד.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 3ד · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-mitm">השוואת ההתקפות, ואדם בתווך</h2>
+<p class="hook">כמה גדול צריך להיות <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, ומה קורה כשהתוקף גם משנה הודעות ולא רק מקשיב.</p><p class="klead">יש התקפות על לוג דיסקרטי שמהירות יותר מכוח גס, ולכן <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> צריך להיות גדול מאוד. ב<strong>עקומים אליפטיים</strong> הן לא עובדות, ומספיקים מפתחות קצרים. אבל <bdi dir="ltr">Diffie-Hellman</bdi> לא בודק עם מי מדברים, ולכן <strong>אדם בתווך</strong> יכול ליצור מפתח נפרד עם כל צד.</p>
 
 <h3 id="dlp-compare"><span class="sec">3.9</span>השוואת ההתקפות ולמה עקומים אליפטיים</h3>
 <div class="tbl-wrap"><table>
@@ -84,22 +79,22 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>Pollard ρ</td><td class="num">O(√n)</td><td class="num">O(1)</td><td>לא (הסתברותי)</td></tr>
 <tr><td>Index Calculus</td><td class="num">L_p[1/3, c]</td><td>פולינומי</td><td>לא (הסתברותי)</td></tr>
 </table></div>
-<div class="box warn"><div class="box-head">⚠️ <bdi dir="ltr">BSGS</bdi> מול <bdi dir="ltr">Pollard</bdi> ρ</div><div class="box-body"><p><bdi dir="ltr">BSGS</bdi> דורש זיכרון <span class="ltr">O(√n)</span> והוא דטרמיניסטי. <span class="term">Pollard ρ</span> מגיע לאותו זמן עם זיכרון קבוע, אבל הוא אלגוריתם <strong>הסתברותי</strong> (מבוסס הליכה אקראית והתנגשויות).</p></div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — איך בוחרים את גודל <bdi dir="ltr">p</bdi> — החשבון מהכיתה</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span><bdi dir="ltr">BSGS</bdi> מול <bdi dir="ltr">Pollard</bdi> ρ</span></div><div class="kbox-b"><p><bdi dir="ltr">BSGS</bdi> דורש זיכרון <span class="ltr">O(√n)</span> והוא דטרמיניסטי. <span class="term">Pollard ρ</span> מגיע לאותו זמן עם זיכרון קבוע, אבל הוא אלגוריתם <strong>הסתברותי</strong> (מבוסס הליכה אקראית והתנגשויות).</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>איך בוחרים את הגודל של <bdi dir="ltr">p</bdi></span></div><div class="kbox-b">
 <ol>
 <li><strong>כמה פעולות זה "בלתי אפשרי"?</strong> בערך <span class="ltr">2^128</span> — גם כל המחשבים בעולם יחד לא יגיעו לזה.</li>
 <li><strong>אילו רק כוח גס היה קיים</strong> (<span class="ltr">O(p)</span>), היה מספיק <bdi dir="ltr">p</bdi> של כ־128 ביט.</li>
 <li><strong>אבל <bdi dir="ltr">BSGS</bdi> עובד בשורש</strong> (<span class="ltr">O(√p)</span>), כלומר "חוצה" את מספר הביטים. כדי להישאר עם <span class="ltr">2^128</span> צריך <span class="ltr">p ≈ 2^256</span>.</li>
-<li><strong>ו־<bdi dir="ltr">Index Calculus</bdi> מהיר עוד יותר</strong> ב־<span class="ltr">Zp*</span>. היא הסיבה שבפועל משתמשים ב־<bdi dir="ltr">p</bdi> של 2,048 עד 4,096 ביט. המרצה סיפר שבעבר, לפני שההתקפה הזו הייתה ידועה, השתמשו במפתחות קטנים יותר — והם נשברו.</li>
+<li><strong><bdi dir="ltr">Index Calculus</bdi></strong> מהירה עוד יותר ב-<span class="ltr" style="white-space:nowrap">Zp*</span>. לכן בפועל משתמשים ב-<bdi dir="ltr">p</bdi> של 2,048 עד 4,096 ביט. לפני שהיא התגלתה השתמשו במפתחות קטנים יותר, והם נשברו.</li>
 <li>על עקומים אליפטיים <bdi dir="ltr">Index Calculus</bdi> לא עובד ← שם נשארים כ־256 ביט.</li>
 </ol>
 <p>את הסימון <span class="ltr">L_p[1/3, c]</span> לא צריך לזכור.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 שני מונחים מהטבלה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שני מונחים מהטבלה</span></div><div class="kbox-b">
 <p><strong>תת־אקספוננציאלי:</strong> מהיר יותר מכל <span class="ltr">2^(c·k)</span> (כש־<bdi dir="ltr">k</bdi> הוא מספר הביטים של <bdi dir="ltr">p</bdi>), אבל איטי יותר מכל פולינום ב־<bdi dir="ltr">k</bdi>. הסימון <span class="ltr">L_p[1/3, c]</span> מתאר זמן כזה. בפועל: לא מספיק להכפיל את גודל <bdi dir="ltr">p</bdi> כדי להכפיל את הביטחון, ולכן ב־<span class="ltr">Zp*</span> צריך <bdi dir="ltr">p</bdi> של אלפי ביטים.</p>
 <p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> חבורה שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr">DLP</bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8.html#btc-keys">8.2</a>).</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 המסקנות המעשיות</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>המסקנות המעשיות</span></div><div class="kbox-b">
 <ul>
 <li>התקפות השורש הריבועי עובדות <strong>בכל</strong> חבורה ← חבורה בגודל <span class="ltr">2^256</span> נותנת לכל היותר <span class="ltr">2^128</span> ביטחון.</li>
 <li><span class="term">Index Calculus</span> תת־אקספוננציאלי ב־<span class="ltr">Zp*</span> ← צריך <bdi dir="ltr">p</bdi> גדול מאוד (2,048–4,096 ביט), בדיוק כמו <bdi dir="ltr">n</bdi> ב־<bdi dir="ltr">RSA</bdi>.</li>
@@ -107,24 +102,22 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ul>
 <p>חבורות ציקליות בשימוש: <span class="ltr">Zp*</span>, <span class="ltr">GF(2^m)*</span>, ונקודות על עקום אליפטי (החזקה ביותר לגודל נתון).</p>
 </div></div>
-
-
 <h3 id="mitm"><span class="sec">3.10</span>התקפה על <bdi dir="ltr">DH</bdi>: אדם בתווך (<bdi dir="ltr">Man-in-the-Middle</bdi>)</h3>
 <p><bdi dir="ltr">DH</bdi> פותר הפצת מפתחות, אבל <strong>לא מספק אימות:</strong> אליס לא יודעת שה־<bdi dir="ltr">B</bdi> שקיבלה באמת הגיע מבוב.</p>
 <figure>
-<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="14">
-  <defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker>
-  <marker id="ar6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
-  <rect x="20" y="70" width="140" height="80" rx="12" fill="#eef4ff" stroke="#2563eb"/><text x="90" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17">Alice</text><text x="90" y="130" text-anchor="middle">secret a</text>
-  <rect x="310" y="70" width="140" height="80" rx="12" fill="#fde8e8" stroke="#b91c1c"/><text x="380" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17" fill="#b91c1c">Eve</text><text x="380" y="130" text-anchor="middle">secret e</text>
-  <rect x="600" y="70" width="140" height="80" rx="12" fill="#edf8f0" stroke="#15803d"/><text x="670" y="105" text-anchor="middle" font-weight="700" font-family="Heebo" font-size="17">Bob</text><text x="670" y="130" text-anchor="middle">secret b</text>
-  <path d="M160 88 H306" stroke="#14213d" stroke-width="2" marker-end="url(#ar5)"/><text x="233" y="80" text-anchor="middle">A = gᵃ</text>
-  <path d="M310 132 H164" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar6)"/><text x="237" y="150" text-anchor="middle" fill="#b91c1c">E = gᵉ</text>
-  <path d="M600 88 H454" stroke="#14213d" stroke-width="2" marker-end="url(#ar5)"/><text x="527" y="80" text-anchor="middle">B = gᵇ</text>
-  <path d="M450 132 H596" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar6)"/><text x="523" y="150" text-anchor="middle" fill="#b91c1c">E = gᵉ</text>
-  <text x="200" y="200" text-anchor="middle" fill="#b91c1c">K₁ = gᵃᵉ</text>
-  <text x="560" y="200" text-anchor="middle" fill="#b91c1c">K₂ = gᵇᵉ</text>
-  <text x="380" y="235" text-anchor="middle" font-family="Heebo" font-size="15" direction="rtl">איב מפענחת עם K₁, קוראת, מצפינה מחדש עם K₂ ומעבירה הלאה</text>
+<svg font-family="JetBrains Mono,monospace" font-size="14" viewbox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar5" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker>
+<marker id="ar6" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"></path></marker></defs>
+<rect fill="#eef4ff" height="80" rx="12" stroke="#2563eb" width="140" x="20" y="70"></rect><text font-family="Heebo" font-size="17" font-weight="700" text-anchor="middle" x="90" y="105">Alice</text><text text-anchor="middle" x="90" y="130">secret a</text>
+<rect fill="#fde8e8" height="80" rx="12" stroke="#b91c1c" width="140" x="310" y="70"></rect><text fill="#b91c1c" font-family="Heebo" font-size="17" font-weight="700" text-anchor="middle" x="380" y="105">Eve</text><text text-anchor="middle" x="380" y="130">secret e</text>
+<rect fill="#edf8f0" height="80" rx="12" stroke="#15803d" width="140" x="600" y="70"></rect><text font-family="Heebo" font-size="17" font-weight="700" text-anchor="middle" x="670" y="105">Bob</text><text text-anchor="middle" x="670" y="130">secret b</text>
+<path d="M160 88 H306" marker-end="url(#ar5)" stroke="#14213d" stroke-width="2"></path><text text-anchor="middle" x="233" y="80">A = gᵃ</text>
+<path d="M310 132 H164" marker-end="url(#ar6)" stroke="#b91c1c" stroke-width="2"></path><text fill="#b91c1c" text-anchor="middle" x="237" y="150">E = gᵉ</text>
+<path d="M600 88 H454" marker-end="url(#ar5)" stroke="#14213d" stroke-width="2"></path><text text-anchor="middle" x="527" y="80">B = gᵇ</text>
+<path d="M450 132 H596" marker-end="url(#ar6)" stroke="#b91c1c" stroke-width="2"></path><text fill="#b91c1c" text-anchor="middle" x="523" y="150">E = gᵉ</text>
+<text fill="#b91c1c" text-anchor="middle" x="200" y="200">K₁ = gᵃᵉ</text>
+<text fill="#b91c1c" text-anchor="middle" x="560" y="200">K₂ = gᵇᵉ</text>
+<text direction="rtl" font-family="Heebo" font-size="15" text-anchor="middle" x="380" y="235">איב מפענחת עם K₁, קוראת, מצפינה מחדש עם K₂ ומעבירה הלאה</text>
 </svg>
 </figure>
 <div class="tbl-wrap"><table>
@@ -135,17 +128,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">4</td><td>איב מפענחת כל הודעה, קוראת (ואולי משנה), מצפינה מחדש ומעבירה. אליס ובוב בטוחים שהם מדברים ישירות.</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>שורש הבעיה: אין אימות.</b> שימו לב — איב <strong>לא פתרה</strong> <bdi dir="ltr">DLP</bdi>. היא לא שברה את המתמטיקה, היא פשוט התחזתה.</div>
-<div class="box theory"><div class="box-head">📘 איך מתקנים: לחתום על הערכים הציבוריים</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>איך מתקנים: לחתום על הערכים הציבוריים</span></div><div class="kbox-b">
 <p>צריך דרך שבה אליס תוכל לבדוק ש־<bdi dir="ltr">B</bdi> באמת נשלח על ידי בוב. הפתרון: בוב <strong>חותם דיגיטלית</strong> על <bdi dir="ltr">B</bdi> עם מפתח פרטי שלו (חתימות דיגיטליות — <a href="ch6.html">פרק 6</a>), ואליס בודקת את החתימה עם המפתח הציבורי של בוב. איב יכולה להחליף את <bdi dir="ltr">B</bdi>, אבל לא יכולה לייצר חתימה תקפה של בוב על הערך שלה.</p>
 <p>ומאיפה אליס יודעת שהמפתח הציבורי הוא באמת של בוב? מ<strong>תעודה</strong> (<span class="term">certificate</span>) שגוף מוסמך חתם עליה — זו תשתית ה־<span class="term">PKI</span> (<a href="ch10.html">פרק 10א</a>). כך עובד <bdi dir="ltr">TLS</bdi>: השרת שולח ערך <bdi dir="ltr">DH</bdi> חתום ותעודה, והדפדפן בודק את שניהם (<a href="ch10-tls.html#tls-handshake">10.7</a>).</p>
 </div></div>
-
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — איב לא רק קוראת — היא גם משנה</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>איב לא רק קוראת — היא גם משנה</span></div><div class="kbox-b">
 <p>בהתקפת אדם בתווך איב מפענחת כל הודעה עם <span class="ltr">K₁</span> ויכולה גם <strong>לשנות</strong> אותה לפני שהיא מצפינה מחדש עם <span class="ltr">K₂</span>: "תעביר לי 100 שקל" הופך ל"תעביר לי מיליון שקל". אליס ובוב לא יכולים לגלות.</p>
-<p><strong>ואחרי שיש מפתח משותף — מה עושים איתו?</strong> מצפינים איתו בצופן <strong>סימטרי</strong> (פרק 4). המרצה הדגיש שגם ב־<bdi dir="ltr">RSA</bdi>, כשצריך להעביר הרבה מידע, לא מצפינים את כולו ב־<bdi dir="ltr">RSA</bdi> כי הוא איטי: משתמשים ב־<bdi dir="ltr">RSA</bdi> או ב־<bdi dir="ltr">DH</bdi> רק כדי להעביר מפתח, ואת שאר המידע מצפינים סימטרית.</p>
+<p><strong>אחרי שיש מפתח משותף</strong> מצפינים איתו בצופן סימטרי (פרק 4). גם ב-<bdi dir="ltr">RSA</bdi> לא מצפינים הרבה מידע, כי הוא איטי: משתמשים בו או ב-<bdi dir="ltr">DH</bdi> רק כדי להעביר מפתח, ואת השאר מצפינים סימטרית.</p>
 </div></div>
 <h3 id="ch3-sum"><span class="sec">3.11</span>סיכום ותרגול — פרק 3</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
 <li><strong>חבורה:</strong> סגירות, אסוציאטיביות, נייטרלי, הופכי (+ קומוטטיביות ← אבלית). <span class="ltr">(Z9, ×)</span> אינה חבורה, <span class="ltr">Z9*</span> כן.</li>
 <li><strong>סדר:</strong> החזקה הקטנה שנותנת 1; מחלק את גודל החבורה (לגראנז׳).</li>
@@ -155,20 +147,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>MITM:</strong> <bdi dir="ltr">DH</bdi> בלי אימות פגיע; פתרון — חתימות / תעודות.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> מצא את <span class="ltr">ord(2)</span> ב־<span class="ltr">Z7*</span>. האם 2 יוצר? מצא יוצר של <span class="ltr">Z7*</span>.</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">2¹=2, 2²=4, 2³=8≡1</span> ← <span class="ltr">ord(2)=3 &lt; 6</span>, לא יוצר. נבדוק 3: <span class="ltr">p−1 = 6 = 2·3</span>; <span class="ltr">3³ = 27 ≡ 6 ≠ 1</span>, <span class="ltr">3² = 9 ≡ 2 ≠ 1</span> ← 3 יוצר. (היוצרים: <span class="ltr">{3, 5}</span>, בדיוק <span class="ltr">φ(6) = 2</span>.)</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">2¹=2, 2²=4, 2³=8≡1</span> ← <span class="ltr">ord(2)=3 &lt; 6</span>, לא יוצר. נבדוק 3: <span class="ltr">p−1 = 6 = 2·3</span>; <span class="ltr">3³ = 27 ≡ 6 ≠ 1</span>, <span class="ltr">3² = 9 ≡ 2 ≠ 1</span> ← 3 יוצר. (היוצרים: <span class="ltr">{3, 5}</span>, בדיוק <span class="ltr">φ(6) = 2</span>.)</p></div></details>
 <p><strong>2.</strong> <bdi dir="ltr">DH</bdi> עם <span class="ltr">p = 11, g = 2, a = 4, b = 8</span>. מה <bdi dir="ltr">A, B, K</bdi>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div></details>
 <p><strong>3.</strong> למה איב בהתקפת <bdi dir="ltr">MITM</bdi> לא צריכה לפתור <bdi dir="ltr">DLP</bdi>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></details>
 <p><strong>4.</strong> כמה צעדים בערך דורש <bdi dir="ltr">BSGS</bdi> בחבורה בגודל <span class="ltr">2^64</span>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">m = √(2^64) = 2^32</span> — בערך <span class="ltr">2^32</span> צעדי תינוק ועוד עד <span class="ltr">2^32</span> צעדי ענק, וגם <span class="ltr">2^32</span> כניסות בטבלה. אפשרי על מחשב רגיל, ולכן חבורה כזו קטנה מדי.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">m = √(2^64) = 2^32</span> — בערך <span class="ltr">2^32</span> צעדי תינוק ועוד עד <span class="ltr">2^32</span> צעדי ענק, וגם <span class="ltr">2^32</span> כניסות בטבלה. אפשרי על מחשב רגיל, ולכן חבורה כזו קטנה מדי.</p></div></details>
 </div></div>
-
-
-
-
 <div class="pager"><a class="prev" href="ch3-2.html"><small>▶ הקודם</small>3ג · לוג דיסקרטי ו-BSGS</a><a class="next" href="sum-basics.html"><small>הבא ◀</small>📌 סיכום: יסודות ומפתח ציבורי</a></div>
 </main>
 </div>

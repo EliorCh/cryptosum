@@ -70,50 +70,42 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch1-modes"><span class="num">1ד</span>מצבי הפעלה: <bdi dir="ltr">ECB</bdi> ו-<bdi dir="ltr">CBC</bdi></h2>
-<p class="hook">צופן בלוקים מצפין בלוק אחד. מה עושים עם הודעה ארוכה? בעמוד הזה: למה ההצפנה הפשוטה (<bdi dir="ltr">ECB</bdi>) שבורה, והתיקון (<bdi dir="ltr">CBC</bdi>). בסוף: סיכום ותרגול של כל פרק 1.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">ECB</bdi></dt><dd>כל בלוק מוצפן בנפרד עם אותו מפתח.</dd>
-<dt><bdi dir="ltr">CBC</bdi></dt><dd>כל בלוק עובר <bdi dir="ltr">XOR</bdi> עם הבלוק המוצפן הקודם לפני ההצפנה. הבלוק הראשון עם וקטור אתחול.</dd>
-<dt>וקטור אתחול (<bdi dir="ltr">IV</bdi>)</dt><dd>ערך אקראי שמתחיל את השרשור, כדי שאותה הודעה תוצפן כל פעם אחרת.</dd>
-<dt><bdi dir="ltr">GCM</bdi></dt><dd>מצב הפעלה שמצפין וגם מוסיף אימות.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 1ד · צפנים קלאסיים · חלק 4 מתוך 4</div><p class="src">מצגת 1 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch1-modes">מצבי הפעלה של צופן בלוקים: <bdi dir="ltr">ECB</bdi> ו-<bdi dir="ltr">CBC</bdi></h2>
+<p class="hook">איך מצפינים הודעה ארוכה עם צופן שמצפין רק בלוק אחד.</p><p class="klead"><strong>מצב הפעלה</strong> קובע איך מחברים בין הבלוקים של הודעה ארוכה. ב-<strong><bdi dir="ltr">ECB</bdi></strong> מצפינים כל בלוק לבד, ולכן אפשר להחליף ולהזיז בלוקים בלי שירגישו. ב-<strong><bdi dir="ltr">CBC</bdi></strong> כל בלוק תלוי בקודם לו, ובהתחלה מוסיפים <strong>וקטור אתחול</strong> אקראי. מצב <strong><bdi dir="ltr">GCM</bdi></strong> גם מגלה שינויים.</p>
 
 <h3 id="ecb"><span class="sec">1.11</span>מצב <bdi dir="ltr">ECB</bdi> והתקפת החלפת הבלוקים</h3>
 <p>את <bdi dir="ltr">AES</bdi> עצמו נלמד בהמשך הקורס. כרגע מספיק להתייחס אליו כאל קופסה שחורה: <span class="ltr">E_K</span> מקבלת בלוק של 16 בתים ומחזירה בלוק מוצפן, ו־<span class="ltr">D_K</span> הופכת אותה. בלי <bdi dir="ltr">K</bdi> אי אפשר לחשב אף אחת מהן. השאלה כאן היא לא אם <bdi dir="ltr">AES</bdi> חזק (הוא חזק), אלא מה קורה כשמשתמשים בו לא נכון.</p>
-<p>תרחיש מהכיתה: אליס שולחת לבנק הוראת העברה. הבנק מצפין ב־<span class="term">AES-ECB</span>. ההודעה מחולקת לשלושה בלוקים של 16 בתים, וכל בלוק מוצפן <strong>בנפרד</strong> עם אותו מפתח.</p>
-<div class="box formula"><div class="box-head">📐 ECB — Electronic Codebook</div><div class="box-body">
+<p>תרחיש: אליס שולחת לבנק הוראת העברה. הבנק מצפין ב־<span class="term">AES-ECB</span>. ההודעה מחולקת לשלושה בלוקים של 16 בתים, וכל בלוק מוצפן <strong>בנפרד</strong> עם אותו מפתח.</p>
+<div class="kbox formula"><div class="kbox-h"><span>ECB — Electronic Codebook</span></div><div class="kbox-b">
 $$C_i = E_K(P_i) \qquad P_i = D_K(C_i)$$
 <p>אותו בלוק גלוי נותן <strong>תמיד</strong> אותו בלוק מוצפן, ואין שום קשר בין בלוקים.</p>
 </div></div>
 <figure>
-<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="14">
-  <text x="380" y="24" text-anchor="middle" font-family="Heebo" font-size="16" font-weight="700" direction="rtl">ההודעה המקורית (מיורטת)</text>
-  <g><rect x="60" y="40" width="200" height="44" rx="6" fill="#14213d"/><text x="160" y="67" text-anchor="middle" fill="#fff">C1 · FROM: Alice</text></g>
-  <g><rect x="280" y="40" width="200" height="44" rx="6" fill="#14213d"/><text x="380" y="67" text-anchor="middle" fill="#fff">C2 · TO: Bob</text></g>
-  <g><rect x="500" y="40" width="200" height="44" rx="6" fill="#14213d"/><text x="600" y="67" text-anchor="middle" fill="#fff">C3 · AMOUNT: 1,000</text></g>
-  <text x="380" y="122" text-anchor="middle" font-family="Heebo" font-size="15" direction="rtl" fill="#b91c1c">איב מקליטה העברה אחרת שלה, על סך 9,000, ולוקחת ממנה את הבלוק השלישי</text>
-  <rect x="500" y="134" width="200" height="40" rx="6" fill="#fde8e8" stroke="#b91c1c" stroke-width="2"/><text x="600" y="159" text-anchor="middle" fill="#b91c1c">C3′ · AMOUNT: 9,000</text>
-  <path d="M600 176 L600 222" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#ar2)"/>
-  <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
-  <text x="380" y="214" text-anchor="middle" font-family="Heebo" font-size="16" font-weight="700" direction="rtl">מה שנשלח לבנק</text>
-  <rect x="60" y="226" width="200" height="44" rx="6" fill="#14213d"/><text x="160" y="253" text-anchor="middle" fill="#fff">C1 · FROM: Alice</text>
-  <rect x="280" y="226" width="200" height="44" rx="6" fill="#14213d"/><text x="380" y="253" text-anchor="middle" fill="#fff">C2 · TO: Bob</text>
-  <rect x="500" y="226" width="200" height="44" rx="6" fill="#b91c1c"/><text x="600" y="253" text-anchor="middle" fill="#fff">C3′ · AMOUNT: 9,000</text>
-  <text x="380" y="310" text-anchor="middle" font-family="Heebo" font-size="15" direction="rtl">הבנק מפענח: "העבר 9,000 מאליס לבוב" — בלי שאיב נגעה במפתח</text>
+<svg font-family="JetBrains Mono,monospace" font-size="14" viewbox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+<text direction="rtl" font-family="Heebo" font-size="16" font-weight="700" text-anchor="middle" x="380" y="24">ההודעה המקורית (מיורטת)</text>
+<g><rect fill="#14213d" height="44" rx="6" width="200" x="60" y="40"></rect><text fill="#fff" text-anchor="middle" x="160" y="67">C1 · FROM: Alice</text></g>
+<g><rect fill="#14213d" height="44" rx="6" width="200" x="280" y="40"></rect><text fill="#fff" text-anchor="middle" x="380" y="67">C2 · TO: Bob</text></g>
+<g><rect fill="#14213d" height="44" rx="6" width="200" x="500" y="40"></rect><text fill="#fff" text-anchor="middle" x="600" y="67">C3 · AMOUNT: 1,000</text></g>
+<text direction="rtl" fill="#b91c1c" font-family="Heebo" font-size="15" text-anchor="middle" x="380" y="122">איב מקליטה העברה אחרת שלה, על סך 9,000, ולוקחת ממנה את הבלוק השלישי</text>
+<rect fill="#fde8e8" height="40" rx="6" stroke="#b91c1c" stroke-width="2" width="200" x="500" y="134"></rect><text fill="#b91c1c" text-anchor="middle" x="600" y="159">C3′ · AMOUNT: 9,000</text>
+<path d="M600 176 L600 222" marker-end="url(#ar2)" stroke="#b91c1c" stroke-width="2.5"></path>
+<defs><marker id="ar2" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"></path></marker></defs>
+<text direction="rtl" font-family="Heebo" font-size="16" font-weight="700" text-anchor="middle" x="380" y="214">מה שנשלח לבנק</text>
+<rect fill="#14213d" height="44" rx="6" width="200" x="60" y="226"></rect><text fill="#fff" text-anchor="middle" x="160" y="253">C1 · FROM: Alice</text>
+<rect fill="#14213d" height="44" rx="6" width="200" x="280" y="226"></rect><text fill="#fff" text-anchor="middle" x="380" y="253">C2 · TO: Bob</text>
+<rect fill="#b91c1c" height="44" rx="6" width="200" x="500" y="226"></rect><text fill="#fff" text-anchor="middle" x="600" y="253">C3′ · AMOUNT: 9,000</text>
+<text direction="rtl" font-family="Heebo" font-size="15" text-anchor="middle" x="380" y="310">הבנק מפענח: "העבר 9,000 מאליס לבוב" — בלי שאיב נגעה במפתח</text>
 </svg>
 <figcaption>התקפת החלפת בלוקים על <bdi dir="ltr">ECB</bdi>: איב לא שברה את <bdi dir="ltr">AES</bdi>, היא רק סידרה מחדש בלוקים.</figcaption>
 </figure>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — עוד שתי התקפות על הדוגמה של הבנק</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>עוד שתי התקפות על הדוגמה של הבנק</span></div><div class="kbox-b">
 <ul>
 <li><strong>שידור חוזר (<span class="term">replay</span>):</strong> איב מקליטה את <span class="ltr">C1 C2 C3</span> של העברה לגיטימית ושולחת אותה לבנק שוב ושוב. כל פעם הבנק מעביר את הכסף מחדש — וכל ההודעות "תקינות", כי הן באמת הוצפנו במפתח הנכון. (זו התקפה שגם <bdi dir="ltr">CBC</bdi> לבדו לא מונע; צריך מספר סידורי או חותמת זמן בתוך ההודעה.)</li>
 <li><strong>שינוי ביט:</strong> אם איב הופכת ביט בבלוק הסכום, אין לה מושג איזה סכום ייצא — אבל היא כבר "שיחקה" בהודעה בלי שנתפסה.</li>
 </ul>
-<p>המרצה הדגיש: את הסכומים בדוגמת השקף (1,000 / 9,000) לא צריך לזכור למבחן — צריך להבין למה בלוקים עצמאיים מאפשרים את המשחקים האלה.</p>
+<p>העיקר הוא להבין למה בלוקים עצמאיים מאפשרים את ההתקפות האלה.</p>
 </div></div>
 <div class="keypoint">💡 <b><bdi dir="ltr">ECB</bdi> מדליף מבנה ומאפשר "גזור והדבק".</b> כל בלוק מוצפן הוא יחידה עצמאית תקפה — אפשר להחליף, לשכפל ולהזיז בלוקים, והפענוח יצליח. הצפנה טובה לא מבטיחה <strong>שלמות</strong> (integrity).</div>
-
-
 <h3 id="modes"><span class="sec">1.12</span>מצבי הפעלה (<bdi dir="ltr">Modes of Operation</bdi>) והתיקון: <bdi dir="ltr">CBC</bdi></h3>
 <p>צופן בלוקים לבדו מצפין בלוק אחד. מצב ההפעלה מגדיר איך מצפינים הודעה שלמה.</p>
 <div class="tbl-wrap"><table>
@@ -126,47 +118,47 @@ $$C_i = E_K(P_i) \qquad P_i = D_K(C_i)$$
 <tr><td class="mono">OFB</td><td class="mono">Output Feedback</td><td>זרם מפתח שנוצר ללא תלות בטקסט הגלוי.</td><td>✅</td></tr>
 </table></div>
 <p><span class="term">TLS 1.3</span> משתמש רק במצבים מאומתים: <span class="term">AES-GCM</span> או <span class="term">ChaCha20-Poly1305</span>. אם רואים <bdi dir="ltr">ECB</bdi> בקוד ייצור — זה באג.</p>
-<div class="box formula"><div class="box-head">📐 CBC — Cipher Block Chaining</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>CBC — Cipher Block Chaining</span></div><div class="kbox-b">
 $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{i-1}$$
 <p>במילים: לפני שמצפינים בלוק, מערבבים אותו (ב־<bdi dir="ltr">XOR</bdi>) עם הבלוק המוצפן שיצא רגע לפניו. לבלוק הראשון אין "בלוק קודם", ולכן משתמשים ב־<span class="term">IV</span> (וקטור אתחול): ערך אקראי חדש לכל הודעה, שנשלח גלוי יחד איתה. כך גם שתי הודעות זהות לגמרי מוצפנות אחרת, ושני בלוקים זהים באותה הודעה נותנים בלוקים מוצפנים שונים.</p>
 </div></div>
 <figure>
-<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="15">
-  <defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"/></marker></defs>
-  <g text-anchor="middle">
-  <rect x="20" y="105" width="60" height="36" rx="6" fill="#f2b84b"/><text x="50" y="128">IV</text>
-  <!-- blocks -->
-  <rect x="160" y="20" width="110" height="34" rx="6" fill="#fff" stroke="#555"/><text x="215" y="42">P1 (FROM)</text>
-  <rect x="380" y="20" width="110" height="34" rx="6" fill="#fff" stroke="#555"/><text x="435" y="42">P2 (TO)</text>
-  <rect x="600" y="20" width="120" height="34" rx="6" fill="#fff" stroke="#555"/><text x="660" y="42">P3 (1,000)</text>
-  <circle cx="215" cy="123" r="16" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="215" y="129" font-size="18">⊕</text>
-  <circle cx="435" cy="123" r="16" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="435" y="129" font-size="18">⊕</text>
-  <circle cx="660" cy="123" r="16" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="660" y="129" font-size="18">⊕</text>
-  <rect x="165" y="160" width="100" height="36" rx="6" fill="#7c3aed"/><text x="215" y="183" fill="#fff">AES_K</text>
-  <rect x="385" y="160" width="100" height="36" rx="6" fill="#7c3aed"/><text x="435" y="183" fill="#fff">AES_K</text>
-  <rect x="610" y="160" width="100" height="36" rx="6" fill="#7c3aed"/><text x="660" y="183" fill="#fff">AES_K</text>
-  <rect x="175" y="222" width="80" height="34" rx="6" fill="#14213d"/><text x="215" y="244" fill="#fff">C1</text>
-  <rect x="395" y="222" width="80" height="34" rx="6" fill="#14213d"/><text x="435" y="244" fill="#fff">C2</text>
-  <rect x="620" y="222" width="80" height="34" rx="6" fill="#14213d"/><text x="660" y="244" fill="#fff">C3</text>
-  </g>
-  <g stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#ar3)">
-  <path d="M215 54 V105"/><path d="M435 54 V105"/><path d="M660 54 V105"/>
-  <path d="M80 123 H197"/>
-  <path d="M215 139 V158"/><path d="M435 139 V158"/><path d="M660 139 V158"/>
-  <path d="M215 196 V220"/><path d="M435 196 V220"/><path d="M660 196 V220"/>
-  <path d="M255 239 H320 V123 H417"/><path d="M475 239 H545 V123 H642"/>
-  </g>
+<svg font-family="JetBrains Mono,monospace" font-size="15" viewbox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar3" markerheight="10" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#14213d"></path></marker></defs>
+<g text-anchor="middle">
+<rect fill="#f2b84b" height="36" rx="6" width="60" x="20" y="105"></rect><text x="50" y="128">IV</text>
+<!-- blocks -->
+<rect fill="#fff" height="34" rx="6" stroke="#555" width="110" x="160" y="20"></rect><text x="215" y="42">P1 (FROM)</text>
+<rect fill="#fff" height="34" rx="6" stroke="#555" width="110" x="380" y="20"></rect><text x="435" y="42">P2 (TO)</text>
+<rect fill="#fff" height="34" rx="6" stroke="#555" width="120" x="600" y="20"></rect><text x="660" y="42">P3 (1,000)</text>
+<circle cx="215" cy="123" fill="#fff" r="16" stroke="#14213d" stroke-width="2"></circle><text font-size="18" x="215" y="129">⊕</text>
+<circle cx="435" cy="123" fill="#fff" r="16" stroke="#14213d" stroke-width="2"></circle><text font-size="18" x="435" y="129">⊕</text>
+<circle cx="660" cy="123" fill="#fff" r="16" stroke="#14213d" stroke-width="2"></circle><text font-size="18" x="660" y="129">⊕</text>
+<rect fill="#7c3aed" height="36" rx="6" width="100" x="165" y="160"></rect><text fill="#fff" x="215" y="183">AES_K</text>
+<rect fill="#7c3aed" height="36" rx="6" width="100" x="385" y="160"></rect><text fill="#fff" x="435" y="183">AES_K</text>
+<rect fill="#7c3aed" height="36" rx="6" width="100" x="610" y="160"></rect><text fill="#fff" x="660" y="183">AES_K</text>
+<rect fill="#14213d" height="34" rx="6" width="80" x="175" y="222"></rect><text fill="#fff" x="215" y="244">C1</text>
+<rect fill="#14213d" height="34" rx="6" width="80" x="395" y="222"></rect><text fill="#fff" x="435" y="244">C2</text>
+<rect fill="#14213d" height="34" rx="6" width="80" x="620" y="222"></rect><text fill="#fff" x="660" y="244">C3</text>
+</g>
+<g fill="none" marker-end="url(#ar3)" stroke="#14213d" stroke-width="2">
+<path d="M215 54 V105"></path><path d="M435 54 V105"></path><path d="M660 54 V105"></path>
+<path d="M80 123 H197"></path>
+<path d="M215 139 V158"></path><path d="M435 139 V158"></path><path d="M660 139 V158"></path>
+<path d="M215 196 V220"></path><path d="M435 196 V220"></path><path d="M660 196 V220"></path>
+<path d="M255 239 H320 V123 H417"></path><path d="M475 239 H545 V123 H642"></path>
+</g>
 </svg>
 <figcaption><bdi dir="ltr">CBC</bdi>: כל בלוק גלוי עובר <bdi dir="ltr">XOR</bdi> עם הבלוק המוצפן הקודם לפני ההצפנה — השרשרת קושרת את הבלוקים.</figcaption>
 </figure>
-<div class="box example"><div class="box-head">✏️ למה התקפת ההחלפה נכשלת ב־<bdi dir="ltr">CBC</bdi></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>למה התקפת ההחלפה נכשלת ב־<bdi dir="ltr">CBC</bdi></span></div><div class="kbox-b">
 <ul>
 <li>נזכור איך <span class="ltr">C3′</span> נוצר בהודעה של איב: לפי נוסחת <bdi dir="ltr">CBC</bdi> הוא ההצפנה של <span class="ltr">P3′ ⊕ C2′</span>, כאשר <span class="ltr">C2′</span> הוא הבלוק השני <em>של ההודעה שלה</em> (שונה מ־<bdi dir="ltr">C2</bdi> של אליס, כי ההודעות שונות).</li>
 <li>הבנק מפענח אותו בעזרת ה־<span class="ltr">C2</span> של אליס: <span class="ltr">D(C3′) ⊕ C2 = P3′ ⊕ C2′ ⊕ C2</span> — זה זבל ולא "<bdi dir="ltr">AMOUNT: 9,000</bdi>".</li>
 <li>כלומר בלוק לא "נושא את המשמעות שלו" לבד; הוא תלוי בשכן שלפניו.</li>
 </ul>
 </div></div>
-<div class="box warn"><div class="box-head">⚠️ דיוק חשוב</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>דיוק חשוב</span></div><div class="kbox-b">
 <p>"שינוי בלוק משחית את כל הבלוקים שאחריו" נכון ב<strong>הצפנה</strong> (שינוי ב־<span class="ltr">P1</span> משנה את כל <span class="ltr">C1, C2, C3…</span>). ב<strong>פענוח</strong>, מנוסחת הפענוח רואים ששינוי <span class="ltr">C_i</span> משפיע רק על שני בלוקים:</p>
 <ul>
 <li><span class="ltr">P_i</span> — הופך לזבל מלא.</li>
@@ -174,9 +166,8 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 </ul>
 <p>ובגלל זה <bdi dir="ltr">CBC</bdi> לבדו <strong>לא</strong> מבטיח שלמות: תוקף יכול להפוך ביטים נבחרים ב־<span class="ltr">P_(i+1)</span> במחיר זבל ב־<span class="ltr">P_i</span>. הפתרון המלא הוא מצב מאומת כמו <span class="term">GCM</span>, שבו כל שינוי נתפס על ידי תג האימות.</p>
 </div></div>
-
 <h3 id="ch1-sum"><span class="sec">1.13</span>סיכום ותרגול — פרק 1</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
 <li><strong>קרקהוף:</strong> הכול ציבורי חוץ מהמפתח.</li>
 <li><strong>אתב״ש:</strong> אין מפתח — השיטה היא הסוד.</li>
@@ -188,52 +179,43 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 <li><strong>ECB:</strong> בלוקים עצמאיים ← דליפת מבנה והחלפת בלוקים. <strong>CBC</strong> משרשר, <strong>GCM</strong> מוסיף אימות.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> פענח את <span class="ltr">WKLV LV HDVB</span> שהוצפן בקיסר.</p>
-<details class="reveal"><summary>פתרון</summary><div><p>מנסים הזזות. עם <span class="ltr">k=3</span>: <span class="ltr">W→T, K→H, L→I, V→S</span> ← <span class="ltr">THIS IS EASY</span>. (במעבדה: הכנס את הטקסט ולחץ על "נסה את כל 25 המפתחות".)</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>מנסים הזזות. עם <span class="ltr">k=3</span>: <span class="ltr">W→T, K→H, L→I, V→S</span> ← <span class="ltr">THIS IS EASY</span>. (במעבדה: הכנס את הטקסט ולחץ על "נסה את כל 25 המפתחות".)</p></div></details>
 <p><strong>2.</strong> תוקף שומר שני טקסטים מוצפנים שהוצפנו ב־<bdi dir="ltr">OTP</bdi> עם אותו מפתח. מה הוא יכול לחשב בלי לדעת את המפתח?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>את <span class="ltr">C1 ⊕ C2 = P1 ⊕ P2</span>. המפתח מתבטל, ונשאר <bdi dir="ltr">XOR</bdi> של שתי הודעות טבעיות שאפשר לפרק בניחוש מילים נפוצות (<span class="term">crib dragging</span>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>את <span class="ltr">C1 ⊕ C2 = P1 ⊕ P2</span>. המפתח מתבטל, ונשאר <bdi dir="ltr">XOR</bdi> של שתי הודעות טבעיות שאפשר לפרק בניחוש מילים נפוצות (<span class="term">crib dragging</span>).</p></div></details>
 <p><strong>3.</strong> תמונה עם רקע לבן אחיד מוצפנת ב־<bdi dir="ltr">AES-ECB</bdi>. מה רואים כשמציגים את הקובץ המוצפן כתמונה?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>את קווי המתאר של התמונה המקורית ("הפינגווין של <bdi dir="ltr">ECB</bdi>"). כל בלוק לבן זהה הופך לאותו בלוק מוצפן, אז אזורים אחידים נשארים אחידים — המבנה דולף.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>את קווי המתאר של התמונה המקורית ("הפינגווין של <bdi dir="ltr">ECB</bdi>"). כל בלוק לבן זהה הופך לאותו בלוק מוצפן, אז אזורים אחידים נשארים אחידים — המבנה דולף.</p></div></details>
 <p><strong>4.</strong> סדר מהחלש לחזק: <bdi dir="ltr">Chosen Plaintext, Ciphertext-Only, Chosen Ciphertext, Known Plaintext</bdi>.</p>
-<details class="reveal"><summary>פתרון</summary><div><p>Ciphertext-Only ← Known Plaintext ← Chosen Plaintext ← Chosen Ciphertext.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>Ciphertext-Only ← Known Plaintext ← Chosen Plaintext ← Chosen Ciphertext.</p></div></details>
 <p><strong>5.</strong> צופן אפיני עם <span class="ltr">a = 5, b = 17</span>. הצפן את <span class="ltr">HI</span>, ואז פענח בחזרה (נתון: <span class="ltr">5⁻¹ mod 26 = 21</span>).</p>
-<details class="reveal"><summary>פתרון</summary><div><p>H = 7: <span class="ltr">5·7 + 17 = 52 ≡ 0 → A</span>. I = 8: <span class="ltr">5·8 + 17 = 57 ≡ 5 → F</span>. ההצפנה: <span class="ltr">AF</span>.</p><p>פענוח <bdi dir="ltr">A</bdi>: <span class="ltr">21·(0 − 17) = −357 ≡ 7 → H</span>. פענוח <bdi dir="ltr">F</bdi>: <span class="ltr">21·(5 − 17) = −252 ≡ 8 → I</span> ✓.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>H = 7: <span class="ltr">5·7 + 17 = 52 ≡ 0 → A</span>. I = 8: <span class="ltr">5·8 + 17 = 57 ≡ 5 → F</span>. ההצפנה: <span class="ltr">AF</span>.</p><p>פענוח <bdi dir="ltr">A</bdi>: <span class="ltr">21·(0 − 17) = −357 ≡ 7 → H</span>. פענוח <bdi dir="ltr">F</bdi>: <span class="ltr">21·(5 − 17) = −252 ≡ 8 → I</span> ✓.</p></div></details>
 <p><strong>6.</strong> למה בצופן אפיני אסור לבחור <span class="ltr">a = 13</span>?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><span class="ltr">gcd(13, 26) = 13 ≠ 1</span>, ולכן אין ל־13 הופכי מודולו 26. בפועל: כל אות זוגית הופכת ל־<bdi dir="ltr">b</bdi> וכל אות אי־זוגית ל־<span class="ltr">13 + b</span> — רק שתי אותיות אפשריות, ואי אפשר לפענח.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">gcd(13, 26) = 13 ≠ 1</span>, ולכן אין ל־13 הופכי מודולו 26. בפועל: כל אות זוגית הופכת ל־<bdi dir="ltr">b</bdi> וכל אות אי־זוגית ל־<span class="ltr">13 + b</span> — רק שתי אותיות אפשריות, ואי אפשר לפענח.</p></div></details>
 </div></div>
-
-<h3 id="security-basics"><span class="sec">1.14</span>העשרה: מושגי אבטחת מידע (מהשיעור של 15.11)</h3>
-<div class="box warn"><div class="box-head">⚠️ לא לבחינה</div><div class="box-body"><p>את החלק הראשון של השיעור ב־15.11 המרצה הקדיש לאבטחת מידע כללית, ואמר שזה <strong>לא לבחינה</strong> (התמלול בקטע הזה לא חד לגמרי). הסעיף כאן לרקע כללי — שימושי לראיונות עבודה.</p></div></div>
+<h3 id="security-basics"><span class="sec">1.14</span>העשרה: מושגי אבטחת מידע</h3>
+<div class="kbox warn"><div class="kbox-h"><span>לא לבחינה</span></div><div class="kbox-b"><p>הסעיף הזה הוא רקע כללי, ו<strong>לא חומר לבחינה</strong>. הוא שימושי לראיונות עבודה.</p></div></div>
 <div class="tbl-wrap"><table>
 <tr><th>מונח</th><th>משמעות</th></tr>
 <tr><td><strong>פגיעות</strong> (<span class="term">vulnerability</span>)</td><td>חולשה בתוכנה או במערכת שתוקף יכול לנצל.</td></tr>
 <tr><td><strong><span class="term">Exploit</span></strong></td><td>קוד או שיטה שמנצלים פגיעות מסוימת בפועל.</td></tr>
 <tr><td><strong><span class="term">Zero-day</span></strong></td><td>פגיעות שעוד לא ידועה ליצרן — אין לה תיקון.</td></tr>
-<tr><td><strong><span class="term">Patch</span></strong></td><td>עדכון שמתקן פגיעות. המרצה: ברגע שיוצא <bdi dir="ltr">Patch</bdi> "כל העולם יודע" — תוקפים משווים בין הגרסאות ומגיעים לפגיעות מהר. לכן חשוב לעדכן מהר.</td></tr>
+<tr><td><strong><span class="term">Patch</span></strong></td><td>עדכון שמתקן פגיעות. אחרי שהוא מתפרסם, תוקפים משווים בין הגרסאות ומוצאים את הפגיעות מהר. לכן חשוב לעדכן מיד.</td></tr>
 <tr><td><strong><span class="term">CVE</span></strong></td><td>מספר מזהה ציבורי לפגיעות ידועה.</td></tr>
 <tr><td><strong><span class="term">Malware</span> / <span class="term">Worm</span></strong></td><td>תוכנה זדונית / תוכנה זדונית שמפיצה את עצמה לבד ברשת.</td></tr>
-<tr><td><strong><span class="term">Ransomware</span></strong></td><td>מצפינה את המידע של הקורבן ודורשת כופר. הקשר לקורס: ההצפנה היא בדרך כלל <bdi dir="ltr">AES</bdi> (פרק 5). המרצה: הרבה פעמים מצפינים גם את הגיבוי, כי הוא מחובר לאותה רשת; וגם אחרי שחזור צריך לסגור את הפרצה.</td></tr>
+<tr><td><strong><span class="term">Ransomware</span></strong></td><td>מצפינה את המידע של הקורבן ודורשת כופר, בדרך כלל עם <bdi dir="ltr">AES</bdi> (פרק 5). הרבה פעמים היא מצפינה גם את הגיבוי, כי הוא מחובר לאותה רשת. גם אחרי שחזור צריך לסגור את הפרצה.</td></tr>
 <tr><td><strong><span class="term">Phishing</span></strong></td><td>הודעה מתחזה שמפתה למסור פרטים. מ"הנסיך הניגרי" הגנרי ועד <strong>פישינג ממוקד</strong> שנבנה לאדם מסוים.</td></tr>
 <tr><td><strong>הנדסה חברתית</strong></td><td>תקיפה של האדם ולא של המחשב — לשכנע מישהו למסור סיסמה או לחבר התקן.</td></tr>
 <tr><td><strong><span class="term">DoS / DDoS</span></strong></td><td>הצפת מערכת בבקשות עד שהיא לא זמינה; <bdi dir="ltr">DDoS</bdi> — ממחשבים רבים בבת אחת.</td></tr>
 <tr><td><strong>וקטור תקיפה</strong></td><td>הדרך שבה התוקף נכנס (מייל, אתר, דיסק און קי…).</td></tr>
 <tr><td><strong>סוגי תוקפים</strong></td><td>מ"<bdi dir="ltr">script kiddies</bdi>" שמריצים כלים מוכנים ועד מדינות (<span class="term">nation state</span>) עם משאבים עצומים.</td></tr>
 </table></div>
-<div class="cards">
-<div class="card"><div class="ic">🔐</div><b>הרשאה מינימלית</b>(<span class="term">Least Privilege</span>) כל משתמש מקבל רק את ההרשאות שהוא צריך. הדוגמה מהשיעור: מרצה מקבל הרשאות רק לקורס שלו, לא לכל המכללה.</div>
-<div class="card"><div class="ic">🧱</div><b>הגנה לעומק</b>(<span class="term">Defense in Depth</span>) כמה שכבות הגנה, כך שפריצה של אחת לא מספיקה.</div>
-<div class="card"><div class="ic">⚖️</div><b>אזהרה משפטית</b>המרצה הזהיר: לא לנסות לפרוץ למערכות אמיתיות — זה לא חוקי. מתאמנים בתחרויות <bdi dir="ltr">CTF</bdi> ובמכונות אימון ייעודיות.</div>
-</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — שני מקרים מפורסמים</div><div class="box-body">
+<ul><li><strong>הרשאה מינימלית:</strong> (<span class="term">Least Privilege</span>) כל משתמש מקבל רק את ההרשאות שהוא צריך. לדוגמה, מרצה מקבל הרשאות רק לקורס שלו, לא לכל המכללה.</li><li><strong>הגנה לעומק:</strong> (<span class="term">Defense in Depth</span>) כמה שכבות הגנה, כך שפריצה של אחת לא מספיקה.</li><li><strong>אזהרה משפטית:</strong> לא לנסות לפרוץ למערכות אמיתיות — זה לא חוקי. מתאמנים בתחרויות <bdi dir="ltr">CTF</bdi> ובמכונות אימון ייעודיות.</li></ul>
+<div class="kbox theory"><div class="kbox-h"><span>שני מקרים מפורסמים</span></div><div class="kbox-b">
 <p><strong>Heartbleed (2014):</strong> באג בספריית <bdi dir="ltr">OpenSSL</bdi>, במנגנון "<bdi dir="ltr">Heartbeat</bdi>" שבודק שהחיבור חי. הלקוח שולח הודעה קצרה ומצהיר על האורך שלה, והשרת מחזיר בחזרה מספר בתים <strong>לפי האורך שהלקוח הצהיר</strong>, בלי לבדוק שזה האורך האמיתי. שולחים "היי" ומצהירים על אורך 1,024 — והשרת מחזיר "היי" ועוד כ־1,000 בתים מהזיכרון שלו, שיכולים לכלול מפתחות פרטיים וסיסמאות. זו קריאה מחוץ לגבולות (<span class="term">out-of-bounds read</span>). הקשר לקורס: האלגוריתם (<bdi dir="ltr">TLS</bdi>) תקין — <strong>המימוש</strong> דלף, בדיוק כמו התקפות ערוץ הצד (1.8). על <bdi dir="ltr">TLS</bdi> עצמו: <a href="ch10-tls.html">פרק 10ב</a>.</p>
 <p><strong><bdi dir="ltr">Stuxnet</bdi> (הוחדר ב־2009, נחשף ב־2010):</strong> תולעת שתקפה את הצנטריפוגות של תוכנית הגרעין האיראנית. מערכת הבקרה הייתה מנותקת מהאינטרנט (<span class="term">air gap</span>), ולכן כנראה הוחדרה עם דיסק און קי. היא ניצלה כמה <bdi dir="ltr">Zero-days</bdi>, שינתה את מהירות הצנטריפוגות במערכות הבקרה התעשייתיות (<span class="term">SCADA</span>), ובמקביל הציגה למפעילים "הכול תקין" על המסך. מיוחסת לתוקף ברמת מדינה.</p>
-<p><strong>BadUSB / Rubber Ducky:</strong> דיסק און קי שמזדהה מול המחשב כמקלדת ו"מקליד" פקודות במהירות. המרצה סיפר שהשתמש בזה בפרויקט <bdi dir="ltr">Red Team</bdi> (בדיקת חדירה מורשית).</p>
+<p><strong><bdi dir="ltr">BadUSB</bdi> / <bdi dir="ltr">Rubber Ducky</bdi>:</strong> דיסק און קי שמזדהה מול המחשב כמקלדת, ו"מקליד" פקודות במהירות. משתמשים בו גם בבדיקות חדירה מורשות.</p>
 </div></div>
-
-
-
-
 <div class="pager"><a class="prev" href="ch1-2.html"><small>▶ הקודם</small>1ג · מודלי התקפה ואקראיות</a><a class="next" href="ch2.html"><small>הבא ◀</small>2א · מודולו ואוקלידס</a></div>
 </main>
 </div>

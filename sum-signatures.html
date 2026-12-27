@@ -78,10 +78,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 6 =============================== -->
 <h2 class="chapter" id="top-h">מה היה לנו: חתימות, <bdi dir="ltr">Hash</bdi> ובלוקצ'יין</h2>
-<p class="hook">חתימות, פונקציות <bdi dir="ltr">Hash</bdi>, ביטקוין ובלוקצ'יין כללי בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
-
+<p class="hook">פרקים 6 עד 9 בעמוד אחד. שורה תחתונה לכל חלק, הכללים שצריך לזכור, ומילון.</p>
 <h2 id="map">🗺️ מפת היחידה</h2>
-<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<div class="tbl tbl-wrap"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
 <tr><td><a href="ch6.html">6א · חתימה ו-<bdi dir="ltr">RSA</bdi></a></td><td>פרטי חותם, ציבורי מאמת. חתימה לא נותנת סודיות.</td></tr>
 <tr><td><a href="ch6-forgery.html">6ב · זיוף, ריפוד וסיכום</a></td><td>זיוף קיומי: בוחרים <bdi dir="ltr">s</bdi> ומחשבים <bdi dir="ltr">m</bdi>. התיקון: ריפוד, ו-<bdi dir="ltr">Hash</bdi> לפני חתימה.</td></tr>
 <tr><td><a href="ch7.html">7א · תכונות והתקפות</a></td><td>שלוש תכונות: <bdi dir="ltr">preimage, second preimage</bdi> והתנגשות. התנגשות זולה בהרבה, בגלל פרדוקס יום ההולדת.</td></tr>
@@ -94,7 +93,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="ch9.html">9 · בלוקצ'יין כללי ו-<bdi dir="ltr">Ethereum</bdi></a></td><td>חמישה רכיבים. חשבונות או <bdi dir="ltr">UTXO</bdi>, חוזים חכמים עם <bdi dir="ltr">gas</bdi>, ו-<bdi dir="ltr">PoS</bdi> במקום כרייה.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><div class="box-head">📌 הכללים של היחידה</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul>
 <li>חתימה: פרטי חותם, ציבורי מאמת. אין סודיות.</li>
 <li>התנגשות זולה בהרבה מ-<bdi dir="ltr">preimage</bdi>, בגלל פרדוקס יום ההולדת.</li>
 <li>סיסמאות: <bdi dir="ltr">Hash, salt</bdi> לכל משתמש, ופונקציה איטית.</li>
@@ -102,7 +101,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>השרשרת עם הכי הרבה עבודה מנצחת.</li>
 </ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
-<div class="box theory def"><div class="box-head">📘 כל ההגדרות, לפי סדר הפרקים</div><div class="box-body"><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>כל ההגדרות, לפי סדר הפרקים</span></div><div class="kbox-b"><dl class="defs">
 <dt><a href="ch6.html">חתימה דיגיטלית</a></dt><dd>ערך שמצורף להודעה ומוכיח מי כתב אותה ושלא שונתה.</dd>
 <dt><a href="ch6.html"><bdi dir="ltr">Sign</bdi></a></dt><dd>יוצרת חתימה עם המפתח הפרטי של החותם.</dd>
 <dt><a href="ch6.html"><bdi dir="ltr">Verify</bdi></a></dt><dd>בודקת חתימה עם המפתח הציבורי של החותם.</dd>

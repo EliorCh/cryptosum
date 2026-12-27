@@ -48,23 +48,21 @@
 </nav>
 <main id="top">
 <!-- =============================== HOMEWORK 2 =============================== -->
-<h2 class="chapter" id="hw2"><span class="num">📝</span>תרגיל בית 2 — הצפנה עם ספריות</h2>
+<div class="chaprow"><div class="chapnum">תרגיל בית 2</div><p class="src">הועלה ב-23.11</p></div><h2 class="chapter" id="hw2">תרגיל בית 2: הצפנה עם ספריות</h2>
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr">ECB</bdi> ו־<bdi dir="ltr">IV</bdi> (<a href="ch1-modes.html#ecb">1.11–1.12</a>), הצפנת <bdi dir="ltr">RSA</bdi> (<a href="ch2-2.html#rsa-enc">2.9</a>), <bdi dir="ltr">AES</bdi> (פרק 5).</div>
-<p class="hook">תרגיל 2 הועלה ב־23.11. בשיעור של 29.11 נאמר שההגשה "לעוד שבוע", כלומר בערך ב־6.12 (תבדקו את המועד המדויק במודל). בעמוד הזה אין פתרון מוכן. יש מה שנאמר עליו בכיתה, הקשר לחומר, רשימת בדיקה ומלכודות.</p>
-<div class="box warn"><div class="box-head">⚠️ נוסח התרגיל</div><div class="box-body">
-<p>את קובץ התרגיל עצמו עוד לא קיבלתי, ולכן העמוד בנוי רק ממה שהמרצה אמר עליו בשיעורים. כשהקובץ יגיע, אוסיף את נוסח השאלות ואתאים את רשימת הבדיקה לכל שאלה.</p>
+<p class="hook">מצפינים עם ספרייה מוכנה, ומבינים למה היא מבקשת פרמטרים נוספים.</p><p class="klead">בתרגיל לא מממשים את <bdi dir="ltr">AES</bdi> ואת <bdi dir="ltr">RSA</bdi>, אלא משתמשים בספריות קיימות: יוצרים מפתחות, מצפינים ומפענחים. הספרייה מבקשת <strong><bdi dir="ltr">IV</bdi></strong> ו<strong>ריפוד</strong>, כדי שאותה הודעה לא תיתן פעמיים אותו פלט.</p>
+<div class="kbox warn"><div class="kbox-h"><span>נוסח התרגיל</span></div><div class="kbox-b">
+<p>העמוד לא כולל את נוסח השאלות. הוא מכסה את החומר שמאחורי התרגיל, רשימת בדיקה ומלכודות.</p>
 </div></div>
-
-<h3 id="hw2-said"><span class="sec">1</span>מה המרצה אמר על התרגיל</h3>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (29.11)</div><div class="box-body">
+<h3 id="hw2-said"><span class="sec">1</span>מה נדרש בתרגיל</h3>
+<div class="kbox theory"><div class="kbox-h"><span>חשוב לזכור</span></div><div class="kbox-b">
 <ul>
-<li><strong>לא מממשים את האלגוריתמים.</strong> משתמשים בספריות קיימות של <bdi dir="ltr">AES</bdi> ושל <bdi dir="ltr">RSA</bdi>: יצירת מפתחות, הצפנה ופענוח. "כמה שורות קוד".</li>
-<li>מי שמשקיע בתרגיל יותר משעה כנראה "לא עשה נכון", ועדיף לעצור ולשאול.</li>
+<li><strong>לא מממשים</strong> את האלגוריתמים. משתמשים בספריות קיימות של <bdi dir="ltr">AES</bdi> ושל <bdi dir="ltr">RSA</bdi>: יצירת מפתחות, הצפנה ופענוח. מדובר בכמה שורות קוד.</li>
+<li>אם התרגיל לוקח יותר משעה, כנראה משהו לא הובן נכון. עדיף לעצור ולבדוק.</li>
 <li>הקשר לחומר: הספריות מבקשות <bdi dir="ltr">IV</bdi> ופרמטרים נוספים, כי <bdi dir="ltr">RSA</bdi> "של ספר לימוד" ו־<bdi dir="ltr">AES</bdi> "חשוף" לא מגינים מפני התקפות סטנדרטיות. לדוגמה, הצפנה של שתי הודעות זהות צריכה לתת שתי תוצאות שונות.</li>
-<li>ציוני תרגיל 1 כבר חזרו.</li>
+
 </ul>
 </div></div>
-
 <h3 id="hw2-theory"><span class="sec">2</span>למה הספרייה מבקשת <bdi dir="ltr">IV</bdi> וריפוד — החומר שמאחורי התרגיל</h3>
 <p>שני הרעיונות שהתרגיל בודק כבר הופיעו באתר:</p>
 <div class="tbl-wrap"><table>
@@ -74,7 +72,6 @@
 <tr><td><strong>גודל המפתח</strong></td><td><bdi dir="ltr">AES</bdi> עם 128 או 256 ביט. <bdi dir="ltr">RSA</bdi> עם לפחות 2048 ביט.</td><td><a href="ch0.html#security-bits">0.4</a>, <a href="ch5.html#ch5">פרק 5</a></td></tr>
 </table></div>
 <div class="keypoint">💡 הבדיקה הכי פשוטה שעשיתם נכון: מצפינים <strong>אותה הודעה פעמיים</strong> ומקבלים שני פלטים <strong>שונים</strong>, ושניהם מתפענחים חזרה להודעה המקורית.</div>
-
 <h3 id="hw2-check"><span class="sec">3</span>רשימת בדיקה לפני הגשה</h3>
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>בדיקה</th></tr>
@@ -86,9 +83,8 @@
 <tr><td class="num">6</td><td>המוצפן מודפס בקידוד קריא (<bdi dir="ltr">hex</bdi> או <bdi dir="ltr">Base64</bdi>). זה קידוד ולא הצפנה (<a href="ch6.html#sig-why">6.1</a>).</td></tr>
 <tr><td class="num">7</td><td>אם השתמשתם ב־<bdi dir="ltr">AI</bdi>: מצהירים על כך, ומוודאים שאתם מבינים כל שורה (כללי הקורס).</td></tr>
 </table></div>
-
 <h3 id="hw2-traps"><span class="sec">4</span>מלכודות נפוצות</h3>
-<div class="box warn"><div class="box-head">⚠️ מה לא לעשות</div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מה לא לעשות</span></div><div class="kbox-b">
 <ul>
 <li><strong><bdi dir="ltr">IV</bdi> קבוע</strong> (למשל 16 אפסים) או אותו <bdi dir="ltr">IV</bdi> בכל הצפנה. אז אותה הודעה שוב נותנת אותו פלט, וזה בדיוק מה שהתרגיל רוצה שתמנעו.</li>
 <li><strong>מצב <bdi dir="ltr">ECB</bdi></strong>. חלק מהספריות מאפשרות אותו, אבל הוא חושף דפוסים.</li>
@@ -99,7 +95,6 @@
 </ul>
 </div></div>
 <p>בפייתון הספרייה המקובלת לזה היא <span class="term">cryptography</span>. בכל שפה אחרת יש מקבילה. העיקר הוא העקרונות שבטבלה למעלה, לא שם הספרייה.</p>
-
 <div class="pager"><a class="prev" href="ch7.html"><small>▶ הקודם</small>פרק 7 — פונקציות <bdi dir="ltr">Hash</bdi> ושמירת סיסמאות</a><a class="next" href="ch8.html"><small>הבא ◀</small>פרק 8א — ביטקוין: מפתחות, טרנזקציות ועץ מרקל</a></div>
 </main>
 </div>

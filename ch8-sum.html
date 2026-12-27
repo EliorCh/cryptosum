@@ -71,15 +71,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="chap" href="ch9.html">פרק 9 — בלוקצ'יין כללי: Ethereum, חוזים חכמים ו־PoS</a>
 </nav>
 <main id="top">
-<h2 class="chapter" id="ch8-sum"><span class="num">8ה</span>מחזור חיים של טרנזקציה, מגבלות ובורסות</h2>
-<p class="hook">כל הפרק במסלול אחד של טרנזקציה, מה ביטקוין לא יודע לעשות טוב, ומה קרה כשבורסות נפרצו. בסוף: סיכום ותרגול של כל פרק 8.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Lightning</bdi></dt><dd>שכבה שנייה: תשלומים מחוץ לשרשרת, שנסגרים בה רק בסוף.</dd>
-<dt>בורסה</dt><dd>גוף שמחזיק מפתחות בשם הלקוחות. „לא המפתחות שלך, לא הכסף שלך”.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 8ה · ביטקוין · חלק 5 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch8-sum">מחזור החיים של טרנזקציה, מגבלות ובורסות</h2>
+<p class="hook">כל הפרק במסלול של טרנזקציה אחת, ואז המגבלות של ביטקוין ומה קרה לבורסות שנפרצו.</p><p class="klead">טרנזקציה עוברת שמונה שלבים, מהחתימה בארנק ועד לאישורים בשרשרת. ביטקוין איטי בכוונה, ולכן נבנתה מעליו שכבה שנייה, <strong><bdi dir="ltr">Lightning</bdi></strong>, לתשלומים קטנים ומהירים. <strong>בורסה</strong> מחזיקה את המפתחות בשביל הלקוחות, ולכן פריצה אליה פוגעת בכולם.</p>
 
 <h3 id="btc-lifecycle"><span class="sec">8.17</span>מחזור החיים של טרנזקציה — מקצה לקצה</h3>
-<p>מהמצגת, שמונה שלבים — חזרה על כל הפרק:</p>
+<p>שמונה השלבים, שהם גם חזרה על כל הפרק:</p>
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>מי</th><th>מה קורה</th><th>סעיף</th></tr>
 <tr><td>1. יצירה</td><td>הארנק</td><td>בוחר <bdi dir="ltr">UTXO</bdi>, בונה פלטים ועודף, קובע עמלה וחותם.</td><td>8.4</td></tr>
@@ -91,9 +87,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>7. אישורים</td><td>הרשת</td><td>כל בלוק מעל = עוד אישור. אם הייתה בבלוק יתום — חוזרת ל־<bdi dir="ltr">Mempool</bdi>.</td><td>8.11</td></tr>
 <tr><td>8. סופיות</td><td>כולם</td><td>אחרי מספיק אישורים: הקלטים יוצאים מה־<bdi dir="ltr">UTXO</bdi>, הפלטים החדשים נכנסים.</td><td>8.5</td></tr>
 </table></div>
-
 <h3 id="btc-limits"><span class="sec">8.18</span><bdi dir="ltr">Lightning</bdi>, מגבלות ופשרות</h3>
-<p>המצגת מסכמת שש פשרות. כל מגבלה "קונה" משהו:</p>
+<p>לביטקוין שש פשרות. כל מגבלה "קונה" משהו:</p>
 <div class="tbl-wrap"><table>
 <tr><th>מגבלה</th><th>מה מקבלים בתמורה</th></tr>
 <tr><td>מעט טרנזקציות לשנייה (בערך 7)</td><td>יותר ביזור — כל אחד יכול להריץ צומת ולבדוק הכול.</td></tr>
@@ -103,7 +98,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>ממשל איטי</td><td>אף גוף לא יכול להשתלט על הכללים.</td></tr>
 <tr><td>לחץ לריכוז הכרייה</td><td>כוח חישוב עצום שמגן על הרשת.</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 <bdi dir="ltr">Lightning</bdi> — שכבה שנייה (מהמצגת; לא נלמד בכיתה)</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">Lightning</bdi> — שכבה שנייה</span></div><div class="kbox-b">
 <p>רעיון: לא כל תשלום צריך להיכנס לבלוקצ'יין. <strong>ערוץ תשלומים</strong> בין אליס לבוב:</p>
 <ol>
 <li><strong>פתיחה (טרנזקציה אחת בשרשרת):</strong> אליס נועלת <bdi dir="ltr">0.05 BTC</bdi> בכתובת <bdi dir="ltr">Multisig</bdi> של "2 מתוך 2" — צריך את החתימות של שניהם כדי להוציא.</li>
@@ -112,21 +107,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ol>
 <p>מי שמנסה לרמות ולפרסם יתרה <strong>ישנה</strong> — הצד השני יכול לקחת את כל הכסף בערוץ כעונש. ותשלום דרך מתווך (אליס ← בוב ← קרול) משתחרר רק עם ה־<bdi dir="ltr">preimage</bdi> של <bdi dir="ltr">Hash</bdi> (פרק 7).</p>
 </div></div>
-
 <h3 id="btc-exchanges"><span class="sec">8.19</span>בורסות ותקריות גדולות</h3>
-<p>בבורסה ריכוזית, ההפקדות הולכות לכתובות שבשליטת <strong>הבורסה</strong> — היא מחזיקה את המפתחות. מסחר בין משתמשים הוא רק עדכון במסד הנתונים שלה: מיידי, בלי עמלה ובלי טרנזקציה בבלוקצ'יין. רק הפקדה ומשיכה נוגעות בשרשרת. המרצה: כמו יתרה בבנק — "אם מחר הבנק יגיד יש לך אפס, אז יש לך אפס".</p>
+<p>בבורסה ריכוזית, ההפקדות הולכות לכתובות שבשליטת <strong>הבורסה</strong> — היא מחזיקה את המפתחות. מסחר בין משתמשים הוא רק עדכון במסד הנתונים שלה: מיידי, בלי עמלה ובלי טרנזקציה בבלוקצ'יין. רק הפקדה ומשיכה נוגעות בשרשרת. זה כמו יתרה בבנק: מה שרשום אצלם הוא מה שיש לך.</p>
 <div class="tbl-wrap"><table>
 <tr><th>מקרה</th><th>מה קרה</th><th>הלקח</th></tr>
 <tr><td><strong>Mt. Gox</strong> (2014)</td><td>מפתחות של ה־<bdi dir="ltr">Hot wallet</bdi> נגנבו לאורך זמן, בלי מעקב מסודר ועם ארנקים בחתימה אחת. כ־850,000 ביטקוין אבדו.</td><td>הבלוקצ'יין היה תקין — המשמורת נכשלה.</td></tr>
 <tr><td><strong>QuadrigaCX</strong> (2019)</td><td>כל הארנקים נשלטו על ידי אדם אחד, בלי גיבוי. הגישה למפתחות אבדה, וכ־26,000 ביטקוין לא נגישים (הערכה, שנויה במחלוקת). המטבעות לא זזו מאז.</td><td>ניהול מפתחות הוא חלק מהאבטחה: <bdi dir="ltr">Multisig</bdi> ו־<bdi dir="ltr">Secret Sharing</bdi>.</td></tr>
 <tr><td><strong>FTX</strong> (2022)</td><td>הונאה: כספי לקוחות הועברו בלי הגבלה, בלי הפרדה בין כספי לקוחות לכספי החברה. מיליארדי דולרים אבדו. המייסד, סם בנקמן־פריד, הורשע ונגזרו עליו 25 שנות מאסר.</td><td>קריפטוגרפיה לא מגינה מהונאה של מי שמחזיק את הכסף. רק שקיפות (<bdi dir="ltr">Proof of Reserves</bdi>) עוזרת.</td></tr>
-<tr><td><strong>Binance</strong> (אוקטובר 2026)</td><td>לפי המצגת, וה־<bdi dir="ltr">FBI</bdi> שמצוטט בה, האקרים מצפון קוריאה גנבו כ־6.34 מיליארד דולר מה־<bdi dir="ltr">Hot wallets</bdi> — הגניבה הגדולה בהיסטוריה. הדרך פנימה: מהנדס שהוזמן ל"ראיון עבודה" מזויף והריץ "מטלה" זדונית על מחשב העבודה, ומשם התפשטו עד שירות החתימה.</td><td>הנדסה חברתית. <bdi dir="ltr">Binance</bdi> החזירה למשתמשים, וחלק גדול נעצר — בעיקר <bdi dir="ltr">Stablecoins</bdi>.</td></tr>
+<tr><td><strong>Binance</strong> (אוקטובר 2026)</td><td>לפי ה־<bdi dir="ltr">FBI</bdi>, האקרים מצפון קוריאה גנבו כ־6.34 מיליארד דולר מה־<bdi dir="ltr">Hot wallets</bdi> — הגניבה הגדולה בהיסטוריה. הדרך פנימה: מהנדס שהוזמן ל"ראיון עבודה" מזויף והריץ "מטלה" זדונית על מחשב העבודה, ומשם התפשטו עד שירות החתימה.</td><td>הנדסה חברתית. <bdi dir="ltr">Binance</bdi> החזירה למשתמשים, וחלק גדול נעצר — בעיקר <bdi dir="ltr">Stablecoins</bdi>.</td></tr>
 <tr><td><strong>Slope</strong> (2022, Solana)</td><td>תוכנת הארנק חשפה מפתחות. אלפי ארנקים רוקנו בטרנזקציות <strong>חתומות כחוק</strong>.</td><td>חתימה תקינה ≠ אישור של הבעלים. אם המפתח דלף, השרשרת לא יכולה לעזור.</td></tr>
 </table></div>
-<div class="box theory"><div class="box-head">📘 למה ב־<bdi dir="ltr">Binance</bdi> הצליחו להקפיא רק חלק</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>למה ב־<bdi dir="ltr">Binance</bdi> הצליחו להקפיא רק חלק</span></div><div class="kbox-b">
 <p><strong>Stablecoins</strong> (כמו <bdi dir="ltr">USDT</bdi> ו־<bdi dir="ltr">USDC</bdi>) הם מטבעות שצמודים לדולר, ומאחוריהם יש חברה מנפיקה. החברה יכולה <strong>לחסום</strong> את המטבעות בכתובת מסוימת. בביטקוין וב־<bdi dir="ltr">Ethereum</bdi> אין מנפיק מרכזי, ולכן אי אפשר להקפיא — וזה מה שהתוקפים עשו: המירו את השאר ל־<bdi dir="ltr">ETH</bdi>. מה שכן נעצר הגיע לבורסות מפוקחות. "זה כל העניין של לעקוב אחרי הכסף — זה לא באמת אנונימי".</p>
 </div></div>
-
 <h3 id="crypto-in-btc"><span class="sec">8.20</span>הקריפטוגרפיה שבתוך ביטקוין</h3>
 <p>מאיזה פרק מגיעה כל אבן בניין:</p>
 <div class="tbl-wrap"><table>
@@ -139,9 +132,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>שרשרת <bdi dir="ltr">Hash</bdi> של בלוקים</td><td>גילוי שינויים (<bdi dir="ltr">Tamper evidence</bdi>)</td><td>7</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>אין הצפנה בשום מקום!</b> ביטקוין = פונקציות <bdi dir="ltr">Hash</bdi> + חתימות דיגיטליות + תמריצים כלכליים.</div>
-
 <h3 id="ch8-sum"><span class="sec">8.21</span>סיכום ותרגול — פרק 8</h3>
-<div class="box summary"><div class="box-head">📌 מה חייבים לדעת</div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
 <li>הבעיה: <bdi dir="ltr">Double Spending</bdi> בלי בנק מרכזי. הפתרון: ספר פומבי שכולם בודקים, וקונצנזוס לפי כוח חישוב.</li>
 <li>ביטקוין = שליטה במפתח פרטי (<bdi dir="ltr">ECDSA</bdi> על <bdi dir="ltr">secp256k1</bdi>). כתובת = <span class="ltr">RIPEMD-160(SHA-256(pk))</span>, ושלוש הסיבות לכך.</li>
@@ -160,9 +152,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>בורסה מחזיקה את המפתחות — "<bdi dir="ltr">Not your keys, not your coins</bdi>".</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-head">🏋️ תרגול</div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> לאליס יש <bdi dir="ltr">UTXO</bdi> אחד של 5 ביטקוין. היא שולחת 2 לבוב ו־2.95 לכתובת עודף חדשה שלה. מה העמלה? ומה היה קורה אילו שכחה את פלט העודף?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">outputs = 2 + 2.95 = 4.95</span></p>
 <p class="mathline"><span class="ltr">fee = 5 − 4.95 = 0.05</span></p>
 <p>בלי פלט העודף, הפלטים היו רק 2:</p>
@@ -170,50 +162,46 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>הטרנזקציה עדיין חוקית — ו־3 ביטקוין היו הולכים לכורה. קלט תמיד נצרך במלואו.</p>
 </div></details>
 <p><strong>2.</strong> למה הארנק שולח את העודף לכתובת <strong>חדשה</strong> ולא לכתובת שממנה הכסף יצא? תן שתי סיבות.</p>
-<details class="reveal"><summary>פתרון</summary><div><p><strong>ביטחון:</strong> כדי להוציא מהכתובת הישנה, אליס פרסמה בקלט את המפתח הציבורי שלה. מעכשיו הוא גלוי לכולם, ואבדה ההגנה של "רק <bdi dir="ltr">Hash</bdi> של המפתח ידוע" (למשל אם <bdi dir="ltr">ECDSA</bdi> תישבר). <strong>פרטיות:</strong> עודף לאותה כתובת מראה לכולם איזה פלט חזר לשולח, ומקשר את כל הפעולות שלה (8.16).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>ביטחון:</strong> כדי להוציא מהכתובת הישנה, אליס פרסמה בקלט את המפתח הציבורי שלה. מעכשיו הוא גלוי לכולם, ואבדה ההגנה של "רק <bdi dir="ltr">Hash</bdi> של המפתח ידוע" (למשל אם <bdi dir="ltr">ECDSA</bdi> תישבר). <strong>פרטיות:</strong> עודף לאותה כתובת מראה לכולם איזה פלט חזר לשולח, ומקשר את כל הפעולות שלה (8.16).</p></div></details>
 <p><strong>3.</strong> בבלוק יש 1,024 טרנזקציות. כמה ערכי <bdi dir="ltr">Hash</bdi> צריך ארנק קל כדי לוודא שטרנזקציה אחת בבלוק? וכמה בלי עץ מרקל?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">log2(1024) = 10</span></p>
 <p>עם עץ מרקל מספיקים 10 ערכים (ועוד הכותרת, שבה השורש). בלי עץ צריך את כל 1,024 הטרנזקציות.</p>
 </div></details>
 <p><strong>4.</strong> כמה ניסיונות צריך בממוצע כדי למצוא <bdi dir="ltr">Hash</bdi> שמתחיל ב־4 אפסים <bdi dir="ltr">hex</bdi>? וב־16 אפסים בביטים?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">16^4 = 65536</span></p>
 <p class="mathline"><span class="ltr">2^16 = 65536</span></p>
 <p>אותו מספר — 4 ספרות <bdi dir="ltr">hex</bdi> הן בדיוק 16 ביטים. וזה רק ממוצע; בפועל יכול לצאת הרבה פחות או הרבה יותר.</p>
 </div></details>
 <p><strong>5.</strong> 2016 הבלוקים האחרונים נכרו ב־21 ימים. מה קורה ל־<bdi dir="ltr">target</bdi> ולקושי?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">new_target = old_target × (21 / 14) = 1.5 × old_target</span></p>
 <p><bdi dir="ltr">target</bdi> גדול יותר ← קל יותר: בממוצע פי 1.5 פחות ניסיונות לבלוק, כדי לחזור לקצב של 10 דקות.</p>
 </div></details>
 <p><strong>6.</strong> כורה עם <bdi dir="ltr">30%</bdi> מכוח החישוב מצא בלוק שבו טרנזקציה עם חתימה לא תקינה, וה־<bdi dir="ltr">PoW</bdi> שלו תקין. מה יקרה?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>כל צומת יבדוק את הטרנזקציות (8.5), ימצא את החתימה הלא תקינה ויזרוק את הבלוק. <bdi dir="ltr">PoW</bdi> לא מכשיר טרנזקציות לא חוקיות. הכורה רק בזבז חשמל ולא יקבל תגמול.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>כל צומת יבדוק את הטרנזקציות (8.5), ימצא את החתימה הלא תקינה ויזרוק את הבלוק. <bdi dir="ltr">PoW</bdi> לא מכשיר טרנזקציות לא חוקיות. הכורה רק בזבז חשמל ולא יקבל תגמול.</p></div></details>
 <p><strong>7.</strong> כמה תגמול יקבל כורה על בלוק בתקופה שמתחילה ב־2028?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">3.125 / 2 = 1.5625</span></p>
 <p>1.5625 ביטקוין לבלוק, ועוד העמלות של הטרנזקציות בבלוק.</p>
 </div></details>
 <p><strong>8.</strong> למה בביטקוין ההחלטה היא לפי כוח חישוב, ולא "קול אחד לכל משתתף"?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>אין מי שמאמת זהויות, ולכן תוקף יכול לפתוח כמה זהויות שירצה ולהשיג רוב בהצבעה (התקפת <bdi dir="ltr">Sybil</bdi>). כוח חישוב אי אפשר לזייף: כדי לשלוט בהחלטות צריך באמת יותר חומרה וחשמל מכל השאר (התקפת <bdi dir="ltr">51%</bdi>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>אין מי שמאמת זהויות, ולכן תוקף יכול לפתוח כמה זהויות שירצה ולהשיג רוב בהצבעה (התקפת <bdi dir="ltr">Sybil</bdi>). כוח חישוב אי אפשר לזייף: כדי לשלוט בהחלטות צריך באמת יותר חומרה וחשמל מכל השאר (התקפת <bdi dir="ltr">51%</bdi>).</p></div></details>
 <p><strong>9.</strong> ב־<bdi dir="ltr">Pool</bdi>, הרשת דורשת <bdi dir="ltr">Hash</bdi> שמתחיל ב־24 אפסים (ביטים), וה־<bdi dir="ltr">Share</bdi> מוגדר כ־18 אפסים. כמה <bdi dir="ltr">Shares</bdi> מגיעים בממוצע על כל בלוק? ולמה המנהל לא מגדיר <bdi dir="ltr">Share</bdi> של 5 אפסים?</p>
-<details class="reveal"><summary>פתרון</summary><div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p class="mathline"><span class="ltr">2^24 / 2^18 = 2^6 = 64</span></p>
 <p><bdi dir="ltr">64 Shares</bdi> בממוצע לבלוק. עם <bdi dir="ltr">Share</bdi> של 5 אפסים היו מגיעים בממוצע:</p>
 <p class="mathline"><span class="ltr">2^24 / 2^5 = 2^19 = 524,288</span></p>
 <p>חצי מיליון הודעות לכל בלוק — המנהל היה "קורס" מספירה ובדיקה, בלי שזה משפר את מדידת התרומה.</p>
 </div></details>
 <p><strong>10.</strong> עדכון תוכנה גורם לצמתים לדחות טרנזקציות מסוג מסוים שהיו חוקיות עד היום, ולא מוסיף שום דבר שהיה אסור. זה <bdi dir="ltr">Soft fork</bdi> או <bdi dir="ltr">Hard fork</bdi>? מה יקרה לצמתים שלא עדכנו?</p>
-<details class="reveal"><summary>פתרון</summary><div><p><strong>Soft fork</strong> — הכללים רק החמירו. כל בלוק חדש עומד גם בכללים הישנים, ולכן צמתים שלא עדכנו ממשיכים לקבל אותו ונשארים על אותה שרשרת. הם רק לא אוכפים את הכלל החדש בעצמם.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>Soft fork</strong> — הכללים רק החמירו. כל בלוק חדש עומד גם בכללים הישנים, ולכן צמתים שלא עדכנו ממשיכים לקבל אותו ונשארים על אותה שרשרת. הם רק לא אוכפים את הכלל החדש בעצמם.</p></div></details>
 <p><strong>11.</strong> כורה <bdi dir="ltr">Selfish</bdi> מצא בלוק ולא פרסם אותו. כמה דקות אחר כך כורה ישר מפרסם בלוק. מה עושה הכורה ה־<bdi dir="ltr">Selfish</bdi>, ולמה יש לו יתרון?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>הוא מפרסם מיד את הבלוק הסודי שלו, ונוצר <bdi dir="ltr">Fork</bdi> טבעי של שני ענפים באורך שווה. היתרון: הוא כבר עבד כמה דקות על הבלוק הבא מעל הבלוק שלו, בזמן ששאר הרשת עבדה על בלוק שכבר "התיישן". אם הוא ימצא את הבלוק הבא ראשון, הענף שלו ינצח והבלוק של הכורה הישר ייזרק.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>הוא מפרסם מיד את הבלוק הסודי שלו, ונוצר <bdi dir="ltr">Fork</bdi> טבעי של שני ענפים באורך שווה. היתרון: הוא כבר עבד כמה דקות על הבלוק הבא מעל הבלוק שלו, בזמן ששאר הרשת עבדה על בלוק שכבר "התיישן". אם הוא ימצא את הבלוק הבא ראשון, הענף שלו ינצח והבלוק של הכורה הישר ייזרק.</p></div></details>
 <p><strong>12.</strong> לאליס יש ביטקוין בבורסה ריכוזית, והיא "מעבירה" חצי ביטקוין לבוב, שגם לו יש חשבון באותה בורסה. כמה טרנזקציות נכנסות לבלוקצ'יין? ומה קורה אם הבורסה נפרצת?</p>
-<details class="reveal"><summary>פתרון</summary><div><p>אפס. הבורסה מחזיקה את המפתחות ורק מעדכנת את מסד הנתונים שלה. טרנזקציה בבלוקצ'יין תהיה רק כשמישהו מושך לארנק משלו או לבורסה אחרת. אם הבורסה נפרצת או קורסת, לאליס אין מפתח פרטי — הכסף שלה הוא רק הבטחה של הבורסה ("<bdi dir="ltr">Not your keys, not your coins</bdi>", כמו ב־<bdi dir="ltr">Mt. Gox</bdi> וב־<bdi dir="ltr">FTX</bdi>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p>אפס. הבורסה מחזיקה את המפתחות ורק מעדכנת את מסד הנתונים שלה. טרנזקציה בבלוקצ'יין תהיה רק כשמישהו מושך לארנק משלו או לבורסה אחרת. אם הבורסה נפרצת או קורסת, לאליס אין מפתח פרטי — הכסף שלה הוא רק הבטחה של הבורסה ("<bdi dir="ltr">Not your keys, not your coins</bdi>", כמו ב־<bdi dir="ltr">Mt. Gox</bdi> וב־<bdi dir="ltr">FTX</bdi>).</p></div></details>
 </div></div>
-
-
-
-
 <div class="pager"><a class="prev" href="ch8-3.html"><small>▶ הקודם</small>8ד · פיצולים, התקפות ופרטיות</a><a class="next" href="ch9.html"><small>הבא ◀</small>9 · בלוקצ'יין כללי ו-Ethereum</a></div>
 </main>
 </div>

@@ -72,21 +72,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"btc-tx": "ch8-tx", "tx-in": "ch8-tx", "tx-outs": "ch8-tx", "tx-out": "ch8-tx", "btc-checks": "ch8-tx", "btc-gossip": "ch8-tx", "merkle-tree": "ch8-tx", "mk-tx": "ch8-tx", "mk-k": "ch8-tx", "mk-out": "ch8-tx"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <!-- =============================== CHAPTER 8 =============================== -->
-<h2 class="chapter" id="ch8"><span class="num">8א</span>ביטקוין: מפתחות, כתובות וארנקים</h2>
-<p class="hook">ביטקוין הוא המקום שבו כל הקורס נפגש: חתימות, <bdi dir="ltr">Hash</bdi> ועקומים אליפטיים. בעמוד הזה: למה צריך כסף בלי בנק, מה זה בעצם „ביטקוין”, ואיך שומרים מפתחות.</p>
-<div class="box theory def"><div class="box-head">📘 הגדרות</div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">Double spending</bdi></dt><dd>הוצאה של אותו כסף פעמיים. הבעיה שבנק מרכזי פותר, וביטקוין צריך לפתור בלעדיו.</dd>
-<dt>מפתח פרטי</dt><dd>הסוד שמאפשר לחתום על טרנזקציות. מי שמחזיק בו שולט בכסף.</dd>
-<dt>כתובת</dt><dd><bdi dir="ltr">Hash</bdi> של המפתח הציבורי, שאליה שולחים כסף.</dd>
-<dt>ארנק</dt><dd>תוכנה או מכשיר ששומרים את המפתחות הפרטיים.</dd>
-</dl></div></div>
+<div class="chaprow"><div class="chapnum">פרק 8א · ביטקוין · חלק 1 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-22.11, ב-29.11 וב-6.12</p></div><h2 class="chapter" id="ch8">ביטקוין: מפתחות, כתובות וארנקים</h2>
+<p class="hook">כסף דיגיטלי בלי בנק: למה זה קשה, מה בעצם "יש" למי שמחזיק ביטקוין, ואיך שומרים עליו.</p><p class="klead">קובץ אפשר להעתיק, ולכן כסף דיגיטלי צריך למנוע <strong>הוצאה כפולה</strong> (<bdi dir="ltr">double spending</bdi>). בביטקוין מי שמחזיק את <strong>המפתח הפרטי</strong> שולט בכסף, ו<strong>כתובת</strong> היא <bdi dir="ltr">Hash</bdi> של המפתח הציבורי. <strong>ארנק</strong> הוא תוכנה או מכשיר ששומרים את המפתחות.</p>
 
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3-mitm.html#dlp-compare">3.9</a>).</div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעורים (22.11, 29.11 ו־6.12) — איך ללמוד את הפרק</div><div class="box-body">
-<p>המרצה: ביטקוין הוא "עקרונות קריפטוגרפיים בלבד", ו"אין פה מתמטיקה כמו בשיעורים הקודמים". הנושא הועבר יותר כמצגת ודיון מאשר על הלוח. העיקר הוא ההבנה המושגית: למה כל רכיב נמצא שם, ומה היה קורה בלעדיו.</p>
-<p>הפרק בנוי משלושת השיעורים ומהמצגת של פרק 8 במצגות הקורס ("<bdi dir="ltr">Chapter 8</bdi> — <bdi dir="ltr">Blockchain: Bitcoin</bdi>"). שיעור 6.12 התחיל בחזרה מהירה על כל המצגת (8.2–8.12), והמשיך לנושאים החדשים: <bdi dir="ltr">Mining Pools, Forks</bdi>, התקפות, פרטיות ובורסות (8.13–8.19). את הבלוקצ'יין הכללי — <bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו־<bdi dir="ltr">Proof of Stake</bdi> — המרצה עבר "בריצה" בסוף השיעור, והם בפרק 9.</p>
-</div></div>
+<div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
+<p>ביטקוין בנוי מעקרונות קריפטוגרפיים בלבד, בלי מתמטיקה חדשה. העיקר הוא להבין למה כל רכיב נמצא שם, ומה היה קורה בלעדיו.</p>
 
+</div></div>
 <h3 id="btc-why"><span class="sec">8.1</span>המוטיבציה: כסף דיגיטלי בלי בנק</h3>
 <p>מטבע דיגיטלי הוא בסך הכול קובץ, וקובץ אפשר להעתיק. הבעיה הבסיסית נקראת <span class="term">Double Spending</span>: לשלם עם אותו מטבע פעמיים, לשני אנשים שונים.</p>
 <div class="tbl-wrap"><table>
@@ -97,12 +90,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>הקפאה וביטול</strong></td><td>אפשר להקפיא חשבון ולבטל העברה.</td><td>אי אפשר.</td></tr>
 <tr><td><strong>שקיפות</strong></td><td>הספר סגור.</td><td>הכול פומבי וניתן לאימות.</td></tr>
 </table></div>
-<div class="keypoint">💡 <b>המרצה:</b> "<bdi dir="ltr">Trust the protocol</bdi>" במקום "<bdi dir="ltr">Trust the bank</bdi>". לא סומכים על אף גוף, אלא על כללים שכל אחד יכול לבדוק בעצמו.</div>
+<div class="keypoint">💡 לא סומכים על אף גוף, אלא על כללים שכל אחד יכול לבדוק בעצמו: <bdi dir="ltr">"Trust the protocol"</bdi> במקום <bdi dir="ltr">"Trust the bank"</bdi>.</div>
 <p><strong>היסטוריה בקצרה:</strong> סאטושי נקמוטו פרסם את המאמר ב־2008, ובלוק הראשון, <span class="term">Genesis</span>, נוצר ב־2009 עם תגמול של 50 ביטקוין. עד היום לא ידוע מי סאטושי, והמטבעות שלו מעולם לא זזו.</p>
-
 <h3 id="btc-keys"><span class="sec">8.2</span>מפתחות וכתובות</h3>
-<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-mitm.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). המרצה: "בדיוק אותו דבר" כמו חתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
-<div class="box theory"><div class="box-head">📘 "הביטקוין זה בעצם המפתח הפרטי"</div><div class="box-body">
+<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-mitm.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). הרעיון זהה לחתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
+<div class="kbox theory"><div class="kbox-h"><span>"הביטקוין זה בעצם המפתח הפרטי"</span></div><div class="kbox-b">
 <p>להחזיק ביטקוין פירושו לשלוט במפתח פרטי. כדי להוציא כסף צריך לחתום, ורק מי שמחזיק את המפתח הפרטי יכול לחתום. אם המפתח אבד — "הלך הכסף": אין שחזור ואין למי לפנות.</p>
 </div></div>
 <p>מהמפתח הפרטי לכתובת יש שלושה שלבים, וכל אחד מהם חד־כיווני:</p>
@@ -113,11 +105,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>כתובת</strong></td><td><bdi dir="ltr">Hash</bdi> של המפתח הציבורי (מתחת).</td><td>פונקציות <bdi dir="ltr">Hash</bdi> (פרק 7)</td></tr>
 </table></div>
 <p><strong>הכתובת</strong> שאליה שולחים כסף היא לא המפתח הציבורי עצמו, אלא <bdi dir="ltr">Hash</bdi> כפול שלו:</p>
-<div class="box formula"><div class="box-head">📐 כתובת ביטקוין</div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>כתובת ביטקוין</span></div><div class="kbox-b">
 <p class="mathline"><span class="ltr">address = RIPEMD-160( SHA-256( public_key ) )</span></p>
 <p>הפלט של <bdi dir="ltr">RIPEMD-160</bdi> הוא <strong>160 ביט</strong> (20 בתים). אחר כך מקודדים אותו ב־<bdi dir="ltr">Base58</bdi> כדי שיהיה נוח להעתיק.</p>
 </div></div>
-<p>למה לא להשתמש במפתח הציבורי ישירות? שלוש סיבות שנאמרו בכיתה:</p>
+<p>למה לא להשתמש במפתח הציבורי ישירות? שלוש סיבות:</p>
 <div class="tbl-wrap"><table>
 <tr><th>סיבה</th><th>הסבר</th></tr>
 <tr><td><strong>המפתח הציבורי מוסתר עד ההוצאה</strong></td><td>כל עוד לא הוצאת כסף מהכתובת, העולם רואה רק <bdi dir="ltr">Hash</bdi>. גם מחשב קוונטי שישבור עקומים אליפטיים צריך את המפתח הציבורי, ולא יכול לחזור אליו מה־<bdi dir="ltr">Hash</bdi>.</td></tr>
@@ -128,12 +120,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p><strong>Base58:</strong> קידוד, <strong>לא</strong> הצפנה (כמו <bdi dir="ltr">Base64</bdi>). הוא מוריד מ־<bdi dir="ltr">Base64</bdi> שישה תווים: <span class="ltr">0, O, I, l</span>, שקל לבלבל ביניהם, ואת <span class="ltr">+</span> ו־<span class="ltr">/</span>, שבעייתיים בכתובות ובסימון בלחיצה כפולה:</p>
 <p class="mathline"><span class="ltr">64 − 6 = 58</span></p>
 <p>למה זה חשוב? טעות בהעתקת כתובת שולחת את הכסף לכתובת שלאף אחד אין מפתח פרטי בשבילה. הכסף אבוד לתמיד.</p>
-<p>דוגמה מהמצגת לכתובת קלאסית — הכתובת של בלוק ה־<bdi dir="ltr">Genesis</bdi>: <span class="ltr">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</span>. כתובות מודרניות מתחילות ב־<span class="ltr">bc1</span> ומשתמשות בקידוד <span class="term">Bech32</span>: אותיות קטנות בלבד, עם <bdi dir="ltr">Checksum</bdi> שמגלה טעויות הקלדה.</p>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור (6.12) — "אין שום הצפנה בביטקוין"</div><div class="box-body">
-<p>השיעור נפתח בחדשות של אותו שבוע: שמועות על חולשות ב־<bdi dir="ltr">RSA</bdi>, הנחיה של ה־<bdi dir="ltr">NSA</bdi> לעבור לאלגוריתמים פוסט־קוונטיים, והודעה של גוגל על החלפת תעודות דיגיטליות שמשתמשות בעקום אליפטי מסוים תוך שלושה חודשים. המחיר של ביטקוין צנח וחזר. המרצה הדגיש שני דברים: "לא באמת יודעים שום דבר" על מה נשבר, והעקום שגוגל דיברה עליו הוא <strong>לא</strong> העקום של ביטקוין.</p>
-<p>ומה מאיים על ביטקוין בכלל? <strong>בביטקוין אין שום הצפנה</strong> — רק פונקציות <bdi dir="ltr">Hash</bdi> וחתימות דיגיטליות. אם החתימה (<bdi dir="ltr">ECDSA</bdi>) תישבר, כתובת שהמפתח הציבורי שלה עוד לא נחשף מוגנת עדיין על ידי ה־<bdi dir="ltr">Hash</bdi> (8.2), וזו עוד סיבה לעבור לכתובת חדשה בכל העברה. שינוי בחתימה של ביטקוין ייעשה בעזרת <bdi dir="ltr">Fork</bdi> (8.14).</p>
+<p>דוגמה לכתובת קלאסית — הכתובת של בלוק ה־<bdi dir="ltr">Genesis</bdi>: <span class="ltr">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</span>. כתובות מודרניות מתחילות ב־<span class="ltr">bc1</span> ומשתמשות בקידוד <span class="term">Bech32</span>: אותיות קטנות בלבד, עם <bdi dir="ltr">Checksum</bdi> שמגלה טעויות הקלדה.</p>
+<div class="kbox theory"><div class="kbox-h"><span>"אין שום הצפנה בביטקוין"</span></div><div class="kbox-b">
+<p>בביטקוין אין שום הצפנה: רק פונקציות <bdi dir="ltr">Hash</bdi> וחתימות דיגיטליות. מדי פעם מתפרסמות ידיעות על חולשה בעקום אליפטי, אבל צריך לבדוק באיזה עקום מדובר. העקום של ביטקוין הוא <bdi dir="ltr">secp256k1</bdi>, והוא אינו העקום של תעודות האתרים.</p>
+<p><strong>מה כן מאיים על ביטקוין?</strong> שבירה של החתימה (<bdi dir="ltr">ECDSA</bdi>). גם אז, כתובת שהמפתח הציבורי שלה עוד לא נחשף מוגנת על ידי ה-<bdi dir="ltr">Hash</bdi> (8.2), וזו עוד סיבה לעבור לכתובת חדשה בכל העברה. החלפה של החתימה בביטקוין תיעשה בעזרת <bdi dir="ltr">Fork</bdi> (8.14).</p>
 </div></div>
-
 <h3 id="btc-wallets"><span class="sec">8.3</span>ארנקים</h3>
 <p>ארנק <strong>לא מחזיק מטבעות</strong> — המטבעות "נמצאים" בבלוקצ'יין. הארנק מחזיק <strong>מפתחות</strong>, ויודע לבנות ולחתום על טרנזקציות.</p>
 <div class="tbl-wrap"><table>
@@ -144,7 +135,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>ארנק קר</strong></td><td>מנותק מהרשת (<span class="term">Air gap</span>). נותנים לו טרנזקציה, הוא חותם בפנים ומחזיר רק את החתימה. המפתח לא יוצא ממנו. מתאים לחיסכון ולסכומים גדולים.</td></tr>
 <tr><td><strong>Hardware wallet</strong></td><td>מכשיר פיזי ייעודי שמשמש ארנק קר.</td></tr>
 </table></div>
-<p><strong>איך ארנק קר חותם (מהמצגת), בחמישה שלבים:</strong></p>
+<p><strong>איך ארנק קר חותם, בחמישה שלבים:</strong></p>
 <ol>
 <li>הארנק המקוון בונה טרנזקציה <strong>לא חתומה</strong>.</li>
 <li>מעבירים אותה למכשיר הקר (<bdi dir="ltr">USB</bdi>, קוד <bdi dir="ltr">QR</bdi> או כרטיס <bdi dir="ltr">SD</bdi>).</li>
@@ -152,25 +143,22 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>המכשיר חותם <strong>בפנים</strong> עם המפתח הפרטי.</li>
 <li>הטרנזקציה החתומה חוזרת לארנק המקוון ומשודרת לרשת.</li>
 </ol>
-<p>רק החתימה יוצאת מהמכשיר — המפתח אף פעם לא. ולפי המצגת, רוב הפריצות בפועל הן לא שבירה של קריפטוגרפיה, אלא פישינג, נוזקות והנדסה חברתית סביב ה־<bdi dir="ltr">Seed</bdi>.</p>
-<div class="box warn"><div class="box-head">⚠️ לא לבלבל: <bdi dir="ltr">HD</bdi> ≠ <bdi dir="ltr">Hardware</bdi></div><div class="box-body">
+<p>רק החתימה יוצאת מהמכשיר — המפתח אף פעם לא. ורוב הפריצות בפועל הן לא שבירה של קריפטוגרפיה, אלא פישינג, נוזקות והנדסה חברתית סביב ה־<bdi dir="ltr">Seed</bdi>.</p>
+<div class="kbox warn"><div class="kbox-h"><span>לא לבלבל: <bdi dir="ltr">HD</bdi> ≠ <bdi dir="ltr">Hardware</bdi></span></div><div class="kbox-b">
 <p><strong>HD</strong> פירושו <bdi dir="ltr">Hierarchical Deterministic</bdi>: גזירה של כל המפתחות מה־<bdi dir="ltr">Seed</bdi>. <strong>Hardware wallet</strong> הוא מכשיר פיזי (ארנק קר). אלה שני מושגים שונים, וארנק יכול להיות שניהם יחד.</p>
 </div></div>
-<div class="box lecture"><div class="box-head">🎙️ מהשיעור — סיפורי אובדן</div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>סיפורי אובדן</span></div><div class="kbox-b">
 <p>אדם שזרק דיסק קשיח עם מפתחות של אלפי ביטקוין, והמטבעות קבורים עד היום במזבלה. וסיפור על מפתח שצולם ופורסם בטעות — וכל מי שראה את התמונה יכול היה לקחת את הכסף. מכאן הכלל: את ה־<bdi dir="ltr">Seed</bdi> לא מצלמים ולא משתפים.</p>
 </div></div>
-<div class="box theory"><div class="box-head">📘 בורסות: "לא המפתחות שלך, לא הכסף שלך"</div><div class="box-body">
-<p>כשקונים ביטקוין בבורסה, <strong>אין לך מפתח פרטי</strong>. הבורסה מחזיקה את המפתח ורושמת לך יתרה — כמו בנק. זה מחזיר בדיוק את מה שביטקוין ניסה לבטל. המרצה הוסיף: כסף שסומן כפלילי (למשל כופר) לא יתקבל בבורסה מפוקחת, כי כל ההיסטוריה פומבית.</p>
+<div class="kbox theory"><div class="kbox-h"><span>בורסות: "לא המפתחות שלך, לא הכסף שלך"</span></div><div class="kbox-b">
+<p>כשקונים ביטקוין בבורסה, <strong>אין לך מפתח פרטי</strong>. הבורסה מחזיקה את המפתח ורושמת לך יתרה — כמו בנק. זה מחזיר בדיוק את מה שביטקוין ניסה לבטל. כסף שסומן כפלילי (למשל כופר) לא יתקבל בבורסה מפוקחת, כי כל ההיסטוריה פומבית.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-head">📌 סיכום החלק</div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>ביטקוין הוא שליטה במפתח פרטי, בחתימות <bdi dir="ltr">ECDSA</bdi> על העקום <bdi dir="ltr">secp256k1</bdi>.</li>
 <li>אין שום הצפנה בביטקוין: רק חתימות ו-<bdi dir="ltr">Hash</bdi>.</li>
 <li>כתובת היא <bdi dir="ltr">RIPEMD-160</bdi> של <bdi dir="ltr">SHA-256</bdi> של המפתח הציבורי.</li>
 <li><bdi dir="ltr">HD</bdi> (ארנק היררכי) אינו <bdi dir="ltr">Hardware</bdi> (ארנק חומרה).</li>
 </ul></div></div>
-
 <div class="pager"><a class="prev" href="ch7-passwords.html"><small>▶ הקודם</small>7ב · מבנה, היסטוריה וסיסמאות</a><a class="next" href="ch8-tx.html"><small>הבא ◀</small>8ב · טרנזקציות ועץ מרקל</a></div>
 </main>
 </div>
