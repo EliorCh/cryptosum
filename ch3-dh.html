@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>יוצרים ופרוטוקול Diffie-Hellman · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -70,7 +71,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 3 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 3ב · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 3 · תרגיל בית 1</p></div><h2 class="chapter" id="ch3-dh"><bdi dir="ltr">Diffie-Hellman</bdi>: יצירת מפתח משותף</h2>
 <p class="hook">שני אנשים מחליפים מספרים בגלוי, ובסוף רק הם יודעים את המפתח.</p><p class="klead">ב-<strong><bdi dir="ltr">Diffie-Hellman</bdi></strong> כל צד בוחר סוד, ושולח את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> בחזקת הסוד שלו. כל אחד מעלה את מה שקיבל בחזקת הסוד שלו, ושניהם מגיעים לאותו מפתח. <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> צריך להיות <strong>יוצר</strong>: איבר שהחזקות שלו נותנות את כל החבורה, כדי שיהיו הרבה ערכים אפשריים. חבורה שיש בה יוצר נקראת <strong>חבורה ציקלית</strong>.</p>
-
 <h3 id="cyclic"><span class="sec">3.5</span>חבורות ציקליות ויוצרים (איברים פרימיטיביים)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרה 8.2.6</span></div><div class="kbox-b">
 <p>חבורה <bdi dir="ltr">G</bdi> שיש בה איבר α שהסדר שלו שווה לגודל החבורה <span class="ltr">ord(α) = |G|</span> נקראת <strong>ציקלית</strong>, ו־α נקרא <strong>יוצר</strong> (או איבר פרימיטיבי, <span class="term">generator / primitive root</span>): החזקות שלו מייצרות את כל איברי החבורה.</p>
@@ -156,7 +156,7 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 </table></div>
 <p>בדיקה ישירה: <span class="ltr">2^(7·11) = 2^77 mod 37 = 32</span> ✓. איב ראתה רק <span class="ltr">p=37, g=2, A=17, B=13</span>.</p>
 </div></div>
-<div class="kbox theory"><div class="kbox-h"><span>דוגמה קטנה: <span class="ltr">p = 11, g = 2, a = 5, b = 3</span></span></div><div class="kbox-b">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה קטנה: <span class="ltr">p = 11, g = 2, a = 5, b = 3</span></span></div><div class="kbox-b">
 <p>2 הוא יוצר של <span class="ltr">Z11*</span> (ראו את הטבלה ב־3.5).</p>
 <div class="tbl-wrap"><table>
 <tr><th></th><th>אליס</th><th>בוב</th></tr>

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>פונקציות Hash: דרישות, תכונות ביטחון והתקפות · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -78,7 +79,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 7 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 7א · פונקציות <bdi dir="ltr">Hash</bdi> · חלק 1 מתוך 2</div><p class="src">מצגת 7 · נלמד ב-22.11</p></div><h2 class="chapter" id="ch7">פונקציות <bdi dir="ltr">Hash</bdi>: דרישות, תכונות ביטחון והתקפות</h2>
 <p class="hook">חותמים בפועל על "טביעת אצבע" קצרה של ההודעה, ולא על ההודעה עצמה.</p><p class="klead"><strong>פונקציית <bdi dir="ltr">Hash</bdi></strong> מקבלת קלט בכל אורך ומחזירה פלט קצר באורך קבוע, ואי אפשר לחזור ממנו לקלט. היא בטוחה אם קשה למצוא קלט לפלט נתון (<bdi dir="ltr">preimage</bdi>), קלט שני עם אותו פלט (<bdi dir="ltr">second preimage</bdi>), או <strong>התנגשות</strong>: שני קלטים כלשהם עם אותו פלט. התנגשות היא הקלה ביותר למציאה, בגלל <strong>פרדוקס יום ההולדת</strong>.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימת <bdi dir="ltr">RSA</bdi> והתקפת הזיוף (<a href="ch6-forgery.html#forgery">6.6–6.8</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch6-forgery.html#hash-sign">6.11</a>), אפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
 <p>לא נכנסים כאן למבנה הפנימי של <bdi dir="ltr">MD5</bdi> או <bdi dir="ltr">SHA</bdi>. מה שחשוב: הדרישות, שלוש ההתקפות, ומה שבור ומה עובד.</p>
@@ -218,7 +218,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>SHA-1</td><td>160</td><td><span class="ltr">2^160</span></td><td>בערך <span class="ltr">2^80</span> (בפועל נשבר בכ־<span class="ltr">2^63</span>, ראו 7.8)</td></tr>
 <tr><td>SHA-256</td><td>256</td><td><span class="ltr">2^256</span></td><td>בערך <span class="ltr">2^128</span></td></tr>
 </table></div>
-<div class="kbox theory"><div class="kbox-h"><span>דוגמה של 80 ביט</span></div><div class="kbox-b">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה של 80 ביט</span></div><div class="kbox-b">
 <p>עם <bdi dir="ltr">Hash</bdi> של 80 ביט, חיפוש <bdi dir="ltr">second preimage</bdi> עולה כ־<span class="ltr">2^80</span> ניסיונות. התנגשות כלשהי עולה רק כ־<span class="ltr">2^40</span>, וזה בר־ביצוע במחשב רגיל. לכן היום גודל הפלט המינימלי הוא 256 ביט: התנגשות עולה <span class="ltr">2^128</span>, כמו מפתח <bdi dir="ltr">AES</bdi> של 128 ביט.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: כמה ניסיונות עד התנגשות?</h5>
