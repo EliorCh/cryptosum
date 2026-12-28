@@ -74,7 +74,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 4ב · <bdi dir="ltr">DES</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-feistel">סבב פייסטל, הפונקציה <bdi dir="ltr">f</bdi> ותיבות ההחלפה</h2>
-<p class="hook">מה קורה בסבב אחד של <bdi dir="ltr">DES</bdi>, ולמה אפשר לפענח גם בלי להפוך את הפונקציה שלו.</p><p class="klead">ב<strong>סבב פייסטל</strong> מחלקים את הבלוק לשני חצאים. החצי הימני עובר שמאלה, והחצי השמאלי עובר <bdi dir="ltr">XOR</bdi> עם הפלט של <strong>הפונקציה <bdi dir="ltr">f</bdi></strong>. בתוך <bdi dir="ltr">f</bdi> נמצאות <strong>תיבות ההחלפה</strong> (<bdi dir="ltr">S-boxes</bdi>), טבלאות שמחליפות 6 ביטים ב-4. הן החלק היחיד ב-<bdi dir="ltr">DES</bdi> שאינו לינארי.</p>
+<p class="hook">מה קורה בסבב אחד של <bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi>, ולמה אפשר לפענח גם בלי להפוך את הפונקציה שלו.</p><p class="klead">ב<strong>סבב פייסטל</strong> מחלקים את הבלוק לשני חצאים. החצי הימני עובר שמאלה, והחצי השמאלי עובר <bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> עם הפלט של <strong>הפונקציה <bdi dir="ltr">f</bdi></strong>. בתוך <bdi dir="ltr">f</bdi> נמצאות <strong>תיבות ההחלפה</strong> (<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-boxes</span></bdi>), טבלאות שמחליפות 6 ביטים ב-4. הן החלק היחיד ב-<bdi dir="ltr">DES</bdi> שאינו לינארי.</p>
 <h3 id="feistel"><span class="sec">4.6</span>שלב 2: סבב פייסטל (<bdi dir="ltr">Feistel</bdi>)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>סבב <bdi dir="ltr">i</bdi></span></div><div class="kbox-b">
 $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
@@ -104,7 +104,7 @@ $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
 <figcaption>סבב פייסטל: הימני נכנס ל־<bdi dir="ltr">f</bdi> ועובר שמאלה ללא שינוי; השמאלי מוצפן ב־<bdi dir="ltr">XOR</bdi> עם הפלט של <bdi dir="ltr">f</bdi> ועובר ימינה.</figcaption>
 </figure>
 <div class="kbox exercise"><div class="kbox-h"><span>שתי שאלות על הסבב</span></div><div class="kbox-b">
-<p><strong>1. איזה חלק של הטקסט מוצפן בסבב?</strong></p>
+<p><strong>1. איזה חלק של <span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">הטקסט מוצפן</span> בסבב?</strong></p>
 <details class="sol"><summary>תשובה</summary><div class="ans">
 <div class="st">
 <p>רק החצי <strong>השמאלי</strong>. הוא עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span>. החצי הימני רק משמש "חומר גלם" ל־<bdi dir="ltr">f</bdi> ועובר הלאה כמו שהוא.</p></div></div></details>
@@ -114,7 +114,7 @@ $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
 <p>הוא עובר לצד השמאלי <strong>גלוי</strong> — ולכן בסבב הבא הוא זה שיוצפן. החצאים מתחלפים בכל סבב, כך שאחרי שני סבבים שני החצאים כבר הוצפנו, ואחרי 16 סבבים כל חצי הוצפן 8 פעמים.</p></div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה פענוח לא דורש להפוך את <bdi dir="ltr">f</bdi></span></div><div class="kbox-b">
-<p>זה הרעיון החכם של פייסטל. תסתכלו על <span class="ltr">f(R, K)</span> כאל <strong>זרם מפתח</strong> שמצפין את <bdi dir="ltr">L</bdi> ב־<bdi dir="ltr">XOR</bdi> — בדיוק כמו בצופן זרם (1.10). כדי לפענח צריך רק לחשב שוב את אותו ערך ולעשות <bdi dir="ltr">XOR</bdi> שוב, כי <span class="ltr">A ⊕ B ⊕ B = A</span> (1.6):</p>
+<p>זה הרעיון החכם של פייסטל. תסתכלו על <span class="ltr">f(R, K)</span> כאל <strong>זרם מפתח</strong> שמצפין את <bdi dir="ltr">L</bdi> ב־<bdi dir="ltr">XOR</bdi> — בדיוק כמו <span class="gt" data-tip="מצפין ביט או בית אחד בכל פעם, בדרך כלל ב-XOR עם רצף מפתח." tabindex="0">בצופן זרם</span> (1.10). כדי לפענח צריך רק לחשב שוב את אותו ערך ולעשות <bdi dir="ltr">XOR</bdi> שוב, כי <span class="ltr">A ⊕ B ⊕ B = A</span> (1.6):</p>
 $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 <p>ומה צריך כדי לחשב את <span class="ltr">f(R(i−1), K)</span>? את <span class="ltr">R(i−1)</span> — שעבר גלוי והוא בדיוק <span class="ltr">L(i)</span> — ואת המפתח. <strong>לכן <bdi dir="ltr">f</bdi> לא צריכה להיות הפיכה בכלל</strong>, ויכולה להיות פונקציה מסובכת ובלתי הפיכה כמה שרוצים.</p>
 </div></div>
@@ -250,5 +250,6 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

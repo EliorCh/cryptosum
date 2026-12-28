@@ -71,9 +71,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 2ד · <bdi dir="ltr">RSA</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 2 · תרגיל בית 1</p></div><h2 class="chapter" id="ch2-sam">ריבוע וכפל: חישוב מהיר של חזקה</h2>
-<p class="hook">איך מחשבים חזקה עם מעריך של 600 ספרות בכמה אלפי פעולות.</p><p class="klead">ב<strong>ריבוע וכפל</strong> עוברים על הביטים של המעריך: בכל ביט מעלים בריבוע, ובכל ביט 1 גם כופלים בבסיס. זה מהיר מאוד, אבל פותח דלת ל<strong>התקפת ערוץ צד</strong>: מי שמודד את זמן החישוב או את צריכת החשמל יכול לגלות אילו ביטים היו 1.</p>
+<p class="hook">איך מחשבים חזקה עם מעריך של 600 ספרות בכמה אלפי פעולות.</p><p class="klead">ב<strong><span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span></strong> עוברים על הביטים של המעריך: בכל ביט מעלים בריבוע, ובכל ביט 1 גם כופלים בבסיס. זה מהיר מאוד, אבל פותח דלת ל<strong>התקפת ערוץ צד</strong>: מי שמודד את זמן החישוב או את צריכת החשמל יכול לגלות אילו ביטים היו 1.</p>
 <h3 id="sam"><span class="sec">2.11–2.12</span>חזקה יעילה: ריבוע וכפל (<bdi dir="ltr">Square &amp; Multiply</bdi>)</h3>
-<p>ב־<bdi dir="ltr">RSA</bdi> מחשבים <span class="ltr">M^e mod n</span> עם <bdi dir="ltr">e</bdi> של אלפי ביטים. כפל נאיבי דורש <span class="ltr">e − 1</span> כפלים — עבור <bdi dir="ltr">d</bdi> של 2,048 ביט זה יותר מכמות האטומים ביקום.</p>
+<p>ב־<bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> מחשבים <span class="ltr">M^e mod n</span> עם <bdi dir="ltr">e</bdi> של אלפי ביטים. כפל נאיבי דורש <span class="ltr">e − 1</span> כפלים — עבור <bdi dir="ltr">d</bdi> של 2,048 ביט זה יותר מכמות האטומים ביקום.</p>
 <div class="kbox theory"><div class="kbox-h"><span>רעיון 1: ריבוע חוזר</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>נאיבי: <span class="ltr">x^8</span></th><th>ריבוע חוזר: <span class="ltr">x^8</span></th></tr>
@@ -144,7 +144,7 @@ def square_and_multiply(x, e, n):
 print(square_and_multiply(88, 7, 187))   <span class="c"># 11</span>
 print(square_and_multiply(11, 23, 187))  <span class="c"># 88</span></pre>
 <h3 id="side-channel"><span class="sec">2.13</span>התקפת ערוץ צד על <bdi dir="ltr">RSA</bdi></h3>
-<p><strong>מה זה ערוץ צד?</strong> כל מחשב צורך חשמל, לוקח זמן ופולט קרינה בזמן שהוא מחשב. אם צריכת החשמל או הזמן תלויים במפתח הסודי, מי שמודד אותם (למשל עם אוסילוסקופ על כרטיס חכם) לומד משהו על המפתח — בלי לגעת במתמטיקה. הגרף של צריכת החשמל לאורך הזמן נקרא <strong>עקבת הספק</strong> (<span class="term">power trace</span>).</p>
+<p><strong>מה זה <span class="gt" data-tip="גילוי הסוד מתוך זמן הריצה, צריכת החשמל או קרינה, ולא מתוך המתמטיקה." tabindex="0">ערוץ צד</span>?</strong> כל מחשב צורך חשמל, לוקח זמן ופולט קרינה בזמן שהוא מחשב. אם צריכת החשמל או הזמן תלויים במפתח הסודי, מי שמודד אותם (למשל עם אוסילוסקופ על כרטיס חכם) לומד משהו על המפתח — בלי לגעת במתמטיקה. הגרף של צריכת החשמל לאורך הזמן נקרא <strong>עקבת הספק</strong> (<span class="term">power trace</span>).</p>
 <p>האלגוריתם בטוח — <strong>המימוש</strong> מדליף. בריבוע וכפל, ביט 1 גורם לריבוע <em>וגם</em> לכפל, וביט 0 רק לריבוע. אם מודדים צריכת חשמל או זמן בזמן הפענוח (שמשתמש ב־<bdi dir="ltr">d</bdi> הסודי) — רואים את הביטים של <bdi dir="ltr">d</bdi> אחד אחרי השני.</p>
 <figure>
 <svg font-family="JetBrains Mono,monospace" viewbox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
@@ -174,13 +174,13 @@ print(square_and_multiply(11, 23, 187))  <span class="c"># 88</span></pre>
 <tr><td>מודולו</td><td>עולם סופי שבו הכול "מתגלגל"</td><td>כל חישוב</td></tr>
 <tr><td>אוקלידס</td><td><span class="ltr">gcd</span></td><td>בדיקת <span class="ltr">gcd(e, φ(n)) = 1</span></td></tr>
 <tr><td>אוקלידס המורחב</td><td>הופכי מודולרי</td><td>חישוב <bdi dir="ltr">d</bdi></td></tr>
-<tr><td>φ</td><td>גודל החבורה הכפלית</td><td><span class="ltr">φ(n) = (p−1)(q−1)</span></td></tr>
+<tr><td>φ</td><td>גודל <span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">החבורה</span> הכפלית</td><td><span class="ltr">φ(n) = (p−1)(q−1)</span></td></tr>
 <tr><td>אוילר</td><td><span class="ltr">a^φ(m) ≡ 1</span></td><td>הוכחת הנכונות</td></tr>
 <tr><td>ריבוע וכפל</td><td>חזקה ב־<span class="ltr">O(log e)</span> כפלים</td><td>הצפנה ופענוח</td></tr>
 </table></div>
 </div></div>
 <h3 id="exercises">תרגיל</h3><div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
-<p><strong>1.</strong> מצא את ההופכי של 17 מודולו 60.</p>
+<p><strong>1.</strong> מצא את <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> של 17 מודולו 60.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">אלגוריתם אוקלידס המורחב</div>
 <pre>i   r    q    s     t
@@ -226,5 +226,6 @@ print(square_and_multiply(11, 23, 187))  <span class="c"># 88</span></pre>
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

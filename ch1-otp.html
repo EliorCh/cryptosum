@@ -73,7 +73,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 1 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 1ב · צפנים קלאסיים · חלק 2 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1-otp">צופן החלפה, <bdi dir="ltr">XOR</bdi> ופנקס חד-פעמי</h2>
-<p class="hook">הצופן היחיד שאי אפשר לשבור, והסיבה שכמעט לא משתמשים בו.</p><p class="klead">ב<strong>צופן החלפה</strong> יש מספר עצום של מפתחות, ובכל זאת הוא נשבר, כי שכיחות האותיות נשארת. <strong><bdi dir="ltr">XOR</bdi></strong> היא פעולה על ביטים שמצפינה ומפענחת באותה צורה. אם המפתח אקראי, באורך ההודעה ומשמש פעם אחת בלבד, מתקבל <strong>פנקס חד-פעמי</strong> (<bdi dir="ltr">OTP</bdi>), עם <strong>סודיות מושלמת</strong>.</p>
+<p class="hook">הצופן היחיד שאי אפשר לשבור, והסיבה שכמעט לא משתמשים בו.</p><p class="klead">ב<strong>צופן החלפה</strong> יש מספר עצום של מפתחות, ובכל זאת הוא נשבר, כי שכיחות האותיות נשארת. <strong><bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi></strong> היא פעולה על ביטים שמצפינה ומפענחת באותה צורה. אם המפתח אקראי, באורך ההודעה ומשמש פעם אחת בלבד, מתקבל <strong>פנקס חד-פעמי</strong> (<bdi dir="ltr"><span class="gt" data-tip="פנקס חד-פעמי: XOR של ההודעה עם מפתח אקראי באורך שלה, שמשמש פעם אחת בלבד." tabindex="0">OTP</span></bdi>), עם <strong><span class="gt" data-tip="הטקסט המוצפן לא מגלה דבר על ההודעה, גם לתוקף עם כוח חישוב בלתי מוגבל." tabindex="0">סודיות מושלמת</span></strong>.</p>
 <h3 id="substitution"><span class="sec">1.5</span>צופן החלפה וניתוח תדירויות</h3>
 <p>במקום הזזה קבועה — כל אות ממופה לאות אחרת לפי טבלה שרירותית (תמורה של האלף־בית). <strong>הטבלה היא המפתח.</strong></p>
 <div class="tbl-wrap"><table>
@@ -85,7 +85,7 @@ $$26! = 403{,}291{,}461{,}126{,}605{,}635{,}584{,}000{,}000 \approx 2^{88}$$
 <p>מאיפה <span class="ltr">26!</span>? לאות <bdi dir="ltr">A</bdi> יש 26 אפשרויות, ל־<bdi dir="ltr">B</bdi> נשארות 25, ל־<bdi dir="ltr">C 24</bdi> וכן הלאה: <span class="ltr">26 · 25 · 24 ⋯ 1</span>. במחשב שבודק טריליון מפתחות בשנייה, לעבור על כולם ייקח כ־10 מיליון שנים (ראו <a href="ch0.html#security-bits">0.4</a>). נשמע בלתי שביר — אבל:</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>ניתוח תדירויות (אל־כינדי, בערך 850 לספירה)</span></div><div class="kbox-b">
-<p>ההחלפה משנה את <em>שם</em> האות אבל לא את <em>כמה פעמים</em> היא מופיעה. באנגלית <span class="ltr">E</span> מופיעה בכ־<bdi dir="ltr">12.7%</bdi> מהאותיות. אם בטקסט המוצפן <span class="ltr">T</span> הכי נפוצה — כנראה <span class="ltr">T = E</span>. משם ממשיכים עם צמדים נפוצים (<span class="ltr">TH, HE</span>) ומילים קצרות (<span class="ltr">THE, AND</span>).</p>
+<p>ההחלפה משנה את <em>שם</em> האות אבל לא את <em>כמה פעמים</em> היא מופיעה. באנגלית <span class="ltr">E</span> מופיעה בכ־<bdi dir="ltr">12.7%</bdi> מהאותיות. אם <span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">בטקסט המוצפן</span> <span class="ltr">T</span> הכי נפוצה — כנראה <span class="ltr">T = E</span>. משם ממשיכים עם צמדים נפוצים (<span class="ltr">TH, HE</span>) ומילים קצרות (<span class="ltr">THE, AND</span>).</p>
 <figure>
 <svg font-family="JetBrains Mono,monospace" viewbox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
 <line stroke="#999" x1="40" x2="620" y1="180" y2="180"></line>
@@ -162,7 +162,7 @@ $$C_1 \oplus C_2 = (P_1 \oplus K) \oplus (P_2 \oplus K) = P_1 \oplus P_2$$
 </div></div>
 <div class="keypoint">➡️ הפרק ממשיך בחלק 1ב: <a href="ch1-2.html">מודלי התקפה, אקראיות ומצבי הצפנה</a>.</div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
-<li>מרחב מפתחות גדול לא מספיק: צופן החלפה נשבר בניתוח תדירויות.</li>
+<li><span class="gt" data-tip="כל המפתחות האפשריים של הצופן." tabindex="0">מרחב מפתחות</span> גדול לא מספיק: צופן החלפה נשבר <span class="gt" data-tip="שבירת צופן לפי האותיות הנפוצות בשפה: האות הנפוצה במוצפן כנראה מחליפה אות נפוצה." tabindex="0">בניתוח תדירויות</span>.</li>
 <li>הצפנה ופענוח ב-<bdi dir="ltr">XOR</bdi> הם אותה פעולה:<span class="fline mathl">A ⊕ B ⊕ B = A</span></li>
 <li><bdi dir="ltr">OTP</bdi> מושלם רק אם המפתח באורך ההודעה, אקראי באמת וחד-פעמי.</li>
 <li>שימוש חוזר במפתח מבטל אותו:<span class="fline mathl">C1 ⊕ C2 = P1 ⊕ P2</span></li>
@@ -172,5 +172,6 @@ $$C_1 \oplus C_2 = (P_1 \oplus K) \oplus (P_2 \oplus K) = P_1 \oplus P_2$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

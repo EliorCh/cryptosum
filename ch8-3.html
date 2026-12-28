@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>פיצולים, התקפות היסטוריות ופרטיות · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -74,7 +75,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 8ד · ביטקוין · חלק 4 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch8-3">פיצולים בשרשרת, התקפות ופרטיות</h2>
 <p class="hook">איך משנים את החוקים של מערכת בלי בעלים, מה השתבש בעבר, וכמה ביטקוין פרטי.</p><p class="klead"><strong><bdi dir="ltr">Fork</bdi></strong> הוא פיצול של השרשרת. <strong><bdi dir="ltr">Soft fork</bdi></strong> מצמצם את החוקים, ולכן צמתים ישנים עדיין מקבלים את הבלוקים החדשים. <strong><bdi dir="ltr">Hard fork</bdi></strong> מרחיב אותם, והשרשרת מתפצלת. הכתובות בביטקוין לא נושאות שם, אבל כל התנועות גלויות לכולם: זו <strong>פסאודונימיות</strong>, ולא אנונימיות.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלקים הקודםים של הפרק (<a href="ch8.html">8א</a>, <a href="ch8-2.html">8ב</a>).</div>
 <h3 id="btc-forks"><span class="sec">8.14</span><bdi dir="ltr">Forks: Soft, Hard</bdi> וממשל</h3>
 <p><strong>Fork</strong> = השרשרת מתפצלת לשני ענפים, זמנית או לתמיד. יש שלושה סוגים:</p>
@@ -86,7 +86,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <div class="keypoint">💡 המבחן בשאלה אחת: האם הקוד הישן מקבל את הבלוקים החדשים? כן ← <bdi dir="ltr">Soft fork</bdi>. לא ← <bdi dir="ltr">Hard fork</bdi>.</div>
 <div class="kbox theory"><div class="kbox-h"><span>התרחיש: החתימה של ביטקוין נשברה</span></div><div class="kbox-b">
-<p>נניח שמגלים שהעקום האליפטי של ביטקוין פגיע. "ועדת הביטקוין" (בפועל — המפתחים והקהילה) מחליטה: מבלוק מסוים עוברים לחתימה דיגיטלית מבוססת <strong>סריגים</strong> (<bdi dir="ltr">Lattices</bdi>) — מבנה מתמטי שאמור לעמוד גם במחשבים קוונטיים.</p>
+<p>נניח שמגלים שהעקום האליפטי של ביטקוין פגיע. "ועדת הביטקוין" (בפועל — המפתחים והקהילה) מחליטה: מבלוק מסוים עוברים <span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">לחתימה דיגיטלית</span> מבוססת <strong>סריגים</strong> (<bdi dir="ltr">Lattices</bdi>) — מבנה מתמטי שאמור לעמוד גם במחשבים קוונטיים.</p>
 <p>חלק מהכורים לא מסכימים, וממשיכים לכרות לפי הכללים הישנים. עכשיו יש שתי שרשראות, כלומר <bdi dir="ltr">Fork</bdi> אמיתי. מה יקרה? השוק קובע: אם הענף הישן גורר מספיק אנשים ובורסות, יהיו שני מטבעות. אם לא, הוא ימות.</p>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span><bdi dir="ltr">BTC</bdi> מול <bdi dir="ltr">BCH</bdi> (2017)</span></div><div class="kbox-b">
@@ -109,7 +109,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="tbl-wrap"><table>
 <tr><th>התקפה</th><th>מה עושים</th><th>הגנה / לקח</th></tr>
-<tr><td><strong>רמת הרשת</strong></td><td><bdi dir="ltr">DDoS</bdi> על צמתים ו־<bdi dir="ltr">Pools</bdi>, או הצפת ה־<bdi dir="ltr">Mempool</bdi> בהמון טרנזקציות קטנות בלי עמלה ("סתם טרור").</td><td>מדיניות <bdi dir="ltr">Mempool</bdi>, הערכת עמלות טובה יותר. ובסוף — זה עולה לתוקף כסף.</td></tr>
+<tr><td><strong>רמת הרשת</strong></td><td><bdi dir="ltr">DDoS</bdi> על צמתים ו־<bdi dir="ltr">Pools</bdi>, או הצפת ה־<bdi dir="ltr"><span class="gt" data-tip="טרנזקציות שהצומת קיבל ועוד לא נכנסו לבלוק." tabindex="0">Mempool</span></bdi> בהמון טרנזקציות קטנות בלי עמלה ("סתם טרור").</td><td>מדיניות <bdi dir="ltr">Mempool</bdi>, הערכת עמלות טובה יותר. ובסוף — זה עולה לתוקף כסף.</td></tr>
 <tr><td><strong>Selfish Mining</strong></td><td>להחביא בלוקים שנמצאו (בהמשך).</td><td>תיאורטית — לא ידוע שבוצעה. דורשת כוח חישוב גדול מאוד.</td></tr>
 <tr><td><strong>Eclipse</strong></td><td>להשתלט על <strong>כל</strong> החיבורים של צומת אחד (בהמשך).</td><td>הרבה חיבורים מגוונים.</td></tr>
 <tr><td><strong><bdi dir="ltr">51%</bdi> במטבעות קטנים</strong></td><td>לשכור כוח חישוב ולעקוף את השרשרת (8.11).</td><td>רשת עם הרבה כוח חישוב.</td></tr>
@@ -153,7 +153,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ul>
 <p><strong>"כסף צבוע":</strong> אם ביקשתי כופר של 2 ביטקוין, הכתובת שאליה הוא הועבר מסומנת. גם אם הכסף יעבור דרך הרבה ארנקים, כשהוא יגיע לבורסה מפוקחת — היא לא תקבל אותו. הפרטיות נשברת "בקצוות": ברגע שהמטבעות נוגעים בבורסה עם <bdi dir="ltr">KYC</bdi>.</p>
 </div></div>
-<p><strong>איך משפרים פרטיות:</strong> כתובת חדשה לכל תשלום, לא לאחד <bdi dir="ltr">UTXO</bdi> לא קשורים, להסתיר את כתובת ה־<bdi dir="ltr">IP</bdi> (<bdi dir="ltr">Tor</bdi> או <bdi dir="ltr">VPN</bdi>), ו־<span class="term">CoinJoin</span>: כמה משתמשים מאחדים קלטים ופלטים בטרנזקציה אחת, כך שלא ברור איזה פלט שייך למי. "מיקסרים" עושים דבר דומה דרך צד שלישי — אבל בפועל בורסות פוסלות כסף שעבר במיקסר.</p>
+<p><strong>איך משפרים פרטיות:</strong> כתובת חדשה לכל תשלום, לא לאחד <bdi dir="ltr"><span class="gt" data-tip="פלט של טרנזקציה שעוד לא הוצא. רק אותו אפשר להוציא." tabindex="0">UTXO</span></bdi> לא קשורים, להסתיר את כתובת ה־<bdi dir="ltr">IP</bdi> (<bdi dir="ltr">Tor</bdi> או <bdi dir="ltr">VPN</bdi>), ו־<span class="term">CoinJoin</span>: כמה משתמשים מאחדים קלטים ופלטים בטרנזקציה אחת, כך שלא ברור איזה פלט שייך למי. "מיקסרים" עושים דבר דומה דרך צד שלישי — אבל בפועל בורסות פוסלות כסף שעבר במיקסר.</p>
 <div class="keypoint">💡 <bdi dir="ltr">Pseudonymous</bdi> ≠ <bdi dir="ltr">Anonymous</bdi>. ביטקוין לא פרטי כברירת מחדל, וניתוח השרשרת רק משתפר.</div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">SegWit</bdi> הוא דוגמה ל-<bdi dir="ltr">soft fork</bdi>, ו-<bdi dir="ltr">BCH</bdi> ל-<bdi dir="ltr">hard fork</bdi>.</li>
@@ -164,5 +164,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

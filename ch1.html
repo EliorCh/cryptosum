@@ -74,8 +74,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 1 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 1א · צפנים קלאסיים · חלק 1 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1">מושגי יסוד וצפנים קלאסיים: אתב״ש, קיסר ואפיני</h2>
-<p class="hook">מה זה צופן, מה התוקף יודע, ולמה שלושת הצפנים הראשונים נשברים בקלות.</p><p class="klead"><strong>הצפנה</strong> הופכת <strong>טקסט גלוי</strong> ל<strong>טקסט מוצפן</strong> בעזרת <strong>מפתח</strong> סודי. לפי <strong>עקרון קרקהוף</strong>, האלגוריתם ידוע לכולם, ורק המפתח סודי. לכן השאלה הראשונה על כל צופן היא כמה מפתחות אפשריים יש, וכמה זמן לוקח לנסות את כולם.</p>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטים ו־<bdi dir="ltr">XOR</bdi> (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
+<p class="hook">מה זה צופן, מה התוקף יודע, ולמה שלושת הצפנים הראשונים נשברים בקלות.</p><p class="klead"><strong>הצפנה</strong> הופכת <strong><span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">טקסט גלוי</span></strong> ל<strong><span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">טקסט מוצפן</span></strong> בעזרת <strong>מפתח</strong> סודי. לפי <strong><span class="gt" data-tip="האלגוריתם ידוע לכולם, גם לתוקף. הביטחון נשען רק על סודיות המפתח." tabindex="0">עקרון קרקהוף</span></strong>, האלגוריתם ידוע לכולם, ורק המפתח סודי. לכן השאלה הראשונה על כל צופן היא כמה מפתחות אפשריים יש, וכמה זמן לוקח לנסות את כולם.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטים ו־<bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <h3><span class="sec">1.1</span>התמונה הגדולה: אליס, בוב ואיב</h3>
 <p>שלוש דמויות חוזרות בכל הקורס. <span class="term">Alice</span> שולחת, <span class="term">Bob</span> מקבל, ו־<span class="term">Eve</span> (מלשון <bdi dir="ltr">eavesdropper</bdi> — מצותתת) יושבת על הערוץ ורואה כל מה שעובר בו. הערוץ <strong>לא מאובטח:</strong> אינטרנט, <bdi dir="ltr">Wi-Fi</bdi>, קו טלפון. המטרה: שאיב תראה רק ג׳יבריש.</p>
 <figure>
@@ -102,10 +102,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>מה בעצם רוצים להשיג? שלוש מטרות</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>מטרה</th><th>השאלה שהיא עונה עליה</th><th>איפה תפגוש אותה</th></tr>
-<tr><td><strong>סודיות</strong> (<span class="term">confidentiality</span>)</td><td>האם איב יכולה <em>לקרוא</em> את ההודעה?</td><td>כל צופן: קיסר, <bdi dir="ltr">AES, RSA</bdi>.</td></tr>
-<tr><td><strong>שלמות</strong> (<span class="term">integrity</span>)</td><td>האם איב יכולה <em>לשנות</em> את ההודעה בלי שנגלה?</td><td>התקפת החלפת הבלוקים על <bdi dir="ltr">ECB</bdi> (1.11), מצב <bdi dir="ltr">GCM</bdi>.</td></tr>
-<tr><td><strong>אימות</strong> (<span class="term">authentication</span>)</td><td>האם ההודעה באמת הגיעה ממי שנראה ששלח אותה?</td><td>התקפת "אדם בתווך" על <bdi dir="ltr">Diffie-Hellman</bdi> (פרק 3).</td></tr>
-<tr><td><strong>אי־הכחשה</strong> (<span class="term">non-repudiation</span>)</td><td>האם השולח יכול לטעון אחר כך "לא אני שלחתי"?</td><td>חתימות דיגיטליות (פרק 6).</td></tr>
+<tr><td><strong>סודיות</strong> (<span class="term">confidentiality</span>)</td><td>האם איב יכולה <em>לקרוא</em> את ההודעה?</td><td>כל צופן: קיסר, <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span>, <span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi>.</td></tr>
+<tr><td><strong>שלמות</strong> (<span class="term">integrity</span>)</td><td>האם איב יכולה <em>לשנות</em> את ההודעה בלי שנגלה?</td><td>התקפת החלפת הבלוקים על <bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק מוצפן בנפרד. בלוקים זהים נותנים תוצאה זהה, ולכן הוא חלש." tabindex="0">ECB</span></bdi> (1.11), מצב <bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שמצפין וגם מוודא שההודעה לא שונתה." tabindex="0">GCM</span></bdi>.</td></tr>
+<tr><td><strong>אימות</strong> (<span class="term">authentication</span>)</td><td>האם ההודעה באמת הגיעה ממי שנראה ששלח אותה?</td><td>התקפת "<span class="gt" data-tip="תוקף שיושב בין שני הצדדים ומחליף את ההודעות ביניהם." tabindex="0">אדם בתווך</span>" על <bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> (פרק 3).</td></tr>
+<tr><td><strong><span class="gt" data-tip="מי שחתם לא יכול לטעון אחר כך שלא חתם." tabindex="0">אי־הכחשה</span></strong> (<span class="term">non-repudiation</span>)</td><td>האם השולח יכול לטעון אחר כך "לא אני שלחתי"?</td><td><span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">חתימות דיגיטליות</span> (פרק 6).</td></tr>
 <tr><td><strong>זמינות</strong> (<span class="term">availability</span>)</td><td>האם המערכת זמינה למשתמשים הלגיטימיים?</td><td>התקפות מניעת שירות (<bdi dir="ltr">DoS</bdi>), למשל דרך זיוף חתימות (6.9).</td></tr>
 </table></div>
 <p><strong>משולש <bdi dir="ltr">CIA</bdi>:</strong> בתעשייה מקובלים ראשי התיבות <bdi dir="ltr">Confidentiality, Integrity, Availability</bdi>, כלומר סודיות, שלמות וזמינות. אימות ואי-הכחשה משלימים אותן, ויופיעו בחתימות דיגיטליות.</p>
@@ -194,7 +194,7 @@ $$M = a^{-1} \cdot (C - b) \bmod 26$$
 <div class="kbox theory"><div class="kbox-h"><span>כמה מפתחות יש?</span></div><div class="kbox-b">
 <p>12 אפשרויות ל־<bdi dir="ltr">a</bdi> כפול 26 אפשרויות ל־<bdi dir="ltr">b</bdi>:</p>
 <p class="mathline"><span class="ltr">|K| = 12 · 26 = 312</span></p>
-<p>עדיין שבריר שנייה לכוח גס. גם תוספת כזו למרחב המפתחות משאירה מעט מאוד אפשרויות. מכאן מגיע הרעיון הבא: להחליף כל אות באות שרירותית.</p>
+<p>עדיין שבריר שנייה לכוח גס. גם תוספת כזו <span class="gt" data-tip="כל המפתחות האפשריים של הצופן." tabindex="0">למרחב המפתחות</span> משאירה מעט מאוד אפשרויות. מכאן מגיע הרעיון הבא: להחליף כל אות באות שרירותית.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: צופן אפיני</h5>
 <div class="row"><label>טקסט <input class="wide" id="af-in" value="HELLO"/></label><label>a <input id="af-a" type="number" value="5"/></label><label>b <input id="af-b" type="number" value="17"/></label><button onclick="affineRun()">הצפן ופענח</button></div>
@@ -209,5 +209,6 @@ $$M = a^{-1} \cdot (C - b) \bmod 26$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

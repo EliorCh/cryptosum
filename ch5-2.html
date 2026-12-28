@@ -69,7 +69,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 5ג · <bdi dir="ltr">AES</bdi> · חלק 3 מתוך 3</div><p class="src">מצגת 5 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch5-2"><bdi dir="ltr">AES</bdi>: הסבב האחרון, פענוח ושדות גלואה</h2>
-<p class="hook">למה הסבב האחרון קצר יותר, איך מפענחים, ומה הם שדות גלואה.</p><p class="klead"><strong>הסבב האחרון</strong> של <bdi dir="ltr">AES</bdi> הוא בלי <bdi dir="ltr">MixColumns</bdi>, כי שם השלב הזה לא מוסיף ביטחון. <strong>הפענוח</strong> מבצע את השלבים ההפוכים בסדר הפוך, עם מפתחות הסבב מהאחרון לראשון. החשבון של <bdi dir="ltr">MixColumns</bdi> נעשה ב<strong>שדה גלואה</strong>: קבוצה סופית שבה חיבור הוא <bdi dir="ltr">XOR</bdi>.</p>
+<p class="hook">למה הסבב האחרון קצר יותר, איך מפענחים, ומה הם שדות גלואה.</p><p class="klead"><strong>הסבב האחרון</strong> של <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi> הוא בלי <bdi dir="ltr">MixColumns</bdi>, כי שם השלב הזה לא מוסיף ביטחון. <strong>הפענוח</strong> מבצע את השלבים ההפוכים בסדר הפוך, עם מפתחות הסבב מהאחרון לראשון. החשבון של <bdi dir="ltr">MixColumns</bdi> נעשה ב<strong>שדה גלואה</strong>: קבוצה סופית שבה חיבור הוא <bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi>.</p>
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch5.html">5א</a>).</div>
 <h3 id="aes-last-round"><span class="sec">5.9</span>הסבב האחרון בלי <bdi dir="ltr">MixColumns</bdi>, ומעבדה</h3>
 <div class="kbox theory"><div class="kbox-h"><span>למה הסבב האחרון שונה</span></div><div class="kbox-b">
@@ -90,12 +90,12 @@ after AddRoundKey: a4 9c 7f f2 68 9f 35 2b 6b 5b ea 43 02 6a 50 49</pre>
 <p>הבתים כתובים לפי סדר העמודות (<bdi dir="ltr">b0, b1, b2</bdi>, …). למשל אחרי <bdi dir="ltr">ShiftRows</bdi> העמודה הראשונה היא <span class="ltr">d4 bf 5d 30</span>: <span class="ltr">d4</span> משורה 0 נשאר, <span class="ltr">bf</span> הגיע משורה 1 של העמודה השנייה, וכן הלאה.</p>
 </div></div>
 <h4>בלבול, פיזור ואפקט המפולת</h4>
-<p><bdi dir="ltr">SubBytes</bdi> נותן <strong>בלבול</strong>; <bdi dir="ltr">ShiftRows</bdi> ו־<bdi dir="ltr">MixColumns</bdi> יחד נותנים <strong>פיזור</strong>. ביט אחד משפיע אחרי סבב אחד על הרבה ביטים, ואחרי שני סבבים כמעט על כולם. הנה המדידה בפועל — הופכים ביט אחד בטקסט הגלוי ובודקים כמה ביטים שונים אחרי כל סבב:</p>
+<p><bdi dir="ltr">SubBytes</bdi> נותן <strong>בלבול</strong>; <bdi dir="ltr">ShiftRows</bdi> ו־<bdi dir="ltr">MixColumns</bdi> יחד נותנים <strong>פיזור</strong>. ביט אחד משפיע אחרי סבב אחד על הרבה ביטים, ואחרי שני סבבים כמעט על כולם. הנה המדידה בפועל — הופכים ביט אחד <span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">בטקסט הגלוי</span> ובודקים כמה ביטים שונים אחרי כל סבב:</p>
 <div class="tbl-wrap"><table class="ltr-table" dir="ltr">
 <tr><th>after round</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td><td class="num">10</td></tr>
 <tr><th>bits different (of 128)</th><td class="num">1</td><td class="num">18</td><td class="num">71</td><td class="num">58</td><td class="num">59</td><td class="num">60</td><td class="num">57</td><td class="num">66</td><td class="num">57</td><td class="num">71</td><td class="num">62</td></tr>
 </table></div>
-<p>(טקסט גלוי <span class="ltr">00112233…ff</span>, מפתח <span class="ltr">000102…0f</span>, הביט האחרון הפוך.) כבר אחרי שני סבבים בערך חצי מהביטים שונים — כמו שאפקט המפולת דורש (4.3).</p>
+<p>(טקסט גלוי <span class="ltr">00112233…ff</span>, מפתח <span class="ltr">000102…0f</span>, הביט האחרון הפוך.) כבר אחרי שני סבבים בערך חצי מהביטים שונים — כמו <span class="gt" data-tip="שינוי של ביט אחד בקלט משנה בערך חצי מהביטים בפלט." tabindex="0">שאפקט המפולת</span> דורש (4.3).</p>
 <div class="lab"><h5>מעבדה: אפקט המפולת ב־<bdi dir="ltr">AES</bdi></h5>
 <div class="row"><label>טקסט גלוי <input class="wide" id="aav-x" value="00112233445566778899aabbccddeeff"/></label><label>מפתח <input class="wide" id="aav-k" value="000102030405060708090a0b0c0d0e0f"/></label><label>ביט להפוך (1–128) <input id="aav-b" max="128" min="1" type="number" value="128"/></label><button onclick="aesAvalancheRun()">השווה</button></div>
 <div id="aav-out"></div></div>
@@ -103,13 +103,13 @@ after AddRoundKey: a4 9c 7f f2 68 9f 35 2b 6b 5b ea 43 02 6a 50 49</pre>
 <div class="kbox theory"><div class="kbox-h"><span>הרעיון של הפענוח</span></div><div class="kbox-b">
 <p>כל שלב של <bdi dir="ltr">AES</bdi> הפיך. לכן מפענחים בביצוע השלבים ההפוכים בסדר הפוך.</p>
 </div></div>
-<div class="keypoint">💡 <b>העיקרון (<bdi dir="ltr">DES</bdi> מול <bdi dir="ltr">AES</bdi>):</b> AES <strong>אינו</strong> צופן פייסטל, ולכן בפענוח צריך את ה<strong>הופכי של כל שלב</strong>, בסדר הפוך — בניגוד ל־<bdi dir="ltr">DES</bdi>, שבו הפענוח הוא אותו אלגוריתם עם מפתחות בסדר הפוך (4.10).</div>
+<div class="keypoint">💡 <b>העיקרון (<bdi dir="ltr">DES</bdi> מול <bdi dir="ltr">AES</bdi>):</b> AES <strong>אינו</strong> צופן פייסטל, ולכן בפענוח צריך את ה<strong>הופכי של כל שלב</strong>, בסדר הפוך — בניגוד ל־<bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi>, שבו הפענוח הוא אותו אלגוריתם עם מפתחות בסדר הפוך (4.10).</div>
 <div class="tbl-wrap"><table>
 <tr><th>שלב בהצפנה</th><th>השלב ההופכי בפענוח</th><th>מה הוא עושה</th></tr>
 <tr><td>SubBytes</td><td><strong>InvSubBytes</strong></td><td>החלפה לפי הטבלה ההפוכה <span class="ltr">S⁻¹</span> (נסו במעבדה של 5.5 — כפתור "הפוך").</td></tr>
 <tr><td>ShiftRows</td><td><strong>InvShiftRows</strong></td><td>הזזה מעגלית <strong>ימינה:</strong> שורה <bdi dir="ltr">r</bdi> זזה <bdi dir="ltr">r</bdi> מקומות.</td></tr>
 <tr><td>MixColumns</td><td><strong>InvMixColumns</strong></td><td>כפל בעמודה במטריצה ההופכית (למטה).</td></tr>
-<tr><td>AddRoundKey</td><td><strong>AddRoundKey</strong></td><td>אותו דבר בדיוק — <bdi dir="ltr">XOR</bdi> הוא ההופכי של עצמו.</td></tr>
+<tr><td>AddRoundKey</td><td><strong>AddRoundKey</strong></td><td>אותו דבר בדיוק — <bdi dir="ltr">XOR</bdi> הוא <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> של עצמו.</td></tr>
 </table></div>
 <div class="kbox formula"><div class="kbox-h"><span>סדר הפענוח ב־<bdi dir="ltr">AES-128</bdi> (המפתחות מ־<bdi dir="ltr">K10</bdi> עד <bdi dir="ltr">K0</bdi>)</span></div><div class="kbox-b">
 <pre>state = ciphertext ⊕ K10                      ← undo the last AddRoundKey
@@ -174,7 +174,7 @@ $$\begin{pmatrix} 0e &amp; 0b &amp; 0d &amp; 09 \\ 09 &amp; 0e &amp; 0b &amp; 0d
 <p class="mathline"><span class="ltr">101 · 011 = 100</span></p>
 <p>ב־<bdi dir="ltr">AES</bdi> משתמשים ב־<span class="ltr">GF(2⁸)</span> עם <span class="ltr">m(x) = x⁸ + x⁴ + x³ + x + 1</span> (בהקס <span class="ltr">0x11B</span>) — ומכאן ה־<span class="ltr">0x1B</span> בכלל של "כפל ב־2" ב־<bdi dir="ltr">MixColumns</bdi> (5.7): כשביט <span class="ltr">x⁸</span> "נופל", מחליפים אותו ב־<span class="ltr">x⁴ + x³ + x + 1 = 0x1B</span>.</p>
 </div></div>
-<p><strong>הקשר ל־<bdi dir="ltr">S-box</bdi>:</strong> ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi> בנויה על ה<strong>הופכי</strong> של כל בית ב־<span class="ltr">GF(2⁸)</span>, ואחריו טרנספורמציה קבועה. לכן בחומרה אפשר <strong>לחשב</strong> את הטבלה במקום לשמור אותה בזיכרון. המעבדות באתר בונות את הטבלה בדיוק כך, בחישוב.</p>
+<p><strong>הקשר ל־<bdi dir="ltr">S-box</bdi>:</strong> ה־<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-box</span></bdi> של <bdi dir="ltr">AES</bdi> בנויה על ה<strong>הופכי</strong> של כל בית ב־<span class="ltr">GF(2⁸)</span>, ואחריו טרנספורמציה קבועה. לכן בחומרה אפשר <strong>לחשב</strong> את הטבלה במקום לשמור אותה בזיכרון. המעבדות באתר בונות את הטבלה בדיוק כך, בחישוב.</p>
 <h3 id="ch5-sum"><span class="sec">5.12</span>סיכום ותרגול — פרק 5</h3>
 <div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
@@ -227,5 +227,6 @@ $$\begin{pmatrix} 0e &amp; 0b &amp; 0d &amp; 09 \\ 09 &amp; 0e &amp; 0b &amp; 0d
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

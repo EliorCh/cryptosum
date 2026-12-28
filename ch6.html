@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>חתימות דיגיטליות: מה הן נותנות, וחתימת RSA · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -79,12 +80,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 6 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 6א · חתימות דיגיטליות · חלק 1 מתוך 2</div><p class="src">מצגת 6</p></div><h2 class="chapter" id="ch6">חתימות דיגיטליות וחתימת <bdi dir="ltr">RSA</bdi></h2>
-<p class="hook">איך מוכיחים מי שלח הודעה, ושהיא לא שונתה בדרך.</p><p class="klead"><strong>חתימה דיגיטלית</strong> היא ערך שמצורף להודעה. יוצרים אותה עם המפתח ה<strong>פרטי</strong> של החותם, וכל אחד בודק אותה עם המפתח ה<strong>ציבורי</strong> שלו. היא נותנת גם <strong>אי-הכחשה</strong>: החותם לא יכול לטעון אחר כך שלא חתם. היא לא מסתירה את ההודעה.</p>
-
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr">RSA</bdi> — מפתחות, הצפנה והוכחה (<a href="ch2-2.html#rsa">2.8–2.9</a>), ריבוע וכפל (<a href="ch2-sam.html#sam">2.12</a>), מודלי התקפה ומתי צופן "שבור" (<a href="ch1-2.html#attacks">1.8</a>).</div>
+<p class="hook">איך מוכיחים מי שלח הודעה, ושהיא לא שונתה בדרך.</p><p class="klead"><strong><span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">חתימה דיגיטלית</span></strong> היא ערך שמצורף להודעה. יוצרים אותה עם המפתח ה<strong>פרטי</strong> של החותם, וכל אחד בודק אותה עם המפתח ה<strong>ציבורי</strong> שלו. היא נותנת גם <strong>אי-הכחשה</strong>: החותם לא יכול לטעון אחר כך שלא חתם. היא לא מסתירה את ההודעה.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> — מפתחות, הצפנה והוכחה (<a href="ch2-2.html#rsa">2.8–2.9</a>), <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span> (<a href="ch2-sam.html#sam">2.12</a>), מודלי התקפה ומתי צופן "שבור" (<a href="ch1-2.html#attacks">1.8</a>).</div>
 <h3 id="sig-why"><span class="sec">6.1</span>מחתימה בכתב יד לחתימה דיגיטלית</h3>
-<p>עד עכשיו למדנו אבני בניין: <bdi dir="ltr">RSA, Diffie-Hellman, DES, AES</bdi>. מכאן מחברים אותן למערכות שעושות משהו שלם, וחתימה דיגיטלית היא הראשונה.</p>
+<p>עד עכשיו למדנו אבני בניין: <bdi dir="ltr">RSA, <span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span>, <span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span>, <span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi>. מכאן מחברים אותן למערכות שעושות משהו שלם, וחתימה דיגיטלית היא הראשונה.</p>
 <div class="kbox theory"><div class="kbox-h"><span>תעודת התואר כקובץ <bdi dir="ltr">PDF</bdi></span></div><div class="kbox-b">
 <p>בסוף התואר מקבלים תעודה כקובץ <bdi dir="ltr">PDF</bdi>. איך מעסיק יודע שהיא אמיתית, ושלא שיניתם בה את הממוצע? על נייר יש חתימה וחותמת. מה המקבילה בקובץ?</p>
 <p>דוגמה שנייה: הודעת <bdi dir="ltr">WhatsApp</bdi> "לא אגיע היום" שמישהו משנה בדרך ל"אגיע היום". צריך דרך לגלות שינוי כזה.</p>
@@ -113,10 +112,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr class="good"><td><strong>אי־זיוף</strong> (<span class="term">unforgeability</span>)</td><td>✅</td><td>גם אחרי שראה חתימות על הודעות <strong>שהוא בחר</strong>, התוקף לא יכול לייצר חתימה תקפה על הודעה <strong>חדשה</strong>. (ב־<bdi dir="ltr">RSA</bdi> "של ספר לימוד" התכונה הזו נשברת — 6.8.)</td></tr>
 <tr class="bad"><td><strong>סודיות</strong></td><td>❌ לא</td><td>ההודעה נשלחת <strong>גלויה</strong> — המטרה היא שכולם יוכלו לקרוא ולאמת. רוצים גם סודיות? מצפינים בנוסף.</td></tr>
 <tr class="good"><td><strong>שלמות</strong> (<span class="term">integrity</span>)</td><td>✅</td><td>כל שינוי בהודעה גורם לאימות להיכשל.</td></tr>
-<tr class="good"><td><strong>אימות מקור</strong> (<span class="term">authentication</span>)</td><td>✅</td><td>מי שחתם הוא מי שמחזיק במפתח הפרטי.</td></tr>
-<tr class="good"><td><strong>אי־הכחשה</strong> (<span class="term">non-repudiation</span>)</td><td>✅</td><td>החותם לא יכול לטעון אחר כך "לא אני חתמתי" (6.4) — בהנחה שהמפתח שלו לא דלף או נוצל לרעה.</td></tr>
-<tr class="good"><td><strong>אימות פומבי</strong></td><td>✅</td><td>כל אחד יכול לאמת עם המפתח הציבורי.</td></tr>
-<tr><td><strong>גודל קלט</strong></td><td>כל גודל</td><td>חותמים על קלט בכל אורך: קודם מפעילים <bdi dir="ltr">Hash</bdi> ומקבלים ערך באורך קבוע, וחותמים עליו (6.11).</td></tr>
+<tr class="good"><td><strong>אימות מקור</strong> (<span class="term">authentication</span>)</td><td>✅</td><td>מי שחתם הוא מי שמחזיק <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">במפתח הפרטי</span>.</td></tr>
+<tr class="good"><td><strong><span class="gt" data-tip="מי שחתם לא יכול לטעון אחר כך שלא חתם." tabindex="0">אי־הכחשה</span></strong> (<span class="term">non-repudiation</span>)</td><td>✅</td><td>החותם לא יכול לטעון אחר כך "לא אני חתמתי" (6.4) — בהנחה שהמפתח שלו לא דלף או נוצל לרעה.</td></tr>
+<tr class="good"><td><strong>אימות פומבי</strong></td><td>✅</td><td>כל אחד יכול לאמת עם <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span>.</td></tr>
+<tr><td><strong>גודל קלט</strong></td><td>כל גודל</td><td>חותמים על קלט בכל אורך: קודם מפעילים <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> ומקבלים ערך באורך קבוע, וחותמים עליו (6.11).</td></tr>
 <tr><td><strong>עמידות ל־<bdi dir="ltr">Replay</bdi> / החלפה</strong></td><td>✅</td><td>חתימה על <bdi dir="ltr">x</bdi> לא יכולה לשמש כחתימה תקפה על <strong>הודעה אחרת</strong>. (למניעת שליחה חוזרת של אותה הודעה בדיוק מוסיפים בפועל מונה או חותמת זמן להודעה.)</td></tr>
 </table></div>
 <div class="keypoint">💡 <b>חשוב:</b> בחתימה דיגיטלית <strong>אין סודיות</strong>. שאלה טיפוסית: "אליס חתמה על הודעה — האם איב יכולה לקרוא אותה?" כן.</div>
@@ -190,5 +189,6 @@ $$m' \overset{?}{=} m$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

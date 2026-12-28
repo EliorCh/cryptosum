@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>DES: היסטוריה, בלבול ופיזור, והתמורה ההתחלתית · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -74,12 +75,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 4 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 4א · <bdi dir="ltr">DES</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 4 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch4"><bdi dir="ltr">DES</bdi>: בלבול, פיזור והתמורה ההתחלתית</h2>
-<p class="hook">פותחים צופן בלוקים אמיתי ורואים אילו חלקים יש בו ולמה.</p><p class="klead"><strong><bdi dir="ltr">DES</bdi></strong> מצפין בלוק של 64 ביט עם מפתח של 56 ביט, ב-16 סבבים. בכל סבב הוא משלב <strong>בלבול</strong>, שמסתיר את הקשר למפתח, ו<strong>פיזור</strong>, שגורם לכל ביט להשפיע על הרבה ביטים אחרים. כך שינוי של ביט אחד בקלט משנה בערך חצי מהפלט: <strong>אפקט המפולת</strong>.</p>
-
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> XOR (<a href="ch1-otp.html#xor">1.6</a>), צופן זרם מול בלוקים (<a href="ch1-2.html#stream-block">1.10</a>), מודלי התקפה (<a href="ch1-2.html#attacks">1.8</a>), בינארי (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
+<p class="hook">פותחים <span class="gt" data-tip="מצפין בכל פעם בלוק בגודל קבוע, למשל 128 ביט." tabindex="0">צופן בלוקים</span> אמיתי ורואים אילו חלקים יש בו ולמה.</p><p class="klead"><strong><bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi></strong> מצפין בלוק של 64 ביט עם מפתח של 56 ביט, ב-16 סבבים. בכל סבב הוא משלב <strong>בלבול</strong>, שמסתיר את הקשר למפתח, ו<strong>פיזור</strong>, שגורם לכל ביט להשפיע על הרבה ביטים אחרים. כך שינוי של ביט אחד בקלט משנה בערך חצי מהפלט: <strong><span class="gt" data-tip="שינוי של ביט אחד בקלט משנה בערך חצי מהביטים בפלט." tabindex="0">אפקט המפולת</span></strong>.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> XOR (<a href="ch1-otp.html#xor">1.6</a>), <span class="gt" data-tip="מצפין ביט או בית אחד בכל פעם, בדרך כלל ב-XOR עם רצף מפתח." tabindex="0">צופן זרם</span> מול בלוקים (<a href="ch1-2.html#stream-block">1.10</a>), מודלי התקפה (<a href="ch1-2.html#attacks">1.8</a>), בינארי (<a href="ch0.html#bits">0.1</a>), ביטים של ביטחון (<a href="ch0.html#security-bits">0.4</a>).</div>
 <h3 id="why-symmetric"><span class="sec">4.1</span>למה חוזרים להצפנה סימטרית?</h3>
-<p>בהצפנה סימטרית שני הצדדים משתמשים <strong>באותו מפתח</strong> להצפנה ולפענוח (פרק 1). אם <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi> פותרים את בעיית הפצת המפתחות, למה צריך גם צפנים סימטריים?</p>
+<p>בהצפנה סימטרית שני הצדדים משתמשים <strong>באותו מפתח</strong> להצפנה ולפענוח (פרק 1). אם <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> ו־<bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> פותרים את בעיית הפצת המפתחות, למה צריך גם צפנים סימטריים?</p>
 <div class="tbl-wrap"><table>
 <tr><th></th><th>אסימטרי (<bdi dir="ltr">RSA, DH</bdi>)</th><th>סימטרי (<bdi dir="ltr">DES, AES</bdi>)</th></tr>
 <tr><td><strong>מפתחות</strong></td><td>זוג: ציבורי ופרטי</td><td>מפתח אחד משותף</td></tr>
@@ -87,26 +86,26 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>גודל מפתח לביטחון של 128 ביט</strong></td><td>3,072 ביט</td><td>128 ביט</td></tr>
 <tr><td><strong>תפקיד בפועל</strong></td><td>להסכים על מפתח / לחתום</td><td>להצפין את כל המידע עצמו</td></tr>
 </table></div>
-<div class="keypoint">💡 <b>בעולם האמיתי משתמשים בשניהם יחד:</b> בתחילת חיבור <bdi dir="ltr">TLS</bdi> הצדדים מריצים <bdi dir="ltr">Diffie-Hellman</bdi> (פרק 3) כדי להסכים על מפתח סודי משותף, ומשם כל התעבורה מוצפנת בצופן סימטרי מהיר עם המפתח הזה. זה נקרא <strong>הצפנה היברידית</strong>. הפרוטוקול המלא ב־<a href="ch10-tls.html" style="color:#f2b84b">פרק 10ב</a>.</div>
+<div class="keypoint">💡 <b>בעולם האמיתי משתמשים בשניהם יחד:</b> בתחילת חיבור <bdi dir="ltr"><span class="gt" data-tip="הפרוטוקול שמקים ערוץ מוצפן ומאומת בין דפדפן לאתר." tabindex="0">TLS</span></bdi> הצדדים מריצים <bdi dir="ltr">Diffie-Hellman</bdi> (פרק 3) כדי להסכים על מפתח סודי משותף, ומשם כל התעבורה מוצפנת בצופן סימטרי מהיר עם המפתח הזה. זה נקרא <strong>הצפנה היברידית</strong>. הפרוטוקול המלא ב־<a href="ch10-tls.html" style="color:#f2b84b">פרק 10ב</a>.</div>
 <h3 id="des-intro"><span class="sec">4.2</span><bdi dir="ltr">DES</bdi> — היסטוריה ופרמטרים</h3>
-<ul><li><strong>מקור — 1974:</strong> <bdi dir="ltr">IBM</bdi> הציעה אותו על בסיס צופן קודם שלה בשם <span class="term">Lucifer</span>, עם מעורבות של ה־<bdi dir="ltr">NSA</bdi>.</li><li><strong>תקן — 1977 עד ~1998:</strong> התקן האמריקאי הרשמי (<span class="term">FIPS 46</span>). הצופן הנחקר ביותר בעולם.</li><li><strong>היום:</strong> שבור בכוח גס בגלל מפתח קצר מדי (4.11). הוחלף ב־<bdi dir="ltr">AES</bdi>. אבל המבנה שלו הוא הבסיס להבנת צפני בלוקים.</li></ul>
+<ul><li><strong>מקור — 1974:</strong> <bdi dir="ltr">IBM</bdi> הציעה אותו על בסיס צופן קודם שלה בשם <span class="term">Lucifer</span>, עם מעורבות של ה־<bdi dir="ltr">NSA</bdi>.</li><li><strong>תקן — 1977 עד ~1998:</strong> התקן האמריקאי הרשמי (<span class="term">FIPS 46</span>). הצופן הנחקר ביותר בעולם.</li><li><strong>היום:</strong> שבור בכוח גס בגלל מפתח קצר מדי (4.11). הוחלף ב־<bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi>. אבל המבנה שלו הוא הבסיס להבנת צפני בלוקים.</li></ul>
 <div class="kbox formula"><div class="kbox-h"><span>הפרמטרים של <bdi dir="ltr">DES</bdi></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>פרמטר</th><th>ערך</th><th>הסבר</th></tr>
-<tr><td>גודל בלוק</td><td class="num">64 bits</td><td>מצפינים 8 בתים בכל פעם (טקסט גלוי <bdi dir="ltr">x</bdi> ← טקסט מוצפן <bdi dir="ltr">y</bdi>, שניהם 64 ביט).</td></tr>
+<tr><td>גודל בלוק</td><td class="num">64 bits</td><td>מצפינים 8 בתים בכל פעם (<span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">טקסט גלוי</span> <bdi dir="ltr">x</bdi> ← <span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">טקסט מוצפן</span> <bdi dir="ltr">y</bdi>, שניהם 64 ביט).</td></tr>
 <tr><td>גודל מפתח</td><td class="num">56 bits</td><td>המפתח נשמר כ־64 ביט, אבל 8 מהם הם <strong>ביטי זוגיות</strong> (ביט אחד בכל בית, לבדיקת שגיאות) — הם לא תורמים לביטחון.</td></tr>
 <tr><td>מספר סבבים</td><td class="num">16</td><td>אותה פעולה בסיסית ("סבב") חוזרת 16 פעמים, כל פעם עם מפתח־סבב אחר.</td></tr>
 <tr><td>מבנה</td><td>רשת פייסטל</td><td>מבנה שבו כל סבב מצפין רק חצי מהבלוק (4.6).</td></tr>
 </table></div>
 </div></div>
 <h3 id="confusion-diffusion"><span class="sec">4.3</span>בלבול ופיזור (שאנון, 1949)</h3>
-<p>איך בונים צופן בלוקים טוב? קלוד שאנון (אבי תורת האינפורמציה — אותו אחד שהוכיח ש־<bdi dir="ltr">OTP</bdi> מושלם) הגדיר שתי תכונות שכל צופן חזק צריך:</p>
+<p>איך בונים צופן בלוקים טוב? קלוד שאנון (אבי תורת האינפורמציה — אותו אחד שהוכיח ש־<bdi dir="ltr"><span class="gt" data-tip="פנקס חד-פעמי: XOR של ההודעה עם מפתח אקראי באורך שלה, שמשמש פעם אחת בלבד." tabindex="0">OTP</span></bdi> מושלם) הגדיר שתי תכונות שכל צופן חזק צריך:</p>
 <div class="tbl-wrap"><table>
 <tr><th></th><th>🌀 בלבול (<span class="term">Confusion</span>)</th><th>🌊 פיזור (<span class="term">Diffusion</span>)</th></tr>
 <tr><td><strong>המטרה</strong></td><td>להפוך את הקשר בין <strong>המפתח</strong> לטקסט המוצפן למסובך ככל האפשר.</td><td>לפזר את ההשפעה של כל ביט בטקסט הגלוי על פני <strong>הרבה</strong> ביטים בטקסט המוצפן.</td></tr>
 <tr><td><strong>מה רואים מבחוץ</strong></td><td>שינוי ביט אחד במפתח משנה את הפלט באופן לא צפוי.</td><td>שינוי קטן בקלט משנה ביטים רבים בפלט.</td></tr>
-<tr><td><strong>הכלי</strong></td><td>טבלת החלפה (<bdi dir="ltr">S-box</bdi>) — פעולה <strong>לא ליניארית</strong>.</td><td>פרמוטציה של ביטים — ערבוב המיקומים.</td></tr>
-<tr><td><strong>מה הולך לא טוב בלעדיו</strong></td><td>צופן החלפה פשוט: רק החלפה, בלי פיזור ← ניתוח תדירויות שובר אותו (1.5).</td><td>פרמוטציה בלבד: הביטים רק זזים, ואפשר לשחזר את המיקומים.</td></tr>
+<tr><td><strong>הכלי</strong></td><td>טבלת החלפה (<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-box</span></bdi>) — פעולה <strong>לא ליניארית</strong>.</td><td>פרמוטציה של ביטים — ערבוב המיקומים.</td></tr>
+<tr><td><strong>מה הולך לא טוב בלעדיו</strong></td><td>צופן החלפה פשוט: רק החלפה, בלי פיזור ← <span class="gt" data-tip="שבירת צופן לפי האותיות הנפוצות בשפה: האות הנפוצה במוצפן כנראה מחליפה אות נפוצה." tabindex="0">ניתוח תדירויות</span> שובר אותו (1.5).</td><td>פרמוטציה בלבד: הביטים רק זזים, ואפשר לשחזר את המיקומים.</td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>צופן מכפלה (<bdi dir="ltr">Product Cipher</bdi>) ואפקט המפולת</span></div><div class="kbox-b">
 <p>אף אחת מהפעולות לבדה לא בטוחה. הרעיון: לשלב אותן ולחזור על השילוב שוב ושוב — <strong>בלבול ← פיזור ← בלבול ← פיזור ←</strong> … כל סבב לוקח את ההשפעה של ביט אחד ומגדיל אותה, עד שאחרי מספיק סבבים כל ביט בפלט תלוי בכל ביט בקלט ובכל ביט במפתח. <bdi dir="ltr">DES</bdi> הוא בדיוק זה: 16 סבבים.</p>
@@ -204,5 +203,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

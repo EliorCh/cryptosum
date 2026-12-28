@@ -67,16 +67,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 10ג · קריפטוגרפיה באינטרנט · חלק 3 מתוך 3</div><p class="src">מצגת 9 · נלמד ב-20.12</p></div><h2 class="chapter" id="ch10-keys"><bdi dir="ltr">DNS</bdi> ושיתוף סוד של שמיר</h2>
-<p class="hook">מי אומר לנו מה הכתובת של אתר, ואיפה שומרים מפתח שאסור שאדם אחד יחזיק לבד.</p><p class="klead"><strong><bdi dir="ltr">DNS</bdi></strong> מתרגם שם של אתר לכתובת <bdi dir="ltr">IP</bdi>, והתשובות שלו לא חתומות, ולכן אפשר לזייף אותן. <strong><bdi dir="ltr">DNSSEC</bdi></strong> מוסיף חתימות. <strong>שיתוף סוד</strong> מחלק מפתח בין כמה אנשים, כך שרק קבוצה בגודל של <strong>סף</strong> קבוע יכולה לשחזר אותו.</p>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> תעודות ושרשרת אמון (<a href="ch10.html">10א</a>), סודיות מושלמת (<a href="ch1-otp.html">1ב</a>), הופכי מודולרי (<a href="ch2-euler.html">2ב</a>).</div>
+<p class="hook">מי אומר לנו מה הכתובת של אתר, ואיפה שומרים מפתח שאסור שאדם אחד יחזיק לבד.</p><p class="klead"><strong><bdi dir="ltr"><span class="gt" data-tip="המערכת שמתרגמת שם של אתר לכתובת IP." tabindex="0">DNS</span></bdi></strong> מתרגם שם של אתר לכתובת <bdi dir="ltr">IP</bdi>, והתשובות שלו לא חתומות, ולכן אפשר לזייף אותן. <strong><bdi dir="ltr"><span class="gt" data-tip="תוספת ל-DNS שבה הרשומות חתומות, ולכן אפשר לזהות זיוף." tabindex="0">DNSSEC</span></bdi></strong> מוסיף חתימות. <strong><span class="gt" data-tip="חלוקת סוד בין אנשים, כך שרק מספר מסוים מהם יחד יכול לשחזר אותו." tabindex="0">שיתוף סוד</span></strong> מחלק מפתח בין כמה אנשים, כך שרק קבוצה בגודל של <strong>סף</strong> קבוע יכולה לשחזר אותו.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> תעודות ושרשרת אמון (<a href="ch10.html">10א</a>), <span class="gt" data-tip="הטקסט המוצפן לא מגלה דבר על ההודעה, גם לתוקף עם כוח חישוב בלתי מוגבל." tabindex="0">סודיות מושלמת</span> (<a href="ch1-otp.html">1ב</a>), <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">הופכי מודולרי</span> (<a href="ch2-euler.html">2ב</a>).</div>
 <h3 id="dns"><span class="sec">10.11</span><bdi dir="ltr">DNS</bdi> וזיוף תשובות</h3>
 <p>שרתים באינטרנט מזוהים בכתובות <bdi dir="ltr">IP</bdi>: ב-<bdi dir="ltr">IPv4</bdi> אלה ארבעה מספרים בין 0 ל-255. אנשים זוכרים שמות. <bdi dir="ltr">DNS</bdi> מחבר בין השניים: הדפדפן שואל „מה הכתובת של <span class="ltr">google.com</span>?”, והשאלה עוברת בין שרתי ביניים עד שמגיעה תשובה.</p>
 <p>ב-<bdi dir="ltr">DNS</bdi> הרגיל התשובה <strong>לא חתומה</strong>. מי שיושב בדרך יכול לענות במקום השרת האמיתי עם כתובת משלו, ואין לנו דרך לדעת. האם תעודות פותרות את זה?</p>
 <div class="tbl-wrap"><table>
 <tr><th>מצב</th><th>מה קורה אחרי תשובה מזויפת</th></tr>
-<tr><td>אתר עם <bdi dir="ltr">HTTPS</bdi></td><td>הגענו לשרת של איב. אין לה תעודה תקינה על <span class="ltr">google.com</span>, או שאין לה המפתח הפרטי. הדפדפן מזהיר.</td></tr>
+<tr><td>אתר עם <bdi dir="ltr">HTTPS</bdi></td><td>הגענו לשרת של איב. אין לה תעודה תקינה על <span class="ltr">google.com</span>, או שאין לה <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">המפתח הפרטי</span>. הדפדפן מזהיר.</td></tr>
 <tr><td>אתר עם <bdi dir="ltr">HTTP</bdi> בלבד</td><td>אין תעודה ואין בדיקה. איב מצליחה.</td></tr>
-<tr><td>שירותים בלי <bdi dir="ltr">TLS</bdi></td><td>אותו דבר: אין מי שיבדוק.</td></tr>
+<tr><td>שירותים בלי <bdi dir="ltr"><span class="gt" data-tip="הפרוטוקול שמקים ערוץ מוצפן ומאומת בין דפדפן לאתר." tabindex="0">TLS</span></bdi></td><td>אותו דבר: אין מי שיבדוק.</td></tr>
 <tr><td>המשתמש לוחץ „המשך בכל זאת”</td><td>איב מצליחה למרות האזהרה.</td></tr>
 </table></div>
 <p><bdi dir="ltr">TLS</bdi> הוא קו ההגנה העיקרי, אבל עדיף לתפוס את הזיוף קודם.</p>
@@ -105,7 +105,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ol>
 <p>ומה אם נותנים לכל אחד עותק מלא? אז כל אחד לבדו יכול הכול, ודי בפריצה לאחד. רוצים משהו באמצע: <strong>כל שלושה מתוך שמונה יכולים, וכל שניים לא יודעים כלום.</strong></p>
 <h3 id="shamir"><span class="sec">10.14</span>שיתוף הסוד של שמיר</h3>
-<p>את הפתרון הציע עדי שמיר (ה-S של <bdi dir="ltr">RSA</bdi>) ב-1979. הוא מבוסס על עובדה מהתיכון: <strong>שתי נקודות קובעות ישר אחד, שלוש נקודות קובעות פרבולה אחת.</strong></p>
+<p>את הפתרון הציע עדי שמיר (ה-S של <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi>) ב-1979. הוא מבוסס על עובדה מהתיכון: <strong>שתי נקודות קובעות ישר אחד, שלוש נקודות קובעות פרבולה אחת.</strong></p>
 <h4>סף 2: ישר</h4>
 <p>הסוד הוא <span class="ltr">s = 3</span>. בוחרים שיפוע אקראי, למשל 2, ומקבלים ישר שחותך את ציר ה-y בסוד:</p>
 <p class="mathline"><span class="ltr">f(x) = 3 + 2x</span></p>
@@ -139,7 +139,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>הנקודה <span class="ltr">x = 0</span> לא מחולקת לאף אחד, כי היא הסוד.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה זה בטוח גם מול מחשב חזק כרצוננו</span></div><div class="kbox-b">
-<p>ב-<bdi dir="ltr">RSA</bdi> או ב-<bdi dir="ltr">AES</bdi> תוקף עם כוח חישוב בלתי מוגבל ינצח: ינסה את כל המפתחות ויזהה את הנכון. כאן אין מה לזהות. עם <span class="ltr">t − 1</span> נקודות, <strong>לכל ערך אפשרי של הסוד</strong> מתאים פולינום אחד בדיוק, וכולם סבירים באותה מידה. זו אותה סודיות מושלמת של הפנקס החד-פעמי (<a href="ch1-otp.html">1ב</a>).</p>
+<p>ב-<bdi dir="ltr">RSA</bdi> או ב-<bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi> תוקף עם כוח חישוב בלתי מוגבל ינצח: ינסה את כל המפתחות ויזהה את הנכון. כאן אין מה לזהות. עם <span class="ltr">t − 1</span> נקודות, <strong>לכל ערך אפשרי של הסוד</strong> מתאים פולינום אחד בדיוק, וכולם סבירים באותה מידה. זו אותה סודיות מושלמת של הפנקס החד-פעמי (<a href="ch1-otp.html">1ב</a>).</p>
 <p>בשביל זה עובדים מודולו p ולא עם מספרים רגילים. במספרים שלמים רגילים גודל הנקודות כבר מרמז על הסוד.</p>
 </div></div>
 <h3 id="shamir-ex"><span class="sec">10.15</span>דוגמה מלאה: 3 מתוך 8</h3>
@@ -179,11 +179,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="ch10-sum"><span class="sec">10.16</span>סיכום ותרגול — פרק 10</h3>
 <div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
-<li>חתימה לבדה לא מספיקה: צריך לדעת <strong>של מי</strong> המפתח הציבורי.</li>
+<li>חתימה לבדה לא מספיקה: צריך לדעת <strong>של מי</strong> <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span>.</li>
 <li>תעודה: שם ומפתח ציבורי, חתומים בידי <bdi dir="ltr">CA</bdi>. המפתחות הציבוריים של השורשים כבר בדפדפן.</li>
 <li>שרשרת: שורש ← ביניים ← אתר. מאמתים כל חתימה, וגם שם ותוקף.</li>
 <li>תעודה לא מוכיחה שהאתר ישר, ולא מגינה מכתובת דומה.</li>
-<li><bdi dir="ltr">TLS 1.3</bdi>: <bdi dir="ltr">Diffie-Hellman</bdi>, תעודה, חתימת השרת על השיחה, ואז <bdi dir="ltr">AES</bdi>.</li>
+<li><bdi dir="ltr">TLS 1.3</bdi>: <bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi>, תעודה, חתימת השרת על השיחה, ואז <bdi dir="ltr">AES</bdi>.</li>
 <li>בלי החתימה על השיחה, איב מעתיקה תעודה אמיתית ומתחזה.</li>
 <li>סודיות קדימה: מפתחות זמניים, ולכן גניבת המפתח הפרטי לא חושפת שיחות ישנות.</li>
 <li><bdi dir="ltr">goto fail</bdi>: פרוטוקול נכון ומימוש שדילג על בדיקת החתימה.</li>
@@ -236,5 +236,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

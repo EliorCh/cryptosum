@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ביטקוין: מפתחות, כתובות וארנקים · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -73,12 +74,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 8 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 8א · ביטקוין · חלק 1 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-22.11, ב-29.11 וב-6.12</p></div><h2 class="chapter" id="ch8">ביטקוין: מפתחות, כתובות וארנקים</h2>
-<p class="hook">כסף דיגיטלי בלי בנק: למה זה קשה, מה בעצם "יש" למי שמחזיק ביטקוין, ואיך שומרים עליו.</p><p class="klead">קובץ אפשר להעתיק, ולכן כסף דיגיטלי צריך למנוע <strong>הוצאה כפולה</strong> (<bdi dir="ltr">double spending</bdi>). בביטקוין מי שמחזיק את <strong>המפתח הפרטי</strong> שולט בכסף, ו<strong>כתובת</strong> היא <bdi dir="ltr">Hash</bdi> של המפתח הציבורי. <strong>ארנק</strong> הוא תוכנה או מכשיר ששומרים את המפתחות.</p>
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימות דיגיטליות (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3-mitm.html#dlp-compare">3.9</a>).</div>
+<p class="hook">כסף דיגיטלי בלי בנק: למה זה קשה, מה בעצם "יש" למי שמחזיק ביטקוין, ואיך שומרים עליו.</p><p class="klead">קובץ אפשר להעתיק, ולכן כסף דיגיטלי צריך למנוע <strong>הוצאה כפולה</strong> (<bdi dir="ltr">double spending</bdi>). בביטקוין מי שמחזיק את <strong><span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">המפתח הפרטי</span></strong> שולט בכסף, ו<strong>כתובת</strong> היא <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> של <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span>. <strong>ארנק</strong> הוא תוכנה או מכשיר ששומרים את המפתחות.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">חתימות דיגיטליות</span> (<a href="ch6.html#sig-why">פרק 6</a>), תכונות <bdi dir="ltr">Hash</bdi> (<a href="ch7.html#hash-props">7.4</a>), עקומים אליפטיים (<a href="ch3-mitm.html#dlp-compare">3.9</a>).</div>
 <div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
 <p>ביטקוין בנוי מעקרונות קריפטוגרפיים בלבד, בלי מתמטיקה חדשה. העיקר הוא להבין למה כל רכיב נמצא שם, ומה היה קורה בלעדיו.</p>
-
 </div></div>
 <h3 id="btc-why"><span class="sec">8.1</span>המוטיבציה: כסף דיגיטלי בלי בנק</h3>
 <p>מטבע דיגיטלי הוא בסך הכול קובץ, וקובץ אפשר להעתיק. הבעיה הבסיסית נקראת <span class="term">Double Spending</span>: לשלם עם אותו מטבע פעמיים, לשני אנשים שונים.</p>
@@ -93,7 +92,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="keypoint">💡 לא סומכים על אף גוף, אלא על כללים שכל אחד יכול לבדוק בעצמו: <bdi dir="ltr">"Trust the protocol"</bdi> במקום <bdi dir="ltr">"Trust the bank"</bdi>.</div>
 <p><strong>היסטוריה בקצרה:</strong> סאטושי נקמוטו פרסם את המאמר ב־2008, ובלוק הראשון, <span class="term">Genesis</span>, נוצר ב־2009 עם תגמול של 50 ביטקוין. עד היום לא ידוע מי סאטושי, והמטבעות שלו מעולם לא זזו.</p>
 <h3 id="btc-keys"><span class="sec">8.2</span>מפתחות וכתובות</h3>
-<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr">RSA</bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-mitm.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). הרעיון זהה לחתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
+<p>בביטקוין אין "חשבון" עם שם. יש זוג מפתחות של חתימה דיגיטלית, בדיוק כמו בפרק 6. ההבדל היחיד: במקום <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> משתמשים ב־<span class="term">ECDSA</span>, חתימה על עקומים אליפטיים (ראו <a href="ch3-mitm.html#dlp-compare">3.9</a> — אותו ביטחון עם מפתחות קצרים בהרבה). הרעיון זהה לחתימת <bdi dir="ltr">RSA</bdi>, רק מתמטיקה אחרת מתחת.</p>
 <div class="kbox theory"><div class="kbox-h"><span>"הביטקוין זה בעצם המפתח הפרטי"</span></div><div class="kbox-b">
 <p>להחזיק ביטקוין פירושו לשלוט במפתח פרטי. כדי להוציא כסף צריך לחתום, ורק מי שמחזיק את המפתח הפרטי יכול לחתום. אם המפתח אבד — "הלך הכסף": אין שחזור ואין למי לפנות.</p>
 </div></div>
@@ -101,7 +100,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>מה זה</th><th>מאיזה פרק</th></tr>
 <tr><td><strong>מפתח פרטי</strong></td><td>מספר אקראי של 256 ביט.</td><td>מספרים אקראיים (פרק 1)</td></tr>
-<tr><td><strong>מפתח ציבורי</strong></td><td>כפל בעקום אליפטי: <span class="ltr">k · G</span> על העקום <span class="ltr">secp256k1</span>. לחזור מהציבורי לפרטי זו בעיית הלוג הדיסקרטי על העקום — לא אפשרי בפועל.</td><td>לוג דיסקרטי ועקומים (פרק 3)</td></tr>
+<tr><td><strong>מפתח ציבורי</strong></td><td>כפל בעקום אליפטי: <span class="ltr">k · G</span> על העקום <span class="ltr">secp256k1</span>. לחזור מהציבורי לפרטי זו בעיית <span class="gt" data-tip="למצוא את המעריך x כשידועים g, p והתוצאה של g בחזקת x מודולו p. קשה למספרים גדולים." tabindex="0">הלוג הדיסקרטי</span> על העקום — לא אפשרי בפועל.</td><td>לוג דיסקרטי ועקומים (פרק 3)</td></tr>
 <tr><td><strong>כתובת</strong></td><td><bdi dir="ltr">Hash</bdi> של המפתח הציבורי (מתחת).</td><td>פונקציות <bdi dir="ltr">Hash</bdi> (פרק 7)</td></tr>
 </table></div>
 <p><strong>הכתובת</strong> שאליה שולחים כסף היא לא המפתח הציבורי עצמו, אלא <bdi dir="ltr">Hash</bdi> כפול שלו:</p>
@@ -163,5 +162,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

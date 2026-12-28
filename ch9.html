@@ -73,10 +73,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 9 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 9 · בלוקצ׳יין כללי</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch9"><bdi dir="ltr">Ethereum</bdi>, חוזים חכמים ו-<bdi dir="ltr">Proof of Stake</bdi></h2>
-<p class="hook">ביטקוין הוא בלוקצ׳יין אחד. מה קורה כשבוחרים אחרת בכל רכיב?</p><p class="klead"><strong>בלוקצ׳יין</strong> הוא ספר משותף שאפשר רק להוסיף לו. ב-<bdi dir="ltr">Ethereum</bdi> יש לכל חשבון יתרה, ואפשר לפרסם <strong>חוזה חכם</strong>: קוד שרץ על השרשרת ואי אפשר לשנות. על כל פעולת חישוב משלמים <strong><bdi dir="ltr">gas</bdi></strong>. ב-<strong><bdi dir="ltr">Proof of Stake</bdi></strong> בוחרים מי יוצר בלוק לפי הסכום שהפקיד, ולא לפי כוח חישוב.</p>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr">UTXO</bdi>, בלוקים וקונצנזוס (<a href="ch8-tx.html#btc-tx">8.4</a>, <a href="ch8-2.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-2.html#btc-pow">8.8</a>).</div>
+<p class="hook">ביטקוין הוא בלוקצ׳יין אחד. מה קורה כשבוחרים אחרת בכל רכיב?</p><p class="klead"><strong>בלוקצ׳יין</strong> הוא ספר משותף שאפשר רק להוסיף לו. ב-<bdi dir="ltr">Ethereum</bdi> יש לכל חשבון יתרה, ואפשר לפרסם <strong>חוזה חכם</strong>: קוד שרץ על השרשרת ואי אפשר לשנות. על כל פעולת חישוב משלמים <strong><bdi dir="ltr">gas</bdi></strong>. ב-<strong><bdi dir="ltr"><span class="gt" data-tip="קונצנזוס שבו נבחרים לפי הסכום שהפקידו, ולא לפי כוח חישוב." tabindex="0">Proof of Stake</span></bdi></strong> בוחרים מי יוצר בלוק לפי הסכום שהפקיד, ולא לפי כוח חישוב.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ביטקוין: <bdi dir="ltr"><span class="gt" data-tip="פלט של טרנזקציה שעוד לא הוצא. רק אותו אפשר להוציא." tabindex="0">UTXO</span></bdi>, בלוקים וקונצנזוס (<a href="ch8-tx.html#btc-tx">8.4</a>, <a href="ch8-2.html#btc-consensus">8.10</a>), Proof of Work (<a href="ch8-2.html#btc-pow">8.8</a>).</div>
 <div class="kbox theory"><div class="kbox-h"><span>מה חשוב בפרק הזה</span></div><div class="kbox-b">
-<p>העיקר בפרק: חוזים חכמים, <bdi dir="ltr">Gas</bdi>, דטרמיניזם, ו-<bdi dir="ltr">Proof of Stake</bdi> בקצרה. מנגנוני קונצנזוס נוספים פחות חשובים.</p>
+<p>העיקר בפרק: <span class="gt" data-tip="קוד שרץ על הבלוקצ׳יין, ואי אפשר לשנות אותו אחרי שפורסם." tabindex="0">חוזים חכמים</span>, <bdi dir="ltr"><span class="gt" data-tip="המחיר שמשלמים על כל פעולת חישוב בחוזה חכם." tabindex="0">Gas</span></bdi>, דטרמיניזם, ו-<bdi dir="ltr">Proof of Stake</bdi> בקצרה. מנגנוני קונצנזוס נוספים פחות חשובים.</p>
 </div></div>
 <h3 id="bc-model"><span class="sec">9.1</span>המודל הכללי של בלוקצ'יין</h3>
 <p>בלוקצ'יין הוא <strong>ספר משותף שאפשר רק להוסיף לו</strong> (<bdi dir="ltr">append-only</bdi>), שמתוחזק על ידי הרבה צמתים. הצמתים מסכימים על מצב אחד בלי גוף מרכזי. המידע מקובץ לבלוקים שמצביעים על הבלוק הקודם, ולכן שינוי של העבר מתגלה.</p>
@@ -176,7 +176,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <p><strong>קונצנזוס בסגנון <bdi dir="ltr">BFT</bdi></strong> (<span class="term">Byzantine Fault Tolerance</span>): המאמתים מחליפים הודעות והצבעות עד שהם מסכימים על בלוק, ואז הוא סופי. בדרך כלל זה דורש קבוצת מאמתים ידועה, ועומד בכך שפחות משליש מהמאמתים זדוניים. מהיר מ־<bdi dir="ltr">PoW</bdi>, אבל דורש הרבה תקשורת.</p>
 <h3 id="bc-offchain"><span class="sec">9.6</span>מידע מחוץ לשרשרת, ומערכות בפועל</h3>
-<p>לשמור מידע בבלוקצ'יין יקר ומוגבל, כי כל צומת מלא צריך לשמור ולבדוק אותו. הפתרון הנפוץ: שומרים בשרשרת רק <strong>Hash</strong> של המידע (התחייבות, <bdi dir="ltr">Commitment</bdi>), והמידע עצמו יושב במקום אחר. מי שמוריד את המידע מחשב את ה־<bdi dir="ltr">Hash</bdi> ובודק שהוא תואם. פונקציית ה־<bdi dir="ltr">Hash</bdi> (פרק 7) היא הגשר: אימות בשרשרת, אחסון מחוצה לה.</p>
+<p>לשמור מידע בבלוקצ'יין יקר ומוגבל, כי כל צומת מלא צריך לשמור ולבדוק אותו. הפתרון הנפוץ: שומרים בשרשרת רק <strong><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></strong> של המידע (התחייבות, <bdi dir="ltr">Commitment</bdi>), והמידע עצמו יושב במקום אחר. מי שמוריד את המידע מחשב את ה־<bdi dir="ltr">Hash</bdi> ובודק שהוא תואם. פונקציית ה־<bdi dir="ltr">Hash</bdi> (פרק 7) היא הגשר: אימות בשרשרת, אחסון מחוצה לה.</p>
 <div class="tbl-wrap"><table>
 <tr><th>מערכת</th><th>מודל</th><th>קונצנזוס</th><th>חוזק</th><th>מחיר</th></tr>
 <tr><td><strong>Bitcoin</strong></td><td>UTXO</td><td>Proof of Work</td><td>ביזור וביטחון</td><td>מעט טרנזקציות, מעט תכנות</td></tr>
@@ -230,5 +230,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

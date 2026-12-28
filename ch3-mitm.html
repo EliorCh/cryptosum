@@ -70,7 +70,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 3ד · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-mitm">השוואת ההתקפות, ואדם בתווך</h2>
-<p class="hook">כמה גדול צריך להיות <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, ומה קורה כשהתוקף גם משנה הודעות ולא רק מקשיב.</p><p class="klead">יש התקפות על לוג דיסקרטי שמהירות יותר מכוח גס, ולכן <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> צריך להיות גדול מאוד. ב<strong>עקומים אליפטיים</strong> הן לא עובדות, ומספיקים מפתחות קצרים. אבל <bdi dir="ltr">Diffie-Hellman</bdi> לא בודק עם מי מדברים, ולכן <strong>אדם בתווך</strong> יכול ליצור מפתח נפרד עם כל צד.</p>
+<p class="hook">כמה גדול צריך להיות <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, ומה קורה כשהתוקף גם משנה הודעות ולא רק מקשיב.</p><p class="klead">יש התקפות על <span class="gt" data-tip="למצוא את המעריך x כשידועים g, p והתוצאה של g בחזקת x מודולו p. קשה למספרים גדולים." tabindex="0">לוג דיסקרטי</span> שמהירות יותר מכוח גס, ולכן <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> צריך להיות גדול מאוד. ב<strong>עקומים אליפטיים</strong> הן לא עובדות, ומספיקים מפתחות קצרים. אבל <bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> לא בודק עם מי מדברים, ולכן <strong><span class="gt" data-tip="תוקף שיושב בין שני הצדדים ומחליף את ההודעות ביניהם." tabindex="0">אדם בתווך</span></strong> יכול ליצור מפתח נפרד עם כל צד.</p>
 <h3 id="dlp-compare"><span class="sec">3.9</span>השוואת ההתקפות ולמה עקומים אליפטיים</h3>
 <div class="tbl-wrap"><table>
 <tr><th>אלגוריתם</th><th>זמן</th><th>זיכרון</th><th>דטרמיניסטי?</th></tr>
@@ -92,12 +92,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>שני מונחים מהטבלה</span></div><div class="kbox-b">
 <p><strong>תת־אקספוננציאלי:</strong> מהיר יותר מכל <span class="ltr">2^(c·k)</span> (כש־<bdi dir="ltr">k</bdi> הוא מספר הביטים של <bdi dir="ltr">p</bdi>), אבל איטי יותר מכל פולינום ב־<bdi dir="ltr">k</bdi>. הסימון <span class="ltr">L_p[1/3, c]</span> מתאר זמן כזה. בפועל: לא מספיק להכפיל את גודל <bdi dir="ltr">p</bdi> כדי להכפיל את הביטחון, ולכן ב־<span class="ltr">Zp*</span> צריך <bdi dir="ltr">p</bdi> של אלפי ביטים.</p>
-<p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> חבורה שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr">DLP</bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8.html#btc-keys">8.2</a>).</p>
+<p><strong>עקומים אליפטיים (<bdi dir="ltr">ECC</bdi>):</strong> <span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">חבורה</span> שאיבריה הם נקודות על עקום, והפעולה היא "חיבור נקודות" גאומטרי. גם בה מוגדר <bdi dir="ltr"><span class="gt" data-tip="בעיית הלוג הדיסקרטי: למצוא את המעריך x לפי g, p והתוצאה של g בחזקת x מודולו p." tabindex="0">DLP</span></bdi>, אבל <bdi dir="ltr">Index Calculus</bdi> לא עובד עליה — נשארות רק התקפות השורש הריבועי. לכן מפתח של 256 ביט בעקום נותן את אותו ביטחון כמו <bdi dir="ltr">p</bdi> של 3,072 ביט ב־<span class="ltr">Zp*</span>. דוגמה מוכרת: ביטקוין חותם על טרנזקציות ב־<bdi dir="ltr">ECDSA</bdi>, חתימה על עקום אליפטי (<a href="ch8.html#btc-keys">8.2</a>).</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>המסקנות המעשיות</span></div><div class="kbox-b">
 <ul>
 <li>התקפות השורש הריבועי עובדות <strong>בכל</strong> חבורה ← חבורה בגודל <span class="ltr">2^256</span> נותנת לכל היותר <span class="ltr">2^128</span> ביטחון.</li>
-<li><span class="term">Index Calculus</span> תת־אקספוננציאלי ב־<span class="ltr">Zp*</span> ← צריך <bdi dir="ltr">p</bdi> גדול מאוד (2,048–4,096 ביט), בדיוק כמו <bdi dir="ltr">n</bdi> ב־<bdi dir="ltr">RSA</bdi>.</li>
+<li><span class="term">Index Calculus</span> תת־אקספוננציאלי ב־<span class="ltr">Zp*</span> ← צריך <bdi dir="ltr">p</bdi> גדול מאוד (2,048–4,096 ביט), בדיוק כמו <bdi dir="ltr">n</bdi> ב־<bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi>.</li>
 <li>Index Calculus <strong>לא עובד</strong> על עקומים אליפטיים ← <bdi dir="ltr">ECC</bdi> מסתפק בכ־256 ביט לביטחון של 128 ביט.</li>
 </ul>
 <p>חבורות ציקליות בשימוש: <span class="ltr">Zp*</span>, <span class="ltr">GF(2^m)*</span>, ונקודות על עקום אליפטי (החזקה ביותר לגודל נתון).</p>
@@ -129,7 +129,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <div class="keypoint">💡 <b>שורש הבעיה: אין אימות.</b> שימו לב — איב <strong>לא פתרה</strong> <bdi dir="ltr">DLP</bdi>. היא לא שברה את המתמטיקה, היא פשוט התחזתה.</div>
 <div class="kbox theory"><div class="kbox-h"><span>איך מתקנים: לחתום על הערכים הציבוריים</span></div><div class="kbox-b">
-<p>צריך דרך שבה אליס תוכל לבדוק ש־<bdi dir="ltr">B</bdi> באמת נשלח על ידי בוב. הפתרון: בוב <strong>חותם דיגיטלית</strong> על <bdi dir="ltr">B</bdi> עם מפתח פרטי שלו (חתימות דיגיטליות — <a href="ch6.html">פרק 6</a>), ואליס בודקת את החתימה עם המפתח הציבורי של בוב. איב יכולה להחליף את <bdi dir="ltr">B</bdi>, אבל לא יכולה לייצר חתימה תקפה של בוב על הערך שלה.</p>
+<p>צריך דרך שבה אליס תוכל לבדוק ש־<bdi dir="ltr">B</bdi> באמת נשלח על ידי בוב. הפתרון: בוב <strong>חותם דיגיטלית</strong> על <bdi dir="ltr">B</bdi> עם <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">מפתח פרטי</span> שלו (<span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">חתימות דיגיטליות</span> — <a href="ch6.html">פרק 6</a>), ואליס בודקת את החתימה עם <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span> של בוב. איב יכולה להחליף את <bdi dir="ltr">B</bdi>, אבל לא יכולה לייצר חתימה תקפה של בוב על הערך שלה.</p>
 <p>ומאיפה אליס יודעת שהמפתח הציבורי הוא באמת של בוב? מ<strong>תעודה</strong> (<span class="term">certificate</span>) שגוף מוסמך חתם עליה — זו תשתית ה־<span class="term">PKI</span> (<a href="ch10.html">פרק 10א</a>). כך עובד <bdi dir="ltr">TLS</bdi>: השרת שולח ערך <bdi dir="ltr">DH</bdi> חתום ותעודה, והדפדפן בודק את שניהם (<a href="ch10-tls.html#tls-handshake">10.7</a>).</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>איב לא רק קוראת — היא גם משנה</span></div><div class="kbox-b">
@@ -158,7 +158,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="st">
 <p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div>
 <div class="fin"><bdi dir="ltr">A = 5</bdi>, <bdi dir="ltr">B = 3</bdi>, <bdi dir="ltr">K = 4</bdi>.</div></div></details>
-<p><strong>3.</strong> למה איב בהתקפת <bdi dir="ltr">MITM</bdi> לא צריכה לפתור <bdi dir="ltr">DLP</bdi>?</p>
+<p><strong>3.</strong> למה איב בהתקפת <bdi dir="ltr"><span class="gt" data-tip="אדם בתווך: תוקף שיושב בין שני הצדדים ומחליף את ההודעות ביניהם." tabindex="0">MITM</span></bdi> לא צריכה לפתור <bdi dir="ltr">DLP</bdi>?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></div></details>
@@ -172,5 +172,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

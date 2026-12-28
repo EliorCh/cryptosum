@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>חבורות סופיות וסדר של איבר · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -70,12 +71,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 3 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 3א · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 3 · תרגיל בית 1</p></div><h2 class="chapter" id="ch3">חבורות סופיות וסדר של איבר</h2>
-<p class="hook">המושגים שצריך כדי להבין איך שני אנשים מייצרים מפתח משותף מול מי שמקשיב.</p><p class="klead"><strong>חבורה</strong> היא קבוצה עם פעולה שאפשר לבטל: לכל איבר יש הופכי. <strong>הסדר</strong> של איבר הוא כמה פעמים צריך להפעיל אותו על עצמו עד שמקבלים 1. לפי <strong>משפט לגראנז׳</strong>, הסדר מחלק את גודל החבורה, ולכן יש מעט אפשרויות לבדוק.</p>
-
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> מודולו (<a href="ch2.html#modulo">2.2</a>), <span class="ltr">Zp*</span> (<a href="ch2.html#groups-zm">2.3</a>), אוקלידס המורחב (<a href="ch2-euler.html#eea">2.5</a>), φ ואוילר (<a href="ch2-euler.html#phi">2.6–2.7</a>), ריבוע וכפל (<a href="ch2-sam.html#sam">2.12</a>).</div>
+<p class="hook">המושגים שצריך כדי להבין איך שני אנשים מייצרים מפתח משותף מול מי שמקשיב.</p><p class="klead"><strong><span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">חבורה</span></strong> היא קבוצה עם פעולה שאפשר לבטל: לכל איבר יש הופכי. <strong>הסדר</strong> של איבר הוא כמה פעמים צריך להפעיל אותו על עצמו עד שמקבלים 1. לפי <strong>משפט לגראנז׳</strong>, הסדר מחלק את גודל החבורה, ולכן יש מעט אפשרויות לבדוק.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> מודולו (<a href="ch2.html#modulo">2.2</a>), <span class="ltr">Zp*</span> (<a href="ch2.html#groups-zm">2.3</a>), <span class="gt" data-tip="אלגוריתם שמוצא את ה-gcd וגם את ההופכי המודולרי." tabindex="0">אוקלידס המורחב</span> (<a href="ch2-euler.html#eea">2.5</a>), φ ואוילר (<a href="ch2-euler.html#phi">2.6–2.7</a>), <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span> (<a href="ch2-sam.html#sam">2.12</a>).</div>
 <h3><span class="sec">3.1</span>היסטוריה</h3>
-<ul><li><strong>1976 — המצאה פומבית:</strong> וויטפילד דיפי ומרטין הלמן, סטנפורד: <span class="term">"New Directions in Cryptography"</span>. פרוטוקול החלפת המפתחות הציבורי הראשון. גם ראלף מרקל תרם לרעיון.</li><li><strong>1974 — המצאה סודית:</strong> מלקולם וויליאמסון ב־<bdi dir="ltr">GCHQ</bdi> פיתח את אותו רעיון באופן עצמאי. מסווג עד 1997.</li><li><strong>היום:</strong> <bdi dir="ltr">DH</bdi> ב־<span class="ltr">Zp*</span>: <bdi dir="ltr">p</bdi> של 2,048 ביט לפחות (מומלץ 3,072). <span class="term">ECDH</span>: כ־256 ביט לאותו ביטחון. בשימוש ב־<bdi dir="ltr">TLS, SSH, Signal, WhatsApp, iMessage</bdi>.</li></ul>
+<ul><li><strong>1976 — המצאה פומבית:</strong> וויטפילד דיפי ומרטין הלמן, סטנפורד: <span class="term">"New Directions in Cryptography"</span>. פרוטוקול החלפת המפתחות הציבורי הראשון. גם ראלף מרקל תרם לרעיון.</li><li><strong>1974 — המצאה סודית:</strong> מלקולם וויליאמסון ב־<bdi dir="ltr">GCHQ</bdi> פיתח את אותו רעיון באופן עצמאי. מסווג עד 1997.</li><li><strong>היום:</strong> <bdi dir="ltr">DH</bdi> ב־<span class="ltr">Zp*</span>: <bdi dir="ltr">p</bdi> של 2,048 ביט לפחות (מומלץ 3,072). <span class="term">ECDH</span>: כ־256 ביט לאותו ביטחון. בשימוש ב־<bdi dir="ltr"><span class="gt" data-tip="הפרוטוקול שמקים ערוץ מוצפן ומאומת בין דפדפן לאתר." tabindex="0">TLS</span>, SSH, Signal, WhatsApp, iMessage</bdi>.</li></ul>
 <h3><span class="sec">3.2</span>אנלוגיית הצבעים</h3>
 <p>האינטואיציה: <strong>לערבב צבעים קל, להפריד אותם בחזרה קשה מאוד.</strong></p>
 <figure>
@@ -114,7 +113,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>הצבע הסודי של כל צד</td><td><bdi dir="ltr">a</bdi> אצל אליס, <bdi dir="ltr">b</bdi> אצל בוב — לעולם לא נשלחים</td></tr>
 <tr><td>התערובת שנשלחת</td><td class="num">A = gᵃ mod p ,  B = gᵇ mod p</td></tr>
 <tr><td>הצבע הסופי המשותף</td><td class="num">K = Bᵃ = Aᵇ = gᵃᵇ mod p</td></tr>
-<tr><td>"קשה להפריד צבעים"</td><td>קשה לחלץ את <bdi dir="ltr">a</bdi> מתוך <span class="ltr">gᵃ mod p</span> — בעיית הלוג הדיסקרטי</td></tr>
+<tr><td>"קשה להפריד צבעים"</td><td>קשה לחלץ את <bdi dir="ltr">a</bdi> מתוך <span class="ltr">gᵃ mod p</span> — בעיית <span class="gt" data-tip="למצוא את המעריך x כשידועים g, p והתוצאה של g בחזקת x מודולו p. קשה למספרים גדולים." tabindex="0">הלוג הדיסקרטי</span></td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה חיבור רגיל לא מספיק</span></div><div class="kbox-b">
 <p>ננסה לבנות את הפרוטוקול עם חיבור רגיל, כדי לראות למה צריך פעולה קשה יותר:</p>
@@ -126,10 +125,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr class="hl"><td>מפתח</td><td class="num">7 + 7 = 14</td><td>—</td><td class="num">10 + 4 = 14</td></tr>
 </table></div>
 <p>שניהם הגיעו ל־14 — אבל איב רואה 3 ו־10 ופשוט מחסרת: <span class="ltr">10 − 3 = 7</span>, הסוד של אליס. משם <span class="ltr">7 + 7 = 14</span>. מספיקה לה הודעה אחת.</p>
-<p><strong>המסקנה:</strong> הפעולה צריכה להיות כזו שקל לחשב אותה אבל <strong>קשה להפוך</strong> — כמו ערבוב צבעים. חיבור קל להפוך (חיסור). חזקה מודולו <bdi dir="ltr">p</bdi> קשה להפוך — זה ה־<bdi dir="ltr">DLP</bdi>. ובשביל זה צריך את תורת החבורות שבסעיף הבא.</p>
+<p><strong>המסקנה:</strong> הפעולה צריכה להיות כזו שקל לחשב אותה אבל <strong>קשה להפוך</strong> — כמו ערבוב צבעים. חיבור קל להפוך (חיסור). חזקה מודולו <bdi dir="ltr">p</bdi> קשה להפוך — זה ה־<bdi dir="ltr"><span class="gt" data-tip="בעיית הלוג הדיסקרטי: למצוא את המעריך x לפי g, p והתוצאה של g בחזקת x מודולו p." tabindex="0">DLP</span></bdi>. ובשביל זה צריך את תורת החבורות שבסעיף הבא.</p>
 </div></div>
 <h3 id="groups"><span class="sec">3.3</span>חבורות סופיות</h3>
-<p><strong>למה פתאום תורת החבורות?</strong> בפרוטוקול <bdi dir="ltr">Diffie-Hellman</bdi> (3.6) שני הצדדים מעלים מספר בחזקה מודולו <bdi dir="ltr">p</bdi>. כדי שזה יעבוד וגם יהיה בטוח צריך לוודא שלושה דברים: שהחישוב תמיד נשאר בתוך קבוצה מוגדרת, שאפשר "לחזור אחורה" (הופכיים), ושהחזקות של המספר שבחרנו מכסות הרבה ערכים ולא מעט מאוד. מושגי החבורה, הסדר והיוצר הם בדיוק הכלים לבדוק את זה.</p>
+<p><strong>למה פתאום תורת החבורות?</strong> בפרוטוקול <bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> (3.6) שני הצדדים מעלים מספר בחזקה מודולו <bdi dir="ltr">p</bdi>. כדי שזה יעבוד וגם יהיה בטוח צריך לוודא שלושה דברים: שהחישוב תמיד נשאר בתוך קבוצה מוגדרת, שאפשר "לחזור אחורה" (הופכיים), ושהחזקות של המספר שבחרנו מכסות הרבה ערכים ולא מעט מאוד. מושגי החבורה, הסדר והיוצר הם בדיוק הכלים לבדוק את זה.</p>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרה: חבורה <span class="ltr">(G, ∘)</span></span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>תכונה</th><th>נוסחה</th></tr>
@@ -186,5 +185,6 @@ $$\operatorname{ord}(a) = \min\{\, k &gt; 0 : a^k \equiv 1 \pmod p \,\}$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

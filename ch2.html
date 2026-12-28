@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>הצפנה אסימטרית, מודולו ואלגוריתם אוקלידס · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -72,16 +73,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 2 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 2א · <bdi dir="ltr">RSA</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 2 · תרגיל בית 1</p></div><h2 class="chapter" id="ch2">הצפנה אסימטרית, מודולו ואלגוריתם אוקלידס</h2>
-<p class="hook">איך שני אנשים שלא נפגשו מעולם יכולים לדבר בסוד, ואיזה חשבון עומד מאחורי זה.</p><p class="klead">ב<strong>הצפנה אסימטרית</strong> לכל אחד יש שני מפתחות: <strong>ציבורי</strong> להצפנה ו<strong>פרטי</strong> לפענוח. היא בנויה על <strong>מודולו</strong>, חשבון שבו עובדים רק עם השארית של חלוקה: <span class="ltr" style="white-space:nowrap">a mod m</span> הוא השארית של <bdi dir="ltr">a</bdi> בחלוקה ב-<bdi dir="ltr">m</bdi>. הכלי הראשון הוא <strong>אלגוריתם אוקלידס</strong>, שמוצא מהר את המחלק המשותף הגדול ביותר של שני מספרים.</p>
-
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ראשוניים ו־<bdi dir="ltr">gcd</bdi> (<a href="ch0.html#primes">0.2</a>), טבלת הסימונים (<a href="ch0.html#notation">0.3</a>), המרה לבינארי (<a href="ch0.html#bits">0.1</a>).</div>
+<p class="hook">איך שני אנשים שלא נפגשו מעולם יכולים לדבר בסוד, ואיזה חשבון עומד מאחורי זה.</p><p class="klead">ב<strong><span class="gt" data-tip="הצפנה עם שני מפתחות: ציבורי להצפנה ופרטי לפענוח." tabindex="0">הצפנה אסימטרית</span></strong> לכל אחד יש שני מפתחות: <strong>ציבורי</strong> להצפנה ו<strong>פרטי</strong> לפענוח. היא בנויה על <strong>מודולו</strong>, חשבון שבו עובדים רק עם השארית של חלוקה: <span class="ltr" style="white-space:nowrap">a mod m</span> הוא השארית של <bdi dir="ltr">a</bdi> בחלוקה ב-<bdi dir="ltr">m</bdi>. הכלי הראשון הוא <strong>אלגוריתם אוקלידס</strong>, שמוצא מהר את המחלק המשותף הגדול ביותר של שני מספרים.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> ראשוניים ו־<bdi dir="ltr"><span class="gt" data-tip="המחלק המשותף הגדול ביותר של שני מספרים." tabindex="0">gcd</span></bdi> (<a href="ch0.html#primes">0.2</a>), טבלת הסימונים (<a href="ch0.html#notation">0.3</a>), המרה לבינארי (<a href="ch0.html#bits">0.1</a>).</div>
 <h3><span class="sec">2.1</span>למה צריך הצפנה אסימטרית? בעיית הפצת המפתחות</h3>
 <p>בהצפנה סימטרית שני הצדדים חייבים מפתח משותף מראש. אבל אם אליס ובוב <strong>מעולם לא נפגשו</strong> — איך הם יעבירו מפתח, כשכל ערוץ יכול להיות מצותת?</p>
 <div class="kbox theory"><div class="kbox-h"><span>הפתרון האסימטרי</span></div><div class="kbox-b">
 <ul>
 <li>לכל משתתף <strong>זוג מפתחות:</strong> מפתח <strong>ציבורי</strong> (מפרסמים לכולם) ומפתח <strong>פרטי</strong> (שומרים בסוד).</li>
-<li>כל אחד יכול להצפין עם המפתח הציבורי של בוב — רק בוב יכול לפענח עם המפתח הפרטי שלו.</li>
+<li>כל אחד יכול להצפין עם <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span> של בוב — רק בוב יכול לפענח עם <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">המפתח הפרטי</span> שלו.</li>
 <li>אין צורך לשתף סוד מראש: המפתח הציבורי יכול לעבור בכל ערוץ, גם מול איב.</li>
 </ul>
 <p><strong>איך ייתכן שמפתח שמצפין לא יודע לפענח?</strong> הרעיון הוא <strong>פונקציה חד־כיוונית עם דלת סתרים</strong> (<span class="term">trapdoor</span>): פעולה שקל לחשב, שקשה מאוד להפוך — אלא אם יודעים פרט סודי אחד. המפתח הציבורי מאפשר לחשב את הכיוון הקל; המפתח הפרטי הוא "דלת הסתרים" שמאפשרת לחזור.</p>
@@ -96,13 +95,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>אסימטרי — זוג מפתחות לכל אחד</td><td class="num">n pairs</td><td class="num">17</td></tr>
 </table></div>
 <p>במערכת של מיליון משתמשים ההבדל עצום — עוד יתרון של הצפנה אסימטרית.</p>
-<p><strong>3. מאיפה אני יודע שהמפתח הציבורי באמת של בוב?</strong> אם איב שולחת לי את המפתח הציבורי <em>שלה</em> ואומרת שהוא של בוב — אני אצפין בשבילה. הפתרון הפשוט: הבנק מפרסם את המפתח הציבורי שלו באתר שלו. הפתרון המלא הוא תעודות (<span class="term">PKI</span>) — בהמשך הקורס, ובהתקפת "אדם בתווך" ב<a href="ch3-mitm.html#mitm">פרק 3</a>.</p>
+<p><strong>3. מאיפה אני יודע שהמפתח הציבורי באמת של בוב?</strong> אם איב שולחת לי את המפתח הציבורי <em>שלה</em> ואומרת שהוא של בוב — אני אצפין בשבילה. הפתרון הפשוט: הבנק מפרסם את המפתח הציבורי שלו באתר שלו. הפתרון המלא הוא תעודות (<span class="term">PKI</span>) — בהמשך הקורס, ובהתקפת "<span class="gt" data-tip="תוקף שיושב בין שני הצדדים ומחליף את ההודעות ביניהם." tabindex="0">אדם בתווך</span>" ב<a href="ch3-mitm.html#mitm">פרק 3</a>.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>על מה נשען הביטחון — בעיות מתמטיות "חד־כיווניות"</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
 <tr><th>בעיה</th><th>הכיוון הקל</th><th>הכיוון הקשה</th><th>מי משתמש</th></tr>
 <tr><td>פירוק לגורמים</td><td>לכפול שני ראשוניים גדולים</td><td>לפרק את המכפלה בחזרה</td><td>RSA</td></tr>
-<tr><td>לוג דיסקרטי</td><td>לחשב <span class="ltr">g^x mod p</span></td><td>למצוא את <span class="ltr">x</span></td><td><bdi dir="ltr">Diffie-Hellman, ElGamal</bdi> (פרק 3)</td></tr>
+<tr><td>לוג דיסקרטי</td><td>לחשב <span class="ltr">g^x mod p</span></td><td>למצוא את <span class="ltr">x</span></td><td><bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span>, ElGamal</bdi> (פרק 3)</td></tr>
 </table></div>
 </div></div>
 <h3 id="modulo"><span class="sec">2.2</span>פעולת מודולו</h3>
@@ -118,7 +117,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </svg>
 <figcaption>שעון של 24 שעות: אפור — 12, אדום — 8. השעון הוא פעולת מודולו.</figcaption>
 </figure>
-<p><strong>למה קריפטוגרפיה צריכה מודולו?</strong> שלוש סיבות: (1) המספרים לא גדלים בלי סוף — כל תוצאה קטנה מ־<bdi dir="ltr">m</bdi>, כך שמחשב יכול לעבוד איתם; (2) בעולם "מתגלגל" כזה פעולות פשוטות כמו חזקה הופכות לקשות מאוד להפיכה (זה כל הבסיס של <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">DH</bdi>); (3) אפשר לדבר על "הופכי" של מספר שלם, משהו שלא קיים בשלמים רגילים.</p>
+<p><strong>למה קריפטוגרפיה צריכה מודולו?</strong> שלוש סיבות: (1) המספרים לא גדלים בלי סוף — כל תוצאה קטנה מ־<bdi dir="ltr">m</bdi>, כך שמחשב יכול לעבוד איתם; (2) בעולם "מתגלגל" כזה פעולות פשוטות כמו חזקה הופכות לקשות מאוד להפיכה (זה כל הבסיס של <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> ו־<bdi dir="ltr">DH</bdi>); (3) אפשר לדבר על "הופכי" של מספר שלם, משהו שלא קיים בשלמים רגילים.</p>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרה פורמלית</span></div><div class="kbox-b">
 <p>יהיו <span class="ltr">a, r, m</span> מספרים שלמים, <span class="ltr">m &gt; 0</span>. אומרים ש־<bdi dir="ltr">a</bdi> שקול ל־<bdi dir="ltr">r</bdi> מודולו <bdi dir="ltr">m</bdi> אם <bdi dir="ltr">m</bdi> מחלק את ההפרש:</p>
 $$a \equiv r \pmod m \iff m \mid (a - r)$$
@@ -133,14 +132,14 @@ $$a \equiv r \pmod m \iff m \mid (a - r)$$
 <tr><td class="num">100 mod 10</td><td class="num">0</td><td>מתחלק בדיוק</td></tr>
 </table></div>
 </div></div>
-<div class="kbox warn"><div class="kbox-h"><span>מלכודת: מספרים שליליים</span></div><div class="kbox-b"><p>תוצאה של מודולו היא תמיד בטווח <span class="ltr">0 … m−1</span>. אם יצא שלילי — מוסיפים <bdi dir="ltr">m</bdi> עד שזה חיובי. זה קריטי באוקלידס המורחב: אם קיבלת <span class="ltr">t = −79</span> מודולו 396, ההופכי הוא <span class="ltr">−79 + 396 = 317</span>.</p></div></div>
+<div class="kbox warn"><div class="kbox-h"><span>מלכודת: מספרים שליליים</span></div><div class="kbox-b"><p>תוצאה של מודולו היא תמיד בטווח <span class="ltr">0 … m−1</span>. אם יצא שלילי — מוסיפים <bdi dir="ltr">m</bdi> עד שזה חיובי. זה קריטי באוקלידס המורחב: אם קיבלת <span class="ltr">t = −79</span> מודולו 396, <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> הוא <span class="ltr">−79 + 396 = 317</span>.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה מותר לצמצם באמצע החישוב</span></div><div class="kbox-b">
 <p>החיבור והכפל "מכבדים" מודולו, ולכן אפשר להקטין כל תוצאת ביניים ולא להגיע אף פעם למספרים ענקיים:</p>
 $$(a \cdot b) \bmod n = \big((a \bmod n)\cdot(b \bmod n)\big) \bmod n$$
-<p>זה הבסיס של ריבוע וכפל (2.12).</p>
+<p>זה הבסיס של <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span> (2.12).</p>
 </div></div>
 <h3 id="groups-zm"><span class="sec">2.3</span>הקבוצות <span class="ltr">Zm</span> ו־<span class="ltr">Zp*</span></h3>
-<p>מעכשיו עובדים בתוך קבוצה סופית של מספרים, וכל פעולה מחזירה תוצאה מתוך אותה קבוצה. <strong>חבורה</strong> היא שם למבנה כזה שבו הפעולה "מתנהגת יפה": אפשר לחשב, יש "אפס" או "אחד" שלא משנה כלום, ולכל איבר יש איבר הפוך שמבטל אותו. ההגדרה המלאה בפרק 3.3; כאן מספיק לראות ששתי הקבוצות הבאות מקיימות את זה.</p>
+<p>מעכשיו עובדים בתוך קבוצה סופית של מספרים, וכל פעולה מחזירה תוצאה מתוך אותה קבוצה. <strong><span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">חבורה</span></strong> היא שם למבנה כזה שבו הפעולה "מתנהגת יפה": אפשר לחשב, יש "אפס" או "אחד" שלא משנה כלום, ולכל איבר יש איבר הפוך שמבטל אותו. ההגדרה המלאה בפרק 3.3; כאן מספיק לראות ששתי הקבוצות הבאות מקיימות את זה.</p>
 <div class="kbox formula"><div class="kbox-h"><span><span class="ltr">Zm</span> — חבורה ביחס לחיבור</span></div><div class="kbox-b">
 $$\mathbb{Z}_m = \{0, 1, 2, \dots, m-1\}$$
 <div class="tbl-wrap"><table>
@@ -152,7 +151,7 @@ $$\mathbb{Z}_m = \{0, 1, 2, \dots, m-1\}$$
 <div class="kbox formula"><div class="kbox-h"><span><span class="ltr">Zp*</span> — חבורה ביחס לכפל (<bdi dir="ltr">p</bdi> ראשוני)</span></div><div class="kbox-b">
 $$\mathbb{Z}_p^* = \{1, 2, \dots, p-1\}$$
 <p>בכפל האיבר ה"נייטרלי" הוא 1, וההופכי של <bdi dir="ltr">a</bdi> הוא מספר <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">a · x ≡ 1</span>. את 0 מוציאים כי לו אין הופכי (0 כפול כל דבר הוא 0). דוגמה ב־<span class="ltr">Z7*</span>: ההופכי של 3 הוא 5, כי <span class="ltr">3 · 5 = 15 ≡ 1 (mod 7)</span>.</p>
-<p>מכיוון ש־<bdi dir="ltr">p</bdi> ראשוני, לכל <bdi dir="ltr">a</bdi> בקבוצה מתקיים <span class="ltr">gcd(a, p) = 1</span>, ולכן לכל איבר יש הופכי כפלי (כך מוצאים אותו — בעזרת אוקלידס המורחב, 2.5). <strong>זו החבורה שבה חיים <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi>.</strong></p>
+<p>מכיוון ש־<bdi dir="ltr">p</bdi> ראשוני, לכל <bdi dir="ltr">a</bdi> בקבוצה מתקיים <span class="ltr">gcd(a, p) = 1</span>, ולכן לכל איבר יש הופכי כפלי (כך מוצאים אותו — בעזרת <span class="gt" data-tip="אלגוריתם שמוצא את ה-gcd וגם את ההופכי המודולרי." tabindex="0">אוקלידס המורחב</span>, 2.5). <strong>זו החבורה שבה חיים <bdi dir="ltr">RSA</bdi> ו־<bdi dir="ltr">Diffie-Hellman</bdi>.</strong></p>
 </div></div>
 <h3 id="euclid"><span class="sec">2.4</span>אלגוריתם אוקלידס — מחלק משותף מקסימלי (<bdi dir="ltr">GCD</bdi>)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>התובנה המרכזית</span></div><div class="kbox-b">
@@ -192,5 +191,6 @@ gcd(7, 5) = gcd(5, 2) = gcd(2, 1) = gcd(1, 0) = 1   → 7 and 5 are coprime</pre
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

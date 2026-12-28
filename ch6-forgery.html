@@ -79,9 +79,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 6 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 6ב · חתימות דיגיטליות · חלק 2 מתוך 2</div><p class="src">מצגת 6</p></div><h2 class="chapter" id="ch6-forgery">זיוף חתימות, ריפוד ו-<bdi dir="ltr">Hash</bdi> לפני חתימה</h2>
-<p class="hook">איך תוקף מזייף חתימה בלי המפתח הפרטי, ומה עוצר אותו.</p><p class="klead">ב<strong>זיוף קיומי</strong> התוקף בוחר חתימה אקראית, ומחשב ממנה את ההודעה שהיא מתאימה לה. ההודעה יוצאת חסרת משמעות, אבל החתימה תקינה. <strong>ריפוד</strong>, מבנה קבוע שמוסיפים להודעה לפני החתימה, גורם לזיוף כזה להיכשל כמעט תמיד.</p>
+<p class="hook">איך תוקף מזייף חתימה בלי <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">המפתח הפרטי</span>, ומה עוצר אותו.</p><p class="klead">ב<strong><span class="gt" data-tip="זיוף חתימה על הודעה כלשהי, שהתוקף לא בהכרח בוחר את תוכנה." tabindex="0">זיוף קיומי</span></strong> התוקף בוחר חתימה אקראית, ומחשב ממנה את ההודעה שהיא מתאימה לה. ההודעה יוצאת חסרת משמעות, אבל החתימה תקינה. <strong><span class="gt" data-tip="תוספת במבנה קבוע להודעה, לפני ההצפנה או החתימה." tabindex="0">ריפוד</span></strong>, מבנה קבוע שמוסיפים להודעה לפני החתימה, גורם לזיוף כזה להיכשל כמעט תמיד.</p>
 <h3 id="small-e"><span class="sec">6.7</span>למה בוחרים <bdi dir="ltr">e</bdi> קטן</h3>
-<p>בחתימה משתמשים ב־<bdi dir="ltr">d</bdi> פעם אחת (החותם), אבל <strong>האימות</strong> עם <bdi dir="ltr">e</bdi> מתבצע פעמים רבות — כל מי שמקבל את המסמך מאמת אותו. לכן בוחרים <bdi dir="ltr">e</bdi> <strong>קטן וקבוע</strong> ומחשבים ממנו את <bdi dir="ltr">d</bdi> (בעזרת אוקלידס המורחב, 2.5). הערכים הנפוצים: 3, 17 ו־<span class="ltr">2^16 + 1 = 65537</span>.</p>
+<p>בחתימה משתמשים ב־<bdi dir="ltr">d</bdi> פעם אחת (החותם), אבל <strong>האימות</strong> עם <bdi dir="ltr">e</bdi> מתבצע פעמים רבות — כל מי שמקבל את המסמך מאמת אותו. לכן בוחרים <bdi dir="ltr">e</bdi> <strong>קטן וקבוע</strong> ומחשבים ממנו את <bdi dir="ltr">d</bdi> (בעזרת <span class="gt" data-tip="אלגוריתם שמוצא את ה-gcd וגם את ההופכי המודולרי." tabindex="0">אוקלידס המורחב</span>, 2.5). הערכים הנפוצים: 3, 17 ו־<span class="ltr">2^16 + 1 = 65537</span>.</p>
 <div class="tbl-wrap"><table>
 <tr><th>e</th><th>בינארי</th><th>כפלים באימות (ריבוע וכפל, 2.12)</th></tr>
 <tr><td class="num">3</td><td class="num">11</td><td class="num">1 + 1 = 2</td></tr>
@@ -96,7 +96,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>אימות</td><td class="num">m′ = σ^e mod n</td><td class="num">O(log e)</td><td>עם <bdi dir="ltr">e</bdi> קטן (3, 17, <span class="ltr">2^16+1</span>) ← <strong>האימות הרבה יותר מהיר</strong>.</td></tr>
 </table></div>
 </div></div>
-<p>כך האימות מהיר כמעט כמו <bdi dir="ltr">AES</bdi>, והחתימה (עם <bdi dir="ltr">d</bdi> הגדול) איטית — וזה בדיוק המצב הרצוי. כל ה־<bdi dir="ltr">e</bdi> האלה ראשוניים עם מעט ביטים דולקים. צריך רק לבדוק ש־<span class="ltr">gcd(e, φ(n)) = 1</span>; למשל עם <span class="ltr">φ(n) = 160</span> מקבלים <span class="ltr">e = 3 → d = 107</span> ו־<span class="ltr">e = 17 → d = 113</span>.</p>
+<p>כך האימות מהיר כמעט כמו <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi>, והחתימה (עם <bdi dir="ltr">d</bdi> הגדול) איטית — וזה בדיוק המצב הרצוי. כל ה־<bdi dir="ltr">e</bdi> האלה ראשוניים עם מעט ביטים דולקים. צריך רק לבדוק ש־<span class="ltr">gcd(e, φ(n)) = 1</span>; למשל עם <span class="ltr">φ(n) = 160</span> מקבלים <span class="ltr">e = 3 → d = 107</span> ו־<span class="ltr">e = 17 → d = 113</span>.</p>
 <h3 id="forgery"><span class="sec">6.8</span>התקפת הזיוף: להריץ את התהליך הפוך</h3>
 <div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <p>איב לא יכולה לחתום על הודעה <em>שהיא בוחרת</em> — לשם כך צריך את <bdi dir="ltr">d</bdi>. אבל מה אם היא מתחילה מהסוף? שלושה צעדים:</p>
@@ -105,7 +105,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>מחשבים <span class="ltr">m = σ^e mod n</span>.</li>
 <li>מוציאים את הזוג המזויף <span class="ltr">(m, σ)</span>.</li>
 </ol>
-<p>(התנאי <span class="ltr">gcd(σ, n) = 1</span> כמעט תמיד מתקיים מעצמו. אילו איב הייתה מוצאת σ עם מחלק משותף ל־<bdi dir="ltr">n</bdi>, היא כבר הייתה מפרקת את <bdi dir="ltr">n</bdi> ושוברת את <bdi dir="ltr">RSA</bdi> לגמרי.)</p>
+<p>(התנאי <span class="ltr">gcd(σ, n) = 1</span> כמעט תמיד מתקיים מעצמו. אילו איב הייתה מוצאת σ עם מחלק משותף ל־<bdi dir="ltr">n</bdi>, היא כבר הייתה מפרקת את <bdi dir="ltr">n</bdi> ושוברת את <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> לגמרי.)</p>
 <p>במילים: איב בוחרת <strong>חתימה</strong> <bdi dir="ltr">s</bdi> כלשהי, ומחשבת עם המפתח <strong>הציבורי</strong> איזו הודעה מתאימה לה:</p>
 $$m = s^{e} \bmod n$$
 <p>עכשיו היא שולחת <span class="ltr">(m, s)</span>. האימות מחשב <span class="ltr">s^e mod n</span> — ומקבל בדיוק את <bdi dir="ltr">m</bdi>. <strong>האימות עובר.</strong></p>
@@ -146,12 +146,12 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <div class="row"><label>n <input id="pd-n" value="187"/></label><label>e <input id="pd-e" value="7"/></label><label>ביטי ריפוד (אחדות) <input id="pd-k" max="7" min="1" type="number" value="4"/></label><button onclick="padRun()">נסה את כל ה־<bdi dir="ltr">s</bdi></button></div>
 <div id="pd-out"></div></div>
 <h3 id="hash-sign"><span class="sec">6.11</span><bdi dir="ltr">Hash</bdi> לפני חתימה</h3>
-<p>במקום לחתום על ההודעה עצמה, מפעילים עליה קודם פונקציית <bdi dir="ltr">Hash</bdi> וחותמים על התוצאה (<bdi dir="ltr">hash-then-sign</bdi>). זה פותר שתי בעיות בבת אחת. הודעה ארוכה הופכת לערך קצר שנכנס ב-<bdi dir="ltr">n</bdi>. והזיוף של 6.8 כבר לא עובד, כי איב צריכה למצוא הודעה שה-<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא בפרק 7 (<a href="ch7.html#hash-why">7.1</a>, <a href="ch7.html#hash-props">7.4</a>).</p>
+<p>במקום לחתום על ההודעה עצמה, מפעילים עליה קודם פונקציית <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> וחותמים על התוצאה (<bdi dir="ltr">hash-then-sign</bdi>). זה פותר שתי בעיות בבת אחת. הודעה ארוכה הופכת לערך קצר שנכנס ב-<bdi dir="ltr">n</bdi>. והזיוף של 6.8 כבר לא עובד, כי איב צריכה למצוא הודעה שה-<bdi dir="ltr">Hash</bdi> שלה יוצא בדיוק <bdi dir="ltr">m</bdi>, וזה קשה. הפירוט המלא בפרק 7 (<a href="ch7.html#hash-why">7.1</a>, <a href="ch7.html#hash-props">7.4</a>).</p>
 <h3 id="sig-practice"><span class="sec">6.12</span>העשרה: חתימות בעולם האמיתי — <bdi dir="ltr">Stuxnet</bdi> ו־<bdi dir="ltr">Flame</bdi></h3>
 <p>שתי פרשות שבהן חתימות היו חלק מהסיפור (על <bdi dir="ltr">Stuxnet</bdi> ראו גם <a href="ch1-modes.html#security-basics">1.14</a>):</p>
 <ul>
 <li><strong>חתימת קוד:</strong> מערכות הפעלה סומכות על תוכנה ועל דרייברים <strong>חתומים</strong> על ידי יצרן מוכר. זה בדיוק אימות מקור ושלמות (6.3).</li>
-<li><strong>Stuxnet:</strong> הדרייברים שלו היו חתומים בחתימה תקפה — במפתחות פרטיים שנגנבו משתי חברות חומרה. החתימה עצמה לא נשברה; המפתח דלף. לכן "אי־הכחשה בהנחה שהמפתח לא נוצל לרעה".</li>
+<li><strong>Stuxnet:</strong> הדרייברים שלו היו חתומים בחתימה תקפה — במפתחות פרטיים שנגנבו משתי חברות חומרה. החתימה עצמה לא נשברה; המפתח דלף. לכן "<span class="gt" data-tip="מי שחתם לא יכול לטעון אחר כך שלא חתם." tabindex="0">אי־הכחשה</span> בהנחה שהמפתח לא נוצל לרעה".</li>
 <li><strong>Flame (2012):</strong> כלי ריגול שהתחזה לעדכון של <bdi dir="ltr">Windows</bdi>. הוא השתמש בתעודה מזויפת של מיקרוסופט, שנוצרה בעזרת התנגשות בפונקציית ה־<bdi dir="ltr">Hash</bdi> הישנה <bdi dir="ltr">MD5</bdi> (סוג מתקדם שנקרא <bdi dir="ltr">chosen-prefix collision</bdi> — ראו <a href="ch7-passwords.html#hash-flame">7.10</a>). זה מקשר לשיעור אם ה־<bdi dir="ltr">Hash</bdi> שחותמים עליו שבור, גם החתימה שבורה.</li>
 </ul>
 <h3 id="ch6-sum"><span class="sec">6.13</span>סיכום ותרגול — פרק 6</h3>
@@ -172,7 +172,7 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <div class="st">
 <p><span class="ltr">s = 50^23 mod 187 = 84</span>. אימות: <span class="ltr">84^7 mod 187 = 50 = m</span> ← תקין. (בדקו במעבדה של 6.6.)</p></div>
 <div class="fin"><bdi dir="ltr">s = 84</bdi>, והאימות עובר.</div></div></details>
-<p><strong>2.</strong> איב שולחת <span class="ltr">(m, s) = (2, 2)</span> עם אותו מפתח ציבורי. האם האימות עובר?</p>
+<p><strong>2.</strong> איב שולחת <span class="ltr">(m, s) = (2, 2)</span> עם אותו <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">מפתח ציבורי</span>. האם האימות עובר?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <p><span class="ltr">2^7 = 128</span>, ו־<span class="ltr">128 mod 187 = 128 ≠ 2</span> ← נכשל. אבל אם איב הייתה שולחת <span class="ltr">(128, 2)</span> — עובר. זה בדיוק הזיוף של 6.8.</p></div>
@@ -186,7 +186,7 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <p>תוקף מייצר זיופים קיומיים (בוחר <bdi dir="ltr">s</bdi>, מחשב <span class="ltr">m = s^e mod n</span>) בלי שום מפתח. הם עוברים את האימות, והשרת מבזבז משאבים על כל אחד מהם ← <bdi dir="ltr">DoS</bdi>. התיקון: ריפוד או <bdi dir="ltr">Hash</bdi> לפני חתימה.</p></div></div></details>
-<p><strong>5.</strong> נכון או לא: "בחתימה דיגיטלית מצפינים את ההודעה עם המפתח הפרטי, ולכן היא סודית".</p>
+<p><strong>5.</strong> נכון או לא: "<span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">בחתימה דיגיטלית</span> מצפינים את ההודעה עם המפתח הפרטי, ולכן היא סודית".</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <p>ההודעה נשלחת גלויה לצד החתימה, וכל אחד יכול "לפתוח" את החתימה עם המפתח הציבורי. אין שום סודיות.</p></div>
@@ -196,5 +196,6 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

@@ -72,9 +72,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 1ד · צפנים קלאסיים · חלק 4 מתוך 4</div><p class="src">מצגת 1 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch1-modes">מצבי הפעלה של צופן בלוקים: <bdi dir="ltr">ECB</bdi> ו-<bdi dir="ltr">CBC</bdi></h2>
-<p class="hook">איך מצפינים הודעה ארוכה עם צופן שמצפין רק בלוק אחד.</p><p class="klead"><strong>מצב הפעלה</strong> קובע איך מחברים בין הבלוקים של הודעה ארוכה. ב-<strong><bdi dir="ltr">ECB</bdi></strong> מצפינים כל בלוק לבד, ולכן אפשר להחליף ולהזיז בלוקים בלי שירגישו. ב-<strong><bdi dir="ltr">CBC</bdi></strong> כל בלוק תלוי בקודם לו, ובהתחלה מוסיפים <strong>וקטור אתחול</strong> אקראי. מצב <strong><bdi dir="ltr">GCM</bdi></strong> גם מגלה שינויים.</p>
+<p class="hook">איך מצפינים הודעה ארוכה עם צופן שמצפין רק בלוק אחד.</p><p class="klead"><strong>מצב הפעלה</strong> קובע איך מחברים בין הבלוקים של הודעה ארוכה. ב-<strong><bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק מוצפן בנפרד. בלוקים זהים נותנים תוצאה זהה, ולכן הוא חלש." tabindex="0">ECB</span></bdi></strong> מצפינים כל בלוק לבד, ולכן אפשר להחליף ולהזיז בלוקים בלי שירגישו. ב-<strong><bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק עובר XOR עם הבלוק המוצפן הקודם לפני ההצפנה." tabindex="0">CBC</span></bdi></strong> כל בלוק תלוי בקודם לו, ובהתחלה מוסיפים <strong><span class="gt" data-tip="ערך שמתחיל את ההצפנה, כדי שאותה הודעה תוצפן אחרת בכל פעם." tabindex="0">וקטור אתחול</span></strong> אקראי. מצב <strong><bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שמצפין וגם מוודא שההודעה לא שונתה." tabindex="0">GCM</span></bdi></strong> גם מגלה שינויים.</p>
 <h3 id="ecb"><span class="sec">1.11</span>מצב <bdi dir="ltr">ECB</bdi> והתקפת החלפת הבלוקים</h3>
-<p>את <bdi dir="ltr">AES</bdi> עצמו נלמד בהמשך הקורס. כרגע מספיק להתייחס אליו כאל קופסה שחורה: <span class="ltr">E_K</span> מקבלת בלוק של 16 בתים ומחזירה בלוק מוצפן, ו־<span class="ltr">D_K</span> הופכת אותה. בלי <bdi dir="ltr">K</bdi> אי אפשר לחשב אף אחת מהן. השאלה כאן היא לא אם <bdi dir="ltr">AES</bdi> חזק (הוא חזק), אלא מה קורה כשמשתמשים בו לא נכון.</p>
+<p>את <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi> עצמו נלמד בהמשך הקורס. כרגע מספיק להתייחס אליו כאל קופסה שחורה: <span class="ltr">E_K</span> מקבלת בלוק של 16 בתים ומחזירה בלוק מוצפן, ו־<span class="ltr">D_K</span> הופכת אותה. בלי <bdi dir="ltr">K</bdi> אי אפשר לחשב אף אחת מהן. השאלה כאן היא לא אם <bdi dir="ltr">AES</bdi> חזק (הוא חזק), אלא מה קורה כשמשתמשים בו לא נכון.</p>
 <p>תרחיש: אליס שולחת לבנק הוראת העברה. הבנק מצפין ב־<span class="term">AES-ECB</span>. ההודעה מחולקת לשלושה בלוקים של 16 בתים, וכל בלוק מוצפן <strong>בנפרד</strong> עם אותו מפתח.</p>
 <div class="kbox formula"><div class="kbox-h"><span>ECB — Electronic Codebook</span></div><div class="kbox-b">
 $$C_i = E_K(P_i) \qquad P_i = D_K(C_i)$$
@@ -107,15 +107,15 @@ $$C_i = E_K(P_i) \qquad P_i = D_K(C_i)$$
 </div></div>
 <div class="keypoint">💡 <b><bdi dir="ltr">ECB</bdi> מדליף מבנה ומאפשר "גזור והדבק".</b> כל בלוק מוצפן הוא יחידה עצמאית תקפה — אפשר להחליף, לשכפל ולהזיז בלוקים, והפענוח יצליח. הצפנה טובה לא מבטיחה <strong>שלמות</strong> (integrity).</div>
 <h3 id="modes"><span class="sec">1.12</span>מצבי הפעלה (<bdi dir="ltr">Modes of Operation</bdi>) והתיקון: <bdi dir="ltr">CBC</bdi></h3>
-<p>צופן בלוקים לבדו מצפין בלוק אחד. מצב ההפעלה מגדיר איך מצפינים הודעה שלמה.</p>
+<p><span class="gt" data-tip="מצפין בכל פעם בלוק בגודל קבוע, למשל 128 ביט." tabindex="0">צופן בלוקים</span> לבדו מצפין בלוק אחד. מצב ההפעלה מגדיר איך מצפינים הודעה שלמה.</p>
 <div class="tbl-wrap"><table>
 <tr><th>מצב</th><th>שם מלא</th><th>הרעיון</th><th>בטוח?</th></tr>
 <tr class="bad"><td class="mono">ECB</td><td class="mono">Electronic Codebook</td><td>כל בלוק מוצפן בנפרד.</td><td>❌ שבור</td></tr>
-<tr><td class="mono">CBC</td><td class="mono">Cipher Block Chaining</td><td><bdi dir="ltr">XOR</bdi> עם הבלוק המוצפן הקודם, ואז הצפנה.</td><td>✅</td></tr>
-<tr><td class="mono">CTR</td><td class="mono">Counter Mode</td><td>מצפינים מונה ← זרם מפתח (כמו צופן זרם).</td><td>✅</td></tr>
-<tr class="good"><td class="mono">GCM</td><td class="mono">Galois/Counter Mode</td><td><bdi dir="ltr">CTR</bdi> + תג אימות: סודיות <strong>וגם</strong> שלמות. התג הוא מעין "חתימה" קצרה על הטקסט המוצפן שרק מי שמחזיק במפתח יכול לחשב; המקבל מחשב אותו מחדש, ואם משהו שונה — הוא דוחה את ההודעה.</td><td>✅✅ הכי טוב</td></tr>
+<tr><td class="mono">CBC</td><td class="mono">Cipher Block Chaining</td><td><bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> עם הבלוק המוצפן הקודם, ואז הצפנה.</td><td>✅</td></tr>
+<tr><td class="mono">CTR</td><td class="mono">Counter Mode</td><td>מצפינים מונה ← זרם מפתח (כמו <span class="gt" data-tip="מצפין ביט או בית אחד בכל פעם, בדרך כלל ב-XOR עם רצף מפתח." tabindex="0">צופן זרם</span>).</td><td>✅</td></tr>
+<tr class="good"><td class="mono">GCM</td><td class="mono">Galois/Counter Mode</td><td><bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שמצפין מונה, ומשתמש בתוצאה כרצף מפתח ל-XOR." tabindex="0">CTR</span></bdi> + תג אימות: סודיות <strong>וגם</strong> שלמות. התג הוא מעין "חתימה" קצרה על <span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">הטקסט המוצפן</span> שרק מי שמחזיק במפתח יכול לחשב; המקבל מחשב אותו מחדש, ואם משהו שונה — הוא דוחה את ההודעה.</td><td>✅✅ הכי טוב</td></tr>
 <tr><td class="mono">CFB</td><td class="mono">Cipher Feedback</td><td>מצפינים את הבלוק המוצפן הקודם ועושים <bdi dir="ltr">XOR</bdi> עם הגלוי.</td><td>✅</td></tr>
-<tr><td class="mono">OFB</td><td class="mono">Output Feedback</td><td>זרם מפתח שנוצר ללא תלות בטקסט הגלוי.</td><td>✅</td></tr>
+<tr><td class="mono">OFB</td><td class="mono">Output Feedback</td><td>זרם מפתח שנוצר ללא תלות <span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">בטקסט הגלוי</span>.</td><td>✅</td></tr>
 </table></div>
 <p><span class="term">TLS 1.3</span> משתמש רק במצבים מאומתים: <span class="term">AES-GCM</span> או <span class="term">ChaCha20-Poly1305</span>. אם רואים <bdi dir="ltr">ECB</bdi> בקוד ייצור — זה באג.</p>
 <div class="kbox formula"><div class="kbox-h"><span>CBC — Cipher Block Chaining</span></div><div class="kbox-b">
@@ -172,7 +172,7 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 <li><strong>קרקהוף:</strong> הכול ציבורי חוץ מהמפתח.</li>
 <li><strong>אתב״ש:</strong> אין מפתח — השיטה היא הסוד.</li>
 <li><strong>קיסר:</strong> 25 מפתחות ← כוח גס מיידי.</li>
-<li><strong>החלפה:</strong> <span class="ltr">26! ≈ 2^88</span> מפתחות, ועדיין נשבר בניתוח תדירויות.</li>
+<li><strong>החלפה:</strong> <span class="ltr">26! ≈ 2^88</span> מפתחות, ועדיין נשבר <span class="gt" data-tip="שבירת צופן לפי האותיות הנפוצות בשפה: האות הנפוצה במוצפן כנראה מחליפה אות נפוצה." tabindex="0">בניתוח תדירויות</span>.</li>
 <li><strong>XOR:</strong> <span class="ltr">A⊕B⊕B = A</span> ← הצפנה ופענוח זהים.</li>
 <li><strong>OTP:</strong> מושלם רק אם המפתח באורך ההודעה, אקראי באמת וחד־פעמי. לא מעשי בגלל הפצת המפתחות.</li>
 <li><strong>מודלי התקפה:</strong> <bdi dir="ltr">Ciphertext-only</bdi> ← <bdi dir="ltr">Known</bdi> ← <bdi dir="ltr">Chosen plaintext</bdi> ← <bdi dir="ltr">Chosen ciphertext</bdi> (מהחלש לחזק).</li>
@@ -185,7 +185,7 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 <div class="st">
 <p>מנסים הזזות. עם <span class="ltr">k=3</span>: <span class="ltr">W→T, K→H, L→I, V→S</span> ← <span class="ltr">THIS IS EASY</span>. (במעבדה: הכנס את הטקסט ולחץ על "נסה את כל 25 המפתחות".)</p></div>
 <div class="fin">ההודעה היא <bdi dir="ltr">THIS IS EASY</bdi>, עם <bdi dir="ltr">k = 3</bdi>.</div></div></details>
-<p><strong>2.</strong> תוקף שומר שני טקסטים מוצפנים שהוצפנו ב־<bdi dir="ltr">OTP</bdi> עם אותו מפתח. מה הוא יכול לחשב בלי לדעת את המפתח?</p>
+<p><strong>2.</strong> תוקף שומר שני טקסטים מוצפנים שהוצפנו ב־<bdi dir="ltr"><span class="gt" data-tip="פנקס חד-פעמי: XOR של ההודעה עם מפתח אקראי באורך שלה, שמשמש פעם אחת בלבד." tabindex="0">OTP</span></bdi> עם אותו מפתח. מה הוא יכול לחשב בלי לדעת את המפתח?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <p>את <span class="ltr">C1 ⊕ C2 = P1 ⊕ P2</span>. המפתח מתבטל, ונשאר <bdi dir="ltr">XOR</bdi> של שתי הודעות טבעיות שאפשר לפרק בניחוש מילים נפוצות (<span class="term">crib dragging</span>).</p></div>
@@ -231,7 +231,7 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 </table></div>
 <ul><li><strong>הרשאה מינימלית:</strong> (<span class="term">Least Privilege</span>) כל משתמש מקבל רק את ההרשאות שהוא צריך. לדוגמה, מרצה מקבל הרשאות רק לקורס שלו, לא לכל המכללה.</li><li><strong>הגנה לעומק:</strong> (<span class="term">Defense in Depth</span>) כמה שכבות הגנה, כך שפריצה של אחת לא מספיקה.</li><li><strong>אזהרה משפטית:</strong> לא לנסות לפרוץ למערכות אמיתיות — זה לא חוקי. מתאמנים בתחרויות <bdi dir="ltr">CTF</bdi> ובמכונות אימון ייעודיות.</li></ul>
 <div class="kbox theory"><div class="kbox-h"><span>שני מקרים מפורסמים</span></div><div class="kbox-b">
-<p><strong>Heartbleed (2014):</strong> באג בספריית <bdi dir="ltr">OpenSSL</bdi>, במנגנון "<bdi dir="ltr">Heartbeat</bdi>" שבודק שהחיבור חי. הלקוח שולח הודעה קצרה ומצהיר על האורך שלה, והשרת מחזיר בחזרה מספר בתים <strong>לפי האורך שהלקוח הצהיר</strong>, בלי לבדוק שזה האורך האמיתי. שולחים "היי" ומצהירים על אורך 1,024 — והשרת מחזיר "היי" ועוד כ־1,000 בתים מהזיכרון שלו, שיכולים לכלול מפתחות פרטיים וסיסמאות. זו קריאה מחוץ לגבולות (<span class="term">out-of-bounds read</span>). הקשר לקורס: האלגוריתם (<bdi dir="ltr">TLS</bdi>) תקין — <strong>המימוש</strong> דלף, בדיוק כמו התקפות ערוץ הצד (1.8). על <bdi dir="ltr">TLS</bdi> עצמו: <a href="ch10-tls.html">פרק 10ב</a>.</p>
+<p><strong>Heartbleed (2014):</strong> באג בספריית <bdi dir="ltr">OpenSSL</bdi>, במנגנון "<bdi dir="ltr">Heartbeat</bdi>" שבודק שהחיבור חי. הלקוח שולח הודעה קצרה ומצהיר על האורך שלה, והשרת מחזיר בחזרה מספר בתים <strong>לפי האורך שהלקוח הצהיר</strong>, בלי לבדוק שזה האורך האמיתי. שולחים "היי" ומצהירים על אורך 1,024 — והשרת מחזיר "היי" ועוד כ־1,000 בתים מהזיכרון שלו, שיכולים לכלול מפתחות פרטיים וסיסמאות. זו קריאה מחוץ לגבולות (<span class="term">out-of-bounds read</span>). הקשר לקורס: האלגוריתם (<bdi dir="ltr"><span class="gt" data-tip="הפרוטוקול שמקים ערוץ מוצפן ומאומת בין דפדפן לאתר." tabindex="0">TLS</span></bdi>) תקין — <strong>המימוש</strong> דלף, בדיוק כמו התקפות ערוץ הצד (1.8). על <bdi dir="ltr">TLS</bdi> עצמו: <a href="ch10-tls.html">פרק 10ב</a>.</p>
 <p><strong><bdi dir="ltr">Stuxnet</bdi> (הוחדר ב־2009, נחשף ב־2010):</strong> תולעת שתקפה את הצנטריפוגות של תוכנית הגרעין האיראנית. מערכת הבקרה הייתה מנותקת מהאינטרנט (<span class="term">air gap</span>), ולכן כנראה הוחדרה עם דיסק און קי. היא ניצלה כמה <bdi dir="ltr">Zero-days</bdi>, שינתה את מהירות הצנטריפוגות במערכות הבקרה התעשייתיות (<span class="term">SCADA</span>), ובמקביל הציגה למפעילים "הכול תקין" על המסך. מיוחסת לתוקף ברמת מדינה.</p>
 <p><strong><bdi dir="ltr">BadUSB</bdi> / <bdi dir="ltr">Rubber Ducky</bdi>:</strong> דיסק און קי שמזדהה מול המחשב כמקלדת, ו"מקליד" פקודות במהירות. משתמשים בו גם בבדיקות חדירה מורשות.</p>
 </div></div>
@@ -239,5 +239,6 @@ $$C_0 = IV \qquad C_i = E_K(P_i \oplus C_{i-1}) \qquad P_i = D_K(C_i) \oplus C_{
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

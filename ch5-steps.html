@@ -74,9 +74,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 5 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 5ב · <bdi dir="ltr">AES</bdi> · חלק 2 מתוך 3</div><p class="src">מצגת 5 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch5-steps">ארבעת השלבים של סבב <bdi dir="ltr">AES</bdi></h2>
-<p class="hook">מה עושה כל אחד מארבעת השלבים בסבב, ולמה הוא שם.</p><p class="klead"><strong><bdi dir="ltr">SubBytes</bdi></strong> מחליף כל בית לפי טבלה, ונותן בלבול. <strong><bdi dir="ltr">ShiftRows</bdi></strong> מזיז שורות ו<strong><bdi dir="ltr">MixColumns</bdi></strong> מערבב עמודות, ויחד הם נותנים פיזור. <strong><bdi dir="ltr">AddRoundKey</bdi></strong> עושה <bdi dir="ltr">XOR</bdi> עם מפתח הסבב, והוא השלב היחיד שבו המפתח נכנס.</p>
+<p class="hook">מה עושה כל אחד מארבעת השלבים בסבב, ולמה הוא שם.</p><p class="klead"><strong><bdi dir="ltr">SubBytes</bdi></strong> מחליף כל בית לפי טבלה, ונותן בלבול. <strong><bdi dir="ltr">ShiftRows</bdi></strong> מזיז שורות ו<strong><bdi dir="ltr">MixColumns</bdi></strong> מערבב עמודות, ויחד הם נותנים פיזור. <strong><bdi dir="ltr">AddRoundKey</bdi></strong> עושה <bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> עם מפתח הסבב, והוא השלב היחיד שבו המפתח נכנס.</p>
 <h3 id="subbytes"><span class="sec">5.5</span>שלב <bdi dir="ltr">1</bdi>: <bdi dir="ltr">SubBytes</bdi></h3>
-<p>כל אחד מ־16 הבתים מוחלף <strong>בנפרד</strong> לפי טבלה קבועה אחת: ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi>. היא ממפה 8 ביטים ל־8 ביטים (ב־<bdi dir="ltr">DES</bdi> המיפוי היה 6 ← 4).</p>
+<p>כל אחד מ־16 הבתים מוחלף <strong>בנפרד</strong> לפי טבלה קבועה אחת: ה־<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-box</span></bdi> של <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi>. היא ממפה 8 ביטים ל־8 ביטים (ב־<bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi> המיפוי היה 6 ← 4).</p>
 <div class="kbox formula"><div class="kbox-h"><span>איך קוראים את הטבלה</span></div><div class="kbox-b">
 <p>כותבים את הבית בשתי ספרות <bdi dir="ltr">hex</bdi>. <strong>הספרה הראשונה</strong> (4 הביטים העליונים) בוחרת <strong>שורה</strong>, <strong>הספרה השנייה</strong> (4 הביטים התחתונים) בוחרת <strong>עמודה</strong>.</p>
 <p>דוגמה: הבית <span class="ltr">0x32</span> ← שורה 3, עמודה 2 ← בתא כתוב <span class="ltr">23</span>.</p>
@@ -126,7 +126,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 $$\begin{pmatrix} s'_0 \\ s'_1 \\ s'_2 \\ s'_3 \end{pmatrix} = \begin{pmatrix} 02 &amp; 03 &amp; 01 &amp; 01 \\ 01 &amp; 02 &amp; 03 &amp; 01 \\ 01 &amp; 01 &amp; 02 &amp; 03 \\ 03 &amp; 01 &amp; 01 &amp; 02 \end{pmatrix} \begin{pmatrix} s_0 \\ s_1 \\ s_2 \\ s_3 \end{pmatrix}$$
 <p>כל בית בפלט תלוי בכל 4 הבתים של העמודה. שינוי בבית אחד בכניסה משנה את כל 4 הבתים ביציאה.</p>
 <div class="kbox theory"><div class="kbox-h"><span>למה זה לא כפל "רגיל"</span></div><div class="kbox-b">
-<p>החשבון כאן הוא בשדה מיוחד, <span class="ltr">GF(2^8)</span> (שדה גלואה, 5.11): "חיבור" הוא <bdi dir="ltr">XOR</bdi>, ו"כפל" מוגדר כך שהתוצאה תמיד נשארת בית אחד. המקדמים 01, 02, 03 מייצגים את הפולינומים <span class="ltr">1, x, x+1</span>. בפועל: כפל ב־01 משאיר את הבית, כפל ב־02 הוא הזזה של הבית שמאלה (ואם יצא ביט 1 מהקצה — <bdi dir="ltr">XOR</bdi> עם <span class="ltr">0x1b</span>), וכפל ב־03 הוא כפל ב־02 ועוד <bdi dir="ltr">XOR</bdi> עם הבית עצמו.</p>
+<p>החשבון כאן הוא בשדה מיוחד, <span class="ltr">GF(2^8)</span> (<span class="gt" data-tip="קבוצה סופית שיש בה חיבור וכפל. ב-AES משתמשים בשדה של 256 איברים." tabindex="0">שדה גלואה</span>, 5.11): "חיבור" הוא <bdi dir="ltr">XOR</bdi>, ו"כפל" מוגדר כך שהתוצאה תמיד נשארת בית אחד. המקדמים 01, 02, 03 מייצגים את הפולינומים <span class="ltr">1, x, x+1</span>. בפועל: כפל ב־01 משאיר את הבית, כפל ב־02 הוא הזזה של הבית שמאלה (ואם יצא ביט 1 מהקצה — <bdi dir="ltr">XOR</bdi> עם <span class="ltr">0x1b</span>), וכפל ב־03 הוא כפל ב־02 ועוד <bdi dir="ltr">XOR</bdi> עם הבית עצמו.</p>
 <p>המתמטיקה של שדות גלואה <strong>לא לבחינה</strong>. כדאי לדעת לקרוא את חישוב הבית הראשון בדוגמה למטה.</p>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה: עמודה <span class="ltr">db 13 53 45</span></span></div><div class="kbox-b">
@@ -143,9 +143,9 @@ $$\begin{pmatrix} s'_0 \\ s'_1 \\ s'_2 \\ s'_3 \end{pmatrix} = \begin{pmatrix} 0
 <p>שלושת הכללים: כפל ב־1 — ללא שינוי; כפל ב־2 — הזזה שמאלה, ואם נפל ביט — <bdi dir="ltr">XOR</bdi> עם <span class="ltr">0x1B</span>; כפל ב־3 — <span class="ltr">(×2) ⊕ (×1)</span>. החיבור הוא <bdi dir="ltr">XOR</bdi>.</p>
 </div></div>
 <h3 id="addroundkey"><span class="sec">5.8</span>שלב <bdi dir="ltr">4</bdi>: <bdi dir="ltr">AddRoundKey</bdi> ותזמון המפתחות</h3>
-<p><bdi dir="ltr">XOR</bdi> פשוט של כל 16 בתי ה־<bdi dir="ltr">State</bdi> עם 16 בתי מפתח הסבב. כמו ב־<bdi dir="ltr">DES</bdi>, זה <strong>המקום היחיד</strong> שבו המפתח נכנס — כל שאר השלבים ציבוריים וקבועים. והוא ההופכי של עצמו: <bdi dir="ltr">XOR</bdi> שוב עם אותו מפתח מבטל אותו.</p>
+<p><bdi dir="ltr">XOR</bdi> פשוט של כל 16 בתי ה־<bdi dir="ltr">State</bdi> עם 16 בתי מפתח הסבב. כמו ב־<bdi dir="ltr">DES</bdi>, זה <strong>המקום היחיד</strong> שבו המפתח נכנס — כל שאר השלבים ציבוריים וקבועים. והוא <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> של עצמו: <bdi dir="ltr">XOR</bdi> שוב עם אותו מפתח מבטל אותו.</p>
 <div class="kbox theory"><div class="kbox-h"><span>למה יש <bdi dir="ltr">AddRoundKey</bdi> לפני הסבב הראשון</span></div><div class="kbox-b">
-<p>לפני סבב 1 מבצעים <span class="ltr">State ⊕ K0</span>. בלי זה, <bdi dir="ltr">SubBytes</bdi> ו־<bdi dir="ltr">ShiftRows</bdi> הראשונים היו פועלים על הטקסט הגלוי בלי שום מפתח — וכל אחד היה יכול לבטל אותם, כאילו הם לא קיימים. אותו היגיון בדיוק מסביר למה בסבב האחרון אין <bdi dir="ltr">MixColumns</bdi> (5.9).</p>
+<p>לפני סבב 1 מבצעים <span class="ltr">State ⊕ K0</span>. בלי זה, <bdi dir="ltr">SubBytes</bdi> ו־<bdi dir="ltr">ShiftRows</bdi> הראשונים היו פועלים על <span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">הטקסט הגלוי</span> בלי שום מפתח — וכל אחד היה יכול לבטל אותם, כאילו הם לא קיימים. אותו היגיון בדיוק מסביר למה בסבב האחרון אין <bdi dir="ltr">MixColumns</bdi> (5.9).</p>
 <p>הספירה המלאה ל־<bdi dir="ltr">AES-128</bdi>:</p>
 <p class="mathline"><span class="ltr">1 pre-round XOR + 9 full rounds + 1 last round = 11 round keys (K0 … K10)</span></p>
 </div></div>
@@ -164,5 +164,6 @@ $$\begin{pmatrix} s'_0 \\ s'_1 \\ s'_2 \\ s'_3 \end{pmatrix} = \begin{pmatrix} 0
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

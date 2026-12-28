@@ -51,7 +51,7 @@
 <p class="hook">מה כל שאלה בודקת, איך ניגשים אליה, ואיפה טועים.</p><p class="klead">בשאלות 1 ו-3 בוחרים מספרים לבד, ולכן אין כאן תשובה אחת נכונה אלא <strong>שיטת עבודה, רשימת בדיקה ומלכודות</strong>. במעבדות אפשר לבדוק את החישוב הידני.</p>
 <h3><span class="sec">ש1</span><bdi dir="ltr">RSA</bdi> ידני מלא — יצירת מפתחות, הצפנה ופענוח</h3>
 <div class="kbox theory"><div class="kbox-h"><span>נוסח השאלה</span></div><div class="kbox-b">
-<p>באופן ידני, בצעו את תהליך יצירת המפתחות, ההצפנה והפענוח של אלגוריתם <bdi dir="ltr">RSA</bdi>. בחרו שני מספרים ראשוניים שונים בתחום 10–100 (לא את הצמד 13, 17 משאלה 2). יש להראות את כל שלבי החישוב.</p>
+<p>באופן ידני, בצעו את תהליך יצירת המפתחות, ההצפנה והפענוח של אלגוריתם <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi>. בחרו שני מספרים ראשוניים שונים בתחום 10–100 (לא את הצמד 13, 17 משאלה 2). יש להראות את כל שלבי החישוב.</p>
 </div></div>
 <div class="kbox formula"><div class="kbox-h"><span>רשימת שלבים שצריכים להופיע בהגשה</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>
@@ -60,8 +60,8 @@
 <tr><td class="num">2</td><td>חישוב <span class="ltr">n = p·q</span>.</td><td><a href="ch2-2.html#rsa">2.8</a></td></tr>
 <tr><td class="num">3</td><td>חישוב <span class="ltr">φ(n) = (p−1)(q−1)</span> ופירוקו לראשוניים (עוזר לבחור <bdi dir="ltr">e</bdi>).</td><td><a href="ch2-euler.html#phi">2.6</a></td></tr>
 <tr><td class="num">4</td><td>בחירת <bdi dir="ltr">e</bdi> והוכחה ש־<span class="ltr">gcd(e, φ(n)) = 1</span> — עם שלבי אוקלידס.</td><td><a href="ch2.html#euclid">2.4</a></td></tr>
-<tr><td class="num">5</td><td>חישוב <bdi dir="ltr">d</bdi> בטבלת אוקלידס המורחב, תיקון ל־<bdi dir="ltr">d</bdi> חיובי, ובדיקה <span class="ltr">e·d mod φ(n) = 1</span>.</td><td><a href="ch2-euler.html#eea">2.5</a></td></tr>
-<tr><td class="num">6</td><td>בחירת הודעה <bdi dir="ltr">M</bdi> עם <span class="ltr">M &lt; n</span>, והצפנה <span class="ltr">C = M^e mod n</span> בטבלת ריבוע וכפל.</td><td><a href="ch2-sam.html#sam">2.12</a></td></tr>
+<tr><td class="num">5</td><td>חישוב <bdi dir="ltr">d</bdi> בטבלת <span class="gt" data-tip="אלגוריתם שמוצא את ה-gcd וגם את ההופכי המודולרי." tabindex="0">אוקלידס המורחב</span>, תיקון ל־<bdi dir="ltr">d</bdi> חיובי, ובדיקה <span class="ltr">e·d mod φ(n) = 1</span>.</td><td><a href="ch2-euler.html#eea">2.5</a></td></tr>
+<tr><td class="num">6</td><td>בחירת הודעה <bdi dir="ltr">M</bdi> עם <span class="ltr">M &lt; n</span>, והצפנה <span class="ltr">C = M^e mod n</span> בטבלת <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span>.</td><td><a href="ch2-sam.html#sam">2.12</a></td></tr>
 <tr><td class="num">7</td><td>פענוח <span class="ltr">C^d mod n</span> בטבלת ריבוע וכפל, והראיה שחזרת ל־<bdi dir="ltr">M</bdi>.</td><td><a href="ch2-sam.html#sam">2.12</a></td></tr>
 </table></div>
 </div></div>
@@ -144,5 +144,6 @@ $$27^{77} \equiv 79 = 300 - 221 \pmod{221}$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

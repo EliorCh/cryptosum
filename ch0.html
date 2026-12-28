@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ידע מקדים וסימונים · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -70,7 +71,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 0 =============================== -->
 <div class="chapnum">פרק 0 · ידע מקדים</div><h2 class="chapter" id="ch0">ידע מקדים: ביטים, ראשוניים וסימונים</h2>
 <p class="hook">הסימונים והמושגים המתמטיים שכל הקורס משתמש בהם. אפשר לחזור לכאן בכל פעם שסימן לא ברור.</p><p class="klead">מחשב שומר כל מידע כרצף של <strong>ביטים</strong>, ולכן הצפנה פועלת על מספרים. בקורס עובדים הרבה עם <strong>מספרים ראשוניים</strong>, ועם שאריות של חלוקה. כמה קשה לשבור צופן מודדים ב<strong>ביטים של ביטחון</strong>: <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> ביטים אומרים שהתוקף צריך בערך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span></span> ניסיונות.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> אין — מתחילים כאן.</div>
 <h3 id="bits"><span class="sec">0.1</span>ביטים, בתים ובסיס 2</h3>
 <p>מחשב שומר כל מידע — טקסט, תמונה, מפתח הצפנה — כרצף של <strong>ביטים</strong>. ביט הוא ספרה אחת שערכה 0 או 1. שמונה ביטים הם <strong>בית</strong> (<span class="term">byte</span>). מפתח של 128 ביט הוא בעצם רצף של 128 אפסים ואחדות, כלומר 16 בתים.</p>
@@ -94,12 +94,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">3 / 2</td><td class="num">1</td><td class="num">1</td></tr>
 <tr><td class="num">1 / 2</td><td class="num">0</td><td class="num">1</td></tr>
 </table></div>
-<p>מלמטה למעלה: <span class="ltr">11010₂</span> ✓. את ההמרה הזו תצטרך בכל חישוב של ריבוע וכפל (פרק 2) — שם עוברים על הביטים של המעריך.</p>
+<p>מלמטה למעלה: <span class="ltr">11010₂</span> ✓. את ההמרה הזו תצטרך בכל חישוב של <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span> (פרק 2) — שם עוברים על הביטים של המעריך.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>איך טקסט הופך למספר</span></div><div class="kbox-b">
 <p>כל תו מקבל מספר לפי טבלה מוסכמת (<span class="term">ASCII</span>). למשל האות <span class="ltr">H</span> היא 72, ובבינארי עם 8 ביטים:</p>
 <p class="mathline"><span class="ltr">72 = 64 + 8 = 01001000₂</span></p>
-<p>לכן "הצפנת טקסט" היא תמיד בפועל הצפנת מספרים או ביטים. ב־<bdi dir="ltr">RSA</bdi> ההודעה <bdi dir="ltr">M</bdi> היא מספר; ב־<bdi dir="ltr">XOR</bdi> ההודעה היא רצף ביטים.</p>
+<p>לכן "הצפנת טקסט" היא תמיד בפועל הצפנת מספרים או ביטים. ב־<bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> ההודעה <bdi dir="ltr">M</bdi> היא מספר; ב־<bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> ההודעה היא רצף ביטים.</p>
 </div></div>
 <h3 id="primes"><span class="sec">0.2</span>מספרים ראשוניים, מחלקים ומספרים זרים</h3>
 <div class="tbl-wrap"><table>
@@ -123,7 +123,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">a ≡ b (mod n)</td><td><bdi dir="ltr">a</bdi> שקול ל־<bdi dir="ltr">b</bdi> מודולו <bdi dir="ltr">n</bdi></td><td>ל־<bdi dir="ltr">a</bdi> ול־<bdi dir="ltr">b</bdi> יש אותה שארית בחלוקה ב־<bdi dir="ltr">n</bdi>.</td><td class="num">17 ≡ 2 (mod 5)</td></tr>
 <tr><td class="num">a | b</td><td><bdi dir="ltr">a</bdi> מחלק את <bdi dir="ltr">b</bdi></td><td><bdi dir="ltr">b</bdi> מתחלק ב־<bdi dir="ltr">a</bdi> בלי שארית.</td><td class="num">5 | 15</td></tr>
 <tr><td class="num">gcd(a, b)</td><td>המחלק המשותף המקסימלי</td><td>הגדול ביותר שמחלק את שניהם.</td><td class="num">gcd(28, 63) = 7</td></tr>
-<tr><td class="num">a⁻¹ mod n</td><td>ההופכי של <bdi dir="ltr">a</bdi> מודולו <bdi dir="ltr">n</bdi></td><td>המספר <bdi dir="ltr">x</bdi> שמקיים <span class="ltr">a · x ≡ 1 (mod n)</span>. קיים רק אם <bdi dir="ltr">a</bdi> ו־<bdi dir="ltr">n</bdi> זרים.</td><td class="num">7⁻¹ mod 160 = 23</td></tr>
+<tr><td class="num">a⁻¹ mod n</td><td><span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> של <bdi dir="ltr">a</bdi> מודולו <bdi dir="ltr">n</bdi></td><td>המספר <bdi dir="ltr">x</bdi> שמקיים <span class="ltr">a · x ≡ 1 (mod n)</span>. קיים רק אם <bdi dir="ltr">a</bdi> ו־<bdi dir="ltr">n</bdi> זרים.</td><td class="num">7⁻¹ mod 160 = 23</td></tr>
 <tr><td class="num">⊕</td><td>XOR</td><td>חיבור ביטים בלי נשא: 1 אם הביטים שונים, 0 אם שווים.</td><td class="num">1 ⊕ 1 = 0</td></tr>
 <tr><td class="num">⌊x⌋</td><td>ערך שלם תחתון (<bdi dir="ltr">floor</bdi>)</td><td>עיגול כלפי מטה.</td><td class="num">⌊160/7⌋ = 22</td></tr>
 <tr><td class="num">⌈x⌉</td><td>ערך שלם עליון (<bdi dir="ltr">ceiling</bdi>)</td><td>עיגול כלפי מעלה.</td><td class="num">⌈√96⌉ = 10</td></tr>
@@ -131,7 +131,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="num">Zp*</td><td><bdi dir="ltr">Z p</bdi> כוכבית</td><td>השאריות בלי 0: <span class="ltr">{1, …, p−1}</span>, עם פעולת כפל. ב־<bdi dir="ltr">p</bdi> ראשוני לכל איבר יש הופכי.</td><td class="num">Z7* = {1,…,6}</td></tr>
 <tr><td class="num">φ(n)</td><td>פי של <bdi dir="ltr">n</bdi> (פונקציית אוילר)</td><td>כמה מספרים בין 1 ל־<bdi dir="ltr">n</bdi> זרים ל־<bdi dir="ltr">n</bdi>.</td><td class="num">φ(10) = 4</td></tr>
 <tr><td class="num">ord(a)</td><td>הסדר של <bdi dir="ltr">a</bdi></td><td>החזקה החיובית הקטנה ביותר שבה <span class="ltr">aᵏ ≡ 1</span>.</td><td class="num">ord(3) = 5 in Z11*</td></tr>
-<tr><td class="num">E_K(P) , D_K(C)</td><td>הצפנה / פענוח עם מפתח <bdi dir="ltr">K</bdi></td><td>הפעלת צופן (למשל <bdi dir="ltr">AES</bdi>) — מתייחסים אליו כ"קופסה שחורה".</td><td class="num">C = E_K(P)</td></tr>
+<tr><td class="num">E_K(P) , D_K(C)</td><td>הצפנה / פענוח עם מפתח <bdi dir="ltr">K</bdi></td><td>הפעלת צופן (למשל <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi>) — מתייחסים אליו כ"קופסה שחורה".</td><td class="num">C = E_K(P)</td></tr>
 <tr><td class="num">∏</td><td>מכפלה</td><td>כמו Σ אבל כופלים במקום מחברים.</td><td class="num">∏ (1..3) i = 6</td></tr>
 <tr><td class="num">O(·)</td><td>סדר גודל</td><td>כמה צעדים אלגוריתם עושה, בקירוב, כשהקלט גדל.</td><td class="num">O(log n)</td></tr>
 </table></div>
@@ -141,7 +141,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><th>מספר פעולות</th><th>במחשב שעושה טריליון (<span class="ltr">10^12</span>) פעולות בשנייה</th><th>המשמעות</th></tr>
 <tr><td class="num">2^40</td><td>בערך שנייה</td><td>טריוויאלי</td></tr>
 <tr><td class="num">2^64</td><td>בערך 213 ימים</td><td>אפשרי לגוף עם תקציב</td></tr>
-<tr><td class="num">2^88</td><td>בערך 10 מיליון שנים</td><td>לא מעשי (מרחב המפתחות של צופן החלפה, פרק 1)</td></tr>
+<tr><td class="num">2^88</td><td>בערך 10 מיליון שנים</td><td>לא מעשי (<span class="gt" data-tip="כל המפתחות האפשריים של הצופן." tabindex="0">מרחב המפתחות</span> של צופן החלפה, פרק 1)</td></tr>
 <tr><td class="num">2^128</td><td>הרבה יותר מגיל היקום</td><td>הסטנדרט היום</td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>גודל של מספר בביטים</span></div><div class="kbox-b">
@@ -165,5 +165,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

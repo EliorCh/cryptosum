@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>טרנזקציות, בדיקות של צומת, ועץ מרקל · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -72,19 +73,18 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 8 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 8ב · ביטקוין · חלק 2 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-29.11 וב-6.12</p></div><h2 class="chapter" id="ch8-tx">טרנזקציות, בדיקות של צומת ועץ מרקל</h2>
-<p class="hook">איך נראית העברה בביטקוין, מי בודק אותה, ואיך מוכיחים שהיא נמצאת בבלוק.</p><p class="klead"><strong>טרנזקציה</strong> לוקחת פלטים של טרנזקציות קודמות ויוצרת פלטים חדשים. רק פלט שעוד לא הוצא, <strong><bdi dir="ltr">UTXO</bdi></strong>, מותר להוציא. טרנזקציה חדשה מחכה ב-<strong><bdi dir="ltr">mempool</bdi></strong> עד שתיכנס לבלוק. <strong>עץ מרקל</strong> מסכם את כל הטרנזקציות של הבלוק ל-<bdi dir="ltr">Hash</bdi> אחד.</p>
-
+<p class="hook">איך נראית העברה בביטקוין, מי בודק אותה, ואיך מוכיחים שהיא נמצאת בבלוק.</p><p class="klead"><strong>טרנזקציה</strong> לוקחת פלטים של טרנזקציות קודמות ויוצרת פלטים חדשים. רק פלט שעוד לא הוצא, <strong><bdi dir="ltr"><span class="gt" data-tip="פלט של טרנזקציה שעוד לא הוצא. רק אותו אפשר להוציא." tabindex="0">UTXO</span></bdi></strong>, מותר להוציא. טרנזקציה חדשה מחכה ב-<strong><bdi dir="ltr"><span class="gt" data-tip="טרנזקציות שהצומת קיבל ועוד לא נכנסו לבלוק." tabindex="0">mempool</span></bdi></strong> עד שתיכנס לבלוק. <strong><span class="gt" data-tip="עץ של Hash-ים. השורש שלו מייצג את כל הטרנזקציות שבבלוק." tabindex="0">עץ מרקל</span></strong> מסכם את כל הטרנזקציות של הבלוק ל-<bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> אחד.</p>
 <h3 id="btc-tx"><span class="sec">8.4</span>טרנזקציה: קלט, פלט, עודף ועמלה</h3>
 <p>טרנזקציה מורכבת משני חלקים:</p>
 <div class="tbl-wrap"><table>
 <tr><th>חלק</th><th>מה יש בו</th></tr>
-<tr><td><strong>קלט (<bdi dir="ltr">Input</bdi>)</strong></td><td>מאיפה הכסף בא: מזהה הטרנזקציה הקודמת (<span class="ltr">prev TxID</span>), אינדקס הפלט שלה, <strong>המפתח הציבורי</strong> של השולח, וחתימה.</td></tr>
+<tr><td><strong>קלט (<bdi dir="ltr">Input</bdi>)</strong></td><td>מאיפה הכסף בא: מזהה הטרנזקציה הקודמת (<span class="ltr">prev TxID</span>), אינדקס הפלט שלה, <strong><span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span></strong> של השולח, וחתימה.</td></tr>
 <tr><td><strong>פלט (<bdi dir="ltr">Output</bdi>)</strong></td><td>לאן הכסף הולך: סכום וכתובת יעד.</td></tr>
 </table></div>
 <div class="tbl-wrap"><table>
 <tr><th>חלק</th><th>איפה</th><th>תפקיד</th></tr>
 <tr><td><strong>scriptPubKey</strong> — "המנעול"</td><td>בפלט</td><td>התנאי להוצאה: "רק בעל המפתח הציבורי שה־<bdi dir="ltr">Hash</bdi> שלו הוא הכתובת הזו יכול להוציא".</td></tr>
-<tr><td><strong>scriptSig</strong> — "המפתח"</td><td>בקלט של הטרנזקציה הבאה</td><td>מה שעונה על התנאי: המפתח הציבורי וחתימה במפתח הפרטי.</td></tr>
+<tr><td><strong>scriptSig</strong> — "המפתח"</td><td>בקלט של הטרנזקציה הבאה</td><td>מה שעונה על התנאי: המפתח הציבורי וחתימה <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">במפתח הפרטי</span>.</td></tr>
 </table></div>
 <p>שני החלקים כתובים ב־<span class="term">Script</span>, שפת תכנות פשוטה מבוססת מחסנית. כל צומת מריץ את שניהם יחד ובודק שהקלט תקין. השפה מוגבלת בכוונה (לא <bdi dir="ltr">Turing-complete</bdi>) — בשביל בטיחות וצפיות. ומאיזו חתימה? <bdi dir="ltr">ECDSA</bdi>, ומאז שדרוג <bdi dir="ltr">Taproot</bdi> (2021) גם חתימות <span class="term">Schnorr</span>.</p>
 <p>אין "יתרה" בביטקוין. יש פלטים של טרנזקציות קודמות שעוד לא הוצאו, וכל קלט מצביע על פלט כזה. אם לטרנזקציה הקודמת היו כמה פלטים, האינדקס אומר איזה מהם שלך.</p>
@@ -139,7 +139,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox formula"><div class="kbox-h"><span>שלוש הבדיקות</span></div><div class="kbox-b">
 <ol>
 <li><strong>המפתח מתאים לכתובת:</strong> ה־<bdi dir="ltr">Hash</bdi> הכפול של המפתח הציבורי שבקלט שווה לכתובת שבפלט הקודם.</li>
-<li><strong>החתימה תקינה:</strong> אימות <bdi dir="ltr">ECDSA</bdi> עם המפתח הציבורי הזה — כמו אימות חתימת <bdi dir="ltr">RSA</bdi> בפרק 6.</li>
+<li><strong>החתימה תקינה:</strong> אימות <bdi dir="ltr">ECDSA</bdi> עם המפתח הציבורי הזה — כמו אימות חתימת <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> בפרק 6.</li>
 <li><strong>אין יצירת כסף:</strong> סכום הפלטים לא גדול מסכום הקלטים.</li>
 </ol>
 <p>ובנוסף: הפלט שהקלט מצביע עליו עדיין לא הוצא (בדיקה מול ה־<bdi dir="ltr">UTXO</bdi>).</p>
@@ -232,5 +232,6 @@ tx8</textarea></label><label>להוכיח את טרנזקציה מספר <input 
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

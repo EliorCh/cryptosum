@@ -70,7 +70,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 3 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 3ב · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 3 · תרגיל בית 1</p></div><h2 class="chapter" id="ch3-dh"><bdi dir="ltr">Diffie-Hellman</bdi>: יצירת מפתח משותף</h2>
-<p class="hook">שני אנשים מחליפים מספרים בגלוי, ובסוף רק הם יודעים את המפתח.</p><p class="klead">ב-<strong><bdi dir="ltr">Diffie-Hellman</bdi></strong> כל צד בוחר סוד, ושולח את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> בחזקת הסוד שלו. כל אחד מעלה את מה שקיבל בחזקת הסוד שלו, ושניהם מגיעים לאותו מפתח. <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> צריך להיות <strong>יוצר</strong>: איבר שהחזקות שלו נותנות את כל החבורה, כדי שיהיו הרבה ערכים אפשריים. חבורה שיש בה יוצר נקראת <strong>חבורה ציקלית</strong>.</p>
+<p class="hook">שני אנשים מחליפים מספרים בגלוי, ובסוף רק הם יודעים את המפתח.</p><p class="klead">ב-<strong><bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi></strong> כל צד בוחר סוד, ושולח את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> בחזקת הסוד שלו. כל אחד מעלה את מה שקיבל בחזקת הסוד שלו, ושניהם מגיעים לאותו מפתח. <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> צריך להיות <strong>יוצר</strong>: איבר שהחזקות שלו נותנות את כל <span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">החבורה</span>, כדי שיהיו הרבה ערכים אפשריים. חבורה שיש בה יוצר נקראת <strong><span class="gt" data-tip="חבורה שיש בה איבר אחד שהחזקות שלו נותנות את כל האיברים." tabindex="0">חבורה ציקלית</span></strong>.</p>
 <h3 id="cyclic"><span class="sec">3.5</span>חבורות ציקליות ויוצרים (איברים פרימיטיביים)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרה 8.2.6</span></div><div class="kbox-b">
 <p>חבורה <bdi dir="ltr">G</bdi> שיש בה איבר α שהסדר שלו שווה לגודל החבורה <span class="ltr">ord(α) = |G|</span> נקראת <strong>ציקלית</strong>, ו־α נקרא <strong>יוצר</strong> (או איבר פרימיטיבי, <span class="term">generator / primitive root</span>): החזקות שלו מייצרות את כל איברי החבורה.</p>
@@ -111,7 +111,7 @@ $$g^{(p-1)/q} \not\equiv 1 \pmod p$$
 <div id="gr-out"></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>הופכיים, חזקות ביד ויוצרים</span></div><div class="kbox-b">
 <ul>
-<li><strong>דוגמאות להופכי:</strong> ב-<span class="ltr" style="white-space:nowrap">Z9*</span> ההופכי של 2 הוא 5, כי <span class="ltr" style="white-space:nowrap">2 · 5 = 10 ≡ 1</span>. ב-<span class="ltr" style="white-space:nowrap">Z11*</span> ההופכי של 4 הוא 3, כי <span class="ltr" style="white-space:nowrap">4 · 3 = 12 ≡ 1</span>.</li>
+<li><strong>דוגמאות להופכי:</strong> ב-<span class="ltr" style="white-space:nowrap">Z9*</span> <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> של 2 הוא 5, כי <span class="ltr" style="white-space:nowrap">2 · 5 = 10 ≡ 1</span>. ב-<span class="ltr" style="white-space:nowrap">Z11*</span> ההופכי של 4 הוא 3, כי <span class="ltr" style="white-space:nowrap">4 · 3 = 12 ≡ 1</span>.</li>
 <li><strong>איך מחשבים חזקות ביד מהר:</strong> לא מחשבים את <span class="ltr">3⁵</span> מאפס. כופלים את התוצאה הקודמת ב־3 ומצמצמים: <span class="ltr">3⁴ ≡ 4</span>, אז <span class="ltr">3⁵ ≡ 4 · 3 = 12 ≡ 1</span>.</li>
 <li><strong>אין חוק שמסגיר מי יוצר:</strong> ב־<span class="ltr">Z11*</span> היוצרים הם 2, 6, 7, 8. המספר 3 ראשוני ולא יוצר, 6 ו־8 פריקים ויוצרים. אין קשר לראשוניות — בודקים (למשל במבחן מ־3.5).</li>
 <li><strong>זהירות עם המילה "אחד":</strong> בחבורה כללית "1" הוא איבר היחידה של הפעולה, ולא בהכרח המספר 1. בחבורה כפלית מודולו <bdi dir="ltr">p</bdi> זה 1, ובחבורה חיבורית זה 0.</li>
@@ -130,7 +130,7 @@ $$g^{(p-1)/q} \not\equiv 1 \pmod p$$
 $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>מה איב רואה, ולמה זה לא מספיק לה</span></div><div class="kbox-b">
-<p>איב מכירה את <bdi dir="ltr">p</bdi>, את <bdi dir="ltr">g</bdi>, את <bdi dir="ltr">A</bdi> ואת <bdi dir="ltr">B</bdi>. כדי לחשב את <bdi dir="ltr">K</bdi> היא צריכה את <bdi dir="ltr">a</bdi> או את <bdi dir="ltr">b</bdi>. אבל <bdi dir="ltr">a</bdi> "מוחבא" בתוך <span class="ltr">A = gᵃ mod p</span>, ולחלץ אותו פירושו לפתור את בעיית הלוג הדיסקרטי (3.7) — הבעיה הקשה שעליה נשען הפרוטוקול. שימו לב גם שאי אפשר פשוט לכפול: <span class="ltr">A · B = g^(a+b)</span>, לא <span class="ltr">g^(ab)</span>.</p>
+<p>איב מכירה את <bdi dir="ltr">p</bdi>, את <bdi dir="ltr">g</bdi>, את <bdi dir="ltr">A</bdi> ואת <bdi dir="ltr">B</bdi>. כדי לחשב את <bdi dir="ltr">K</bdi> היא צריכה את <bdi dir="ltr">a</bdi> או את <bdi dir="ltr">b</bdi>. אבל <bdi dir="ltr">a</bdi> "מוחבא" בתוך <span class="ltr">A = gᵃ mod p</span>, ולחלץ אותו פירושו לפתור את בעיית <span class="gt" data-tip="למצוא את המעריך x כשידועים g, p והתוצאה של g בחזקת x מודולו p. קשה למספרים גדולים." tabindex="0">הלוג הדיסקרטי</span> (3.7) — הבעיה הקשה שעליה נשען הפרוטוקול. שימו לב גם שאי אפשר פשוט לכפול: <span class="ltr">A · B = g^(a+b)</span>, לא <span class="ltr">g^(ab)</span>.</p>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>מלכודות בביצוע ידני</span></div><div class="kbox-b">
 <ul>
@@ -181,7 +181,7 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 <div class="lab"><h5>מעבדה: <bdi dir="ltr">Diffie-Hellman</bdi> צעד אחר צעד</h5>
 <div class="row"><label>p <input id="dh-p" value="37"/></label><label>g <input id="dh-g" value="2"/></label><label><bdi dir="ltr">a</bdi> (סוד של אליס) <input id="dh-a" value="7"/></label><label><bdi dir="ltr">b</bdi> (סוד של בוב) <input id="dh-b" value="11"/></label><button onclick="dhRun()">הרץ פרוטוקול</button></div>
 <div id="dh-out"></div>
-<p style="font-size:14px;color:var(--muted);margin:8px 0 0">המעבדה מראה את כל חישובי ריבוע וכפל, כך שאפשר להשוות שורה מול שורה לחישוב שלך.</p>
+<p style="font-size:14px;color:var(--muted);margin:8px 0 0">המעבדה מראה את כל חישובי <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span>, כך שאפשר להשוות שורה מול שורה לחישוב שלך.</p>
 </div>
 <div class="keypoint">➡️ הפרק ממשיך בחלק 3ב: <a href="ch3-2.html">בעיית הלוג הדיסקרטי והתקפות עליה</a>.</div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
@@ -194,5 +194,6 @@ $$B^a = (g^b)^a = g^{ab} = (g^a)^b = A^b \pmod p$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

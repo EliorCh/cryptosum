@@ -71,13 +71,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"dlp-compare": "ch3-mitm", "mitm": "ch3-mitm", "ar5": "ch3-mitm", "ar6": "ch3-mitm", "ch3-sum": "ch3-mitm"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 3ג · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-2">לוג דיסקרטי, והתקפת <bdi dir="ltr">Baby-Step Giant-Step</bdi></h2>
-<p class="hook">קל להעלות בחזקה מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, וקשה מאוד לחזור אחורה. כמה קשה בדיוק?</p><p class="klead"><strong>בעיית הלוג הדיסקרטי</strong> (<bdi dir="ltr">DLP</bdi>) היא למצוא את המעריך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> כשיודעים את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span>, את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> ואת התוצאה. <bdi dir="ltr">Diffie-Hellman</bdi> בטוח רק כי היא קשה. <strong><bdi dir="ltr">Baby-Step Giant-Step</bdi></strong> פותר אותה בשורש ממספר הניסיונות של כוח גס, במחיר של טבלה גדולה בזיכרון.</p>
+<p class="hook">קל להעלות בחזקה מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, וקשה מאוד לחזור אחורה. כמה קשה בדיוק?</p><p class="klead"><strong>בעיית <span class="gt" data-tip="למצוא את המעריך x כשידועים g, p והתוצאה של g בחזקת x מודולו p. קשה למספרים גדולים." tabindex="0">הלוג הדיסקרטי</span></strong> (<bdi dir="ltr"><span class="gt" data-tip="בעיית הלוג הדיסקרטי: למצוא את המעריך x לפי g, p והתוצאה של g בחזקת x מודולו p." tabindex="0">DLP</span></bdi>) היא למצוא את המעריך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> כשיודעים את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span>, את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> ואת התוצאה. <bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> בטוח רק כי היא קשה. <strong><bdi dir="ltr">Baby-Step Giant-Step</bdi></strong> פותר אותה בשורש ממספר הניסיונות של כוח גס, במחיר של טבלה גדולה בזיכרון.</p>
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch3.html">3א</a>).</div>
 <h3 id="dlp"><span class="sec">3.7</span>בעיית הלוג הדיסקרטי (<bdi dir="ltr">DLP</bdi>)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הבעיה</span></div><div class="kbox-b">
 <p>בהינתן <span class="ltr">g, y, p</span>, מצא <bdi dir="ltr">x</bdi> כך ש:</p>
 $$g^x \equiv y \pmod p$$
-<p>ובחבורה ציקלית כללית <span class="ltr">G = ⟨α⟩</span> (הבעיה המוכללת, <span class="term">GDLP</span>): בהינתן <span class="ltr">β ∈ G</span>, מצא <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">α^x = β</span>.</p>
+<p><span class="gt" data-tip="חבורה שיש בה איבר אחד שהחזקות שלו נותנות את כל האיברים." tabindex="0">ובחבורה ציקלית</span> כללית <span class="ltr">G = ⟨α⟩</span> (הבעיה המוכללת, <span class="term">GDLP</span>): בהינתן <span class="ltr">β ∈ G</span>, מצא <bdi dir="ltr">x</bdi> כך ש־<span class="ltr">α^x = β</span>.</p>
 </div></div>
 <div class="tbl-wrap"><table>
 <tr><th>⚡ הכיוון הקל</th><th>🛑 הכיוון הקשה</th></tr>
@@ -111,20 +111,20 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <ol>
 <li><span class="ltr">m ← ⌈√n⌉</span>.</li>
 <li>לכל <span class="ltr">j = 0 … m−1</span>: מחשבים <span class="ltr">g^j</span> ושומרים <span class="ltr">(g^j, j)</span> בטבלה <bdi dir="ltr">T</bdi>.</li>
-<li>מחשבים <span class="ltr">γ = g^m</span>, ואת ההופכי <span class="ltr">γ⁻¹</span>.</li>
+<li>מחשבים <span class="ltr">γ = g^m</span>, ואת <span class="gt" data-tip="המספר שכפל שלו ב-a נותן 1 מודולו m. קיים רק אם a ו-m זרים." tabindex="0">ההופכי</span> <span class="ltr">γ⁻¹</span>.</li>
 <li>לכל <span class="ltr">i = 0 … m−1</span>: מחשבים <span class="ltr">β · γ^(−i)</span> (כל פעם כופלים ב־<span class="ltr">γ⁻¹</span>).</li>
 <li>אם הערך נמצא ב־<bdi dir="ltr">T</bdi> כ־<span class="ltr">(g^j, j)</span>: מחזירים <span class="ltr">x = i·m + j</span>.</li>
 <li>אם אין התאמה: אין פתרון (או ש־<bdi dir="ltr">n</bdi> שגוי).</li>
 </ol>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span><bdi dir="ltr">BSGS</bdi> על <span class="ltr">5^x ≡ 56 (mod 97)</span></span></div><div class="kbox-b">
-<p>גודל החבורה <span class="ltr">n = 96</span>, ולכן <span class="ltr">m = ⌈√96⌉ = 10</span>.</p>
+<p>גודל <span class="gt" data-tip="קבוצה עם פעולה שיש בה סגירות, אסוציאטיביות, איבר נייטרלי והופכי לכל איבר." tabindex="0">החבורה</span> <span class="ltr">n = 96</span>, ולכן <span class="ltr">m = ⌈√96⌉ = 10</span>.</p>
 <p><strong>צעדי תינוק</strong> — <span class="ltr">5^j mod 97</span>:</p>
 <div class="tbl-wrap"><table>
 <tr><th class="num">j</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td></tr>
 <tr><th class="num">5ʲ</th><td class="num">1</td><td class="num">5</td><td class="num">25</td><td class="num">28</td><td class="num">43</td><td class="num">21</td><td class="num">8</td><td class="num" style="background:#fff3cf;font-weight:700">40</td><td class="num">6</td><td class="num">30</td></tr>
 </table></div>
-<p><strong>צעד הענק:</strong> <span class="ltr">γ = 5^10 ≡ 53</span>, וההופכי <span class="ltr">γ⁻¹ = 11</span> (כי <span class="ltr">53·11 = 583 = 6·97 + 1</span>). את ההופכי אפשר למצוא באוקלידס המורחב (2.5), או לפי פרמה: מודולו ראשוני מתקיים <span class="ltr">γ⁻¹ = γ^(p−2) mod p</span>, כי <span class="ltr">γ · γ^(p−2) = γ^(p−1) ≡ 1</span>.</p>
+<p><strong>צעד הענק:</strong> <span class="ltr">γ = 5^10 ≡ 53</span>, וההופכי <span class="ltr">γ⁻¹ = 11</span> (כי <span class="ltr">53·11 = 583 = 6·97 + 1</span>). את ההופכי אפשר למצוא <span class="gt" data-tip="אלגוריתם שמוצא את ה-gcd וגם את ההופכי המודולרי." tabindex="0">באוקלידס המורחב</span> (2.5), או לפי פרמה: מודולו ראשוני מתקיים <span class="ltr">γ⁻¹ = γ^(p−2) mod p</span>, כי <span class="ltr">γ · γ^(p−2) = γ^(p−1) ≡ 1</span>.</p>
 <p>בכל צעד ענק כופלים ב־<span class="ltr">γ⁻¹</span>, כלומר "מורידים <bdi dir="ltr">m</bdi> מהמעריך". מחפשים מתי נוחתים על ערך שכבר נמצא בטבלת התינוק.</p>
 <div class="tbl-wrap"><table>
 <tr><th class="num">i</th><th>β · γ⁻ⁱ</th><th>בטבלה?</th></tr>
@@ -164,7 +164,7 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 <div class="st"><div class="st-l">הערה טכנית</div>
 <p>ב־<bdi dir="ltr">BSGS</bdi> בוחרים <span class="ltr">m = ⌈√n⌉</span> כאשר <bdi dir="ltr">n</bdi> הוא <strong>גודל החבורה</strong> (או הסדר של <bdi dir="ltr">g</bdi>) — כאן 22 או 11, לא 23. מכיוון ש־<span class="ltr">m² = 25 ≥ 22</span>, הבחירה <span class="ltr">m = 5</span> עדיין מכסה את כל האפשרויות, כך שהחישוב תקין.</p></div>
 <div class="fin">שתי התשובות נכונות, כי <bdi dir="ltr">x ≡ 5 (mod 11)</bdi>. הקטנה ביותר היא 5.</div></div></details>
-<p><strong>מה צריך לזכור?</strong> את הרעיון, ולא את החישוב: מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה, ומשווים אליה את הצד השני. אותו רעיון חוזר ב-<bdi dir="ltr">Meet-in-the-Middle</bdi> על <a href="ch4-3des.html#double-des"><bdi dir="ltr">2-DES</bdi></a>.</p>
+<p><strong>מה צריך לזכור?</strong> את הרעיון, ולא את החישוב: מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה, ומשווים אליה את הצד השני. אותו רעיון חוזר ב-<bdi dir="ltr"><span class="gt" data-tip="התקפה על הצפנה כפולה: מצפינים מצד אחד, מפענחים מהצד השני ומחפשים התאמה באמצע." tabindex="0">Meet-in-the-Middle</span></bdi> על <a href="ch4-3des.html#double-des"><bdi dir="ltr">2-DES</bdi></a>.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">DLP</bdi> קשה, ולכן <bdi dir="ltr">Diffie-Hellman</bdi> בטוח כל עוד <bdi dir="ltr">p</bdi> גדול מספיק.</li>
@@ -175,5 +175,6 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

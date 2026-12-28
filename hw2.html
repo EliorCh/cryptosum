@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>תרגיל בית 2 — הצפנה עם ספריות · קריפטוגרפיה שימושית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -49,8 +50,8 @@
 <main id="top">
 <!-- =============================== HOMEWORK 2 =============================== -->
 <div class="chaprow"><div class="chapnum">תרגיל בית 2</div><p class="src">הועלה ב-23.11</p></div><h2 class="chapter" id="hw2">תרגיל בית 2: הצפנה עם ספריות</h2>
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr">ECB</bdi> ו־<bdi dir="ltr">IV</bdi> (<a href="ch1-modes.html#ecb">1.11–1.12</a>), הצפנת <bdi dir="ltr">RSA</bdi> (<a href="ch2-2.html#rsa-enc">2.9</a>), <bdi dir="ltr">AES</bdi> (פרק 5).</div>
-<p class="hook">מצפינים עם ספרייה מוכנה, ומבינים למה היא מבקשת פרמטרים נוספים.</p><p class="klead">בתרגיל לא מממשים את <bdi dir="ltr">AES</bdi> ואת <bdi dir="ltr">RSA</bdi>, אלא משתמשים בספריות קיימות: יוצרים מפתחות, מצפינים ומפענחים. הספרייה מבקשת <strong><bdi dir="ltr">IV</bdi></strong> ו<strong>ריפוד</strong>, כדי שאותה הודעה לא תיתן פעמיים אותו פלט.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> <bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק מוצפן בנפרד. בלוקים זהים נותנים תוצאה זהה, ולכן הוא חלש." tabindex="0">ECB</span></bdi> ו־<bdi dir="ltr"><span class="gt" data-tip="וקטור אתחול: ערך שמתחיל את ההצפנה, כדי שאותה הודעה תוצפן אחרת בכל פעם." tabindex="0">IV</span></bdi> (<a href="ch1-modes.html#ecb">1.11–1.12</a>), הצפנת <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> (<a href="ch2-2.html#rsa-enc">2.9</a>), <bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi> (פרק 5).</div>
+<p class="hook">מצפינים עם ספרייה מוכנה, ומבינים למה היא מבקשת פרמטרים נוספים.</p><p class="klead">בתרגיל לא מממשים את <bdi dir="ltr">AES</bdi> ואת <bdi dir="ltr">RSA</bdi>, אלא משתמשים בספריות קיימות: יוצרים מפתחות, מצפינים ומפענחים. הספרייה מבקשת <strong><bdi dir="ltr">IV</bdi></strong> ו<strong><span class="gt" data-tip="תוספת במבנה קבוע להודעה, לפני ההצפנה או החתימה." tabindex="0">ריפוד</span></strong>, כדי שאותה הודעה לא תיתן פעמיים אותו פלט.</p>
 <div class="kbox warn"><div class="kbox-h"><span>נוסח התרגיל</span></div><div class="kbox-b">
 <p>העמוד לא כולל את נוסח השאלות. הוא מכסה את החומר שמאחורי התרגיל, רשימת בדיקה ומלכודות.</p>
 </div></div>
@@ -60,14 +61,13 @@
 <li><strong>לא מממשים</strong> את האלגוריתמים. משתמשים בספריות קיימות של <bdi dir="ltr">AES</bdi> ושל <bdi dir="ltr">RSA</bdi>: יצירת מפתחות, הצפנה ופענוח. מדובר בכמה שורות קוד.</li>
 <li>אם התרגיל לוקח יותר משעה, כנראה משהו לא הובן נכון. עדיף לעצור ולבדוק.</li>
 <li>הקשר לחומר: הספריות מבקשות <bdi dir="ltr">IV</bdi> ופרמטרים נוספים, כי <bdi dir="ltr">RSA</bdi> "של ספר לימוד" ו־<bdi dir="ltr">AES</bdi> "חשוף" לא מגינים מפני התקפות סטנדרטיות. לדוגמה, הצפנה של שתי הודעות זהות צריכה לתת שתי תוצאות שונות.</li>
-
 </ul>
 </div></div>
 <h3 id="hw2-theory"><span class="sec">2</span>למה הספרייה מבקשת <bdi dir="ltr">IV</bdi> וריפוד — החומר שמאחורי התרגיל</h3>
 <p>שני הרעיונות שהתרגיל בודק כבר הופיעו באתר:</p>
 <div class="tbl-wrap"><table>
 <tr><th>מה תראו בספרייה</th><th>למה זה שם</th><th>איפה באתר</th></tr>
-<tr><td><strong><bdi dir="ltr">AES</bdi> עם מצב הפעלה ו־<bdi dir="ltr">IV</bdi></strong> (למשל <bdi dir="ltr">CBC, CTR</bdi> או <bdi dir="ltr">GCM</bdi>)</td><td>במצב <bdi dir="ltr">ECB</bdi> אותו בלוק גלוי נותן תמיד אותו בלוק מוצפן, ולכן רואים דפוסים (תמונת הפינגווין). <bdi dir="ltr">IV</bdi> אקראי בכל הצפנה גורם לכך ששתי הצפנות של אותה הודעה ייראו שונות.</td><td><a href="ch1-modes.html#ecb">1.11–1.12</a></td></tr>
+<tr><td><strong><bdi dir="ltr">AES</bdi> עם מצב הפעלה ו־<bdi dir="ltr">IV</bdi></strong> (למשל <bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק עובר XOR עם הבלוק המוצפן הקודם לפני ההצפנה." tabindex="0">CBC</span>, <span class="gt" data-tip="מצב הפעלה שמצפין מונה, ומשתמש בתוצאה כרצף מפתח ל-XOR." tabindex="0">CTR</span></bdi> או <bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שמצפין וגם מוודא שההודעה לא שונתה." tabindex="0">GCM</span></bdi>)</td><td>במצב <bdi dir="ltr">ECB</bdi> אותו בלוק גלוי נותן תמיד אותו בלוק מוצפן, ולכן רואים דפוסים (תמונת הפינגווין). <bdi dir="ltr">IV</bdi> אקראי בכל הצפנה גורם לכך ששתי הצפנות של אותה הודעה ייראו שונות.</td><td><a href="ch1-modes.html#ecb">1.11–1.12</a></td></tr>
 <tr><td><strong><bdi dir="ltr">RSA</bdi> עם ריפוד</strong> (OAEP)</td><td><bdi dir="ltr">RSA</bdi> "של ספר לימוד" הוא דטרמיניסטי: אותה הודעה תמיד נותנת אותו <bdi dir="ltr">C</bdi>, ולכן תוקף יכול לנחש הודעה ולבדוק. הריפוד מכניס אקראיות.</td><td><a href="ch2-2.html#rsa-enc">2.9</a></td></tr>
 <tr><td><strong>גודל המפתח</strong></td><td><bdi dir="ltr">AES</bdi> עם 128 או 256 ביט. <bdi dir="ltr">RSA</bdi> עם לפחות 2048 ביט.</td><td><a href="ch0.html#security-bits">0.4</a>, <a href="ch5.html#ch5">פרק 5</a></td></tr>
 </table></div>
@@ -99,5 +99,6 @@
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

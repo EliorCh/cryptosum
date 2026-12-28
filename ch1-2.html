@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>מודלי התקפה, אקראיות, וצופן זרם מול צופן בלוקים · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -72,17 +73,16 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"ecb": "ch1-modes", "ar2": "ch1-modes", "modes": "ch1-modes", "ar3": "ch1-modes", "ch1-sum": "ch1-modes", "security-basics": "ch1-modes"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 1ג · צפנים קלאסיים · חלק 3 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1-2">מודלי התקפה, אקראיות, וצופן זרם לעומת צופן בלוקים</h2>
-<p class="hook">צופן בטוח מול מה? תלוי מה התוקף יודע ומה הוא יכול לעשות.</p><p class="klead"><strong>מודל התקפה</strong> מתאר מה יש לתוקף: רק טקסט מוצפן, או גם אפשרות להצפין ולפענח הודעות שהוא בוחר. צופן מודרני צריך לעמוד במודל החזק ביותר. בנוסף, המפתח חייב להיות <strong>אקראי</strong> באמת. צפנים סימטריים מתחלקים ל<strong>צופן זרם</strong> ול<strong>צופן בלוקים</strong>.</p>
-
+<p class="hook">צופן בטוח מול מה? תלוי מה התוקף יודע ומה הוא יכול לעשות.</p><p class="klead"><strong>מודל התקפה</strong> מתאר מה יש לתוקף: רק <span class="gt" data-tip="מה שמתקבל אחרי ההצפנה ועובר בערוץ." tabindex="0">טקסט מוצפן</span>, או גם אפשרות להצפין ולפענח הודעות שהוא בוחר. צופן מודרני צריך לעמוד במודל החזק ביותר. בנוסף, המפתח חייב להיות <strong>אקראי</strong> באמת. צפנים סימטריים מתחלקים ל<strong><span class="gt" data-tip="מצפין ביט או בית אחד בכל פעם, בדרך כלל ב-XOR עם רצף מפתח." tabindex="0">צופן זרם</span></strong> ול<strong><span class="gt" data-tip="מצפין בכל פעם בלוק בגודל קבוע, למשל 128 ביט." tabindex="0">צופן בלוקים</span></strong>.</p>
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch1.html">1א</a>).</div>
 <h3 id="attacks"><span class="sec">1.8</span>סוגי התקפות קריפטואנליטיות</h3>
 <p>כשאומרים ש"צופן בטוח", חייבים לשאול: בטוח <strong>מול מה</strong>? מודל התקפה מתאר מה התוקף יודע ומה הוא מסוגל לעשות. ככל שהמודל נותן לתוקף יותר, הצופן שעומד בו חזק יותר. הסדר בטבלה הוא מהחלש לחזק — צופן מודרני צריך לעמוד גם במודל החזק ביותר.</p>
 <div class="tbl-wrap"><table>
 <tr><th>מודל</th><th>מה יש לתוקף</th><th>מטרה</th><th>דוגמה</th></tr>
-<tr><td>🔒 <span class="term">Ciphertext-Only</span></td><td>רק טקסט מוצפן.</td><td>לשחזר טקסט גלוי או מפתח.</td><td>ניתוח תדירויות על צופן החלפה.</td></tr>
+<tr><td>🔒 <span class="term">Ciphertext-Only</span></td><td>רק טקסט מוצפן.</td><td>לשחזר <span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">טקסט גלוי</span> או מפתח.</td><td><span class="gt" data-tip="שבירת צופן לפי האותיות הנפוצות בשפה: האות הנפוצה במוצפן כנראה מחליפה אות נפוצה." tabindex="0">ניתוח תדירויות</span> על צופן החלפה.</td></tr>
 <tr><td>📋 <span class="term">Known Plaintext</span></td><td>כמה זוגות של טקסט גלוי והמוצפן שלו.</td><td>לגזור את המפתח.</td><td>כותרת קבועה שידוע שמופיעה בכל הודעה.</td></tr>
-<tr><td>✏️ <span class="term">Chosen Plaintext</span></td><td>יכול להצפין הודעות לבחירתו.</td><td>לשחזר מפתח או לזייף טקסטים מוצפנים.</td><td>ב־<bdi dir="ltr">RSA</bdi> זה תמיד אפשרי — המפתח הציבורי גלוי.</td></tr>
-<tr><td>⚡ <span class="term">Chosen Ciphertext</span></td><td>יכול לפענח טקסטים מוצפנים לבחירתו (חוץ מזה שהוא רוצה לפענח).</td><td>לשחזר טקסט גלוי או מפתח.</td><td>שרת שמחזיר "שגיאת ריפוד" כשמשהו לא תקין בפענוח — התוקף שולח לו טקסטים מוצפנים מעוותים ולומד מהתגובות (<span class="term">padding oracle</span>). המודל החזק ביותר.</td></tr>
+<tr><td>✏️ <span class="term">Chosen Plaintext</span></td><td>יכול להצפין הודעות לבחירתו.</td><td>לשחזר מפתח או לזייף טקסטים מוצפנים.</td><td>ב־<bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi> זה תמיד אפשרי — <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">המפתח הציבורי</span> גלוי.</td></tr>
+<tr><td>⚡ <span class="term">Chosen Ciphertext</span></td><td>יכול לפענח טקסטים מוצפנים לבחירתו (חוץ מזה שהוא רוצה לפענח).</td><td>לשחזר טקסט גלוי או מפתח.</td><td>שרת שמחזיר "שגיאת <span class="gt" data-tip="תוספת במבנה קבוע להודעה, לפני ההצפנה או החתימה." tabindex="0">ריפוד</span>" כשמשהו לא תקין בפענוח — התוקף שולח לו טקסטים מוצפנים מעוותים ולומד מהתגובות (<span class="term">padding oracle</span>). המודל החזק ביותר.</td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>מתי צופן נחשב "שבור", ומאיפה התוקף משיג טקסט גלוי</span></div><div class="kbox-b">
 <ul>
@@ -101,9 +101,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong><span class="term">Meet-in-the-Middle</span>:</strong> כשמצפינים פעמיים עם שני מפתחות, התוקף מצפין קדימה מצד אחד ומפענח אחורה מהצד השני, ומחפש התאמה באמצע — משלם בזיכרון כדי לחסוך זמן.</td><td><strong><span class="term">Cold Boot</span>:</strong> שליפת מפתחות מזיכרון <bdi dir="ltr">RAM</bdi>.</td></tr>
 <tr><td><strong>יום הולדת:</strong> בקבוצה של 23 אנשים יש סיכוי של מעל <bdi dir="ltr">50%</bdi> ששניים חולקים יום הולדת. באותו אופן, מוצאים שני קלטים עם אותו פלט הרבה יותר מהר משנדמה (פירוט ומעבדה ב־<a href="ch7.html#birthday">7.6</a>).</td><td><strong><span class="term">Padding Oracle</span>:</strong> ניצול הודעות שגיאה (למשל <bdi dir="ltr">POODLE</bdi>).</td></tr>
 </table></div>
-<div class="keypoint">💡 <b>אלגוריתם מושלם עדיין יכול להישבר דרך המימוש שלו.</b> זה יחזור בפרק 2 עם התקפת ערוץ הצד על ריבוע וכפל.</div>
+<div class="keypoint">💡 <b>אלגוריתם מושלם עדיין יכול להישבר דרך המימוש שלו.</b> זה יחזור בפרק 2 עם התקפת ערוץ הצד על <span class="gt" data-tip="דרך מהירה לחשב חזקה: עוברים על הביטים של המעריך, מעלים בריבוע, ובביט 1 גם כופלים." tabindex="0">ריבוע וכפל</span>.</div>
 <div class="kbox theory"><div class="kbox-h"><span>התקפת תזמון על בדיקת סיסמה</span></div><div class="kbox-b">
-<p>דוגמה להתקפת ערוץ צד בלי שום קריפטוגרפיה. קוד רגיל בודק סיסמה תו אחרי תו, ו<strong>עוצר בתו הראשון שלא מתאים</strong>, כי זה יעיל:</p>
+<p>דוגמה <span class="gt" data-tip="גילוי הסוד מתוך זמן הריצה, צריכת החשמל או קרינה, ולא מתוך המתמטיקה." tabindex="0">להתקפת ערוץ צד</span> בלי שום קריפטוגרפיה. קוד רגיל בודק סיסמה תו אחרי תו, ו<strong>עוצר בתו הראשון שלא מתאים</strong>, כי זה יעיל:</p>
 <pre>for (i = 0; i &lt; len; i++) {
     if (input[i] != secret[i])
         return false;      <span class="c">// early exit - fast "no"</span>
@@ -121,7 +121,7 @@ return true;</pre>
 <tr class="hl"><td>תזמון — תו אחרי תו</td><td class="num">72 · 8 = 576</td></tr>
 </table></div>
 <p>במקום להכפיל את האפשרויות של כל התווים, מחברים אותן. זה עובד אפילו דרך האינטרנט, אם ממצעים הרבה מדידות. <strong>התיקון:</strong> השוואה בזמן קבוע. עוברים תמיד על כל התווים, ומחליטים רק בסוף.</p>
-<p>באותו רעיון שחזרו מפתח פרטי ממדידת החום או המתח של המעבד.</p>
+<p>באותו רעיון שחזרו <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">מפתח פרטי</span> ממדידת החום או המתח של המעבד.</p>
 </div></div>
 <div class="lab"><h5>מעבדה: התקפת תזמון (סימולציה)</h5>
 <p style="margin:0 0 8px">המחשב מחזיק סיסמה סודית. כל ניחוש מחזיר רק "שגוי" — וגם את "הזמן" (כמה תווים נבדקו עד העצירה).</p>
@@ -135,17 +135,17 @@ return true;</pre>
 <tr><td><strong>מהירות</strong></td><td>איטי, דורש חומרה.</td><td>מהיר ונייד.</td></tr>
 <tr><td><strong>ביטחון</strong></td><td>מצוין למפתחות.</td><td>לא בטוח אם הזרע צפוי. הגרסה הבטוחה: <span class="term">CSPRNG</span>.</td></tr>
 </table></div>
-<p><strong>למה בכלל צריך אקראיות?</strong> כל מפתח, כל <bdi dir="ltr">IV</bdi> וכל סוד ב־<bdi dir="ltr">Diffie-Hellman</bdi> חייבים להיות בלתי צפויים. אם התוקף יכול לנחש איך המפתח נוצר — הוא לא צריך לשבור את הצופן בכלל.</p>
+<p><strong>למה בכלל צריך אקראיות?</strong> כל מפתח, כל <bdi dir="ltr"><span class="gt" data-tip="וקטור אתחול: ערך שמתחיל את ההצפנה, כדי שאותה הודעה תוצפן אחרת בכל פעם." tabindex="0">IV</span></bdi> וכל סוד ב־<bdi dir="ltr"><span class="gt" data-tip="פרוטוקול שבו שני צדדים מגיעים לאותו מפתח סודי דרך ערוץ גלוי." tabindex="0">Diffie-Hellman</span></bdi> חייבים להיות בלתי צפויים. אם התוקף יכול לנחש איך המפתח נוצר — הוא לא צריך לשבור את הצופן בכלל.</p>
 <div class="kbox formula"><div class="kbox-h"><span><bdi dir="ltr">PRNG</bdi> כנוסחת נסיגה</span></div><div class="kbox-b">
 <p>מחולל פסאודו־אקראי מתחיל ממספר התחלתי (<strong>זרע</strong>) ומפעיל עליו שוב ושוב פונקציה קבועה. הסדרה נראית אקראית, אבל היא נקבעת לגמרי על ידי הזרע:</p>
 $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 </div></div>
-<p><strong><span class="term">CSPRNG</span></strong> (מחולל פסאודו־אקראי בטוח קריפטוגרפית) הוא <bdi dir="ltr">PRNG</bdi> שגם מי שרואה חלק מהפלט לא יכול לנחש את ההמשך, והזרע שלו נלקח ממקור אנטרופיה של מערכת ההפעלה.</p>
+<p><strong><span class="term">CSPRNG</span></strong> (מחולל פסאודו־אקראי בטוח קריפטוגרפית) הוא <bdi dir="ltr"><span class="gt" data-tip="מחולל פסאודו-אקראי: נוסחה שמייצרת מזרע קצר רצף ארוך שנראה אקראי." tabindex="0">PRNG</span></bdi> שגם מי שרואה חלק מהפלט לא יכול לנחש את ההמשך, והזרע שלו נלקח ממקור אנטרופיה של מערכת ההפעלה.</p>
 <div class="kbox warn"><div class="kbox-h"><span>לעולם לא <code>rand()</code> לקריפטוגרפיה</span></div><div class="kbox-b"><p>אם התוקף מנחש את הזרע (למשל השעה שבה התוכנה עלתה), הוא משחזר את כל "המפתחות האקראיים". בפייתון משתמשים ב־<code>secrets</code> ולא ב־<code>random</code>.</p></div></div>
 <h3 id="stream-block"><span class="sec">1.10</span>צופן זרם מול צופן בלוקים</h3>
 <p>צפנים סימטריים מודרניים מתחלקים לשתי משפחות, לפי <em>כמה מידע</em> הם מעבדים בכל פעם:</p>
 <ul>
-<li><strong>צופן זרם</strong> הוא בעצם "<bdi dir="ltr">OTP</bdi> מעשי": במקום מפתח אקראי ענק, לוקחים מפתח קצר (למשל 256 ביט) ומותחים אותו בעזרת מחולל לרצף ביטים ארוך שנראה אקראי — <strong>זרם מפתח</strong> (<span class="term">keystream</span>). מצפינים ב־<bdi dir="ltr">XOR</bdi> של ההודעה עם הזרם.</li>
+<li><strong>צופן זרם</strong> הוא בעצם "<bdi dir="ltr"><span class="gt" data-tip="פנקס חד-פעמי: XOR של ההודעה עם מפתח אקראי באורך שלה, שמשמש פעם אחת בלבד." tabindex="0">OTP</span></bdi> מעשי": במקום מפתח אקראי ענק, לוקחים מפתח קצר (למשל 256 ביט) ומותחים אותו בעזרת מחולל לרצף ביטים ארוך שנראה אקראי — <strong>זרם מפתח</strong> (<span class="term">keystream</span>). מצפינים ב־<bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> של ההודעה עם הזרם.</li>
 <li><strong>צופן בלוקים</strong> הוא פונקציה שמקבלת בלוק בגודל קבוע (ב־<bdi dir="ltr">AES</bdi>: <bdi dir="ltr">128</bdi> ביט = 16 בתים) ומפתח, ומחזירה בלוק מוצפן באותו גודל. הודעה ארוכה מחלקים לבלוקים; אם הבלוק האחרון קצר משלימים אותו (<strong>ריפוד</strong>, <span class="term">padding</span>). השאלה איך מחברים את הבלוקים היא <strong>מצב ההפעלה</strong> — נושא 1.11–1.12.</li>
 </ul>
 <div class="tbl-wrap"><table>
@@ -153,7 +153,7 @@ $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 <tr><td>יחידת עבודה</td><td>ביט או בית אחד בכל פעם.</td><td>בלוק בגודל קבוע (למשל 128 ביט).</td></tr>
 <tr><td>איך</td><td>מייצר זרם מפתח מהמפתח, ואז <span class="ltr">P ⊕ keystream = C</span>.</td><td>אותו מפתח מצפין כל בלוק; דרוש <strong>מצב הפעלה</strong> וריפוד (<span class="term">padding</span>).</td></tr>
 <tr><td>דוגמאות</td><td class="mono">RC4, ChaCha20, Salsa20</td><td class="mono">AES, DES, 3DES</td></tr>
-<tr><td>שימוש טיפוסי</td><td>סטרימינג, <bdi dir="ltr">VoIP, IoT</bdi>.</td><td>קבצים, <bdi dir="ltr">TLS</bdi>, אחסון.</td></tr>
+<tr><td>שימוש טיפוסי</td><td>סטרימינג, <bdi dir="ltr">VoIP, IoT</bdi>.</td><td>קבצים, <bdi dir="ltr"><span class="gt" data-tip="הפרוטוקול שמקים ערוץ מוצפן ומאומת בין דפדפן לאתר." tabindex="0">TLS</span></bdi>, אחסון.</td></tr>
 <tr><td>מהירות</td><td>מהיר יותר, השהיה נמוכה.</td><td>מעט איטי יותר.</td></tr>
 <tr><td>הדבר הקריטי לביטחון</td><td>זרם המפתח <strong>אסור שיחזור</strong> (כמו <bdi dir="ltr">OTP</bdi>).</td><td><strong>מצב ההפעלה</strong> קובע הכול.</td></tr>
 </table></div>
@@ -167,5 +167,6 @@ $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

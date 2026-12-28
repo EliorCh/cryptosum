@@ -71,7 +71,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 4ד · <bdi dir="ltr">DES</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-3des"><bdi dir="ltr">2-DES</bdi> ו-<bdi dir="ltr">3-DES</bdi>: להצפין יותר מפעם אחת</h2>
-<p class="hook">אם המפתח קצר מדי, למה לא פשוט להצפין פעמיים?</p><p class="klead">הצפנה <strong>כפולה</strong> כמעט לא עוזרת: בהתקפת <strong><bdi dir="ltr">Meet-in-the-Middle</bdi></strong> מצפינים מצד אחד, מפענחים מהצד השני ומחפשים התאמה באמצע. הצפנה <strong>משולשת</strong> (<bdi dir="ltr">3-DES</bdi>) כן עובדת, ונותנת ביטחון של בערך 112 ביט, אבל היא איטית ויצאה משימוש.</p>
+<p class="hook">אם המפתח קצר מדי, למה לא פשוט להצפין פעמיים?</p><p class="klead">הצפנה <strong>כפולה</strong> כמעט לא עוזרת: בהתקפת <strong><bdi dir="ltr"><span class="gt" data-tip="התקפה על הצפנה כפולה: מצפינים מצד אחד, מפענחים מהצד השני ומחפשים התאמה באמצע." tabindex="0">Meet-in-the-Middle</span></bdi></strong> מצפינים מצד אחד, מפענחים מהצד השני ומחפשים התאמה באמצע. הצפנה <strong>משולשת</strong> (<bdi dir="ltr">3-DES</bdi>) כן עובדת, ונותנת ביטחון של בערך 112 ביט, אבל היא איטית ויצאה משימוש.</p>
 <h3 id="double-des"><span class="sec">4.12</span><bdi dir="ltr">2-DES</bdi> והתקפת <bdi dir="ltr">Meet-in-the-Middle</bdi></h3>
 <p>אם 56 ביט קצר מדי, הרעיון הטבעי: להצפין <strong>פעמיים</strong> עם שני מפתחות בלתי תלויים. נראה שזה נותן מפתח של <span class="ltr">56 + 56 = 112</span> ביט:</p>
 $$C = E_{K_2}(E_{K_1}(P)) \qquad\qquad P = D_{K_1}(D_{K_2}(C))$$
@@ -108,7 +108,7 @@ $$C = E_{K_2}(E_{K_1}(P)) \qquad\qquad P = D_{K_1}(D_{K_2}(C))$$
 <li>כל התאמה נותנת זוג מועמד <span class="ltr">(K1, K2)</span>. מאמתים עם זוג <span class="ltr">(P, C)</span> שני.</li>
 </ol>
 $$\text{cost} = 2^{56} + 2^{56} = 2^{57} \text{ encryptions} \;+\; 2^{56} \text{ memory}$$
-<p><strong><bdi dir="ltr">2-DES</bdi> נותן בערך 57 ביט ביטחון, לא 112.</strong> כמעט כלום מעבר ל־<bdi dir="ltr">DES</bdi> רגיל.</p>
+<p><strong><bdi dir="ltr">2-DES</bdi> נותן בערך 57 ביט ביטחון, לא 112.</strong> כמעט כלום מעבר ל־<bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi> רגיל.</p>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>למה צריך זוג שני</span></div><div class="kbox-b">
 <p>יש <span class="ltr">2^112</span> זוגות מפתחות, אבל רק <span class="ltr">2^64</span> ערכים אפשריים של בלוק. לכן עם זוג <span class="ltr">(P, C)</span> אחד צפויות בערך <span class="ltr">2^112 / 2^64 = 2^48</span> התאמות מקריות. בודקים כל מועמד מול זוג שני: הסיכוי שמועמד שגוי יעבור גם אותו הוא <span class="ltr">2^−64</span>, כך שנשארים בערך <span class="ltr">2^48 · 2^−64 = 2^−16</span> מועמדים שגויים — כלומר בפועל רק הנכון.</p>
@@ -118,7 +118,7 @@ $$\text{cost} = 2^{56} + 2^{56} = 2^{57} \text{ encryptions} \;+\; 2^{56} \text{
 <div class="tbl-wrap"><table>
 <tr><th></th><th><bdi dir="ltr">Man-in-the-Middle</bdi> (אדם בתווך)</th><th><bdi dir="ltr">Meet-in-the-Middle</bdi> (פגישה באמצע)</th></tr>
 <tr><td><strong>מה זה</strong></td><td>תוקף שיושב <strong>על הערוץ</strong>, מיירט, משנה ומעביר הודעות.</td><td>טכניקה <strong>חישובית:</strong> מחשבים קדימה מצד אחד ואחורה מהצד השני ומחפשים התאמה.</td></tr>
-<tr><td><strong>איפה ראינו</strong></td><td>החלפת בלוקים ב־<bdi dir="ltr">ECB</bdi> (פרק 1), <bdi dir="ltr">DH</bdi> בלי אימות (3.10).</td><td><bdi dir="ltr">BSGS</bdi> (3.8), <bdi dir="ltr">2-DES</bdi> ו־<bdi dir="ltr">3-DES</bdi> (כאן).</td></tr>
+<tr><td><strong>איפה ראינו</strong></td><td>החלפת בלוקים ב־<bdi dir="ltr"><span class="gt" data-tip="מצב הפעלה שבו כל בלוק מוצפן בנפרד. בלוקים זהים נותנים תוצאה זהה, ולכן הוא חלש." tabindex="0">ECB</span></bdi> (פרק 1), <bdi dir="ltr">DH</bdi> בלי אימות (3.10).</td><td><bdi dir="ltr">BSGS</bdi> (3.8), <bdi dir="ltr">2-DES</bdi> ו־<bdi dir="ltr">3-DES</bdi> (כאן).</td></tr>
 <tr><td><strong>מה צריך התוקף</strong></td><td>שליטה בערוץ.</td><td>זוגות (<bdi dir="ltr">P, C</bdi>) והרבה זיכרון.</td></tr>
 <tr><td><strong>הפתרון</strong></td><td>אימות: חתימות, תעודות, <bdi dir="ltr">MAC</bdi>.</td><td>מפתח ארוך יותר / שלוש שכבות.</td></tr>
 </table></div>
@@ -136,9 +136,9 @@ $$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(
 <tr><td>שני מפתחות (<span class="ltr">K1 = K3</span>)</td><td class="num">112</td><td>פחות מ־112 (<bdi dir="ltr">NIST</bdi> מעריך כ־80 ביט).</td></tr>
 <tr><td>שלושה מפתחות</td><td class="num">168</td><td>בערך 112 — <bdi dir="ltr">MITM</bdi> "חותך" שכבה אחת: מצפינים קדימה עם <bdi dir="ltr">K1</bdi> ומפענחים אחורה עם <bdi dir="ltr">K2</bdi> ו־<bdi dir="ltr">K3</bdi> יחד (<span class="ltr">2^112</span>).</td></tr>
 </table></div>
-<div class="kbox warn"><div class="kbox-h"><span>מצב היום</span></div><div class="kbox-b"><p><bdi dir="ltr">NIST</bdi> הוציאה את <bdi dir="ltr">3-DES</bdi> משימוש; מאז 2023 אסור להשתמש בו להצפנה. מעבר לאיטיות (פי 3 מ־<bdi dir="ltr">DES</bdi>), יש לו בעיה נוספת: בלוק של 64 ביט בלבד, שהופך התנגשויות לסבירות כשמצפינים כמויות גדולות של מידע. היורש: <strong>AES</strong> — בלוק 128 ביט, מפתח 128/192/256 ביט.</p></div></div>
+<div class="kbox warn"><div class="kbox-h"><span>מצב היום</span></div><div class="kbox-b"><p><bdi dir="ltr">NIST</bdi> הוציאה את <bdi dir="ltr">3-DES</bdi> משימוש; מאז 2023 אסור להשתמש בו להצפנה. מעבר לאיטיות (פי 3 מ־<bdi dir="ltr">DES</bdi>), יש לו בעיה נוספת: בלוק של 64 ביט בלבד, שהופך התנגשויות לסבירות כשמצפינים כמויות גדולות של מידע. היורש: <strong><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></strong> — בלוק 128 ביט, מפתח 128/192/256 ביט.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה <bdi dir="ltr">3-DES</bdi> שרד כל כך הרבה שנים</span></div><div class="kbox-b">
-<p>ב־<bdi dir="ltr">DES</bdi> אין שום חישוב מתמטי "כבד" — רק <bdi dir="ltr">XOR</bdi>, טבלאות ותמורות. זה רץ <strong>מהר מאוד בחומרה</strong>. כשהתברר ש־<bdi dir="ltr">DES</bdi> חלש, כבר היו בעולם המון שבבים שמריצים אותו. <bdi dir="ltr">3-DES</bdi> פשוט הריץ את אותו שבב שלוש פעמים — בלי להחליף חומרה. לכן הוא נשאר בשימוש שנים רבות (גם לצד <bdi dir="ltr">AES</bdi>), עד שירד בהדרגה.</p>
+<p>ב־<bdi dir="ltr">DES</bdi> אין שום חישוב מתמטי "כבד" — רק <bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi>, טבלאות ותמורות. זה רץ <strong>מהר מאוד בחומרה</strong>. כשהתברר ש־<bdi dir="ltr">DES</bdi> חלש, כבר היו בעולם המון שבבים שמריצים אותו. <bdi dir="ltr">3-DES</bdi> פשוט הריץ את אותו שבב שלוש פעמים — בלי להחליף חומרה. לכן הוא נשאר בשימוש שנים רבות (גם לצד <bdi dir="ltr">AES</bdi>), עד שירד בהדרגה.</p>
 <p><strong>הביטחון של <bdi dir="ltr">3-DES</bdi>:</strong> ב-<bdi dir="ltr">MITM</bdi> אפשר לחתוך רק בין שכבה לשכבה. צד אחד עולה <span class="ltr" style="white-space:nowrap">2^56</span>, והצד השני <span class="ltr" style="white-space:nowrap">2^112</span>, כי יש בו שני מפתחות. סך הכול בערך <span class="ltr" style="white-space:nowrap">2^112</span>.</p>
 <p>ההמשך: היורש של <bdi dir="ltr">DES</bdi> — <a href="ch5.html">פרק <bdi dir="ltr">5</bdi>: <bdi dir="ltr">AES</bdi></a>.</p>
 </div></div>
@@ -151,7 +151,7 @@ $$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(
 <tr><td>E</td><td class="num">32 → 48</td><td>הרחבה, פיזור.</td></tr>
 <tr><td>⊕ Ki</td><td class="num">48</td><td>המקום היחיד שהמפתח נכנס ל־<bdi dir="ltr">f</bdi>.</td></tr>
 <tr><td>S-boxes</td><td class="num">8 × (6 → 4)</td><td>בלבול; הרכיב הלא־ליניארי היחיד. שורה = ביט ראשון ואחרון.</td></tr>
-<tr><td>P</td><td class="num">32 → 32</td><td>פיזור בין <bdi dir="ltr">S-boxes</bdi>.</td></tr>
+<tr><td>P</td><td class="num">32 → 32</td><td>פיזור בין <bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-boxes</span></bdi>.</td></tr>
 <tr><td>Key schedule</td><td class="num">64 → 56 → 16 × 48</td><td><bdi dir="ltr">PC-1</bdi>, רוטציות (סה״כ 28), <bdi dir="ltr">PC-2</bdi>.</td></tr>
 <tr><td>פענוח</td><td>—</td><td>אותו אלגוריתם, מפתחות בסדר הפוך.</td></tr>
 <tr><td>ביטחון</td><td>—</td><td>כוח גס <span class="ltr">2^56</span>; 2-DES ≈ <span class="ltr">2^57</span> (MITM); 3-DES ≈ <span class="ltr">2^112</span>.</td></tr>
@@ -198,5 +198,6 @@ $$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

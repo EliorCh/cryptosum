@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>תזמון מפתחות, פענוח והתקפות על DES · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -71,8 +72,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <script>(function(){var M={"double-des": "ch4-3des", "d4": "ch4-3des", "d5": "ch4-3des", "triple-des": "ch4-3des", "ch4-sum": "ch4-3des"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 4ג · <bdi dir="ltr">DES</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-2"><bdi dir="ltr">DES</bdi>: מפתחות הסבב, פענוח והתקפות</h2>
-<p class="hook">מאיפה מגיעים 16 מפתחות הסבב, איך מפענחים, ואיך שברו את <bdi dir="ltr">DES</bdi>.</p><p class="klead"><strong>תזמון המפתחות</strong> מייצר מ-56 ביט של מפתח 16 מפתחות של 48 ביט, אחד לכל סבב. הפענוח הוא אותו אלגוריתם בדיוק, עם המפתחות בסדר הפוך. מפתח של 56 ביט קצר מדי, ולכן <strong>חיפוש ממצה</strong> על כל המפתחות אפשרי היום.</p>
-
+<p class="hook">מאיפה מגיעים 16 מפתחות הסבב, איך מפענחים, ואיך שברו את <bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi>.</p><p class="klead"><strong>תזמון המפתחות</strong> מייצר מ-56 ביט של מפתח 16 מפתחות של 48 ביט, אחד לכל סבב. הפענוח הוא אותו אלגוריתם בדיוק, עם המפתחות בסדר הפוך. מפתח של 56 ביט קצר מדי, ולכן <strong>חיפוש ממצה</strong> על כל המפתחות אפשרי היום.</p>
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch4.html">4א</a>).</div>
 <h3 id="key-schedule"><span class="sec">4.9</span>שלב 5: תזמון המפתחות (<bdi dir="ltr">Key Schedule</bdi>)</h3>
 <p>מהמפתח של 64 ביט צריך לייצר 16 מפתחות־סבב של 48 ביט כל אחד. התהליך:</p>
@@ -143,7 +143,7 @@ L1 = R0     = F0AAF0AA</pre>
 <h4>הסיפור של ה־<bdi dir="ltr">NSA</bdi></h4>
 <div class="tbl-wrap"><table>
 <tr><th>🔧 ה־<bdi dir="ltr">NSA</bdi> שינתה את ה־<bdi dir="ltr">S-boxes</bdi></th><th>✂️ ה־<bdi dir="ltr">NSA</bdi> קיצרה את המפתח</th></tr>
-<tr><td>בשנות ה־70 חשדו שהוסתרה "דלת אחורית". ב־1990 פורסמה הקריפטואנליזה הדיפרנציאלית — ומתברר שה־<bdi dir="ltr">S-boxes</bdi> של <bdi dir="ltr">DES</bdi> עמידות לה במיוחד. ב־1994 חשף קופרסמית (<bdi dir="ltr">IBM</bdi>) שההתקפה הייתה ידועה להם כבר ב־1974. <strong>השינויים חיזקו את <bdi dir="ltr">DES</bdi>.</strong></td><td>ל־<bdi dir="ltr">Lucifer</bdi> של <bdi dir="ltr">IBM</bdi> היה מפתח של 128 ביט. <bdi dir="ltr">DES</bdi> תוקנן עם 56 ביט (+8 ביטי זוגיות). דיפי והלמן העריכו ב־1977 שמכונה של כ־20 מיליון דולר תמצא מפתח ביום. <strong>המפתח הקצר הוא מה שהרג את <bdi dir="ltr">DES</bdi>.</strong></td></tr>
+<tr><td>בשנות ה־70 חשדו שהוסתרה "דלת אחורית". ב־1990 פורסמה הקריפטואנליזה הדיפרנציאלית — ומתברר שה־<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-boxes</span></bdi> של <bdi dir="ltr">DES</bdi> עמידות לה במיוחד. ב־1994 חשף קופרסמית (<bdi dir="ltr">IBM</bdi>) שההתקפה הייתה ידועה להם כבר ב־1974. <strong>השינויים חיזקו את <bdi dir="ltr">DES</bdi>.</strong></td><td>ל־<bdi dir="ltr">Lucifer</bdi> של <bdi dir="ltr">IBM</bdi> היה מפתח של 128 ביט. <bdi dir="ltr">DES</bdi> תוקנן עם 56 ביט (+8 ביטי זוגיות). דיפי והלמן העריכו ב־1977 שמכונה של כ־20 מיליון דולר תמצא מפתח ביום. <strong>המפתח הקצר הוא מה שהרג את <bdi dir="ltr">DES</bdi>.</strong></td></tr>
 </table></div>
 <h4>התקפות אנליטיות</h4>
 <div class="tbl-wrap"><table>
@@ -151,7 +151,7 @@ L1 = R0     = F0AAF0AA</pre>
 <tr><td>קריפטואנליזה דיפרנציאלית</td><td>אלי ביהם ועדי שמיר</td><td class="num">1990</td><td class="num">2^47</td><td><span class="term">Chosen plaintext</span> — התוקף בוחר טקסטים גלויים ומקבל את ההצפנה שלהם.</td></tr>
 <tr><td>קריפטואנליזה ליניארית</td><td>מיצורו מאטסוי</td><td class="num">1993</td><td class="num">2^43</td><td><span class="term">Known plaintext</span> — התוקף רק רואה זוגות.</td></tr>
 </table></div>
-<p>שתיהן "שוברות" את <bdi dir="ltr">DES</bdi> תיאורטית (פחות מ־<span class="ltr">2^56</span>), אבל להשיג <span class="ltr">2^43</span> זוגות של טקסט גלוי ומוצפן עם אותו מפתח לא מעשי (ראו את מודלי ההתקפה ב־1.8). <strong>בפועל, האיום האמיתי על <bdi dir="ltr">DES</bdi> הוא כוח גס.</strong></p>
+<p>שתיהן "שוברות" את <bdi dir="ltr">DES</bdi> תיאורטית (פחות מ־<span class="ltr">2^56</span>), אבל להשיג <span class="ltr">2^43</span> זוגות של <span class="gt" data-tip="ההודעה המקורית, לפני ההצפנה." tabindex="0">טקסט גלוי</span> ומוצפן עם אותו מפתח לא מעשי (ראו את מודלי ההתקפה ב־1.8). <strong>בפועל, האיום האמיתי על <bdi dir="ltr">DES</bdi> הוא כוח גס.</strong></p>
 <h4>כוח גס</h4>
 <div class="kbox formula"><div class="kbox-h"><span>חיפוש ממצה</span></div><div class="kbox-b">
 <p>בהינתן זוג אחד <span class="ltr">(x0, y0)</span>, מנסים כל מפתח:</p>
@@ -181,5 +181,6 @@ $$DES_{k_i}(x_0) \overset{?}{=} y_0 \qquad i = 0, 1, \dots, 2^{56}-1$$
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

@@ -78,13 +78,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>שמונה השלבים, שהם גם חזרה על כל הפרק:</p>
 <div class="tbl-wrap"><table>
 <tr><th>שלב</th><th>מי</th><th>מה קורה</th><th>סעיף</th></tr>
-<tr><td>1. יצירה</td><td>הארנק</td><td>בוחר <bdi dir="ltr">UTXO</bdi>, בונה פלטים ועודף, קובע עמלה וחותם.</td><td>8.4</td></tr>
+<tr><td>1. יצירה</td><td>הארנק</td><td>בוחר <bdi dir="ltr"><span class="gt" data-tip="פלט של טרנזקציה שעוד לא הוצא. רק אותו אפשר להוציא." tabindex="0">UTXO</span></bdi>, בונה פלטים ועודף, קובע עמלה וחותם.</td><td>8.4</td></tr>
 <tr><td>2. בדיקה מקומית</td><td>הארנק</td><td>מבנה תקין, פלטים ≤ קלטים, חתימות, חישוב <bdi dir="ltr">txid</bdi>.</td><td>8.5</td></tr>
 <tr><td>3. שידור</td><td>הרשת</td><td>נשלחת לצמתים, כל צומת בודק ומעביר הלאה (<bdi dir="ltr">Gossip</bdi>).</td><td>8.6</td></tr>
 <tr><td>4. Mempool</td><td>כל צומת</td><td>מחכה; מתחרה בעמלה לבייט; אפשר להאיץ עם <bdi dir="ltr">RBF</bdi>.</td><td>8.6</td></tr>
-<tr><td>5. בבלוק</td><td>כורה</td><td>נבחרת, נכנסת לעץ מרקל, ומתחיל <bdi dir="ltr">PoW</bdi>.</td><td>8.7–8.8</td></tr>
+<tr><td>5. בבלוק</td><td>כורה</td><td>נבחרת, נכנסת <span class="gt" data-tip="עץ של Hash-ים. השורש שלו מייצג את כל הטרנזקציות שבבלוק." tabindex="0">לעץ מרקל</span>, ומתחיל <bdi dir="ltr">PoW</bdi>.</td><td>8.7–8.8</td></tr>
 <tr><td>6. בדיקת הבלוק</td><td>כל הצמתים</td><td><bdi dir="ltr">PoW</bdi>, הבלוק הקודם, כל הטרנזקציות, ה־<bdi dir="ltr">Coinbase</bdi> והגודל.</td><td>8.10</td></tr>
-<tr><td>7. אישורים</td><td>הרשת</td><td>כל בלוק מעל = עוד אישור. אם הייתה בבלוק יתום — חוזרת ל־<bdi dir="ltr">Mempool</bdi>.</td><td>8.11</td></tr>
+<tr><td>7. אישורים</td><td>הרשת</td><td>כל בלוק מעל = עוד אישור. אם הייתה בבלוק יתום — חוזרת ל־<bdi dir="ltr"><span class="gt" data-tip="טרנזקציות שהצומת קיבל ועוד לא נכנסו לבלוק." tabindex="0">Mempool</span></bdi>.</td><td>8.11</td></tr>
 <tr><td>8. סופיות</td><td>כולם</td><td>אחרי מספיק אישורים: הקלטים יוצאים מה־<bdi dir="ltr">UTXO</bdi>, הפלטים החדשים נכנסים.</td><td>8.5</td></tr>
 </table></div>
 <h3 id="btc-limits"><span class="sec">8.18</span><bdi dir="ltr">Lightning</bdi>, מגבלות ופשרות</h3>
@@ -105,7 +105,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>תשלומים (מחוץ לשרשרת):</strong> שניהם חותמים על יתרה חדשה בכל תשלום: אליס 0.04 ובוב 0.01, אחר כך 0.03 ו־0.02, וכן הלאה — אלפי עדכונים, בשניות ובלי עמלה.</li>
 <li><strong>סגירה (טרנזקציה אחת בשרשרת):</strong> מפרסמים את היתרה החתומה האחרונה.</li>
 </ol>
-<p>מי שמנסה לרמות ולפרסם יתרה <strong>ישנה</strong> — הצד השני יכול לקחת את כל הכסף בערוץ כעונש. ותשלום דרך מתווך (אליס ← בוב ← קרול) משתחרר רק עם ה־<bdi dir="ltr">preimage</bdi> של <bdi dir="ltr">Hash</bdi> (פרק 7).</p>
+<p>מי שמנסה לרמות ולפרסם יתרה <strong>ישנה</strong> — הצד השני יכול לקחת את כל הכסף בערוץ כעונש. ותשלום דרך מתווך (אליס ← בוב ← קרול) משתחרר רק עם ה־<bdi dir="ltr">preimage</bdi> של <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> (פרק 7).</p>
 </div></div>
 <h3 id="btc-exchanges"><span class="sec">8.19</span>בורסות ותקריות גדולות</h3>
 <p>בבורסה ריכוזית, ההפקדות הולכות לכתובות שבשליטת <strong>הבורסה</strong> — היא מחזיקה את המפתחות. מסחר בין משתמשים הוא רק עדכון במסד הנתונים שלה: מיידי, בלי עמלה ובלי טרנזקציה בבלוקצ'יין. רק הפקדה ומשיכה נוגעות בשרשרת. זה כמו יתרה בבנק: מה שרשום אצלם הוא מה שיש לך.</p>
@@ -131,13 +131,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>Schnorr (Taproot, 2021)</td><td>חתימות קטנות שאפשר לאחד</td><td>6</td></tr>
 <tr><td>שרשרת <bdi dir="ltr">Hash</bdi> של בלוקים</td><td>גילוי שינויים (<bdi dir="ltr">Tamper evidence</bdi>)</td><td>7</td></tr>
 </table></div>
-<div class="keypoint">💡 <b>אין הצפנה בשום מקום!</b> ביטקוין = פונקציות <bdi dir="ltr">Hash</bdi> + חתימות דיגיטליות + תמריצים כלכליים.</div>
+<div class="keypoint">💡 <b>אין הצפנה בשום מקום!</b> ביטקוין = פונקציות <bdi dir="ltr">Hash</bdi> + <span class="gt" data-tip="ערך שמצורף להודעה, ומוכיח מי כתב אותה ושהיא לא שונתה." tabindex="0">חתימות דיגיטליות</span> + תמריצים כלכליים.</div>
 <h3 id="ch8-sum"><span class="sec">8.21</span>סיכום ותרגול — פרק 8</h3>
 <div class="kbox summary"><div class="kbox-h"><span>מה חייבים לדעת</span></div><div class="kbox-b">
 <ul>
 <li>הבעיה: <bdi dir="ltr">Double Spending</bdi> בלי בנק מרכזי. הפתרון: ספר פומבי שכולם בודקים, וקונצנזוס לפי כוח חישוב.</li>
-<li>ביטקוין = שליטה במפתח פרטי (<bdi dir="ltr">ECDSA</bdi> על <bdi dir="ltr">secp256k1</bdi>). כתובת = <span class="ltr">RIPEMD-160(SHA-256(pk))</span>, ושלוש הסיבות לכך.</li>
-<li>טרנזקציה: קלט (<bdi dir="ltr">prev TxID</bdi>, אינדקס, מפתח ציבורי, חתימה) ופלט (סכום, כתובת). כל הקלט יוצא; העודף לכתובת חדשה; ההפרש הוא העמלה. <span class="ltr">txid = SHA-256(SHA-256(tx))</span>.</li>
+<li>ביטקוין = שליטה <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">במפתח פרטי</span> (<bdi dir="ltr">ECDSA</bdi> על <bdi dir="ltr">secp256k1</bdi>). כתובת = <span class="ltr">RIPEMD-160(SHA-256(pk))</span>, ושלוש הסיבות לכך.</li>
+<li>טרנזקציה: קלט (<bdi dir="ltr">prev TxID</bdi>, אינדקס, <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">מפתח ציבורי</span>, חתימה) ופלט (סכום, כתובת). כל הקלט יוצא; העודף לכתובת חדשה; ההפרש הוא העמלה. <span class="ltr">txid = SHA-256(SHA-256(tx))</span>.</li>
 <li>שלוש בדיקות: <bdi dir="ltr">Hash</bdi> של המפתח = הכתובת, חתימה תקינה, פלטים ≤ קלטים. ו־<bdi dir="ltr">UTXO</bdi> מקומי.</li>
 <li><bdi dir="ltr">Mempool</bdi> מקומי ולא זהה בין צמתים. רק כניסה לבלוק מעבירה כסף.</li>
 <li>עץ מרקל: שורש אחד לכל הטרנזקציות; הוכחה עם <span class="ltr">log2(n)</span> ערכים; שינוי ביט אחד משנה את השורש.</li>
@@ -228,5 +228,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

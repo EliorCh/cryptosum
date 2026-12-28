@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>תעודות דיגיטליות: איך יודעים עם מי מדברים · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -66,11 +67,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </nav>
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 10א · קריפטוגרפיה באינטרנט · חלק 1 מתוך 3</div><p class="src">מצגת 9 · נלמד ב-20.12</p></div><h2 class="chapter" id="ch10">תעודות דיגיטליות ושרשרת אמון</h2>
-<p class="hook">מקלידים כתובת של בנק ומישהו עונה. איך יודעים שזה באמת הבנק?</p><p class="klead"><strong>תעודה</strong> היא מסמך שאומר איזה מפתח ציבורי שייך לאיזה שם. חותמת עליה <strong>רשות מאשרת</strong> (<bdi dir="ltr">CA</bdi>) שהדפדפן כבר סומך עליה. בפועל יש <strong>שרשרת אמון</strong>: רשות שורש חותמת על רשות ביניים, והיא חותמת על האתר. התעודה לא מגינה מ<strong>פישינג</strong>, אתר מתחזה עם כתובת דומה.</p>
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימה ואימות (<a href="ch6.html#sig-interface">6.2</a>, <a href="ch6.html#sig-keys">6.5</a>), <bdi dir="ltr">Hash</bdi> לפני חתימה (<a href="ch7.html#hash-why">7.1</a>), והתקפת אדם בתווך (<a href="ch3-mitm.html">3ד</a>).</div>
+<p class="hook">מקלידים כתובת של בנק ומישהו עונה. איך יודעים שזה באמת הבנק?</p><p class="klead"><strong>תעודה</strong> היא מסמך שאומר איזה <span class="gt" data-tip="המפתח שכולם מכירים. מצפינים בו, או בודקים בעזרתו חתימה." tabindex="0">מפתח ציבורי</span> שייך לאיזה שם. חותמת עליה <strong><span class="gt" data-tip="גוף שבודק מי מבקש תעודה, וחותם עליה במפתח הפרטי שלו." tabindex="0">רשות מאשרת</span></strong> (<bdi dir="ltr">CA</bdi>) שהדפדפן כבר סומך עליה. בפועל יש <strong>שרשרת אמון</strong>: רשות שורש חותמת על רשות ביניים, והיא חותמת על האתר. התעודה לא מגינה מ<strong>פישינג</strong>, אתר מתחזה עם כתובת דומה.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> חתימה ואימות (<a href="ch6.html#sig-interface">6.2</a>, <a href="ch6.html#sig-keys">6.5</a>), <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמקבלת קלט בכל אורך ומחזירה פלט באורך קבוע. אי אפשר לשחזר ממנו את הקלט." tabindex="0">Hash</span></bdi> לפני חתימה (<a href="ch7.html#hash-why">7.1</a>), והתקפת <span class="gt" data-tip="תוקף שיושב בין שני הצדדים ומחליף את ההודעות ביניהם." tabindex="0">אדם בתווך</span> (<a href="ch3-mitm.html">3ד</a>).</div>
 <h3 id="pki-why"><span class="sec">10.1</span>הבעיה: של מי המפתח הציבורי?</h3>
-<p>נכנסים ל-<bdi dir="ltr">Gmail</bdi> ומקלידים סיסמה. ב-<a href="ch7-passwords.html">פרק 7ב</a> ראינו איך השרת שומר אותה: <bdi dir="ltr">Hash</bdi>, <bdi dir="ltr">salt</bdi> ופונקציה איטית. אבל כל זה קורה <strong>אחרי</strong> שהסיסמה הגיעה לשרת. בדרך לשם הקלדנו אותה כמו שהיא, ואם השרת הוא של תוקף, שום <bdi dir="ltr">Hash</bdi> לא יעזור.</p>
+<p>נכנסים ל-<bdi dir="ltr">Gmail</bdi> ומקלידים סיסמה. ב-<a href="ch7-passwords.html">פרק 7ב</a> ראינו איך השרת שומר אותה: <bdi dir="ltr">Hash</bdi>, <bdi dir="ltr"><span class="gt" data-tip="ערך אקראי, שונה לכל משתמש, שמוסיפים לסיסמה לפני ה-Hash." tabindex="0">salt</span></bdi> ופונקציה איטית. אבל כל זה קורה <strong>אחרי</strong> שהסיסמה הגיעה לשרת. בדרך לשם הקלדנו אותה כמו שהיא, ואם השרת הוא של תוקף, שום <bdi dir="ltr">Hash</bdi> לא יעזור.</p>
 <p>יש כמה דרכים להביא אותנו לשרת הלא נכון:</p>
 <ul>
 <li><strong>כתובת דומה:</strong> התוקף קונה דומיין כמו <span class="ltr">g00gle.com</span>, או כזה עם אות זרה שנראית בדיוק כמו a, ומעתיק אליו את עיצוב האתר. ההעתקה לוקחת דקות.</li>
@@ -78,7 +78,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>תשובת <bdi dir="ltr">DNS</bdi> מזויפת:</strong> הקלדנו את הכתובת הנכונה, אבל קיבלנו כתובת <bdi dir="ltr">IP</bdi> של התוקף (<a href="ch10-keys.html#dns">10.11</a>).</li>
 </ul>
 <h4>ניסיון ראשון: שהאתר יחתום</h4>
-<p>הרעיון הטבעי: <bdi dir="ltr">Google</bdi> תשלח הודעה חתומה במפתח הפרטי שלה, ונאמת אותה. בודקים מה בדיוק נשלח:</p>
+<p>הרעיון הטבעי: <bdi dir="ltr">Google</bdi> תשלח הודעה חתומה <span class="gt" data-tip="המפתח שרק הבעלים מחזיק. מפענחים בו, או חותמים בעזרתו." tabindex="0">במפתח הפרטי</span> שלה, ונאמת אותה. בודקים מה בדיוק נשלח:</p>
 <div class="tbl-wrap"><table>
 <tr><th>מי שלח</th><th>הודעה</th><th>חתימה</th><th>המפתח הציבורי שצורף</th><th>תוצאת האימות</th></tr>
 <tr><td><bdi dir="ltr">Google</bdi></td><td><span class="ltr">"google.com"</span></td><td>עם הפרטי של <bdi dir="ltr">Google</bdi></td><td>הציבורי של <bdi dir="ltr">Google</bdi></td><td>✓</td></tr>
@@ -121,7 +121,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><bdi dir="ltr">Issuer</bdi></td><td>מי חתם</td><td>אומר לדפדפן באיזה מפתח לאמת</td></tr>
 <tr><td><bdi dir="ltr">Validity</bdi></td><td>מתי מתחילה ומתי נגמרת</td><td>מגביל את הנזק אם המפתח דלף</td></tr>
 <tr><td><bdi dir="ltr">Serial number</bdi></td><td>מספר ייחודי</td><td>מאפשר לבטל תעודה מסוימת</td></tr>
-<tr><td><bdi dir="ltr">Signature</bdi></td><td>האלגוריתם (למשל <bdi dir="ltr">SHA-256</bdi> עם <bdi dir="ltr">RSA</bdi>) והחתימה עצמה</td><td>ההוכחה שה-<bdi dir="ltr">CA</bdi> אישר את כל השאר</td></tr>
+<tr><td><bdi dir="ltr">Signature</bdi></td><td>האלגוריתם (למשל <bdi dir="ltr">SHA-256</bdi> עם <bdi dir="ltr"><span class="gt" data-tip="שיטת מפתח ציבורי שנשענת על הקושי לפרק לגורמים מכפלה של שני ראשוניים גדולים." tabindex="0">RSA</span></bdi>) והחתימה עצמה</td><td>ההוכחה שה-<bdi dir="ltr">CA</bdi> אישר את כל השאר</td></tr>
 </table></div>
 <h3 id="pki-chain"><span class="sec">10.3</span>שרשרת אמון</h3>
 <p>יש מעט מאוד רשויות שורש, ומיליוני אתרים. השורש לא חותם על כל אתר בעצמו. הוא חותם על <strong>רשויות ביניים</strong>, והן חותמות על האתרים:</p>
@@ -173,5 +173,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

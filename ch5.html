@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>AES: רקע, פרמטרים ומבנה הסבב · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -74,15 +75,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <!-- =============================== CHAPTER 5 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 5א · <bdi dir="ltr">AES</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת 5 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch5"><bdi dir="ltr">AES</bdi>: פרמטרים, <bdi dir="ltr">State</bdi> ומבנה הסבב</h2>
-<p class="hook">הצופן הסימטרי הנפוץ בעולם: איך נבחר, על מה הוא עובד, ומה קורה בכל סבב.</p><p class="klead"><strong><bdi dir="ltr">AES</bdi></strong> מצפין בלוק של 128 ביט עם מפתח של 128, 192 או 256 ביט. את הבלוק מסדרים בטבלה של 4×4 בתים שנקראת <strong><bdi dir="ltr">State</bdi></strong>. כל <strong>סבב</strong> מפעיל על הטבלה ארבעה שלבים: החלפה, הזזה, ערבוב, ו-<bdi dir="ltr">XOR</bdi> עם מפתח הסבב.</p>
-
-
-<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> בלבול ופיזור ואפקט המפולת (<a href="ch4.html#confusion-diffusion">4.3</a>), מבנה <bdi dir="ltr">DES</bdi> וה־<bdi dir="ltr">S-box</bdi> שלו (<a href="ch4.html#des-overview">4.4</a>, <a href="ch4-feistel.html#sbox">4.8</a>), XOR (<a href="ch1-otp.html#xor">1.6</a>).</div>
+<p class="hook">הצופן הסימטרי הנפוץ בעולם: איך נבחר, על מה הוא עובד, ומה קורה בכל סבב.</p><p class="klead"><strong><bdi dir="ltr"><span class="gt" data-tip="צופן הבלוקים המקובל היום: בלוק של 128 ביט ומפתח של 128, 192 או 256 ביט." tabindex="0">AES</span></bdi></strong> מצפין בלוק של 128 ביט עם מפתח של 128, 192 או 256 ביט. את הבלוק מסדרים בטבלה של 4×4 בתים שנקראת <strong><bdi dir="ltr">State</bdi></strong>. כל <strong>סבב</strong> מפעיל על הטבלה ארבעה שלבים: החלפה, הזזה, ערבוב, ו-<bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> עם מפתח הסבב.</p>
+<div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> בלבול ופיזור <span class="gt" data-tip="שינוי של ביט אחד בקלט משנה בערך חצי מהביטים בפלט." tabindex="0">ואפקט המפולת</span> (<a href="ch4.html#confusion-diffusion">4.3</a>), מבנה <bdi dir="ltr"><span class="gt" data-tip="צופן בלוקים ישן: בלוק של 64 ביט ומפתח של 56 ביט. היום המפתח קצר מדי." tabindex="0">DES</span></bdi> וה־<bdi dir="ltr"><span class="gt" data-tip="טבלת החלפה של ביטים. זה החלק הלא-ליניארי בצופן." tabindex="0">S-box</span></bdi> שלו (<a href="ch4.html#des-overview">4.4</a>, <a href="ch4-feistel.html#sbox">4.8</a>), XOR (<a href="ch1-otp.html#xor">1.6</a>).</div>
 <h3 id="aes-history"><span class="sec">5.1</span>למה צריך יורש ל־<bdi dir="ltr">DES</bdi>, ותחרות ה־<bdi dir="ltr">NIST</bdi></h3>
 <p>בפרק 4 ראינו ש־<bdi dir="ltr">DES</bdi> נשבר בכוח גס בגלל מפתח של 56 ביט בלבד, ו־<bdi dir="ltr">3-DES</bdi> איטי. היה צריך צופן חדש — והפעם בחרו אותו בתהליך פתוח לגמרי.</p>
 <div class="tbl-wrap"><table>
 <tr><th>שנה</th><th>מה קרה</th></tr>
-<tr><td class="num">1997</td><td><bdi dir="ltr">NIST</bdi> (גוף התקינה האמריקאי) פרסם קול קורא פומבי לצופן בלוקים חדש.</td></tr>
+<tr><td class="num">1997</td><td><bdi dir="ltr">NIST</bdi> (גוף התקינה האמריקאי) פרסם קול קורא פומבי <span class="gt" data-tip="מצפין בכל פעם בלוק בגודל קבוע, למשל 128 ביט." tabindex="0">לצופן בלוקים</span> חדש.</td></tr>
 <tr><td class="num">Aug 1998</td><td>הוגשו 15 מועמדים מכל העולם.</td></tr>
 <tr><td class="num">Aug 1999</td><td>5 עלו לגמר: <bdi dir="ltr">MARS, RC6, Rijndael, Serpent, Twofish</bdi>.</td></tr>
 <tr><td class="num">Oct 2, 2000</td><td><bdi dir="ltr">Rijndael</bdi> נבחר כזוכה.</td></tr>
@@ -102,7 +101,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>המדיניות המקורית</strong> (<span class="term">CNSSP-15</span>, 2003): <strong>כל</strong> גדלי המפתח של <bdi dir="ltr">AES</bdi>, כולל 128, מספיקים עד רמת <bdi dir="ltr">SECRET</bdi>; לרמת <bdi dir="ltr">TOP SECRET</bdi> נדרש 192 או 256.</li>
 <li><strong>מאז 2015</strong> (חבילת <span class="term">CNSA</span>): ה־<bdi dir="ltr">NSA</bdi> דורשת <bdi dir="ltr">AES-256</bdi> לכל רמות הסיווג.</li>
 </ul>
-
 </div></div>
 <h3 id="aes-params"><span class="sec">5.2</span>פרמטרים והשוואה ל־<bdi dir="ltr">DES</bdi></h3>
 <div class="kbox formula"><div class="kbox-h"><span>הפרמטרים של <bdi dir="ltr">AES</bdi></span></div><div class="kbox-b">
@@ -186,5 +184,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </main>
 </div>
 <script src="app.js"></script>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>
