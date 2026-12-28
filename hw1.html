@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>תרגיל בית 1 — שיטת עבודה ובוחן מסכם · קריפטוגרפיה שימושית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">☰ תפריט</button>
@@ -95,14 +96,21 @@ Decryption attempt: m' = 27^77 mod 221 = 79</pre>
 </ol>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>הסבר מלא</span></div><div class="kbox-b"><details class="sol"><summary>תשובה</summary><div class="ans">
-<p><strong>המפתחות והחשבון תקינים.</strong> <span class="ltr">5 · 77 = 385 = 2 · 192 + 1</span> ✓, ו־<span class="ltr">gcd(5, 192) = 1</span> ✓. גם 27 ו־79 הן התוצאות הנכונות של החזקות.</p>
+<div class="st"><div class="st-l">בדיקת המפתחות</div>
+<p><strong>המפתחות והחשבון תקינים.</strong> <span class="ltr">5 · 77 = 385 = 2 · 192 + 1</span> ✓, ו־<span class="ltr">gcd(5, 192) = 1</span> ✓. גם 27 ו־79 הן התוצאות הנכונות של החזקות.</p></div>
+<div class="st"><div class="st-l">הבעיה</div>
 <p><strong>הבעיה היא ש־<span class="ltr">M = 300 ≥ n = 221</span>.</strong> <bdi dir="ltr">RSA</bdi> עובד בחבורה <span class="ltr">Zn = {0, …, 220}</span>. ההצפנה לא "רואה" את 300, אלא את השארית שלו:</p>
+<p>
 $$300 \bmod 221 = 79 \quad\Longrightarrow\quad 300^5 \equiv 79^5 \equiv 27 \pmod{221}$$
+</p>
 <p>הפענוח מחזיר בדיוק את מה שהוצפן בפועל — והוא חייב להחזיר מספר בטווח <span class="ltr">0 … 220</span>:</p>
+<p>
 $$27^{77} \equiv 79 = 300 - 221 \pmod{221}$$
-<p>כלומר הפענוח <strong>נכון</strong> מודולו <bdi dir="ltr">n</bdi> — הוא פשוט לא יכול להבחין בין 79, 300, 521… כי כולם אותו איבר ב־<span class="ltr">Z221</span>. המידע "כמה פעמים עברנו את 221" אבד כבר בהצפנה.</p>
-<p><strong>התיקון:</strong> לדרוש <span class="ltr">0 ≤ M &lt; n</span> — לבחור <bdi dir="ltr">p, q</bdi> כך ש־<span class="ltr">n &gt; 300</span> (למשל <bdi dir="ltr">n</bdi> של אלפי ביטים במציאות), או לחלק את ההודעה לבלוקים שכל אחד קטן מ־<bdi dir="ltr">n</bdi>.</p>
-</div></details></div></div>
+</p>
+<p>כלומר הפענוח <strong>נכון</strong> מודולו <bdi dir="ltr">n</bdi> — הוא פשוט לא יכול להבחין בין 79, 300, 521… כי כולם אותו איבר ב־<span class="ltr">Z221</span>. המידע "כמה פעמים עברנו את 221" אבד כבר בהצפנה.</p></div>
+<div class="st"><div class="st-l">התיקון</div>
+<p>לדרוש <span class="ltr">0 ≤ M &lt; n</span> — לבחור <bdi dir="ltr">p, q</bdi> כך ש־<span class="ltr">n &gt; 300</span> (למשל <bdi dir="ltr">n</bdi> של אלפי ביטים במציאות), או לחלק את ההודעה לבלוקים שכל אחד קטן מ־<bdi dir="ltr">n</bdi>.</p></div>
+<div class="fin">ההודעה 300 גדולה מ-<bdi dir="ltr">n = 221</bdi>, ולכן הפענוח מחזיר 79. צריך לדרוש <bdi dir="ltr">M &lt; n</bdi>.</div></div></details></div></div>
 <h3><span class="sec">ש3</span><bdi dir="ltr">Diffie-Hellman</bdi> ידני עם <span class="ltr">p = 23, g = 5</span></h3>
 <div class="kbox formula"><div class="kbox-h"><span>רשימת שלבים שצריכים להופיע בהגשה</span></div><div class="kbox-b">
 <div class="tbl-wrap"><table>

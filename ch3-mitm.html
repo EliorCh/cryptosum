@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>השוואת ההתקפות, ואדם בתווך · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -70,7 +71,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 3ד · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-mitm">השוואת ההתקפות, ואדם בתווך</h2>
 <p class="hook">כמה גדול צריך להיות <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, ומה קורה כשהתוקף גם משנה הודעות ולא רק מקשיב.</p><p class="klead">יש התקפות על לוג דיסקרטי שמהירות יותר מכוח גס, ולכן <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> צריך להיות גדול מאוד. ב<strong>עקומים אליפטיים</strong> הן לא עובדות, ומספיקים מפתחות קצרים. אבל <bdi dir="ltr">Diffie-Hellman</bdi> לא בודק עם מי מדברים, ולכן <strong>אדם בתווך</strong> יכול ליצור מפתח נפרד עם כל צד.</p>
-
 <h3 id="dlp-compare"><span class="sec">3.9</span>השוואת ההתקפות ולמה עקומים אליפטיים</h3>
 <div class="tbl-wrap"><table>
 <tr><th>אלגוריתם</th><th>זמן</th><th>זיכרון</th><th>דטרמיניסטי?</th></tr>
@@ -149,13 +149,24 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> מצא את <span class="ltr">ord(2)</span> ב־<span class="ltr">Z7*</span>. האם 2 יוצר? מצא יוצר של <span class="ltr">Z7*</span>.</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">2¹=2, 2²=4, 2³=8≡1</span> ← <span class="ltr">ord(2)=3 &lt; 6</span>, לא יוצר. נבדוק 3: <span class="ltr">p−1 = 6 = 2·3</span>; <span class="ltr">3³ = 27 ≡ 6 ≠ 1</span>, <span class="ltr">3² = 9 ≡ 2 ≠ 1</span> ← 3 יוצר. (היוצרים: <span class="ltr">{3, 5}</span>, בדיוק <span class="ltr">φ(6) = 2</span>.)</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">2¹=2, 2²=4, 2³=8≡1</span> ← <span class="ltr">ord(2)=3 &lt; 6</span>, לא יוצר. נבדוק 3: <span class="ltr">p−1 = 6 = 2·3</span>; <span class="ltr">3³ = 27 ≡ 6 ≠ 1</span>, <span class="ltr">3² = 9 ≡ 2 ≠ 1</span> ← 3 יוצר. (היוצרים: <span class="ltr">{3, 5}</span>, בדיוק <span class="ltr">φ(6) = 2</span>.)</p></div>
+<div class="fin"><bdi dir="ltr">ord(2) = 3</bdi>, ולכן 2 אינו יוצר. 3 הוא יוצר.</div></div></details>
 <p><strong>2.</strong> <bdi dir="ltr">DH</bdi> עם <span class="ltr">p = 11, g = 2, a = 4, b = 8</span>. מה <bdi dir="ltr">A, B, K</bdi>?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">A = 2⁴ = 16 ≡ 5</span>. <span class="ltr">B = 2⁸ = 256 = 23·11 + 3 ≡ 3</span>. אליס: <span class="ltr">K = 3⁴ = 81 ≡ 4</span>. בוב: <span class="ltr">K = 5⁸</span>; <span class="ltr">5² = 25 ≡ 3, 5⁴ ≡ 9, 5⁸ ≡ 81 ≡ 4</span> ✓. בדיקה: <span class="ltr">2^32 = 2^(32 mod 10) = 2² = 4</span> ✓.</p></div>
+<div class="fin"><bdi dir="ltr">A = 5</bdi>, <bdi dir="ltr">B = 3</bdi>, <bdi dir="ltr">K = 4</bdi>.</div></div></details>
 <p><strong>3.</strong> למה איב בהתקפת <bdi dir="ltr">MITM</bdi> לא צריכה לפתור <bdi dir="ltr">DLP</bdi>?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>כי היא לא מנסה לגלות את <bdi dir="ltr">a</bdi> או <bdi dir="ltr">b</bdi>. היא פשוט מנהלת שתי החלפות <bdi dir="ltr">DH</bdi> לגיטימיות — אחת עם כל צד — עם סוד <bdi dir="ltr">e</bdi> שהיא עצמה בחרה.</p></div></div></details>
 <p><strong>4.</strong> כמה צעדים בערך דורש <bdi dir="ltr">BSGS</bdi> בחבורה בגודל <span class="ltr">2^64</span>?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">m = √(2^64) = 2^32</span> — בערך <span class="ltr">2^32</span> צעדי תינוק ועוד עד <span class="ltr">2^32</span> צעדי ענק, וגם <span class="ltr">2^32</span> כניסות בטבלה. אפשרי על מחשב רגיל, ולכן חבורה כזו קטנה מדי.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">m = √(2^64) = 2^32</span> — בערך <span class="ltr">2^32</span> צעדי תינוק ועוד עד <span class="ltr">2^32</span> צעדי ענק, וגם <span class="ltr">2^32</span> כניסות בטבלה. אפשרי על מחשב רגיל, ולכן חבורה כזו קטנה מדי.</p></div>
+<div class="fin">בערך <bdi dir="ltr">2^32</bdi> צעדי תינוק, ועוד עד <bdi dir="ltr">2^32</bdi> צעדי ענק.</div></div></details>
 </div></div>
 <div class="pager"><a class="prev" href="ch3-2.html"><small>▶ הקודם</small>3ג · לוג דיסקרטי ו-BSGS</a><a class="next" href="sum-basics.html"><small>הבא ◀</small>📌 סיכום: יסודות ומפתח ציבורי</a></div>
 </main>

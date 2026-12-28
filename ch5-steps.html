@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ארבעת השלבים: SubBytes, ShiftRows, MixColumns ו-AddRoundKey · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -74,7 +75,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 5 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 5ב · <bdi dir="ltr">AES</bdi> · חלק 2 מתוך 3</div><p class="src">מצגת 5 · נלמד ב-15.11</p></div><h2 class="chapter" id="ch5-steps">ארבעת השלבים של סבב <bdi dir="ltr">AES</bdi></h2>
 <p class="hook">מה עושה כל אחד מארבעת השלבים בסבב, ולמה הוא שם.</p><p class="klead"><strong><bdi dir="ltr">SubBytes</bdi></strong> מחליף כל בית לפי טבלה, ונותן בלבול. <strong><bdi dir="ltr">ShiftRows</bdi></strong> מזיז שורות ו<strong><bdi dir="ltr">MixColumns</bdi></strong> מערבב עמודות, ויחד הם נותנים פיזור. <strong><bdi dir="ltr">AddRoundKey</bdi></strong> עושה <bdi dir="ltr">XOR</bdi> עם מפתח הסבב, והוא השלב היחיד שבו המפתח נכנס.</p>
-
 <h3 id="subbytes"><span class="sec">5.5</span>שלב <bdi dir="ltr">1</bdi>: <bdi dir="ltr">SubBytes</bdi></h3>
 <p>כל אחד מ־16 הבתים מוחלף <strong>בנפרד</strong> לפי טבלה קבועה אחת: ה־<bdi dir="ltr">S-box</bdi> של <bdi dir="ltr">AES</bdi>. היא ממפה 8 ביטים ל־8 ביטים (ב־<bdi dir="ltr">DES</bdi> המיפוי היה 6 ← 4).</p>
 <div class="kbox formula"><div class="kbox-h"><span>איך קוראים את הטבלה</span></div><div class="kbox-b">
@@ -92,7 +92,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול קריאה</span></div><div class="kbox-b">
 <p>היעזר במעבדה (או בטבלה שהיא מציגה) ומצא: <span class="ltr">SubBytes(0x00)</span>, <span class="ltr">SubBytes(0x19)</span>, <span class="ltr">SubBytes(0xa0)</span>.</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">0x00</span> ← שורה 0 עמודה 0 ← <span class="ltr">0x63</span>. <span class="ltr">0x19</span> ← שורה 1 עמודה 9 ← <span class="ltr">0xd4</span>. <span class="ltr">0xa0</span> ← שורה <bdi dir="ltr">a</bdi> (10) עמודה 0 ← <span class="ltr">0xe0</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">0x00</span> ← שורה 0 עמודה 0 ← <span class="ltr">0x63</span>. <span class="ltr">0x19</span> ← שורה 1 עמודה 9 ← <span class="ltr">0xd4</span>. <span class="ltr">0xa0</span> ← שורה <bdi dir="ltr">a</bdi> (10) עמודה 0 ← <span class="ltr">0xe0</span>.</p></div>
+<div class="fin"><bdi dir="ltr">0x63</bdi>, <bdi dir="ltr">0xd4</bdi>, <bdi dir="ltr">0xe0</bdi></div></div></details>
 </div></div>
 <h3 id="shiftrows"><span class="sec">5.6</span>שלב <bdi dir="ltr">2</bdi>: <bdi dir="ltr">ShiftRows</bdi></h3>
 <div class="kbox formula"><div class="kbox-h"><span>הכלל</span></div><div class="kbox-b">

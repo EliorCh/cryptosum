@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>RSA: מפתחות, הצפנה, פענוח ודוגמאות מלאות · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -50,7 +51,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <a class="sub" href="#rsa">RSA — היסטוריה ויצירת מפתחות</a>
 <a class="sub" href="#rsa-enc">RSA — הצפנה, פענוח והוכחת נכונות</a>
 <a class="sub" href="#rsa-example">RSA — דוגמאות מלאות</a>
-<a class="sub" href="ch2-sam.html#sam">חזקה יעילה: ריבוע וכפל (Square & Multiply)</a>
+<a class="sub" href="ch2-sam.html#sam">חזקה יעילה: ריבוע וכפל (Square &amp; Multiply)</a>
 <a class="sub" href="ch2-sam.html#side-channel">התקפת ערוץ צד על RSA</a>
 <a class="sub" href="ch2-sam.html#ch2-sum">סיכום ותרגול — פרק 2</a>
 <a class="chap" href="ch3.html">פרק 3א — חבורות, סדר והחלפת מפתחות</a>
@@ -72,7 +73,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 2ג · <bdi dir="ltr">RSA</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 2 · תרגיל בית 1</p></div><h2 class="chapter" id="ch2-2"><bdi dir="ltr">RSA</bdi>: מפתחות, הצפנה ופענוח</h2>
 <p class="hook">איך יוצרים מפתחות, מצפינים ומפענחים ב-<bdi dir="ltr">RSA</bdi>, עם שלוש דוגמאות מלאות.</p><p class="klead">ב-<strong><bdi dir="ltr">RSA</bdi></strong> המפתח הציבורי הוא <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(n, e)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span></span></span></span></span>, כאשר <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> הוא מכפלה של שני ראשוניים גדולים. מצפינים בהעלאה בחזקת <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span>, ומפענחים בהעלאה בחזקת <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>, הכול מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span>. <strong>המפתח הפרטי</strong> <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> הוא ההופכי של <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span> מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\varphi(n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">φ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>, וכדי למצוא אותו צריך לפרק את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span>.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch2.html">2א</a>).</div>
 <h3 id="rsa"><span class="sec">2.8</span><bdi dir="ltr">RSA</bdi> — היסטוריה ויצירת מפתחות</h3>
 <ul><li><strong>1977 — המצאה פומבית:</strong> ריבסט, שמיר ואדלמן ב־<bdi dir="ltr">MIT</bdi>. מערכת המפתח הציבורי המעשית הראשונה.</li><li><strong>1973 — המצאה סודית:</strong> קליפורד קוקס ב־<bdi dir="ltr">GCHQ</bdi>. נשאר מסווג עד 1997.</li><li><strong>גודל מפתחות היום:</strong> מודולוס <bdi dir="ltr">n</bdi> של 2,048 עד 4,096 ביט. מפתחות של 1,024 ביט נחשבים שבורים.</li></ul>
@@ -189,10 +189,11 @@ $$n = 19 \cdot 23 = 437 \qquad \varphi(n) = 18 \cdot 22 = 396$$
 <div class="kbox theory"><div class="kbox-h"><span>שאלה: מפתח פרטי זוגי ב-<bdi dir="ltr">RSA</bdi></span></div><div class="kbox-b">
 <p>מישהו פרסם מפתח פרטי של <bdi dir="ltr">RSA</bdi> עם <span class="ltr" style="white-space:nowrap">d = 4</span>. האם זה בכלל אפשרי?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p><strong>לא.</strong> <bdi dir="ltr">d</bdi> הוא ההופכי של <bdi dir="ltr">e</bdi> מודולו <span class="ltr">φ(n)</span>, ולכן גם הוא חייב להיות זר ל־<span class="ltr">φ(n)</span>. אבל <bdi dir="ltr">p</bdi> ו־<bdi dir="ltr">q</bdi> הם ראשוניים אי־זוגיים, אז <span class="ltr">p − 1</span> ו־<span class="ltr">q − 1</span> שניהם זוגיים, ולכן:</p>
 <p class="mathline"><span class="ltr">4 | φ(n) = (p − 1)(q − 1)</span></p>
-<p>מספר זוגי לא יכול להיות זר למספר זוגי. לכן <strong><bdi dir="ltr">d</bdi> תמיד אי־זוגי</strong> — ומאותה סיבה גם <bdi dir="ltr">e</bdi>.</p>
-</div></details>
+<p>מספר זוגי לא יכול להיות זר למספר זוגי. לכן <strong><bdi dir="ltr">d</bdi> תמיד אי־זוגי</strong> — ומאותה סיבה גם <bdi dir="ltr">e</bdi>.</p></div>
+<div class="fin"><bdi dir="ltr">d = 4</bdi> בלתי אפשרי, כי <bdi dir="ltr">d</bdi> תמיד אי-זוגי.</div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>שישה שלבים: בוחרים <bdi dir="ltr">p, q</bdi>, מחשבים <bdi dir="ltr">n</bdi> ו-φ(<bdi dir="ltr">n</bdi>), בוחרים <bdi dir="ltr">e</bdi> זר ל-φ(<bdi dir="ltr">n</bdi>), ומחשבים את <bdi dir="ltr">d</bdi> באוקלידס המורחב.</li>

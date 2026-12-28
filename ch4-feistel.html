@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>רשת פייסטל, הפונקציה f ותיבות ההחלפה · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -74,7 +75,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 4 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 4ב · <bdi dir="ltr">DES</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-feistel">סבב פייסטל, הפונקציה <bdi dir="ltr">f</bdi> ותיבות ההחלפה</h2>
 <p class="hook">מה קורה בסבב אחד של <bdi dir="ltr">DES</bdi>, ולמה אפשר לפענח גם בלי להפוך את הפונקציה שלו.</p><p class="klead">ב<strong>סבב פייסטל</strong> מחלקים את הבלוק לשני חצאים. החצי הימני עובר שמאלה, והחצי השמאלי עובר <bdi dir="ltr">XOR</bdi> עם הפלט של <strong>הפונקציה <bdi dir="ltr">f</bdi></strong>. בתוך <bdi dir="ltr">f</bdi> נמצאות <strong>תיבות ההחלפה</strong> (<bdi dir="ltr">S-boxes</bdi>), טבלאות שמחליפות 6 ביטים ב-4. הן החלק היחיד ב-<bdi dir="ltr">DES</bdi> שאינו לינארי.</p>
-
 <h3 id="feistel"><span class="sec">4.6</span>שלב 2: סבב פייסטל (<bdi dir="ltr">Feistel</bdi>)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>סבב <bdi dir="ltr">i</bdi></span></div><div class="kbox-b">
 $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
@@ -105,9 +105,13 @@ $$L_i = R_{i-1} \qquad\qquad R_i = L_{i-1} \oplus f(R_{i-1}, K_i)$$
 </figure>
 <div class="kbox exercise"><div class="kbox-h"><span>שתי שאלות על הסבב</span></div><div class="kbox-b">
 <p><strong>1. איזה חלק של הטקסט מוצפן בסבב?</strong></p>
-<details class="sol"><summary>תשובה</summary><div class="ans"><p>רק החצי <strong>השמאלי</strong>. הוא עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span>. החצי הימני רק משמש "חומר גלם" ל־<bdi dir="ltr">f</bdi> ועובר הלאה כמו שהוא.</p></div></details>
+<details class="sol"><summary>תשובה</summary><div class="ans">
+<div class="st">
+<p>רק החצי <strong>השמאלי</strong>. הוא עובר <bdi dir="ltr">XOR</bdi> עם <span class="ltr">f(R, K)</span>. החצי הימני רק משמש "חומר גלם" ל־<bdi dir="ltr">f</bdi> ועובר הלאה כמו שהוא.</p></div></div></details>
 <p><strong>2. מה זה אומר על החלק השני?</strong></p>
-<details class="sol"><summary>תשובה</summary><div class="ans"><p>הוא עובר לצד השמאלי <strong>גלוי</strong> — ולכן בסבב הבא הוא זה שיוצפן. החצאים מתחלפים בכל סבב, כך שאחרי שני סבבים שני החצאים כבר הוצפנו, ואחרי 16 סבבים כל חצי הוצפן 8 פעמים.</p></div></details>
+<details class="sol"><summary>תשובה</summary><div class="ans">
+<div class="st">
+<p>הוא עובר לצד השמאלי <strong>גלוי</strong> — ולכן בסבב הבא הוא זה שיוצפן. החצאים מתחלפים בכל סבב, כך שאחרי שני סבבים שני החצאים כבר הוצפנו, ואחרי 16 סבבים כל חצי הוצפן 8 פעמים.</p></div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה פענוח לא דורש להפוך את <bdi dir="ltr">f</bdi></span></div><div class="kbox-b">
 <p>זה הרעיון החכם של פייסטל. תסתכלו על <span class="ltr">f(R, K)</span> כאל <strong>זרם מפתח</strong> שמצפין את <bdi dir="ltr">L</bdi> ב־<bdi dir="ltr">XOR</bdi> — בדיוק כמו בצופן זרם (1.10). כדי לפענח צריך רק לחשב שוב את אותו ערך ולעשות <bdi dir="ltr">XOR</bdi> שוב, כי <span class="ltr">A ⊕ B ⊕ B = A</span> (1.6):</p>
@@ -210,9 +214,15 @@ $$R_i \oplus f(R_{i-1}, K_i) = L_{i-1} \oplus f \oplus f = L_{i-1}$$
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל קריאה</span></div><div class="kbox-b">
 <p><strong>א.</strong> <span class="ltr">S1(110010) = ?</span></p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>שורה: <span class="ltr">b1 b6 = 1 0 = 2</span>. עמודה: <span class="ltr">1001₂ = 9</span>. שורה 2 עמודה 9: <strong>12</strong> = <span class="ltr">1100</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>שורה: <span class="ltr">b1 b6 = 1 0 = 2</span>. עמודה: <span class="ltr">1001₂ = 9</span>. שורה 2 עמודה 9: <strong>12</strong> = <span class="ltr">1100</span>.</p></div>
+<div class="fin"><bdi dir="ltr">S1(110010) = 1100</bdi></div></div></details>
 <p><strong>ב.</strong> <span class="ltr">S1(011011) = ?</span></p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>שורה: <span class="ltr">b1 b6 = 0 1 = 1</span>. עמודה: <span class="ltr">1101₂ = 13</span>. שורה 1 עמודה 13: <strong>5</strong> = <span class="ltr">0101</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>שורה: <span class="ltr">b1 b6 = 0 1 = 1</span>. עמודה: <span class="ltr">1101₂ = 13</span>. שורה 1 עמודה 13: <strong>5</strong> = <span class="ltr">0101</span>.</p></div>
+<div class="fin"><bdi dir="ltr">S1(011011) = 0101</bdi></div></div></details>
 </div></div>
 <div class="lab"><h5>מעבדה: קריאת <bdi dir="ltr">S-box</bdi> (כל 8 התיבות)</h5>
 <div class="row"><label>תיבה <select id="sb-i"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>6 ביטים <input id="sb-x" value="100101"/></label><button onclick="sboxRun()">חשב</button></div>

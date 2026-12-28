@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>הצפנה כפולה ומשולשת: 2-DES ו-3-DES · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -71,7 +72,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 4ד · <bdi dir="ltr">DES</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 4</p></div><h2 class="chapter" id="ch4-3des"><bdi dir="ltr">2-DES</bdi> ו-<bdi dir="ltr">3-DES</bdi>: להצפין יותר מפעם אחת</h2>
 <p class="hook">אם המפתח קצר מדי, למה לא פשוט להצפין פעמיים?</p><p class="klead">הצפנה <strong>כפולה</strong> כמעט לא עוזרת: בהתקפת <strong><bdi dir="ltr">Meet-in-the-Middle</bdi></strong> מצפינים מצד אחד, מפענחים מהצד השני ומחפשים התאמה באמצע. הצפנה <strong>משולשת</strong> (<bdi dir="ltr">3-DES</bdi>) כן עובדת, ונותנת ביטחון של בערך 112 ביט, אבל היא איטית ויצאה משימוש.</p>
-
 <h3 id="double-des"><span class="sec">4.12</span><bdi dir="ltr">2-DES</bdi> והתקפת <bdi dir="ltr">Meet-in-the-Middle</bdi></h3>
 <p>אם 56 ביט קצר מדי, הרעיון הטבעי: להצפין <strong>פעמיים</strong> עם שני מפתחות בלתי תלויים. נראה שזה נותן מפתח של <span class="ltr">56 + 56 = 112</span> ביט:</p>
 $$C = E_{K_2}(E_{K_1}(P)) \qquad\qquad P = D_{K_1}(D_{K_2}(C))$$
@@ -159,7 +159,10 @@ $$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> סבב פייסטל עם <span class="ltr">L0 = 1100, R0 = 1010, K = 0111</span> ו־<span class="ltr">f(R, K) = R ⊕ K</span>. חשב <span class="ltr">(L1, R1)</span>, ואז פענח בחזרה.</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">f(1010, 0111) = 1101</span>. <span class="ltr">L1 = R0 = 1010</span>, <span class="ltr">R1 = 1100 ⊕ 1101 = 0001</span>. פענוח: <span class="ltr">R0 = L1 = 1010</span>, ו־<span class="ltr">L0 = R1 ⊕ f(L1, K) = 0001 ⊕ 1101 = 1100</span> ✓.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">f(1010, 0111) = 1101</span>. <span class="ltr">L1 = R0 = 1010</span>, <span class="ltr">R1 = 1100 ⊕ 1101 = 0001</span>. פענוח: <span class="ltr">R0 = L1 = 1010</span>, ו־<span class="ltr">L0 = R1 ⊕ f(L1, K) = 0001 ⊕ 1101 = 1100</span> ✓.</p></div>
+<div class="fin"><bdi dir="ltr">L1 = 1010</bdi> ו-<bdi dir="ltr">R1 = 0001</bdi>. הפענוח מחזיר <bdi dir="ltr">L0 = 1100</bdi> ו-<bdi dir="ltr">R0 = 1010</bdi>.</div></div></details>
 <p><strong>2.</strong> חשב <span class="ltr">S1(000101)</span> ו־<span class="ltr">S1(111000)</span>. טבלת <bdi dir="ltr">S1</bdi>:</p>
 <div class="tbl-wrap"><table class="ltr-table" dir="ltr">
 <tr><th>S1</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th><th class="num">9</th><th class="num">10</th><th class="num">11</th><th class="num">12</th><th class="num">13</th><th class="num">14</th><th class="num">15</th></tr>
@@ -168,15 +171,28 @@ $$C = E_{K_3}\big(D_{K_2}(E_{K_1}(P))\big) \qquad\qquad P = D_{K_1}\big(E_{K_2}(
 <tr><th class="num">2</th><td class="num">4</td><td class="num">1</td><td class="num">14</td><td class="num">8</td><td class="num">13</td><td class="num">6</td><td class="num">2</td><td class="num">11</td><td class="num">15</td><td class="num">12</td><td class="num">9</td><td class="num">7</td><td class="num">3</td><td class="num">10</td><td class="num">5</td><td class="num">0</td></tr>
 <tr><th class="num">3</th><td class="num">15</td><td class="num">12</td><td class="num">8</td><td class="num">2</td><td class="num">4</td><td class="num">9</td><td class="num">1</td><td class="num">7</td><td class="num">5</td><td class="num">11</td><td class="num">3</td><td class="num">14</td><td class="num">10</td><td class="num">0</td><td class="num">6</td><td class="num">13</td></tr>
 </table></div>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">000101</span>: שורה <span class="ltr">01 = 1</span>, עמודה <span class="ltr">0010 = 2</span> ← <strong>7</strong> = <span class="ltr">0111</span>. <span class="ltr">111000</span>: שורה <span class="ltr">10 = 2</span>, עמודה <span class="ltr">1100 = 12</span> ← <strong>3</strong> = <span class="ltr">0011</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">000101</span>: שורה <span class="ltr">01 = 1</span>, עמודה <span class="ltr">0010 = 2</span> ← <strong>7</strong> = <span class="ltr">0111</span>. <span class="ltr">111000</span>: שורה <span class="ltr">10 = 2</span>, עמודה <span class="ltr">1100 = 12</span> ← <strong>3</strong> = <span class="ltr">0011</span>.</p></div>
+<div class="fin"><bdi dir="ltr">S1(000101) = 0111</bdi> ו-<bdi dir="ltr">S1(111000) = 0011</bdi>.</div></div></details>
 <p><strong>3.</strong> למה פענוח <bdi dir="ltr">DES</bdi> לא דורש פונקציה <span class="ltr">f⁻¹</span>?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>כי <bdi dir="ltr">f</bdi> משמשת רק כדי לייצר ערך שעושים איתו <bdi dir="ltr">XOR</bdi>. הקלט שלה (<span class="ltr">R(i−1)</span>) עובר גלוי בתור <span class="ltr">L(i)</span>, כך שבפענוח מחשבים את אותו <bdi dir="ltr">f</bdi> שוב ועושים <bdi dir="ltr">XOR</bdi> — וה־<bdi dir="ltr">XOR</bdi> מבטל את עצמו.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>כי <bdi dir="ltr">f</bdi> משמשת רק כדי לייצר ערך שעושים איתו <bdi dir="ltr">XOR</bdi>. הקלט שלה (<span class="ltr">R(i−1)</span>) עובר גלוי בתור <span class="ltr">L(i)</span>, כך שבפענוח מחשבים את אותו <bdi dir="ltr">f</bdi> שוב ועושים <bdi dir="ltr">XOR</bdi> — וה־<bdi dir="ltr">XOR</bdi> מבטל את עצמו.</p></div></div></details>
 <p><strong>4.</strong> מה סכום הסיבובים בתזמון המפתחות, ולמה זה חשוב?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">4·1 + 12·2 = 28</span> = אורך כל חצי, ולכן <span class="ltr">C16 = C0</span> ו־<span class="ltr">D16 = D0</span>. כך מפתח הסבב הראשון של הפענוח, <span class="ltr">K16</span>, מתקבל ישירות מ־<span class="ltr">(C0, D0)</span> בלי סיבוב, ומשם מסובבים ימינה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">4·1 + 12·2 = 28</span> = אורך כל חצי, ולכן <span class="ltr">C16 = C0</span> ו־<span class="ltr">D16 = D0</span>. כך מפתח הסבב הראשון של הפענוח, <span class="ltr">K16</span>, מתקבל ישירות מ־<span class="ltr">(C0, D0)</span> בלי סיבוב, ומשם מסובבים ימינה.</p></div></div></details>
 <p><strong>5.</strong> כמה פעולות דורשת התקפת <bdi dir="ltr">MITM</bdi> על <bdi dir="ltr">2-DES</bdi>, וכמה זיכרון? למה זה לא 112 ביט?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>כ־<span class="ltr">2^57</span> הצפנות (<span class="ltr">2^56</span> קדימה + <span class="ltr">2^56</span> אחורה) ו־<span class="ltr">2^56</span> רשומות זיכרון. כי הערך האמצעי מאפשר לחפש כל מפתח בנפרד, אז העלויות <strong>מתחברות</strong> (<span class="ltr">2^56 + 2^56</span>) במקום <strong>להיכפל</strong> (<span class="ltr">2^56 · 2^56</span>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>כ־<span class="ltr">2^57</span> הצפנות (<span class="ltr">2^56</span> קדימה + <span class="ltr">2^56</span> אחורה) ו־<span class="ltr">2^56</span> רשומות זיכרון. כי הערך האמצעי מאפשר לחפש כל מפתח בנפרד, אז העלויות <strong>מתחברות</strong> (<span class="ltr">2^56 + 2^56</span>) במקום <strong>להיכפל</strong> (<span class="ltr">2^56 · 2^56</span>).</p></div>
+<div class="fin">בערך <bdi dir="ltr">2^57</bdi> הצפנות ו-<bdi dir="ltr">2^56</bdi> רשומות זיכרון.</div></div></details>
 <p><strong>6.</strong> בחר <span class="ltr">K1 = K2 = K3</span> ב־<bdi dir="ltr">3-DES</bdi> במצב <bdi dir="ltr">EDE</bdi>. מה מקבלים, ולמה זה שימושי?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">E_K(D_K(E_K(P))) = E_K(P)</span> — <bdi dir="ltr">DES</bdi> רגיל. זה מאפשר תאימות לאחור עם מערכות <bdi dir="ltr">DES</bdi> ישנות.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">E_K(D_K(E_K(P))) = E_K(P)</span> — <bdi dir="ltr">DES</bdi> רגיל. זה מאפשר תאימות לאחור עם מערכות <bdi dir="ltr">DES</bdi> ישנות.</p></div>
+<div class="fin">מתקבל <bdi dir="ltr">DES</bdi> רגיל עם <bdi dir="ltr">K</bdi>.</div></div></details>
 </div></div>
 <div class="pager"><a class="prev" href="ch4-2.html"><small>▶ הקודם</small>4ג · תזמון מפתחות, פענוח והתקפות</a><a class="next" href="ch5.html"><small>הבא ◀</small>5א · רקע, פרמטרים ומבנה הסבב</a></div>
 </main>

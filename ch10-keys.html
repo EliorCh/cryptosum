@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>DNS, שיתוף סודות וסיכום פרק 10 · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -67,7 +68,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 10ג · קריפטוגרפיה באינטרנט · חלק 3 מתוך 3</div><p class="src">מצגת 9 · נלמד ב-20.12</p></div><h2 class="chapter" id="ch10-keys"><bdi dir="ltr">DNS</bdi> ושיתוף סוד של שמיר</h2>
 <p class="hook">מי אומר לנו מה הכתובת של אתר, ואיפה שומרים מפתח שאסור שאדם אחד יחזיק לבד.</p><p class="klead"><strong><bdi dir="ltr">DNS</bdi></strong> מתרגם שם של אתר לכתובת <bdi dir="ltr">IP</bdi>, והתשובות שלו לא חתומות, ולכן אפשר לזייף אותן. <strong><bdi dir="ltr">DNSSEC</bdi></strong> מוסיף חתימות. <strong>שיתוף סוד</strong> מחלק מפתח בין כמה אנשים, כך שרק קבוצה בגודל של <strong>סף</strong> קבוע יכולה לשחזר אותו.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> תעודות ושרשרת אמון (<a href="ch10.html">10א</a>), סודיות מושלמת (<a href="ch1-otp.html">1ב</a>), הופכי מודולרי (<a href="ch2-euler.html">2ב</a>).</div>
 <h3 id="dns"><span class="sec">10.11</span><bdi dir="ltr">DNS</bdi> וזיוף תשובות</h3>
 <p>שרתים באינטרנט מזוהים בכתובות <bdi dir="ltr">IP</bdi>: ב-<bdi dir="ltr">IPv4</bdi> אלה ארבעה מספרים בין 0 ל-255. אנשים זוכרים שמות. <bdi dir="ltr">DNS</bdi> מחבר בין השניים: הדפדפן שואל „מה הכתובת של <span class="ltr">google.com</span>?”, והשאלה עוברת בין שרתי ביניים עד שמגיעה תשובה.</p>
@@ -193,17 +193,44 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> איב קונה את הדומיין <span class="ltr">1eumi.co.il</span> (עם הספרה 1), מקבלת עליו תעודה מ-<bdi dir="ltr">CA</bdi> מוכר ומעתיקה את עיצוב הבנק. האם הדפדפן יזהיר? מה כן יכול לעזור?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>הדפדפן לא יזהיר.</strong> עוברים על הבדיקות: השרשרת תקינה, השם בתעודה זהה לשם שבשורת הכתובת, והתעודה בתוקף. התעודה אומרת אמת: זה באמת <span class="ltr">1eumi.co.il</span>. מה שעוזר הוא לקרוא את הכתובת, להיכנס מסימנייה ולא מקישור, או מנהל סיסמאות, שלא ימלא סיסמה בדומיין אחר.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><strong>הדפדפן לא יזהיר.</strong> עוברים על הבדיקות: השרשרת תקינה, השם בתעודה זהה לשם שבשורת הכתובת, והתעודה בתוקף. התעודה אומרת אמת: זה באמת <span class="ltr">1eumi.co.il</span>. מה שעוזר הוא לקרוא את הכתובת, להיכנס מסימנייה ולא מקישור, או מנהל סיסמאות, שלא ימלא סיסמה בדומיין אחר.</p></div></div></details>
 <p><strong>2.</strong> לאיב יש עותק של התעודה האמיתית של הבנק, אבל לא המפתח הפרטי שלו. היא מנהלת מולכם לחיצת יד של <bdi dir="ltr">TLS 1.3</bdi>. באיזה צעד היא נכשלת?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>צעדים 1 ו-2 (<bdi dir="ltr">Diffie-Hellman</bdi>) עוברים: לא צריך בשבילם מפתח של הבנק. צעד 3 (התעודה) עובר: התעודה אמיתית. <strong>היא נכשלת בצעד 4:</strong> היא צריכה לחתום על <span class="ltr">Hash(transcript)</span> במפתח הפרטי של הבנק. הדפדפן יאמת עם המפתח הציבורי מהתעודה, והאימות ייכשל.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>צעדים 1 ו-2 (<bdi dir="ltr">Diffie-Hellman</bdi>) עוברים: לא צריך בשבילם מפתח של הבנק. צעד 3 (התעודה) עובר: התעודה אמיתית. <strong>היא נכשלת בצעד 4:</strong> היא צריכה לחתום על <span class="ltr">Hash(transcript)</span> במפתח הפרטי של הבנק. הדפדפן יאמת עם המפתח הציבורי מהתעודה, והאימות ייכשל.</p></div>
+<div class="fin">היא נכשלת בצעד 4, כי אין לה המפתח הפרטי של הבנק.</div></div></details>
 <p><strong>3.</strong> איב הקליטה שנה של תעבורה, ואז גנבה את המפתח הפרטי של השרת. מה היא יכולה לעשות אם השרת השתמש (א) בשליחת מפתח מוצפן ב-<bdi dir="ltr">RSA</bdi>, (ב) ב-<bdi dir="ltr">Diffie-Hellman</bdi> זמני?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>(א)</strong> בכל שיחה מוקלטת יש <span class="ltr">C = K^e mod n</span>. עם <span class="ltr">d</span> היא מחשבת <span class="ltr">K = C^d mod n</span> וקוראת את כל השנה. <strong>(ב)</strong> בהקלטה יש רק <span class="ltr">g^a</span> ו-<span class="ltr">g^b</span>. המפתח הפרטי שימש רק לחתימה ולא עוזר לחשב <span class="ltr">g^(ab)</span>, וה-<span class="ltr">a</span> וה-<span class="ltr">b</span> נמחקו. השיחות הישנות סודיות. בשני המקרים היא יכולה להתחזות לשרת מעכשיו, עד שהתעודה תבוטל.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><strong>(א)</strong> בכל שיחה מוקלטת יש <span class="ltr">C = K^e mod n</span>. עם <span class="ltr">d</span> היא מחשבת <span class="ltr">K = C^d mod n</span> וקוראת את כל השנה. <strong>(ב)</strong> בהקלטה יש רק <span class="ltr">g^a</span> ו-<span class="ltr">g^b</span>. המפתח הפרטי שימש רק לחתימה ולא עוזר לחשב <span class="ltr">g^(ab)</span>, וה-<span class="ltr">a</span> וה-<span class="ltr">b</span> נמחקו. השיחות הישנות סודיות. בשני המקרים היא יכולה להתחזות לשרת מעכשיו, עד שהתעודה תבוטל.</p></div></div></details>
 <p><strong>4.</strong> סוד חולק בשיטת שמיר עם סף 2, מודולו 31. לאדם 1 יש <span class="ltr">(1, 19)</span> ולאדם 4 יש <span class="ltr">(4, 9)</span>. מה הסוד?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>סף 2, ולכן ישר <span class="ltr">f(x) = s + ax</span>. השיפוע:</p><p class="mathline"><span class="ltr">a ≡ (9 − 19) / (4 − 1) = −10 · 3⁻¹    (mod 31)</span></p><p>ההופכי של 3:</p><p class="mathline"><span class="ltr">3 · 21 = 63 = 2·31 + 1    ⟹   3⁻¹ ≡ 21</span></p><p class="mathline"><span class="ltr">a ≡ −210 = −7·31 + 7  ≡  7</span></p><p>והסוד:</p><p class="mathline"><span class="ltr">s = f(0) ≡ 19 − 7·1 = 12</span></p><p>בדיקה עם אדם 4:</p><p class="mathline"><span class="ltr">12 + 7·4 = 40 = 31 + 9  ≡  9  ✓</span></p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">השיפוע</div>
+<p>סף 2, ולכן ישר <span class="ltr">f(x) = s + ax</span>. השיפוע:</p>
+<p class="mathline"><span class="ltr">a ≡ (9 − 19) / (4 − 1) = −10 · 3⁻¹    (mod 31)</span></p>
+<p>ההופכי של 3:</p>
+<p class="mathline"><span class="ltr">3 · 21 = 63 = 2·31 + 1    ⟹   3⁻¹ ≡ 21</span></p>
+<p class="mathline"><span class="ltr">a ≡ −210 = −7·31 + 7  ≡  7</span></p></div>
+<div class="st"><div class="st-l">הסוד</div>
+<p>והסוד:</p>
+<p class="mathline"><span class="ltr">s = f(0) ≡ 19 − 7·1 = 12</span></p></div>
+<div class="st"><div class="st-l">בדיקה</div>
+<p>בדיקה עם אדם 4:</p>
+<p class="mathline"><span class="ltr">12 + 7·4 = 40 = 31 + 9  ≡  9  ✓</span></p></div>
+<div class="fin">הסוד הוא 12.</div></div></details>
 <p><strong>5.</strong> חברה רוצה שכל 4 מתוך 10 מנהלים יוכלו לשחזר מפתח. מה מעלת הפולינום? כמה מקדמים אקראיים בוחרים? מה לומדים 3 מנהלים שקושרים קשר?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>הסף הוא 4, ולכן המעלה:</p><p class="mathline"><span class="ltr">t − 1 = 4 − 1 = 3</span></p><p>יש 4 מקדמים, אחד מהם הוא הסוד, ולכן בוחרים 3 אקראיים. שלושה מנהלים לא לומדים כלום: לכל סוד אפשרי יש בדיוק פולינום אחד ממעלה 3 לכל היותר שעובר דרך שלוש הנקודות שלהם ודרך <span class="ltr">(0, s)</span>. המספר 10 לא משפיע על המעלה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הסף הוא 4, ולכן המעלה</div>
+<p class="mathline"><span class="ltr">t − 1 = 4 − 1 = 3</span></p></div>
+<div class="st"><div class="st-l">כמה מקדמים אקראיים</div>
+<p>יש 4 מקדמים, אחד מהם הוא הסוד, ולכן בוחרים 3 אקראיים. שלושה מנהלים לא לומדים כלום: לכל סוד אפשרי יש בדיוק פולינום אחד ממעלה 3 לכל היותר שעובר דרך שלוש הנקודות שלהם ודרך <span class="ltr">(0, s)</span>. המספר 10 לא משפיע על המעלה.</p></div>
+<div class="fin">מעלת הפולינום היא 3, ובוחרים 3 מקדמים אקראיים. שלושה מנהלים לא לומדים כלום על הסוד.</div></div></details>
 <p><strong>6.</strong> התקבלה תשובת <bdi dir="ltr">DNS</bdi> מזויפת על <span class="ltr">bank.co.il</span>, והאתר עובד רק ב-<bdi dir="ltr">HTTPS</bdi>. האם הסיסמה בסכנה?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>הגענו לשרת של איב. הוא צריך להציג תעודה תקינה על <span class="ltr">bank.co.il</span> וגם לחתום במפתח הפרטי המתאים. אין לו, ולכן הדפדפן מזהיר לפני שנשלחה סיסמה. <strong>הסיסמה בסכנה רק אם מתעלמים מהאזהרה</strong>, או אם <bdi dir="ltr">CA</bdi> נפרץ והנפיק לאיב תעודה על הדומיין, כמו במקרה <bdi dir="ltr">DigiNotar</bdi>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>הגענו לשרת של איב. הוא צריך להציג תעודה תקינה על <span class="ltr">bank.co.il</span> וגם לחתום במפתח הפרטי המתאים. אין לו, ולכן הדפדפן מזהיר לפני שנשלחה סיסמה. <strong>הסיסמה בסכנה רק אם מתעלמים מהאזהרה</strong>, או אם <bdi dir="ltr">CA</bdi> נפרץ והנפיק לאיב תעודה על הדומיין, כמו במקרה <bdi dir="ltr">DigiNotar</bdi>.</p></div></div></details>
 </div></div>
 <div class="pager"><a class="prev" href="ch10-tls.html"><small>▶ הקודם</small>10ב · <bdi dir="ltr">TLS</bdi>: מתעודה לשיחה מוצפנת</a><a class="next" href="summary.html"><small>הבא ◀</small>📚 סיכום כללי: נוסחאות ומילון</a></div>
 </main>

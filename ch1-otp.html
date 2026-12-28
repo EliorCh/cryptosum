@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>צופן החלפה, XOR ופנקס חד-פעמי · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -73,7 +74,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 1 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 1ב · צפנים קלאסיים · חלק 2 מתוך 4</div><p class="src">מצגת 1</p></div><h2 class="chapter" id="ch1-otp">צופן החלפה, <bdi dir="ltr">XOR</bdi> ופנקס חד-פעמי</h2>
 <p class="hook">הצופן היחיד שאי אפשר לשבור, והסיבה שכמעט לא משתמשים בו.</p><p class="klead">ב<strong>צופן החלפה</strong> יש מספר עצום של מפתחות, ובכל זאת הוא נשבר, כי שכיחות האותיות נשארת. <strong><bdi dir="ltr">XOR</bdi></strong> היא פעולה על ביטים שמצפינה ומפענחת באותה צורה. אם המפתח אקראי, באורך ההודעה ומשמש פעם אחת בלבד, מתקבל <strong>פנקס חד-פעמי</strong> (<bdi dir="ltr">OTP</bdi>), עם <strong>סודיות מושלמת</strong>.</p>
-
 <h3 id="substitution"><span class="sec">1.5</span>צופן החלפה וניתוח תדירויות</h3>
 <p>במקום הזזה קבועה — כל אות ממופה לאות אחרת לפי טבלה שרירותית (תמורה של האלף־בית). <strong>הטבלה היא המפתח.</strong></p>
 <div class="tbl-wrap"><table>
@@ -155,8 +155,8 @@ $$C_1 \oplus C_2 = (P_1 \oplus K) \oplus (P_2 \oplus K) = P_1 \oplus P_2$$
 <p>קיבלנו <bdi dir="ltr">XOR</bdi> של שתי הודעות טבעיות — ועליו כבר אפשר להפעיל ניתוח סטטיסטי.</p>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>אם <bdi dir="ltr">OTP</bdi> מושלם — למה לא משתמשים בו בכל מקום?</span></div><div class="kbox-b"><details class="sol"><summary>תשובה</summary><div class="ans">
-<p><strong>כי הוא מעביר את הבעיה ולא פותר אותה.</strong> כדי לשלוח <bdi dir="ltr">1GB</bdi> צריך מראש מפתח סודי של <bdi dir="ltr">1GB</bdi>, שהועבר בדרך מאובטחת, שלא ישומש שוב לעולם. אם יש לך ערוץ מאובטח להעביר כזה מפתח — היית יכול להעביר בו את ההודעה עצמה. בנוסף, ייצור כמויות עצומות של אקראיות אמיתית וניהול המפתחות יקרים. זו בדיוק <strong>בעיית הפצת המפתחות</strong> שפרק 2 בא לפתור.</p>
-</div></details></div></div>
+<div class="st">
+<p><strong>כי הוא מעביר את הבעיה ולא פותר אותה.</strong> כדי לשלוח <bdi dir="ltr">1GB</bdi> צריך מראש מפתח סודי של <bdi dir="ltr">1GB</bdi>, שהועבר בדרך מאובטחת, שלא ישומש שוב לעולם. אם יש לך ערוץ מאובטח להעביר כזה מפתח — היית יכול להעביר בו את ההודעה עצמה. בנוסף, ייצור כמויות עצומות של אקראיות אמיתית וניהול המפתחות יקרים. זו בדיוק <strong>בעיית הפצת המפתחות</strong> שפרק 2 בא לפתור.</p></div></div></details></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>"ספרי הצפנים" — איך הפיצו מפתחות פעם</span></div><div class="kbox-b">
 <p><strong>ההיסטוריה של הפצת מפתחות:</strong> פעם צבאות העבירו ספרי מפתחות פיזיים בשליחים, וכל צד השתמש באותו ספר. הבעיה: <bdi dir="ltr">OTP</bdi> דורש מפתח באורך כל מה שתרצו לשלוח אי פעם — אי אפשר לשלוח "ספר באורך אינסופי". מכאן הגיעה ההצפנה המודרנית: מפתח קצר שמשתמשים בו <strong>שוב ושוב</strong>, ואלגוריתם שמחזיק מעמד גם כך.</p>
 </div></div>

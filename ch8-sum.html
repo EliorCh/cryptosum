@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>מחזור חיים של טרנזקציה, מגבלות ובורסות · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -73,7 +74,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 8ה · ביטקוין · חלק 5 מתוך 5</div><p class="src">מצגת 8 · נלמד ב-6.12</p></div><h2 class="chapter" id="ch8-sum">מחזור החיים של טרנזקציה, מגבלות ובורסות</h2>
 <p class="hook">כל הפרק במסלול של טרנזקציה אחת, ואז המגבלות של ביטקוין ומה קרה לבורסות שנפרצו.</p><p class="klead">טרנזקציה עוברת שמונה שלבים, מהחתימה בארנק ועד לאישורים בשרשרת. ביטקוין איטי בכוונה, ולכן נבנתה מעליו שכבה שנייה, <strong><bdi dir="ltr">Lightning</bdi></strong>, לתשלומים קטנים ומהירים. <strong>בורסה</strong> מחזיקה את המפתחות בשביל הלקוחות, ולכן פריצה אליה פוגעת בכולם.</p>
-
 <h3 id="btc-lifecycle"><span class="sec">8.17</span>מחזור החיים של טרנזקציה — מקצה לקצה</h3>
 <p>שמונה השלבים, שהם גם חזרה על כל הפרק:</p>
 <div class="tbl-wrap"><table>
@@ -155,52 +155,74 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> לאליס יש <bdi dir="ltr">UTXO</bdi> אחד של 5 ביטקוין. היא שולחת 2 לבוב ו־2.95 לכתובת עודף חדשה שלה. מה העמלה? ומה היה קורה אילו שכחה את פלט העודף?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">העמלה</div>
 <p class="mathline"><span class="ltr">outputs = 2 + 2.95 = 4.95</span></p>
-<p class="mathline"><span class="ltr">fee = 5 − 4.95 = 0.05</span></p>
+<p class="mathline"><span class="ltr">fee = 5 − 4.95 = 0.05</span></p></div>
+<div class="st"><div class="st-l">בלי פלט העודף</div>
 <p>בלי פלט העודף, הפלטים היו רק 2:</p>
 <p class="mathline"><span class="ltr">fee = 5 − 2 = 3</span></p>
-<p>הטרנזקציה עדיין חוקית — ו־3 ביטקוין היו הולכים לכורה. קלט תמיד נצרך במלואו.</p>
-</div></details>
+<p>הטרנזקציה עדיין חוקית — ו־3 ביטקוין היו הולכים לכורה. קלט תמיד נצרך במלואו.</p></div>
+<div class="fin">העמלה היא 0.05 ביטקוין. בלי פלט העודף היא הייתה 3 ביטקוין.</div></div></details>
 <p><strong>2.</strong> למה הארנק שולח את העודף לכתובת <strong>חדשה</strong> ולא לכתובת שממנה הכסף יצא? תן שתי סיבות.</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>ביטחון:</strong> כדי להוציא מהכתובת הישנה, אליס פרסמה בקלט את המפתח הציבורי שלה. מעכשיו הוא גלוי לכולם, ואבדה ההגנה של "רק <bdi dir="ltr">Hash</bdi> של המפתח ידוע" (למשל אם <bdi dir="ltr">ECDSA</bdi> תישבר). <strong>פרטיות:</strong> עודף לאותה כתובת מראה לכולם איזה פלט חזר לשולח, ומקשר את כל הפעולות שלה (8.16).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><strong>ביטחון:</strong> כדי להוציא מהכתובת הישנה, אליס פרסמה בקלט את המפתח הציבורי שלה. מעכשיו הוא גלוי לכולם, ואבדה ההגנה של "רק <bdi dir="ltr">Hash</bdi> של המפתח ידוע" (למשל אם <bdi dir="ltr">ECDSA</bdi> תישבר). <strong>פרטיות:</strong> עודף לאותה כתובת מראה לכולם איזה פלט חזר לשולח, ומקשר את כל הפעולות שלה (8.16).</p></div></div></details>
 <p><strong>3.</strong> בבלוק יש 1,024 טרנזקציות. כמה ערכי <bdi dir="ltr">Hash</bdi> צריך ארנק קל כדי לוודא שטרנזקציה אחת בבלוק? וכמה בלי עץ מרקל?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p class="mathline"><span class="ltr">log2(1024) = 10</span></p>
-<p>עם עץ מרקל מספיקים 10 ערכים (ועוד הכותרת, שבה השורש). בלי עץ צריך את כל 1,024 הטרנזקציות.</p>
-</div></details>
+<p>עם עץ מרקל מספיקים 10 ערכים (ועוד הכותרת, שבה השורש). בלי עץ צריך את כל 1,024 הטרנזקציות.</p></div>
+<div class="fin">10 ערכי <bdi dir="ltr">Hash</bdi> עם עץ מרקל, ו-1,024 טרנזקציות בלי.</div></div></details>
 <p><strong>4.</strong> כמה ניסיונות צריך בממוצע כדי למצוא <bdi dir="ltr">Hash</bdi> שמתחיל ב־4 אפסים <bdi dir="ltr">hex</bdi>? וב־16 אפסים בביטים?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p class="mathline"><span class="ltr">16^4 = 65536</span></p>
 <p class="mathline"><span class="ltr">2^16 = 65536</span></p>
-<p>אותו מספר — 4 ספרות <bdi dir="ltr">hex</bdi> הן בדיוק 16 ביטים. וזה רק ממוצע; בפועל יכול לצאת הרבה פחות או הרבה יותר.</p>
-</div></details>
+<p>אותו מספר — 4 ספרות <bdi dir="ltr">hex</bdi> הן בדיוק 16 ביטים. וזה רק ממוצע; בפועל יכול לצאת הרבה פחות או הרבה יותר.</p></div>
+<div class="fin">בשני המקרים 65,536 ניסיונות בממוצע.</div></div></details>
 <p><strong>5.</strong> 2016 הבלוקים האחרונים נכרו ב־21 ימים. מה קורה ל־<bdi dir="ltr">target</bdi> ולקושי?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p class="mathline"><span class="ltr">new_target = old_target × (21 / 14) = 1.5 × old_target</span></p>
-<p><bdi dir="ltr">target</bdi> גדול יותר ← קל יותר: בממוצע פי 1.5 פחות ניסיונות לבלוק, כדי לחזור לקצב של 10 דקות.</p>
-</div></details>
+<p><bdi dir="ltr">target</bdi> גדול יותר ← קל יותר: בממוצע פי 1.5 פחות ניסיונות לבלוק, כדי לחזור לקצב של 10 דקות.</p></div>
+<div class="fin">ה-<bdi dir="ltr">target</bdi> גדל פי 1.5, ולכן הכרייה נעשית קלה יותר פי 1.5.</div></div></details>
 <p><strong>6.</strong> כורה עם <bdi dir="ltr">30%</bdi> מכוח החישוב מצא בלוק שבו טרנזקציה עם חתימה לא תקינה, וה־<bdi dir="ltr">PoW</bdi> שלו תקין. מה יקרה?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>כל צומת יבדוק את הטרנזקציות (8.5), ימצא את החתימה הלא תקינה ויזרוק את הבלוק. <bdi dir="ltr">PoW</bdi> לא מכשיר טרנזקציות לא חוקיות. הכורה רק בזבז חשמל ולא יקבל תגמול.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>כל צומת יבדוק את הטרנזקציות (8.5), ימצא את החתימה הלא תקינה ויזרוק את הבלוק. <bdi dir="ltr">PoW</bdi> לא מכשיר טרנזקציות לא חוקיות. הכורה רק בזבז חשמל ולא יקבל תגמול.</p></div>
+<div class="fin">כל צומת יזרוק את הבלוק.</div></div></details>
 <p><strong>7.</strong> כמה תגמול יקבל כורה על בלוק בתקופה שמתחילה ב־2028?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p class="mathline"><span class="ltr">3.125 / 2 = 1.5625</span></p>
-<p>1.5625 ביטקוין לבלוק, ועוד העמלות של הטרנזקציות בבלוק.</p>
-</div></details>
+<p>1.5625 ביטקוין לבלוק, ועוד העמלות של הטרנזקציות בבלוק.</p></div>
+<div class="fin">1.5625 ביטקוין לבלוק, ועוד העמלות.</div></div></details>
 <p><strong>8.</strong> למה בביטקוין ההחלטה היא לפי כוח חישוב, ולא "קול אחד לכל משתתף"?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>אין מי שמאמת זהויות, ולכן תוקף יכול לפתוח כמה זהויות שירצה ולהשיג רוב בהצבעה (התקפת <bdi dir="ltr">Sybil</bdi>). כוח חישוב אי אפשר לזייף: כדי לשלוט בהחלטות צריך באמת יותר חומרה וחשמל מכל השאר (התקפת <bdi dir="ltr">51%</bdi>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>אין מי שמאמת זהויות, ולכן תוקף יכול לפתוח כמה זהויות שירצה ולהשיג רוב בהצבעה (התקפת <bdi dir="ltr">Sybil</bdi>). כוח חישוב אי אפשר לזייף: כדי לשלוט בהחלטות צריך באמת יותר חומרה וחשמל מכל השאר (התקפת <bdi dir="ltr">51%</bdi>).</p></div></div></details>
 <p><strong>9.</strong> ב־<bdi dir="ltr">Pool</bdi>, הרשת דורשת <bdi dir="ltr">Hash</bdi> שמתחיל ב־24 אפסים (ביטים), וה־<bdi dir="ltr">Share</bdi> מוגדר כ־18 אפסים. כמה <bdi dir="ltr">Shares</bdi> מגיעים בממוצע על כל בלוק? ולמה המנהל לא מגדיר <bdi dir="ltr">Share</bdi> של 5 אפסים?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p class="mathline"><span class="ltr">2^24 / 2^18 = 2^6 = 64</span></p>
+<div class="st"><div class="st-l">מספר ה-<bdi dir="ltr">Shares</bdi> לבלוק</div>
+<p class="mathline"><span class="ltr">2^24 / 2^18 = 2^6 = 64</span></p></div>
+<div class="st"><div class="st-l">עם <bdi dir="ltr">Share</bdi> קל מדי</div>
 <p><bdi dir="ltr">64 Shares</bdi> בממוצע לבלוק. עם <bdi dir="ltr">Share</bdi> של 5 אפסים היו מגיעים בממוצע:</p>
 <p class="mathline"><span class="ltr">2^24 / 2^5 = 2^19 = 524,288</span></p>
-<p>חצי מיליון הודעות לכל בלוק — המנהל היה "קורס" מספירה ובדיקה, בלי שזה משפר את מדידת התרומה.</p>
-</div></details>
+<p>חצי מיליון הודעות לכל בלוק — המנהל היה "קורס" מספירה ובדיקה, בלי שזה משפר את מדידת התרומה.</p></div>
+<div class="fin">64 <bdi dir="ltr">Shares</bdi> בממוצע לבלוק. עם 5 אפסים היו 524,288.</div></div></details>
 <p><strong>10.</strong> עדכון תוכנה גורם לצמתים לדחות טרנזקציות מסוג מסוים שהיו חוקיות עד היום, ולא מוסיף שום דבר שהיה אסור. זה <bdi dir="ltr">Soft fork</bdi> או <bdi dir="ltr">Hard fork</bdi>? מה יקרה לצמתים שלא עדכנו?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>Soft fork</strong> — הכללים רק החמירו. כל בלוק חדש עומד גם בכללים הישנים, ולכן צמתים שלא עדכנו ממשיכים לקבל אותו ונשארים על אותה שרשרת. הם רק לא אוכפים את הכלל החדש בעצמם.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><strong>Soft fork</strong> — הכללים רק החמירו. כל בלוק חדש עומד גם בכללים הישנים, ולכן צמתים שלא עדכנו ממשיכים לקבל אותו ונשארים על אותה שרשרת. הם רק לא אוכפים את הכלל החדש בעצמם.</p></div></div></details>
 <p><strong>11.</strong> כורה <bdi dir="ltr">Selfish</bdi> מצא בלוק ולא פרסם אותו. כמה דקות אחר כך כורה ישר מפרסם בלוק. מה עושה הכורה ה־<bdi dir="ltr">Selfish</bdi>, ולמה יש לו יתרון?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>הוא מפרסם מיד את הבלוק הסודי שלו, ונוצר <bdi dir="ltr">Fork</bdi> טבעי של שני ענפים באורך שווה. היתרון: הוא כבר עבד כמה דקות על הבלוק הבא מעל הבלוק שלו, בזמן ששאר הרשת עבדה על בלוק שכבר "התיישן". אם הוא ימצא את הבלוק הבא ראשון, הענף שלו ינצח והבלוק של הכורה הישר ייזרק.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>הוא מפרסם מיד את הבלוק הסודי שלו, ונוצר <bdi dir="ltr">Fork</bdi> טבעי של שני ענפים באורך שווה. היתרון: הוא כבר עבד כמה דקות על הבלוק הבא מעל הבלוק שלו, בזמן ששאר הרשת עבדה על בלוק שכבר "התיישן". אם הוא ימצא את הבלוק הבא ראשון, הענף שלו ינצח והבלוק של הכורה הישר ייזרק.</p></div></div></details>
 <p><strong>12.</strong> לאליס יש ביטקוין בבורסה ריכוזית, והיא "מעבירה" חצי ביטקוין לבוב, שגם לו יש חשבון באותה בורסה. כמה טרנזקציות נכנסות לבלוקצ'יין? ומה קורה אם הבורסה נפרצת?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>אפס. הבורסה מחזיקה את המפתחות ורק מעדכנת את מסד הנתונים שלה. טרנזקציה בבלוקצ'יין תהיה רק כשמישהו מושך לארנק משלו או לבורסה אחרת. אם הבורסה נפרצת או קורסת, לאליס אין מפתח פרטי — הכסף שלה הוא רק הבטחה של הבורסה ("<bdi dir="ltr">Not your keys, not your coins</bdi>", כמו ב־<bdi dir="ltr">Mt. Gox</bdi> וב־<bdi dir="ltr">FTX</bdi>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>אפס. הבורסה מחזיקה את המפתחות ורק מעדכנת את מסד הנתונים שלה. טרנזקציה בבלוקצ'יין תהיה רק כשמישהו מושך לארנק משלו או לבורסה אחרת. אם הבורסה נפרצת או קורסת, לאליס אין מפתח פרטי — הכסף שלה הוא רק הבטחה של הבורסה ("<bdi dir="ltr">Not your keys, not your coins</bdi>", כמו ב־<bdi dir="ltr">Mt. Gox</bdi> וב־<bdi dir="ltr">FTX</bdi>).</p></div>
+<div class="fin">אפס טרנזקציות.</div></div></details>
 </div></div>
 <div class="pager"><a class="prev" href="ch8-3.html"><small>▶ הקודם</small>8ד · פיצולים, התקפות ופרטיות</a><a class="next" href="ch9.html"><small>הבא ◀</small>9 · בלוקצ'יין כללי ו-Ethereum</a></div>
 </main>

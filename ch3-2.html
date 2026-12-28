@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>בעיית הלוג הדיסקרטי ו-Baby-Step Giant-Step · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -71,7 +72,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main id="top">
 <div class="chaprow"><div class="chapnum">פרק 3ג · <bdi dir="ltr">Diffie-Hellman</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 3</p></div><h2 class="chapter" id="ch3-2">לוג דיסקרטי, והתקפת <bdi dir="ltr">Baby-Step Giant-Step</bdi></h2>
 <p class="hook">קל להעלות בחזקה מודולו <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>, וקשה מאוד לחזור אחורה. כמה קשה בדיוק?</p><p class="klead"><strong>בעיית הלוג הדיסקרטי</strong> (<bdi dir="ltr">DLP</bdi>) היא למצוא את המעריך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> כשיודעים את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span>, את <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> ואת התוצאה. <bdi dir="ltr">Diffie-Hellman</bdi> בטוח רק כי היא קשה. <strong><bdi dir="ltr">Baby-Step Giant-Step</bdi></strong> פותר אותה בשורש ממספר הניסיונות של כוח גס, במחיר של טבלה גדולה בזיכרון.</p>
-
 <div class="prereq">📚 <strong>לפני הפרק כדאי להכיר:</strong> החלק הקודם של הפרק (<a href="ch3.html">3א</a>).</div>
 <h3 id="dlp"><span class="sec">3.7</span>בעיית הלוג הדיסקרטי (<bdi dir="ltr">DLP</bdi>)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הבעיה</span></div><div class="kbox-b">
@@ -155,12 +155,15 @@ $$g^{im + j} = \beta \iff g^{j} = \beta \cdot \left(g^{m}\right)^{-i}$$
 </table></div>
 <p><strong>בדיקה:</strong> <span class="ltr" style="white-space:nowrap">2⁵ ≡ 9</span> ✓ וגם <span class="ltr" style="white-space:nowrap">2^16 ≡ 9</span> ✓. למה יש שתי תשובות?</p>
 <details class="sol"><summary>ההסבר</summary><div class="ans">
+<div class="st"><div class="st-l">הסדר של 2</div>
 <p><strong>2 אינו יוצר של <span class="ltr">Z23*</span>.</strong> הסדר שלו הוא 11 ולא 22:</p>
-<p class="mathline"><span class="ltr">2^11 = 2048 = 89 · 23 + 1 ≡ 1</span></p>
+<p class="mathline"><span class="ltr">2^11 = 2048 = 89 · 23 + 1 ≡ 1</span></p></div>
+<div class="st"><div class="st-l">כל התשובות</div>
 <p>לכן החזקות של 2 חוזרות כל 11 צעדים, ו־<span class="ltr">2^x ≡ 9</span> נכון לכל <span class="ltr">x = 5, 16, 27, …</span> — כלומר <span class="ltr">x ≡ 5 (mod 11)</span>. שתי התשובות נכונות, ו־5 היא הקטנה ביותר.</p>
-<p>זו בדיוק הסיבה שב־<bdi dir="ltr">Diffie-Hellman</bdi> דורשים ש־<bdi dir="ltr">g</bdi> יהיה <strong>יוצר</strong> (3.5): עם יוצר, לכל <bdi dir="ltr">y</bdi> יש <bdi dir="ltr">x</bdi> אחד בלבד בטווח <span class="ltr">0 … p−2</span>.</p>
-<p><strong>הערה טכנית:</strong> ב־<bdi dir="ltr">BSGS</bdi> בוחרים <span class="ltr">m = ⌈√n⌉</span> כאשר <bdi dir="ltr">n</bdi> הוא <strong>גודל החבורה</strong> (או הסדר של <bdi dir="ltr">g</bdi>) — כאן 22 או 11, לא 23. מכיוון ש־<span class="ltr">m² = 25 ≥ 22</span>, הבחירה <span class="ltr">m = 5</span> עדיין מכסה את כל האפשרויות, כך שהחישוב תקין.</p>
-</div></details>
+<p>זו בדיוק הסיבה שב־<bdi dir="ltr">Diffie-Hellman</bdi> דורשים ש־<bdi dir="ltr">g</bdi> יהיה <strong>יוצר</strong> (3.5): עם יוצר, לכל <bdi dir="ltr">y</bdi> יש <bdi dir="ltr">x</bdi> אחד בלבד בטווח <span class="ltr">0 … p−2</span>.</p></div>
+<div class="st"><div class="st-l">הערה טכנית</div>
+<p>ב־<bdi dir="ltr">BSGS</bdi> בוחרים <span class="ltr">m = ⌈√n⌉</span> כאשר <bdi dir="ltr">n</bdi> הוא <strong>גודל החבורה</strong> (או הסדר של <bdi dir="ltr">g</bdi>) — כאן 22 או 11, לא 23. מכיוון ש־<span class="ltr">m² = 25 ≥ 22</span>, הבחירה <span class="ltr">m = 5</span> עדיין מכסה את כל האפשרויות, כך שהחישוב תקין.</p></div>
+<div class="fin">שתי התשובות נכונות, כי <bdi dir="ltr">x ≡ 5 (mod 11)</bdi>. הקטנה ביותר היא 5.</div></div></details>
 <p><strong>מה צריך לזכור?</strong> את הרעיון, ולא את החישוב: מחלקים את הבעיה לשני חצאים, שומרים צד אחד בטבלה, ומשווים אליה את הצד השני. אותו רעיון חוזר ב-<bdi dir="ltr">Meet-in-the-Middle</bdi> על <a href="ch4-3des.html#double-des"><bdi dir="ltr">2-DES</bdi></a>.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>

@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>התקפת הזיוף, ריפוד ו-Hash לפני חתימה · מבוא לקריפטוגרפיה מעשית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code','svg'],throwOnError:false})" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>.katex,.katex-display{direction: ltr !important;unicode-bidi:isolate}</style>
-<link rel="stylesheet" href="style.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="crypto" data-fam="cr" data-footer="body"></script><!-- /mta-theme -->
+<link href="style.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="crypto" data-fam="cr" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory)}
 .box.def{border-color:#c9d9fb}
 dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
@@ -79,7 +80,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- =============================== CHAPTER 6 =============================== -->
 <div class="chaprow"><div class="chapnum">פרק 6ב · חתימות דיגיטליות · חלק 2 מתוך 2</div><p class="src">מצגת 6</p></div><h2 class="chapter" id="ch6-forgery">זיוף חתימות, ריפוד ו-<bdi dir="ltr">Hash</bdi> לפני חתימה</h2>
 <p class="hook">איך תוקף מזייף חתימה בלי המפתח הפרטי, ומה עוצר אותו.</p><p class="klead">ב<strong>זיוף קיומי</strong> התוקף בוחר חתימה אקראית, ומחשב ממנה את ההודעה שהיא מתאימה לה. ההודעה יוצאת חסרת משמעות, אבל החתימה תקינה. <strong>ריפוד</strong>, מבנה קבוע שמוסיפים להודעה לפני החתימה, גורם לזיוף כזה להיכשל כמעט תמיד.</p>
-
 <h3 id="small-e"><span class="sec">6.7</span>למה בוחרים <bdi dir="ltr">e</bdi> קטן</h3>
 <p>בחתימה משתמשים ב־<bdi dir="ltr">d</bdi> פעם אחת (החותם), אבל <strong>האימות</strong> עם <bdi dir="ltr">e</bdi> מתבצע פעמים רבות — כל מי שמקבל את המסמך מאמת אותו. לכן בוחרים <bdi dir="ltr">e</bdi> <strong>קטן וקבוע</strong> ומחשבים ממנו את <bdi dir="ltr">d</bdi> (בעזרת אוקלידס המורחב, 2.5). הערכים הנפוצים: 3, 17 ו־<span class="ltr">2^16 + 1 = 65537</span>.</p>
 <div class="tbl-wrap"><table>
@@ -168,15 +168,29 @@ $$P(\text{forgery passes}) = 2^{-128}$$
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגול</span></div><div class="kbox-b">
 <p><strong>1.</strong> המפתחות של אליס: <span class="ltr">n = 187, e = 7, d = 23</span>. בוב קיבל <span class="ltr">(m, s) = (50, 50^23 mod 187)</span>. חשב את <bdi dir="ltr">s</bdi> ובצע אימות.</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">s = 50^23 mod 187 = 84</span>. אימות: <span class="ltr">84^7 mod 187 = 50 = m</span> ← תקין. (בדקו במעבדה של 6.6.)</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">s = 50^23 mod 187 = 84</span>. אימות: <span class="ltr">84^7 mod 187 = 50 = m</span> ← תקין. (בדקו במעבדה של 6.6.)</p></div>
+<div class="fin"><bdi dir="ltr">s = 84</bdi>, והאימות עובר.</div></div></details>
 <p><strong>2.</strong> איב שולחת <span class="ltr">(m, s) = (2, 2)</span> עם אותו מפתח ציבורי. האם האימות עובר?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr">2^7 = 128</span>, ו־<span class="ltr">128 mod 187 = 128 ≠ 2</span> ← נכשל. אבל אם איב הייתה שולחת <span class="ltr">(128, 2)</span> — עובר. זה בדיוק הזיוף של 6.8.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">2^7 = 128</span>, ו־<span class="ltr">128 mod 187 = 128 ≠ 2</span> ← נכשל. אבל אם איב הייתה שולחת <span class="ltr">(128, 2)</span> — עובר. זה בדיוק הזיוף של 6.8.</p></div>
+<div class="fin">האימות נכשל.</div></div></details>
 <p><strong>3.</strong> אליס רוצה לשלוח לבוב הודעה <strong>סודית וחתומה</strong>. באילו מפתחות היא משתמשת, ובאיזה סדר?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>חותמת עם <strong>הפרטי שלה</strong> (כדי להוכיח שהיא השולחת), ומצפינה עם <strong>הציבורי של בוב</strong> (כדי שרק בוב יקרא). בוב מפענח עם הפרטי שלו ומאמת עם הציבורי של אליס.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>חותמת עם <strong>הפרטי שלה</strong> (כדי להוכיח שהיא השולחת), ומצפינה עם <strong>הציבורי של בוב</strong> (כדי שרק בוב יקרא). בוב מפענח עם הפרטי שלו ומאמת עם הציבורי של אליס.</p></div>
+<div class="fin">חותמת עם המפתח הפרטי שלה, ומצפינה עם המפתח הציבורי של בוב.</div></div></details>
 <p><strong>4.</strong> שרת מאמת חתימות <bdi dir="ltr">RSA</bdi> בלי ריפוד ובלי <bdi dir="ltr">Hash</bdi>, ורק אחרי האימות פונה לבסיס הנתונים. למה זה פגיע?</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p>תוקף מייצר זיופים קיומיים (בוחר <bdi dir="ltr">s</bdi>, מחשב <span class="ltr">m = s^e mod n</span>) בלי שום מפתח. הם עוברים את האימות, והשרת מבזבז משאבים על כל אחד מהם ← <bdi dir="ltr">DoS</bdi>. התיקון: ריפוד או <bdi dir="ltr">Hash</bdi> לפני חתימה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>תוקף מייצר זיופים קיומיים (בוחר <bdi dir="ltr">s</bdi>, מחשב <span class="ltr">m = s^e mod n</span>) בלי שום מפתח. הם עוברים את האימות, והשרת מבזבז משאבים על כל אחד מהם ← <bdi dir="ltr">DoS</bdi>. התיקון: ריפוד או <bdi dir="ltr">Hash</bdi> לפני חתימה.</p></div></div></details>
 <p><strong>5.</strong> נכון או לא: "בחתימה דיגיטלית מצפינים את ההודעה עם המפתח הפרטי, ולכן היא סודית".</p>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא נכון.</strong> ההודעה נשלחת גלויה לצד החתימה, וכל אחד יכול "לפתוח" את החתימה עם המפתח הציבורי. אין שום סודיות.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>ההודעה נשלחת גלויה לצד החתימה, וכל אחד יכול "לפתוח" את החתימה עם המפתח הציבורי. אין שום סודיות.</p></div>
+<div class="fin">לא נכון.</div></div></details>
 </div></div>
 <div class="pager"><a class="prev" href="ch6.html"><small>▶ הקודם</small>6א · חתימה ו-RSA</a><a class="next" href="ch7.html"><small>הבא ◀</small>7א · תכונות והתקפות</a></div>
 </main>
