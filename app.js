@@ -416,7 +416,7 @@ function aesRun(){
   try{
     const r = AES.encrypt($('aes-x').value, $('aes-k').value), H = b => b.map(AES.hex2).join('');
     const rows = r.trace.map(t => t.r === 0 ? [0, '—', '—', '—', H(t.key), H(t.ark)] : [t.r, H(t.sb), H(t.sr), t.mc ? H(t.mc) : '(skipped)', H(t.key), H(t.ark)]);
-    let h = table(['round', 'SubBytes', 'ShiftRows', 'MixColumns', 'round key', 'after AddRoundKey'], rows, true);
+    let h = table(['round', 'SubBytes', 'ShiftRows', 'MixColumns', 'round key', 'after AddRoundKey'], rows, true).replace('<table>', '<table class="hexw">');
     h += '<div class="out">ciphertext = <b>' + r.outHex + '</b></div>';
     const last = r.trace[1];
     h += '<div class="out rtl">ה־State אחרי כל שלב בסבב 1 (עמודה אחרי עמודה):</div><div style="direction:ltr;text-align:center">' + aesGrid(last.start) + ' → SB ' + aesGrid(last.sb) + ' → SR ' + aesGrid(last.sr) + ' → MC ' + aesGrid(last.mc) + ' → ARK ' + aesGrid(last.ark) + '</div>';
@@ -441,7 +441,7 @@ function aesDecRun(){
   try{
     const r = AES.decrypt($('aesd-x').value, $('aesd-k').value), H = b => b.map(AES.hex2).join('');
     const rows = r.trace.map(t => t.r === 10 ? ['start', '—', '—', 'K10: ' + H(t.key), H(t.ark), '—'] : [t.r === 0 ? 'last (undo round 1)' : 'undo round ' + (t.r + 1), H(t.isr), H(t.isb), 'K' + t.r + ': ' + H(t.key), H(t.ark), t.imc ? H(t.imc) : '(none)']);
-    let h = table(['step', 'InvShiftRows', 'InvSubBytes', 'round key', 'after AddRoundKey', 'InvMixColumns'], rows, true);
+    let h = table(['step', 'InvShiftRows', 'InvSubBytes', 'round key', 'after AddRoundKey', 'InvMixColumns'], rows, true).replace('<table>', '<table class="hexw">');
     h += '<div class="out">plaintext = <b>' + r.outHex + '</b></div>';
     $('aesd-out').innerHTML = h;
   } catch(e){ fail('aesd-out', e); }
