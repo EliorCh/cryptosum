@@ -140,6 +140,27 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p>השרשרת התקינה <strong>הארוכה ביותר</strong> (עם הכי הרבה עבודה) היא האמת. ברגע שמתפרסם בלוק תקין, כל הכורים זורקים את מה שעבדו עליו ומתחילים לכרות מעליו.</p>
 </div></div>
 <p><strong><bdi dir="ltr">Fork</bdi> טבעי:</strong> שני כורים מוצאים בלוק כמעט באותו רגע. חלק מהרשת רואה קודם את האחד, וחלק את השני, והשרשרת מתפצלת. ברגע שאחד הענפים מתארך בבלוק נוסף, כולם עוברים אליו. הבלוק בענף שהפסיד נקרא <span class="term">Orphan</span> (בלוק יתום), והטרנזקציות שלו שלא נמצאות בענף המנצח חוזרות ל־<bdi dir="ltr"><span class="gt" data-tip="טרנזקציות שהצומת קיבל ועוד לא נכנסו לבלוק." tabindex="0">Mempool</span></bdi>.</p>
+<figure class="dg"><div dir="ltr" style="overflow-x:auto"><svg aria-label="פיצול זמני והשרשרת הארוכה" role="img" viewBox="0 0 660 210" width="660" style="min-width:560px"><defs><marker id="dg19" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="pap" x="20" y="80" width="70" height="46" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="55.0" y="108.0">1</text>
+<rect class="pap" x="130" y="80" width="70" height="46" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="165.0" y="108.0">2</text>
+<rect class="pap" x="240" y="80" width="70" height="46" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="275.0" y="108.0">3</text>
+<rect class="exf" x="370" y="30" width="70" height="46" rx="8"></rect>
+<text class="txt" direction="rtl" font-size="15" text-anchor="middle" x="405.0" y="58.0">4א</text>
+<rect class="exf" x="490" y="30" width="70" height="46" rx="8"></rect>
+<text class="txt" direction="rtl" font-size="15" text-anchor="middle" x="525.0" y="58.0">5א</text>
+<rect class="wf" x="370" y="130" width="70" height="46" rx="8"></rect>
+<text class="txt" direction="rtl" font-size="15" text-anchor="middle" x="405.0" y="158.0">4ב</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg19)" x1="130" y1="103" x2="94" y2="103"></line>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg19)" x1="240" y1="103" x2="204" y2="103"></line>
+<path class="acc" fill="none" stroke-width="1.7" marker-end="url(#dg19)" d="M370 53 L314 92"></path>
+<path class="acc" fill="none" stroke-width="1.7" marker-end="url(#dg19)" d="M370 153 L314 114"></path>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg19)" x1="490" y1="53" x2="444" y2="53"></line>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="middle" x="525" y="98">הענף הארוך מנצח</text>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="middle" x="520" y="158">הבלוק הזה נזרק</text>
+</svg></div><figcaption>כל חץ מצביע אל הבלוק הקודם. בלוקים 4א ו־4ב נמצאו כמעט יחד. ברגע שנכרה 5א, הענף הירוק ארוך יותר, וכל הרשת עוברת אליו.</figcaption></figure>
 <div class="kbox warn"><div class="kbox-h"><span>לא לבלבל עם <bdi dir="ltr">Soft fork</bdi></span></div><div class="kbox-b">
 <p>פיצול זמני כזה נקרא <span class="term">Natural fork</span> או <span class="term">Temporary fork</span>. <strong>Soft fork</strong> ו־<strong>Hard fork</strong> הם משהו אחר — שינויים בכללי הפרוטוקול (8.14).</p>
 </div></div>

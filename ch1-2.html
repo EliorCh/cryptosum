@@ -148,6 +148,106 @@ $$S_0 = \text{seed} \qquad S_i = f(S_{i-1})$$
 <li><strong>צופן זרם</strong> הוא בעצם "<bdi dir="ltr"><span class="gt" data-tip="פנקס חד-פעמי: XOR של ההודעה עם מפתח אקראי באורך שלה, שמשמש פעם אחת בלבד." tabindex="0">OTP</span></bdi> מעשי": במקום מפתח אקראי ענק, לוקחים מפתח קצר (למשל 256 ביט) ומותחים אותו בעזרת מחולל לרצף ביטים ארוך שנראה אקראי — <strong>זרם מפתח</strong> (<span class="term">keystream</span>). מצפינים ב־<bdi dir="ltr"><span class="gt" data-tip="פעולה על ביטים: 1 אם הביטים שונים, 0 אם הם שווים." tabindex="0">XOR</span></bdi> של ההודעה עם הזרם.</li>
 <li><strong>צופן בלוקים</strong> הוא פונקציה שמקבלת בלוק בגודל קבוע (ב־<bdi dir="ltr">AES</bdi>: <bdi dir="ltr">128</bdi> ביט = 16 בתים) ומפתח, ומחזירה בלוק מוצפן באותו גודל. הודעה ארוכה מחלקים לבלוקים; אם הבלוק האחרון קצר משלימים אותו (<strong>ריפוד</strong>, <span class="term">padding</span>). השאלה איך מחברים את הבלוקים היא <strong>מצב ההפעלה</strong> — נושא 1.11–1.12.</li>
 </ul>
+<figure class="dg"><div dir="ltr" style="overflow-x:auto"><svg aria-label="צופן זרם מול צופן בלוקים" role="img" viewBox="0 0 680 300" width="680" style="min-width:580px"><defs><marker id="dg16" markerHeight="7" markerWidth="7" orient="auto" refX="9" refY="5" viewBox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="start" x="672" y="24">צופן זרם</text>
+<rect class="ff" x="20" y="34" width="96" height="44" rx="8"></rect>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="68.0" y="61.0">מפתח קצר</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="116" y1="56" x2="166" y2="56"></line>
+<rect class="pap" x="170" y="34" width="84" height="44" rx="8"></rect>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="212.0" y="61.0">מחולל</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="254" y1="56" x2="296" y2="56"></line>
+<rect class="ff" x="300" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="311" y="61">0</text>
+<rect class="pap" x="300" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="311" y="105">1</text>
+<rect class="exf" x="300" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="311" y="149">1</text>
+<rect class="ff" x="322" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="333" y="61">1</text>
+<rect class="pap" x="322" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="333" y="105">1</text>
+<rect class="exf" x="322" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="333" y="149">0</text>
+<rect class="ff" x="344" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="355" y="61">1</text>
+<rect class="pap" x="344" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="355" y="105">0</text>
+<rect class="exf" x="344" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="355" y="149">1</text>
+<rect class="ff" x="366" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="377" y="61">0</text>
+<rect class="pap" x="366" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="377" y="105">0</text>
+<rect class="exf" x="366" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="377" y="149">0</text>
+<rect class="ff" x="388" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="399" y="61">1</text>
+<rect class="pap" x="388" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="399" y="105">1</text>
+<rect class="exf" x="388" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="399" y="149">0</text>
+<rect class="ff" x="410" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="421" y="61">0</text>
+<rect class="pap" x="410" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="421" y="105">0</text>
+<rect class="exf" x="410" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="421" y="149">0</text>
+<rect class="ff" x="432" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="443" y="61">0</text>
+<rect class="pap" x="432" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="443" y="105">1</text>
+<rect class="exf" x="432" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="443" y="149">1</text>
+<rect class="ff" x="454" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="465" y="61">1</text>
+<rect class="pap" x="454" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="465" y="105">0</text>
+<rect class="exf" x="454" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="465" y="149">1</text>
+<rect class="ff" x="476" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="487" y="61">1</text>
+<rect class="pap" x="476" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="487" y="105">1</text>
+<rect class="exf" x="476" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="487" y="149">0</text>
+<rect class="ff" x="498" y="42" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="509" y="61">1</text>
+<rect class="pap" x="498" y="86" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="509" y="105">0</text>
+<rect class="exf" x="498" y="130" width="22" height="28" rx="0"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="509" y="149">1</text>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="532" y="61">זרם מפתח</text>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="532" y="105">הודעה</text>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="532" y="149">מוצפן</text>
+<text class="mtxt" direction="ltr" font-size="18" text-anchor="middle" x="284" y="84">⊕</text>
+<text class="mtxt" direction="ltr" font-size="18" text-anchor="middle" x="284" y="128">=</text>
+<path class="ink" fill="none" stroke-width="0.6" d="M10 178 H670"></path>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="start" x="672" y="204">צופן בלוקים</text>
+<rect class="pap" x="60" y="206" width="56" height="76" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="88.0" y="239.5">128</text>
+<text class="txt" direction="rtl" font-size="12" text-anchor="middle" x="88.0" y="258.5">ביט</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="116" y1="244" x2="136" y2="244"></line>
+<rect class="ff" x="140" y="222" width="44" height="44" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="162.0" y="249.0">E</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="184" y1="244" x2="202" y2="244"></line>
+<rect class="exf" x="205" y="206" width="26" height="76" rx="3"></rect>
+<rect class="pap" x="240" y="206" width="56" height="76" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="268.0" y="239.5">128</text>
+<text class="txt" direction="rtl" font-size="12" text-anchor="middle" x="268.0" y="258.5">ביט</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="296" y1="244" x2="316" y2="244"></line>
+<rect class="ff" x="320" y="222" width="44" height="44" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="342.0" y="249.0">E</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="364" y1="244" x2="382" y2="244"></line>
+<rect class="exf" x="385" y="206" width="26" height="76" rx="3"></rect>
+<rect class="pap" x="420" y="206" width="56" height="76" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="448.0" y="239.5">128</text>
+<text class="txt" direction="rtl" font-size="12" text-anchor="middle" x="448.0" y="258.5">ביט</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="476" y1="244" x2="496" y2="244"></line>
+<rect class="ff" x="500" y="222" width="44" height="44" rx="8"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="522.0" y="249.0">E</text>
+<line class="acc" stroke-width="1.7" marker-end="url(#dg16)" x1="544" y1="244" x2="562" y2="244"></line>
+<rect class="exf" x="565" y="206" width="26" height="76" rx="3"></rect>
+</svg></div><figcaption>למעלה כל ביט של ההודעה פוגש ביט משלו בזרם המפתח. למטה ההודעה נחתכת לבלוקים, וכל בלוק עובר שלם דרך אותה פונקציה <bdi dir="ltr">E</bdi> עם אותו מפתח.</figcaption></figure>
 <div class="tbl-wrap"><table>
 <tr><th>תכונה</th><th>🌊 צופן זרם (<bdi dir="ltr">Stream</bdi>)</th><th>🧱 צופן בלוקים (<bdi dir="ltr">Block</bdi>)</th></tr>
 <tr><td>יחידת עבודה</td><td>ביט או בית אחד בכל פעם.</td><td>בלוק בגודל קבוע (למשל 128 ביט).</td></tr>
